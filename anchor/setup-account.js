@@ -291,8 +291,11 @@ async function verifyAccount(server, o, account) {
     ['proposer is a signer', weights[o.proposer] === 1],
     ['verifier is a signer', weights[o.verifier] === 1],
     ['third signer is a signer', weights[o.third] === 1],
-    [`${o.asset_code} trustline`, !!line],
-    [`${o.asset_code} balance covers payments`, !!line && Number(line.balance) >= Number(o.payment_amount)],
+    /* anchor format v2 (D1) pays no marker, so it needs no asset, trustline or balance */
+    ...(o.anchor_format === 'v2' ? [] : [
+      [`${o.asset_code} trustline`, !!line],
+      [`${o.asset_code} balance covers payments`, !!line && Number(line.balance) >= Number(o.payment_amount)],
+    ]),
   ].map(([name, ok]) => ({ name, ok }));
   return { ok: checks.every((c) => c.ok), checks, balance: line ? line.balance : null };
 }
