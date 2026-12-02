@@ -51,6 +51,14 @@ lost or exposed.
 - The signer has a one-page brief ([THIRD-SIGNER.md](THIRD-SIGNER.md)) and a stand-in role if the
   verifier is down.
 
+## Check of the second treasury key (2 Dec 2026)
+
+During the 1 December drill the 24 August treasury key (`GCR3…SWGN`, the account that funded the
+Instaward #1 anchoring account) was not on any computer, as intended: the guide removes it after each
+use. On 2 December Jay Kim restored it from his paper backup (a secret key; it has no word phrase),
+`stellar keys address` printed `GCR3JGVRQ37BG6GV22PT4IDSXBDVMLBBE36ZJTT7PBOB3HXXY6KZSWGN`, and the key
+was removed again. The backup exists and restores the right key. No key was typed anywhere else.
+
 ## Still open
 
 The stand-in drill and the kill tests did not run before the start. They are first on the list for
