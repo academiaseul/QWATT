@@ -747,7 +747,8 @@ const LABEL_ES = 'Entrada simulada · assurance A0 · Stellar testnet';
 const stripComments = (s) => s.replace(/<!--[\s\S]*?-->/g, '').replace(/\/\*[\s\S]*?\*\//g, '');
 const readIf = (f) => (fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : '');
 /** The page's script files, in page order, as repository paths (a leading "/" is the site root). */
-const pageScripts = (html) => [...html.matchAll(/<script\b[^>]*\bsrc="([^"]+)"[^>]*><\/script>/g)].map((m) => m[1].replace(/^\//, ''));
+/* /_vercel/insights/script.js is served by Vercel itself (Web Analytics), not from the repository: skipped here */
+const pageScripts = (html) => [...html.matchAll(/<script\b[^>]*\bsrc="([^"]+)"[^>]*><\/script>/g)].map((m) => m[1].replace(/^\//, '')).filter((s) => !s.startsWith('_vercel/'));
 
 /**
  * A minimal DOM for reconcile.html. The page's markup (HTML comments, scripts and styles left out) is parsed
