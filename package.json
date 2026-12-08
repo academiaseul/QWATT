@@ -25,7 +25,8 @@
     "site:sync": "node ops/site-sync.js",
     "build:protocol": "node protocol/build-browser.js",
     "feeds": "node ops/sample-feeds.js",
-    "test:compruebalo": "node protocol/build-browser.js --check && node ops/sample-feeds.js --check && node ops/protocol-browser.test.js && node ops/site-evidence.test.js"
+    "test:compruebalo": "node protocol/build-browser.js --check && node ops/sample-feeds.js --check && node ops/protocol-browser.test.js && node ops/site-evidence.test.js",
+    "test:relay": "node relay/accrual.test.js"
   },
   "devDependencies": {
     "@creit.tech/stellar-wallets-kit": "1.7.0",
