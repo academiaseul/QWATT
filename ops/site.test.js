@@ -8,7 +8,8 @@
  *   - says what QWATT is not (price, amounts, trade, investment, peg, tokens…);
  *   - names a place, or the other company;
  *   - handles a secret key, signs, posts, stores anything but three UI keys,
- *     loads analytics or talks to a host that is not on the list;
+ *     loads third-party analytics (only Vercel Web Analytics, first-party and cookieless,
+ *     at /_vercel/insights, which terminos.html discloses) or talks to a host that is not on the list;
  *   - reads a Horizon or evidence field that must never reach the screen;
  *   - lacks the label line, the source badge on a number, the shared header and
  *     footer, both disclaimers, or the Spanish/English pairs;
@@ -527,7 +528,7 @@ function ruleStorage(file, text) {
 }
 const ANALYTICS = /googletagmanager|google-analytics|gtag\(|dataLayer|G-ESWGGQ9742|plausible\.io|umami|hotjar|mixpanel|segment\.(io|com)|clarity\.ms|fbq\(|connect\.facebook/;
 function ruleAnalytics(file, text) {
-  text.split('\n').forEach((l, i) => { const m = ANALYTICS.exec(l); if (m) fail(file, i + 1, 'R-ANALYTICS', m[0], l, 'no analytics: the site links no privacy notice for them'); });
+  text.split('\n').forEach((l, i) => { const m = ANALYTICS.exec(l); if (m) fail(file, i + 1, 'R-ANALYTICS', m[0], l, 'no third-party analytics: the only counter is Vercel Web Analytics (same-origin, no cookies), disclosed in terminos.html'); });
 }
 function ruleHosts(file, text) {
   const lines = text.split('\n');
@@ -1032,6 +1033,8 @@ function resolvesSite(p) {
   if (clean === '' || clean === '/') return { ok: true, file: 'index.html', via: 'file' };
   clean = clean.replace(/^\//, '');
   if (DEPLOYED_SET.has(clean)) return { ok: true, file: clean, via: 'file' };
+  /* served by Vercel itself once Web Analytics is enabled on the project (first-party, no cookies) */
+  if (clean === '_vercel/insights/script.js') return { ok: true, file: null, via: 'vercel' };
   if (clean.endsWith('/') && (DEPLOYED_SET.has(clean + 'index.html') || DEPLOYED_SET.has(clean + 'index.json'))) return { ok: true, file: DEPLOYED_SET.has(clean + 'index.html') ? clean + 'index.html' : null, via: 'dir' };
   const slash = '/' + clean;
   if (redirectSources().includes(slash)) return { ok: true, file: null, via: 'redirect' };
