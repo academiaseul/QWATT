@@ -41,6 +41,8 @@ const CLASS_SIMULATED = 0;
 const LEVEL_A0 = 0;
 const LEVEL_A2 = 2;
 
+/** Raw bytes of an XDR opaque (SDK 17 wraps them: {value}; older SDKs return a Buffer). */
+const bytesOf = (v) => Buffer.from(v && v.value !== undefined ? v.value : v);
 const sha256 = (...parts) => crypto.createHash('sha256').update(Buffer.concat(parts)).digest();
 const be = (v, bytes) => { const b = Buffer.alloc(bytes); let x = BigInt(v); for (let i = bytes - 1; i >= 0; i--) { b[i] = Number(x & 0xffn); x >>= 8n; } return b; };
 
@@ -81,9 +83,23 @@ const memoSeq = (memo) => { const m = /^QW#(0|[1-9][0-9]{0,15})$/.exec(memo || '
  * An anchor is a successful transaction from the anchor account that sets both qwatt.* data entries.
  * Anything inconsistent throws: an alarm, never a silent pass.
  * @param {object[]} records  Horizon transaction records: {hash, successful, source_account, envelope_xdr}
- * @returns {{seq:number, sha256:string, cumulative_mwh:bigint, tx_hash:string}[]}
+ * Each anchor must carry valid signatures of two configured signers; stand-in anchors (proposer + third) count.
+ * @returns {{seq:number, sha256:string, cumulative_mwh:bigint, tx_hash:string, signed_by:string[], stand_in:boolean}[]}
  */
+/** Which configured roles signed a transaction (signatures checked against its hash, not just the hint). */
+function signedRoles(tx, signers) {
+  const hash = Buffer.from(tx.hash()), roles = [];
+  for (const role of ['proposer', 'verifier', 'third']) {
+    if (!signers[role]) continue;
+    const kp = S.Keypair.fromPublicKey(signers[role]);
+    if ((tx.signatures || []).some((g) => { try { return kp.verify(hash, bytesOf(g.signature)); } catch { return false; } })) roles.push(role);
+  }
+  return roles;
+}
+
 function anchorsFromHistory(records, cfg) {
+  const sg = cfg.signers || {};
+  if (!['proposer', 'verifier', 'third'].every((r) => S.StrKey.isValidEd25519PublicKey(sg[r] || ''))) throw new Error('relay config: signers.proposer, signers.verifier and signers.third (the anchor account keys) are required to read the anchors');
   const out = [], seen = new Set();
   for (const r of records) {
     if (!r || r.successful === false) continue;
@@ -104,8 +120,11 @@ function anchorsFromHistory(records, cfg) {
     if (seen.has(sha)) throw new Error(`${where}: batch ${sha.slice(0, 12)}… anchored twice (repeated hash)`);
     if (prev && seq <= prev.seq) throw new Error(`${where}: batch seq ${seq} does not follow ${prev.seq}`);
     if (prev && cum < prev.cumulative_mwh) throw new Error(`${where}: cumulative decreases (${prev.cumulative_mwh} → ${cum})`);
+    const roles = signedRoles(tx, sg);
+    if (roles.length < 2) throw new Error(`${where}: not signed by two of the configured signers (found ${roles.join('+') || 'none'})`);
     seen.add(sha);
-    out.push({ seq, sha256: sha, cumulative_mwh: cum, tx_hash: r.hash });
+    // a stand-in anchor (proposer + third, freeze v3 V3-13d) is an anchor like any other: the relay's verifier judges it itself
+    out.push({ seq, sha256: sha, cumulative_mwh: cum, tx_hash: r.hash, signed_by: roles, stand_in: !roles.includes('verifier') });
   }
   return out;
 }
@@ -153,8 +172,6 @@ function accrueOperation(cfg, n, anchor) {
   return S.Operation.invokeContractFunction({ contract: cfg.relay.contract_id, function: 'accrue', args: accrueArgs(cfg, n, anchor) });
 }
 
-/** Raw bytes of an XDR opaque (SDK 17 wraps them: {value}; older SDKs return a Buffer). */
-const bytesOf = (v) => Buffer.from(v && v.value !== undefined ? v.value : v);
 const no = (reason, detail) => ({ match: false, reasons: [reason], hash: null, tx: null, detail });
 const xdrEq = (a, b) => a.toXDR('base64') === b.toXDR('base64');
 

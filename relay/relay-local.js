@@ -7,7 +7,8 @@
  * Refuses to run unless the RPC reports the standalone passphrase. Every key is a throwaway in memory.
  * On a real stellar-core + RPC (stellar/quickstart --local) with qwatt-issuance after decision D2/B1:
  *
- *   1. an anchor account writes four anchors (batch seqs 0, 1, 3, 4: seq 2 refused, never anchored);
+ *   1. a 2-of-3 anchor account writes four anchors (batch seqs 0, 1, 3, 4: seq 2 refused, never anchored;
+ *      seq 4 by the stand-in, proposer + third);
  *   2. a relay account becomes 2-of-2 (proposer + verifier keys, thresholds 2/2/2, master 0);
  *   3. governance registers the site; then, until planNext says up_to_date:
  *        proposer: plan from the chain + contract, build accrue, simulate (prepareTransaction), sign the envelope;
@@ -90,17 +91,23 @@ async function main() {
   const wasm = fs.readFileSync(WASM);
   console.log(`local network, protocol ${net.protocolVersion}; wasm sha256 ${sha(wasm).toString('hex')}`);
 
-  const K = Object.fromEntries(['deployer', 'gov', 'anchor', 'relay', 'proposer', 'verifier', 'issLive', 'issSim'].map((n) => [n, S.Keypair.random()]));
+  const K = Object.fromEntries(['deployer', 'gov', 'anchor', 'relay', 'proposer', 'verifier', 'third', 'issLive', 'issSim'].map((n) => [n, S.Keypair.random()]));
   for (const n of ['deployer', 'gov', 'anchor', 'relay']) await fund(K[n]);
 
-  // 1. four anchors on the anchor account (batch seq 2 refused, never anchored)
+  // 1. the anchor account as in Instaward #1: 2-of-3 (proposer, verifier, third), master 0. Four anchors:
+  //    batch seq 2 refused (never anchored); batch seq 4 anchored by the stand-in (proposer + third)
+  const as = await classic(K.anchor, [
+    ...['proposer', 'verifier', 'third'].map((r) => S.Operation.setOptions({ signer: { ed25519PublicKey: K[r].publicKey(), weight: 1 } })),
+    S.Operation.setOptions({ masterWeight: 0, lowThreshold: 2, medThreshold: 2, highThreshold: 2 }),
+  ], [K.anchor]);
+  if (!as.ok) throw new Error('anchor account setup failed');
   const H = [0, 1, 2, 3, 4].map((i) => sha('relay-local batch ' + i).toString('hex'));
   const records = [];
   for (const [seq, cum] of [[0, 1000], [1, 2500], [3, 2500], [4, 9100]]) {
     const r = await classic(K.anchor, [
       S.Operation.manageData({ name: 'qwatt.anchor.sha256', value: Buffer.from(H[seq], 'ascii') }),
       S.Operation.manageData({ name: 'qwatt.cumulative_mwh', value: Buffer.from(String(cum), 'ascii') }),
-    ], [K.anchor], `QW#${seq}`);
+    ], seq === 4 ? [K.proposer, K.third] : [K.proposer, K.verifier], `QW#${seq}`);
     if (!r.ok) throw new Error('anchor ' + seq + ' failed');
     records.push(r.record);
   }
@@ -125,7 +132,8 @@ async function main() {
   const CID = S.Address.fromScVal(dep.ret).toString();
   const cfg = A.checkRelayConfig({
     network_passphrase: PASS, anchor_account: K.anchor.publicKey(),
-    relay: { contract_id: CID, relay_account: K.relay.publicKey(), site: 'relay-local-site', level: 2, max_fee: 1000000,
+    signers: { proposer: K.proposer.publicKey(), verifier: K.verifier.publicKey(), third: K.third.publicKey() },
+    relay: { contract_id: CID, relay_account: K.relay.publicKey(), site: 'relay-local-site', level: 2, max_fee: 100000,  // agreed with Jay, 8 Dec: about 18x the measured cost
       signers: { proposer: K.proposer.publicKey(), verifier: K.verifier.publicKey() } },
   });
   const reg = await soroban(K.gov, S.Operation.invokeContractFunction({ contract: CID, function: 'register_site', args: [
@@ -133,7 +141,7 @@ async function main() {
   check('R1', 'contract deployed with the relay account; site registered', reg.ok, CID);
 
   const anchors = A.anchorsFromHistory(records, cfg);
-  check('R2', 'anchors read back from the run account: batch seqs 0,1,3,4', anchors.map((a) => a.seq).join(',') === '0,1,3,4');
+  check('R2', 'anchors read back from the run account: batch seqs 0,1,3,4, the last by the stand-in', anchors.map((a) => a.seq).join(',') === '0,1,3,4' && anchors[3].stand_in && !anchors[2].stand_in, anchors.map((a) => a.signed_by.join('+')).join(' · '));
 
   // R3: the proposer's envelope alone is refused by the network
   {
@@ -145,7 +153,7 @@ async function main() {
   // R4: a fee above the cap is refused by the verifier before it signs
   {
     const plan = A.planNext({ anchors, site: await readSite(cfg, K.deployer.publicKey()), cfg });
-    const x = await propose(cfg, plan, K.proposer, { fee: 1000001 });
+    const x = await propose(cfg, plan, K.proposer, { fee: 100001 });
     const m = A.matchAccrual(x, plan, cfg);
     check('R4', 'verifier refuses a fee above max_fee', !m.match && m.reasons[0] === 'relay.fee_too_high', m.reasons.join(','));
   }

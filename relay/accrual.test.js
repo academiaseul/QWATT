@@ -34,10 +34,12 @@ const relayKp = S.Keypair.random();
 const proposer = S.Keypair.random();
 const verifier = S.Keypair.random();
 const CONTRACT = S.StrKey.encodeContract(Buffer.alloc(32, 7));
+const anchorSigners = { proposer: S.Keypair.random(), verifier: S.Keypair.random(), third: S.Keypair.random() };
 
 const cfg = {
   network_passphrase: PASS,
   anchor_account: anchorKp.publicKey(),
+  signers: { proposer: anchorSigners.proposer.publicKey(), verifier: anchorSigners.verifier.publicKey(), third: anchorSigners.third.publicKey() },
   relay: {
     contract_id: CONTRACT,
     relay_account: relayKp.publicKey(),
@@ -51,13 +53,14 @@ const cfg = {
 /* ---------- Horizon transaction records (what the run account's history returns) ---------- */
 
 let seqNo = 100n;
-function anchorRecord(seq, sha256, cumulative, { successful = true, source = anchorKp.publicKey(), memo = `QW#${seq}`, extraOp = null } = {}) {
+function anchorRecord(seq, sha256, cumulative, { successful = true, source = anchorKp.publicKey(), memo = `QW#${seq}`, extraOp = null, signedBy = ['proposer', 'verifier'] } = {}) {
   const acct = new S.Account(source, String(seqNo++));
   let b = new S.TransactionBuilder(acct, { fee: '2000', networkPassphrase: PASS, timebounds: { minTime: 0, maxTime: NOW + 3600 } })
     .addOperation(S.Operation.manageData({ name: 'qwatt.anchor.sha256', value: Buffer.from(sha256, 'ascii') }))
     .addOperation(S.Operation.manageData({ name: 'qwatt.cumulative_mwh', value: Buffer.from(String(cumulative), 'ascii') }));
   if (extraOp) b = b.addOperation(extraOp);
   const tx = b.addMemo(S.Memo.text(memo)).build();
+  for (const r of signedBy) tx.sign(r === 'stranger' ? S.Keypair.random() : anchorSigners[r]);
   return { hash: Buffer.from(tx.hash()).toString('hex'), successful, source_account: source, envelope_xdr: tx.toEnvelope().toXDR('base64'), ledger: Number(seqNo) };
 }
 function setupRecord() {
@@ -106,6 +109,20 @@ test('anchorsFromHistory: only successful anchoring transactions, in order, with
 test('anchorsFromHistory: a failed transaction is not an anchor', () => {
   const a = A.anchorsFromHistory([...history, anchorRecord(5, sha('x'), 9999, { successful: false })], cfg);
   eq(a.length, 4, 'failed ignored');
+});
+
+test('anchorsFromHistory: records who signed each anchor; a stand-in anchor (proposer + third) is an anchor', () => {
+  const a = A.anchorsFromHistory([...history, anchorRecord(5, sha('stand-in'), 9500, { signedBy: ['proposer', 'third'] })], cfg);
+  eq(a.length, 5, 'stand-in counted');
+  eq(a[0].signed_by.join('+'), 'proposer+verifier', 'normal anchor');
+  eq(a[4].signed_by.join('+'), 'proposer+third', 'stand-in anchor');
+  eq(a[4].stand_in, true, 'stand_in flag'); eq(a[0].stand_in, false, 'not a stand-in');
+});
+
+test('anchorsFromHistory: an anchor without two configured signatures throws (the signer set changed or the record is not ours)', () => {
+  throws(() => A.anchorsFromHistory([...history, anchorRecord(5, sha('one'), 9500, { signedBy: ['proposer'] })], cfg), /two of the configured signers/, 'one signature');
+  throws(() => A.anchorsFromHistory([...history, anchorRecord(5, sha('str'), 9500, { signedBy: ['proposer', 'stranger'] })], cfg), /two of the configured signers/, 'stranger');
+  throws(() => A.anchorsFromHistory(history, { ...cfg, signers: undefined }), /signers/, 'config without signers');
 });
 
 test('anchorsFromHistory: refuses a decreasing total, a repeated hash, a bad memo and a foreign source', () => {
