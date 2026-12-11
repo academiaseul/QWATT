@@ -1,0 +1,33 @@
+/* QWATT · constancia.html (registrar una constancia): check, sign in the wallet, send, read the record.
+   Shared design values, buttons, header and footer live in /assets/site.css. */
+
+.q-dhero{border-bottom:1px solid var(--line);padding:56px 0 40px;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 6%,transparent),transparent 75%)}
+.q-eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:18px}
+.q-dhero h1{max-width:18ch}
+.q-dhero .q-lead{max-width:62ch}
+.q-sec h2{margin-bottom:12px}
+.q-sec p,.q-sec li{max-width:70ch;color:var(--ink-2);line-height:1.6}
+.q-sec ul{padding-left:20px;display:grid;gap:8px}
+
+.qc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:20px 0}
+@media(max-width:760px){.qc-grid{grid-template-columns:1fr}}
+.qc-field{display:grid;gap:8px;align-content:start}
+.qc-field label,.qc-alt label{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.qc-field textarea,.qc-field input[type=text],.qc-alt textarea{width:100%;font-family:var(--mono);font-size:12px;line-height:1.5;color:var(--ink);background:var(--panel);border:1px solid var(--line-2);border-radius:8px;padding:10px;resize:vertical;min-width:0}
+.qc-field textarea:focus,.qc-field input:focus,.qc-alt textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.qc-file{margin-top:4px}
+.qc-alt{margin:18px 0;border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:var(--panel)}
+.qc-alt summary{cursor:pointer;font-weight:600}
+.qc-alt p{margin:10px 0}
+.q-btn[disabled]{opacity:.45;cursor:not-allowed}
+
+.qc-checks{display:grid;gap:6px;margin-top:14px}
+.qc-row{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;align-items:start;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.qc-row .qc-i{font-weight:700;text-align:center}
+.qc-row[data-st=ok] .qc-i{color:var(--green)}
+.qc-row[data-st=bad] .qc-i{color:var(--red)}
+.qc-row[data-st=wait] .qc-i{color:var(--gold)}
+.qc-row small{display:block;color:var(--ink-3);font-family:var(--mono);font-size:11px;overflow-wrap:anywhere;margin-top:2px}
+.qc-verdict{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;padding:6px 0}
+.qc-verdict[data-st=ok]{color:var(--green)}
+.qc-verdict[data-st=bad]{color:var(--red)}

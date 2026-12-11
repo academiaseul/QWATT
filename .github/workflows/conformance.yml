@@ -91,6 +91,9 @@ jobs:
       - name: "Protocol browser build is current (assets/qwatt-protocol.js = a fresh build of the sources)"
         if: ${{ !cancelled() }}
         run: node protocol/build-browser.js --check
+      - name: Statements v1 and the SDK-free Soroban reader (constancia.html)
+        if: ${{ !cancelled() }}
+        run: node protocol/statements.test.js && node protocol/soroban-lite.test.js && node protocol/build-constancia.js --check
       - name: "Sample feeds are current and re-derive (evidence/feeds: the anchored 8 Oct batches and the sample day)"
         if: ${{ !cancelled() }}
         run: node ops/sample-feeds.js --check

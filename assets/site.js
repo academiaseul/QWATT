@@ -1,10 +1,8 @@
 /**
  * QWATT — shared site chrome
  * ---------------------------------------------------------------------------
- * One navigation (the drawer, rendered here from NAV), the day/night and ES/EN
- * toggles, label chips, source badges, number and time formatting, reveal on
- * scroll, the typing eyebrow and copy buttons. Every page loads it; no page
- * carries its own drawer, theme block or footer script.
+ * The drawer (from NAV), day/night and ES/EN toggles, chips, badges, number and
+ * time formatting, reveal on scroll and copy buttons. Every page loads it.
  *
  * Storage: only 'qwatt.theme', 'qwatt.drawer' and 'wc-lang' (UI preferences).
  * In Node (ops/site.test.js) it exports NAV and the dictionaries without touching
@@ -38,6 +36,7 @@
       { id: 'pruebas', href: '/pruebas.html', file: 'pruebas.html', status: 'mixto', parts: ['planificado', 'testnet'], dot: 'planificado',
         es: 'La red dice que no · pruebas A–D', en: 'The network says no · tests A–D' },
       { id: 'proof', href: '/proof.html', file: 'proof.html', status: 'testnet', parts: ['testnet'], dot: 'testnet', es: 'Explorador de anclajes', en: 'Anchor explorer' },
+      { id: 'constancia', href: '/constancia.html', file: 'constancia.html', status: 'testnet', parts: ['testnet'], dot: 'testnet', es: 'Registrar una constancia', en: 'Record a statement' },
       { id: 'respaldo', href: '/respaldo.html', file: 'respaldo.html', status: 'mixto', parts: ['testnet', 'prototipo', 'planificado'], dot: 'testnet', es: 'Cuentas públicas y evidencia', en: 'Public accounts and evidence' },
       /* V3-9.3: a real link. Dot "testnet" now that status.json names the public run feed and the real account. */
       { id: 'reconcile', href: '/reconcile.html', file: 'reconcile.html', status: 'testnet', parts: ['testnet'], dot: 'testnet',
