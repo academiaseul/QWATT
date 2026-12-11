@@ -9,7 +9,7 @@
  * run the repository's own code, not a copy that could drift, so this generator
  * wraps the CommonJS sources byte for byte, each as one module function:
  *
- *   protocol/evidence.js, protocol/schema-lite.js, batch/verify.js,
+ *   protocol/evidence.js, protocol/schema-lite.js, batch/verify.js, protocol/statements.js,
  *   protocol/interval.schema.json, protocol/batch.schema.json, protocol/reasons.json
  *
  * Their Node built-ins come from protocol/browser-shim.js (a synchronous SHA-256,
@@ -43,7 +43,7 @@ const ROOT = path.resolve(__dirname, '..');
 const OUT = 'assets/qwatt-protocol.js';
 const SHIM = 'protocol/browser-shim.js';
 /* The embedded sources, in load order (api.sources keeps this order; the header sorts by path). */
-const SOURCES = ['protocol/evidence.js', 'protocol/schema-lite.js', 'batch/verify.js',
+const SOURCES = ['protocol/evidence.js', 'protocol/schema-lite.js', 'batch/verify.js', 'protocol/statements.js',
   'protocol/interval.schema.json', 'protocol/batch.schema.json', 'protocol/reasons.json'];
 /* Not embedded: resolved to page globals at first use (keys: the paths the sources require). */
 const EXTERNAL = { 'assets/qwatt-gates.js': 'QWATT_GATES', 'assets/gates.generated.js': 'QWATT_GATES_SPEC' };
@@ -199,6 +199,7 @@ function build(root = ROOT) {
     '    evidence: req(\'protocol/evidence.js\'),',
     '    verify: req(\'batch/verify.js\'),',
     '    schemaLite: req(\'protocol/schema-lite.js\'),',
+    '    statements: req(\'protocol/statements.js\'),',
     '    schemas: { interval: interval, batch: batch },',
     '    reasons: reasons,',
     '    versions: { spec: root.QWATT_GATES_SPEC.spec_version, interval_schema: interval[\'x-schema-version\'], batch_schema: batch[\'x-schema-version\'], reasons_registry: reasons.registry_version },',

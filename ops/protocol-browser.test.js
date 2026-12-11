@@ -281,7 +281,7 @@ test('build: assets/qwatt-protocol.js equals a fresh build of the sources', () =
 test('build: the header and api.sources name every embedded source with the SHA-256 of its bytes as stored in git', () => {
   const ctx = bareBuild();
   const P = ctx.QWATT_PROTOCOL;
-  const want = ['protocol/evidence.js', 'protocol/schema-lite.js', 'batch/verify.js', 'protocol/interval.schema.json', 'protocol/batch.schema.json', 'protocol/reasons.json'];
+  const want = ['protocol/evidence.js', 'protocol/schema-lite.js', 'batch/verify.js', 'protocol/statements.js', 'protocol/interval.schema.json', 'protocol/batch.schema.json', 'protocol/reasons.json'];
   eq(P.sources.map((s) => s.path), want, 'sources');
   const head = readLF('assets/qwatt-protocol.js').split('\n').slice(0, 20).join('\n');
   for (const s of P.sources) {
@@ -305,6 +305,18 @@ test('build: runs in a bare context with no require, Buffer, crypto or process',
   eq(P.versions.interval_schema, require(rel('protocol/interval.schema.json'))['x-schema-version'], 'versions.interval_schema');
   eq(P.versions.spec, require(rel('assets/gates.browser.js')).spec_version, 'versions.spec');
   assert(!('Buffer' in ctx) && !('QWATT_SHIM' in ctx), 'the build defines no global Buffer');
+});
+
+test('build: statements v1 in a bare context equal the qwatt-soroban vectors (hashes, retire args, row proofs)', () => {
+  const S = bareBuild().QWATT_PROTOCOL.statements;
+  const V = require(rel('protocol/conformance/statements-v1.json'));
+  for (const [k, v] of Object.entries(V.statements)) {
+    eq(S.statementHash(v.statement), v.hash, k + ' statement_hash');
+    eq(JSON.stringify(S.retireArgs(v.statement)), JSON.stringify(v.retire), k + ' retire args');
+  }
+  const root = V.statements.allocation.statement.rows.root;
+  for (const r of V.allocation_rows) assert(S.verifyRow(r.row, r.salt, r.proof, root), r.row.unit + ' verifies');
+  for (const c of V.commitments) eq(S.retireCommitment(c), c.commitment, 'u128 edge commitment');
 });
 
 test('build: without the gate engine it says which file to load first', () => {
