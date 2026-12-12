@@ -68,7 +68,9 @@ const NAME = '[A-Za-z0-9._-]+';                         // no slash: temporary n
 const rx = (s) => new RegExp(`^(?:${s})$`);
 /* Instaward #2 relay (B1): the proposer's signed accrue(n), one file per accrual seq */
 const RELAY_PENDING = 'relay/pending/(?:0|[1-9][0-9]{0,15})\\.xdr';
-const STATUS_REL = /^(?:relay\/)?status\.json$/;
+/* Instaward #2 event archive (archive/events.js): written-once segments, listed by a grow-only manifest */
+const EVENT_SEGMENT = 'events/segments/[0-9]{1,10}-[0-9]{1,10}\\.jsonl';
+const STATUS_REL = /^(?:relay\/|events\/)?status\.json$/;
 
 const KINDS = {
   evidence: {
@@ -84,9 +86,10 @@ const KINDS = {
     repo: 'qwatt-verifier-log',
     author: { name: 'QWATT verifier log publisher (verifier host)', email: 'verifier-log@qwatt.invalid' },
     twoPhase: false,
-    layout: ['decisions\\.jsonl', 'refusals\\.jsonl', 'status\\.json', 'relay/decisions\\.jsonl', 'relay/status\\.json'].map(rx),
-    mutable: ['status\\.json', 'relay/status\\.json'].map(rx),     // DV-8: replaced on each publication
-    growOnly: ['decisions\\.jsonl', 'refusals\\.jsonl', 'relay/decisions\\.jsonl'].map(rx),
+    layout: ['decisions\\.jsonl', 'refusals\\.jsonl', 'status\\.json', 'relay/decisions\\.jsonl', 'relay/status\\.json',
+      'events/archive\\.json', 'events/manifest\\.jsonl', EVENT_SEGMENT, 'events/status\\.json'].map(rx),
+    mutable: ['status\\.json', 'relay/status\\.json', 'events/status\\.json'].map(rx),     // DV-8: replaced on each publication
+    growOnly: ['decisions\\.jsonl', 'refusals\\.jsonl', 'relay/decisions\\.jsonl', 'events/manifest\\.jsonl'].map(rx),
   },
 };
 /** Written once at the repository root: serve bytes verbatim (no EOL conversion, no Jekyll). */
@@ -259,7 +262,22 @@ function snapshot(kind, dir, clock = Date.now) {
       const c = completeLines(read(rel) || EMPTY);
       if (c.length) files.set(rel, c);
     }
-    for (const rel of ['status.json', 'relay/status.json']) {
+    /* the event archive: its header, the manifest up to its last whole line, and only the segments it lists
+       (a segment is written before its line; one not listed yet waits) */
+    const hdr = read('events/archive.json');
+    if (hdr) {
+      files.set('events/archive.json', hdr);
+      const man = completeLines(read('events/manifest.jsonl') || EMPTY);
+      for (const l of jsonLines(man, 'events/manifest.jsonl')) {
+        if (l.obj.gap) continue;
+        const rel = `events/segments/${l.obj.from_ledger}-${l.obj.to_ledger}.jsonl`;
+        const b = matches(K.layout, rel) ? read(rel) : null;
+        if (!b) throw new IntegrityError([`events/manifest.jsonl lists ${rel}, which is not there`]);
+        files.set(rel, b);
+      }
+      if (man.length) files.set('events/manifest.jsonl', man);
+    }
+    for (const rel of ['status.json', 'relay/status.json', 'events/status.json']) {
       const st = read(rel);
       if (st) { try { JSON.parse(st.toString('utf8')); files.set(rel, st); } catch (e) { /* being replaced: next tick */ } }
     }

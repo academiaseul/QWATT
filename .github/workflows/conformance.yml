@@ -64,6 +64,9 @@ jobs:
       - name: Relay proposer and verifier services (Instaward #2, B1)
         if: ${{ !cancelled() }}
         run: node relay/services.test.js
+      - name: Event archive and ledger-continuity check (Instaward #2, Deliverable 3)
+        if: ${{ !cancelled() }}
+        run: node archive/events.test.js
       - name: Reconciliation (Deliverable 4) — the logic reconcile.html runs in the browser
         if: ${{ !cancelled() }}
         run: node batch/reconcile.test.js

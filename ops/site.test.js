@@ -1401,7 +1401,7 @@ for (const f of STYLES.concat(SCRIPTS)) ruleLinks(f, TEXTS[f], null);
 (function ignoreRules() {
   const F = '.vercelignore';
   const lines = IGNORE_TEXT.split(/\r?\n/).map((l) => l.trim());
-  for (const need of ['mining-rig', '.env*', 'node_modules', 'vendor-src', 'assets/vendor', 'qwatt-wallet.js', 'deployment.json', 'set-home-domain.js', 'ops', 'anchor', 'relay', 'batch', 'live', 'ingest', 'docs', '.github', 'og-image.png', '_headers', 'protocol/*',
+  for (const need of ['mining-rig', '.env*', 'node_modules', 'vendor-src', 'assets/vendor', 'qwatt-wallet.js', 'deployment.json', 'set-home-domain.js', 'ops', 'anchor', 'relay', '/archive', 'batch', 'live', 'ingest', 'docs', '.github', 'og-image.png', '_headers', 'protocol/*',
     'assets/gates.generated.js', 'README.md', 'THIRD_PARTY_NOTICES.md', 'evidence/harness', 'evidence/dress-rehearsal/WRITEUP-dress.md', 'evidence/asset-rehearsal/asset-*.json',
     'live-state', '/video', '*.mp4', '*.mov', '__pycache__', '.gitattributes']) {
     if (!lines.includes(need)) fail(F, 0, 'R-IGNORE', need, need, `.vercelignore must list "${need}"`);

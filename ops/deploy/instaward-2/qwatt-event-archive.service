@@ -1,0 +1,20 @@
+# VERIFIER HOST (Jay's PC). Instaward #2 event archive: every event of qwatt-issuance and the two asset contracts,
+# in ledger windows of 720 (about an hour), before the testnet RPC drops them (~7 days). Public data only; no key.
+# The directory is inside the verifier's state, so qwatt-verifier-log.service publishes it as <run>/events/.
+[Unit]
+Description=QWATT event archive (testnet contract events, hourly windows)
+After=network-online.target time-sync.target
+Wants=network-online.target
+
+[Service]
+User=qwatt
+WorkingDirectory=/opt/qwatt
+# Every 15 minutes: each window is archived once the RPC is past it. A window the RPC no longer serves stops the
+# archive (archive.retention_lost) until an operator declares the gap by hand; it is never skipped silently.
+ExecStart=/usr/bin/node archive/event-archive.js --config /etc/qwatt/event-archive.json --dir /var/lib/qwatt/verifier/events --interval 900
+Restart=on-failure
+RestartSec=30
+RestartPreventExitStatus=2
+
+[Install]
+WantedBy=multi-user.target

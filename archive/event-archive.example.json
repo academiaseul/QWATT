@@ -1,0 +1,11 @@
+{
+  "network_passphrase": "TESTNET",
+  "rpc_url": "https://soroban-testnet.stellar.org",
+  "contracts": [
+    { "name": "qwatt-issuance", "id": "C… qwatt-issuance, from the 16–17 Dec ceremony" },
+    { "name": "qwatt-asset", "id": "C… the QWATT asset contract" },
+    { "name": "qwa0sim-asset", "id": "C… the QWA0SIM asset contract" }
+  ],
+  "genesis_ledger": 0,
+  "window_ledgers": 720
+}
