@@ -1,0 +1,17 @@
+{
+  "name": "qwatt-relay",
+  "version": "0.1.0",
+  "private": true,
+  "description": "QWATT Instaward #2: the two-key relay (decision D2, option B1). Every anchored batch becomes one accrue() on qwatt-issuance, signed by the 2-of-2 relay account. Its own package because Soroban on protocol 30 needs a newer Stellar SDK than the frozen anchor/ package.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node accrual.test.js",
+    "local": "node relay-local.js"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "17.4.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
