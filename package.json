@@ -27,6 +27,7 @@
     "feeds": "node ops/sample-feeds.js",
     "test:compruebalo": "node protocol/build-browser.js --check && node ops/sample-feeds.js --check && node ops/protocol-browser.test.js && node ops/site-evidence.test.js",
     "test:archive": "node archive/events.test.js",
+    "test:reconcile3": "node ops/reconcile-v3.test.js",
     "test:relay": "node relay/accrual.test.js && node relay/services.test.js"
   },
   "devDependencies": {

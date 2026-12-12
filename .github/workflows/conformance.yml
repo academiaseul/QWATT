@@ -67,6 +67,9 @@ jobs:
       - name: Event archive and ledger-continuity check (Instaward #2, Deliverable 3)
         if: ${{ !cancelled() }}
         run: node archive/events.test.js
+      - name: Reconciliation v3 — the contract's events against the anchors, as reconcile.html runs it (Instaward #2)
+        if: ${{ !cancelled() }}
+        run: node ops/reconcile-v3.test.js
       - name: Reconciliation (Deliverable 4) — the logic reconcile.html runs in the browser
         if: ${{ !cancelled() }}
         run: node batch/reconcile.test.js

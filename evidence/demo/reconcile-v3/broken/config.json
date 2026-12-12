@@ -1,0 +1,41 @@
+{
+ "format": "qwatt-reconcile/v3-config",
+ "demo": true,
+ "note": "Demonstration only: synthetic data made by ops/test-fixtures/reconcile-v3.js with test keys from public labels. Not from the network.",
+ "network_passphrase": "Test SDF Network ; September 2015",
+ "archive": "events/",
+ "snapshot": "horizon.json",
+ "now": "2026-12-16T19:29:55Z",
+ "contract": "CBPV7FTKXSGQ2ITXXMKQSNFAY77FFB34CUWQFJ473LSNJQWTXSMNP3BL",
+ "assets": [
+  {
+   "class": 1,
+   "code": "QWATT",
+   "account": "GCX6Q3PAILR66WIAKDN7F3NBAS3YP2KDHCVK3YB67V7ERUVQ2I5DWZCG",
+   "contract": "CCMWH33CFAU2XC756YY34CJK3TQBSHVTWXOD73AARPUYVIYS76SHCQBX"
+  },
+  {
+   "class": 0,
+   "code": "QWA0SIM",
+   "account": "GD6RVR2SFGCZGZCMLSHCQLYOEYRVVIIV5YFKU4X7NQYMN64SXY7OBWLW",
+   "contract": "CDY4LMPHJIZUJAORO3ZOBO4JFPSCVL3BJSFEHSJ2BFKUJPZXONRTONDI"
+  }
+ ],
+ "relay": {
+  "account": "GBRKEB665Z2Y5RLA4AP7GCQ5D74LLUENVJB4GYDMNRWVJ5A43AOPWHAK",
+  "proposer": "GCUISPTSDCMGUKNW4VKIREKZQA4GUTVYOZDWEX6E6Y5W6VO3PMLRFUDS",
+  "verifier": "GBCJBDAKFQ3B4OXSVDV54WC5OPM46QEWRJK3Y43G3GUGP7ELSXC6J7R7"
+ },
+ "sites": [
+  {
+   "id": "4b47ef5fb8965358067b00ee8ef507307112b4c3fab52d41ec401d9269353ed4",
+   "level": 0,
+   "anchors": {
+    "account": "GC5JT6PTCRM2UPYPKCKIZUPAGGQ4ZA6J5LG435JTIL4LEQCHW3CRX3CV",
+    "proposer": "GAMHOJWSEGXYEYSSFVGUWXZHTA5FTE5LHFKG2XMIQGQ57KJ2MUKI7GON",
+    "verifier": "GC5BWKZSVAXMVREWMGWKO47VS23EG3NOV7ATXFK66PM76LX4ZB7NULKX",
+    "third": "GCFYL2ZHNCVVXN7UQGLGAA4YEZWIC6ROS3IJ2Y547VH2LK6ZWEZIXHAX"
+   }
+  }
+ ]
+}

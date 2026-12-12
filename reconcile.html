@@ -36,6 +36,9 @@
 <script defer src="/assets/qwatt-pin.js"></script>
 <script defer src="/assets/qwatt-reconcile.js"></script>
 <script defer src="/assets/pages/reconcile.js"></script>
+<script defer src="/assets/qwatt-reconcile3-names.js"></script>
+<script defer src="/assets/qwatt-reconcile3.js"></script>
+<script defer src="/assets/pages/reconcile-v3.js"></script>
 </head>
 <body data-page="reconcile" data-status="testnet" data-parts="testnet">
 <!-- q:header -->
@@ -148,6 +151,55 @@
   </div>
 </section>
 
+<section class="q-sec q-v3" id="contrato" aria-labelledby="hV3">
+  <div class="q-wrap is-wide">
+    <div class="q-head"><h2 id="hV3"><span data-l="es">El contrato, contra los anclajes · conciliación v3</span><span data-l="en">The contract, against the anchors · reconciliation v3</span></h2></div>
+    <p class="q-sub"><span data-l="es">Desde la ceremonia de testnet (16–17 dic, Instaward #2), el contrato QWATT lleva el registro: el relé de dos claves acumula cada lote anclado, y cada constancia cierra un tramo de Wh ya acumulado. Esta parte descarga el archivo público de eventos del contrato y lee Horizon, y vuelve a comprobar todo en tu navegador: once líneas, cada una bien, pendiente o rota.</span><span data-l="en">From the testnet ceremony on (16–17 Dec, Instaward #2), the QWATT contract keeps the record: the two-key relay accrues every anchored batch, and every statement closes a range of Wh already accrued. This part downloads the contract's public event archive and reads Horizon, and checks everything again in your browser: eleven lines, each ok, pending or broken.</span></p>
+    <p class="q-v3-run" id="v3Run" role="note"><span data-l="es">La corrida de Instaward #2 aparece aquí después de la ceremonia. Hasta entonces, prueba la comprobación con los dos ejemplos: datos sintéticos hechos por el repositorio, nunca leídos de la red.</span><span data-l="en">The Instaward #2 run appears here after the ceremony. Until then, try the check on the two examples: synthetic data made by the repository, never read from the network.</span></p>
+    <div class="q-v3-pick" role="group" aria-label="Qué conciliar" data-aria-en="What to reconcile">
+      <button type="button" class="q-btn is-primary" data-v3="reconciled"><span data-l="es">Ejemplo que cuadra</span><span data-l="en">Example that matches</span></button>
+      <button type="button" class="q-btn" data-v3="broken"><span data-l="es">Ejemplo roto</span><span data-l="en">Broken example</span></button>
+      <button type="button" class="q-btn" data-v3="tamper"><span data-l="es">Cambiar un carácter del archivo</span><span data-l="en">Change one character of the archive</span></button>
+    </div>
+    <p class="q-note"><span data-l="es">«Ejemplo roto»: alguien creó unidades fuera de toda constancia. «Cambiar un carácter»: el ejemplo que cuadra, con un solo carácter alterado en un segmento antes de comprobarlo.</span><span data-l="en">"Broken example": someone created units outside any statement. "Change one character": the example that matches, with one character altered in one segment before it is checked.</span></p>
+    <details class="q-adv">
+      <summary><span data-l="es">Otra configuración (URL)</span><span data-l="en">Another configuration (URL)</span></summary>
+      <div class="q-v3-cfg">
+        <p class="q-field"><label for="v3In"><span data-l="es">URL de la configuración v3</span><span data-l="en">v3 configuration URL</span></label><input id="v3In" type="url" inputmode="url" placeholder="https://…/reconcile-v3.json" spellcheck="false" autocomplete="off"></p>
+        <p class="q-field q-f-run"><button type="button" class="q-btn" id="v3Go"><span data-l="es">Conciliar</span><span data-l="en">Reconcile</span></button></p>
+      </div>
+    </details>
+    <p class="q-progress" id="v3Progress" role="status" aria-live="polite"></p>
+    <div class="q-rc" id="v3Result" hidden>
+      <div class="q-verdict" id="v3Verdict"></div>
+      <div class="q-tiles q-rc-tiles">
+        <div class="q-tile"><p class="q-tile-k"><span data-l="es">Wh acumulados</span><span data-l="en">Wh accrued</span></p><p class="q-tile-v"><span class="q-num" data-src="archivo" id="v3Acc">—</span></p><p class="q-tile-s" id="v3AccS"></p></div>
+        <div class="q-tile"><p class="q-tile-k"><span data-l="es">Wh en constancias</span><span data-l="en">Wh in statements</span></p><p class="q-tile-v"><span class="q-num" data-src="archivo" id="v3Cl">—</span></p><p class="q-tile-s" id="v3ClS"></p></div>
+        <div class="q-tile"><p class="q-tile-k"><span data-l="es">Wh abiertos</span><span data-l="en">Wh open</span></p><p class="q-tile-v"><span class="q-num" data-src="archivo" id="v3Open">—</span></p><p class="q-tile-s"><span data-l="es">acumulados − en constancias</span><span data-l="en">accrued − in statements</span></p></div>
+        <div class="q-tile"><p class="q-tile-k"><span data-l="es">Archivo de eventos</span><span data-l="en">Event archive</span></p><p class="q-tile-v"><span class="q-num" data-src="archivo" id="v3Win">—</span></p><p class="q-tile-s" id="v3WinS"></p></div>
+      </div>
+      <p class="q-a0 q-v3-a0"><span data-l="es">Entrada simulada · assurance A0 · Stellar testnet</span><span data-l="en">Simulated input · assurance A0 · Stellar testnet</span></p>
+      <div class="q-table-wrap">
+        <table class="q-table q-v3-checks">
+          <caption><span data-l="es">Las once líneas de la conciliación</span><span data-l="en">The eleven lines of the reconciliation</span></caption>
+          <thead><tr><th scope="col"><span data-l="es">Comprobación</span><span data-l="en">Check</span></th><th scope="col"><span data-l="es">Estado</span><span data-l="en">State</span></th><th scope="col"><span data-l="es">Lo que encontró el código (en inglés)</span><span data-l="en">What the code found</span></th></tr></thead>
+          <tbody id="v3Checks"></tbody>
+        </table>
+      </div>
+      <section class="q-rc-part" aria-labelledby="hV3St">
+        <h3 id="hV3St"><span data-l="es">Constancias</span><span data-l="en">Statements</span></h3>
+        <p class="q-note"><span data-l="es">Cada tramo cerrado, en orden. «Cubierto por» son las acumulaciones (cada una, un lote anclado) que ya sumaban el final del tramo cuando se cerró.</span><span data-l="en">Every closed range, in order. "Covered by" are the accruals (each one an anchored batch) that already added up to the end of the range when it was closed.</span></p>
+        <div class="q-table-wrap">
+          <table class="q-table">
+            <caption><span data-l="es">Tramos cerrados por constancias</span><span data-l="en">Ranges closed by statements</span></caption>
+            <thead><tr><th scope="col"><span data-l="es">N.º</span><span data-l="en">No.</span></th><th scope="col"><span data-l="es">Tramo (Wh)</span><span data-l="en">Range (Wh)</span></th><th scope="col"><span data-l="es">Constancia (SHA-256)</span><span data-l="en">Statement (SHA-256)</span></th><th scope="col"><span data-l="es">Cubierto por</span><span data-l="en">Covered by</span></th><th scope="col" class="num" translate="no">Ledger</th></tr></thead>
+            <tbody id="v3Statements"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+</section>
 <section class="q-sec" id="sin-esta-pagina" aria-labelledby="hHow">
   <div class="q-wrap">
     <div class="q-head"><h2 id="hHow"><span data-l="es">Hazlo sin esta página</span><span data-l="en">Do it without this page</span></h2></div>
@@ -162,6 +214,10 @@
 <pre class="q-code">git clone https://github.com/academiaseul/QWATT.git &amp;&amp; cd QWATT
 node anchor/reconcile-cli.js --feed &lt;feed&gt; --account &lt;G…&gt;</pre>
     <p class="q-note"><span data-l="es">El código de esta página:</span><span data-l="en">This page's code:</span> <a href="https://github.com/academiaseul/QWATT/blob/main/assets/qwatt-reconcile.js" target="_blank" rel="noopener"><code>assets/qwatt-reconcile.js</code><span class="q-ext" aria-hidden="true">↗</span><span class="q-vh"><span data-l="es">(abre en una pestaña nueva)</span><span data-l="en">(opens in a new tab)</span></span></a> · <a href="https://github.com/academiaseul/QWATT/blob/main/assets/qwatt-pin.js" target="_blank" rel="noopener"><code>assets/qwatt-pin.js</code><span class="q-ext" aria-hidden="true">↗</span><span class="q-vh"><span data-l="es">(abre en una pestaña nueva)</span><span data-l="en">(opens in a new tab)</span></span></a> · <a href="https://github.com/academiaseul/QWATT/blob/main/anchor/reconcile-cli.js" target="_blank" rel="noopener"><code>anchor/reconcile-cli.js</code><span class="q-ext" aria-hidden="true">↗</span><span class="q-vh"><span data-l="es">(abre en una pestaña nueva)</span><span data-l="en">(opens in a new tab)</span></span></a></p>
+    <p class="q-note"><span data-l="es">La conciliación v3 (el contrato contra los anclajes), en tu terminal, con el mismo código que esta página. Sin argumentos de red corre los ejemplos; con la configuración de la corrida lee el archivo publicado y Horizon:</span><span data-l="en">Reconciliation v3 (the contract against the anchors), in your terminal, with the same code as this page. On the examples it needs no network; with the run's configuration it reads the published archive and Horizon:</span></p>
+<pre class="q-code">node ops/reconcile-v3.js --config evidence/demo/reconcile-v3/broken/config.json
+node ops/reconcile-v3.js --config &lt;reconcile-v3.json: URL / path&gt;</pre>
+    <p class="q-note"><span data-l="es">El código de la conciliación v3:</span><span data-l="en">Reconciliation v3 code:</span> <a href="https://github.com/academiaseul/QWATT/blob/main/assets/qwatt-reconcile3.js" target="_blank" rel="noopener"><code>assets/qwatt-reconcile3.js</code><span class="q-ext" aria-hidden="true">↗</span><span class="q-vh"><span data-l="es">(abre en una pestaña nueva)</span><span data-l="en">(opens in a new tab)</span></span></a> · <a href="https://github.com/academiaseul/QWATT/blob/main/assets/qwatt-reconcile3-names.js" target="_blank" rel="noopener"><code>assets/qwatt-reconcile3-names.js</code><span class="q-ext" aria-hidden="true">↗</span><span class="q-vh"><span data-l="es">(abre en una pestaña nueva)</span><span data-l="en">(opens in a new tab)</span></span></a> · <a href="https://github.com/academiaseul/QWATT/blob/main/ops/reconcile-v3.js" target="_blank" rel="noopener"><code>ops/reconcile-v3.js</code><span class="q-ext" aria-hidden="true">↗</span><span class="q-vh"><span data-l="es">(abre en una pestaña nueva)</span><span data-l="en">(opens in a new tab)</span></span></a> · <a href="https://github.com/academiaseul/QWATT/blob/main/ops/reconcile-v3.test.js" target="_blank" rel="noopener"><code>ops/reconcile-v3.test.js</code><span class="q-ext" aria-hidden="true">↗</span><span class="q-vh"><span data-l="es">(abre en una pestaña nueva)</span><span data-l="en">(opens in a new tab)</span></span></a></p>
   </div>
 </section>
 

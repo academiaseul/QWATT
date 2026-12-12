@@ -102,7 +102,7 @@ const KNOWN_PRIOR_ACCOUNTS = [
   'GDWVD7H2CKN3S2XZ756I7EITTQF2J3FBBFAMRL3RHBDRALEVOMNRF3I2',
 ];
 
-const ENGINE = ['assets/gates.browser.js', 'assets/qwatt-gates.js', 'assets/qwatt-reconcile.js', 'assets/qwatt-protocol.js'];
+const ENGINE = ['assets/gates.browser.js', 'assets/qwatt-gates.js', 'assets/qwatt-reconcile.js', 'assets/qwatt-protocol.js', 'assets/qwatt-reconcile3.js', 'assets/qwatt-reconcile3-names.js'];
 const READERS = ['assets/qwatt-live.js', 'assets/qwatt-feed.js'];
 const SEC_HEADERS = ['X-Content-Type-Options', 'X-Frame-Options', 'Referrer-Policy', 'Strict-Transport-Security', 'Permissions-Policy', 'Cross-Origin-Opener-Policy'];
 /* DESIGN §6.6: the browser itself refuses outside scripts, inline scripts, frames, forms and any host not listed. */
@@ -124,6 +124,11 @@ const EXCEPTIONS = [
   { id: 'E3', file: 'assets/pages/backup.js', rule: 'R-SECRET', match: ['secret-names'],
     reason: 'FD-6 purge button: localStorage.removeItem of the two August keys on click, never read', fd: 'FD-6 (declined → delete)',
     only: /localStorage\.removeItem\(\s*(['"])qwatt\.(issuerSecret|distSecret)\1\s*\)/ },
+  /* Reconciliation v3 must match the contract's events by their protocol names. They live in one small file of
+     identifiers (never page text), pinned: any edit to it ends the exception until it is reviewed again. */
+  { id: 'E6', file: 'assets/qwatt-reconcile3-names.js', rule: 'R-VOCAB', match: ['mint', 'burn', 'retire', 'issuance'],
+    sha256: '0bdf83a0fc77259201227f829105e1baf75d22b44d55f46d8979ef5afa586140',
+    reason: 'Reconciliation v3: the event names and hash tags of the QWATT contract and the Stellar asset contracts, exactly as the network writes them', fd: 'D-R5 (docs/RECONCILE-V3.md): needs both founders' },
 ];
 
 /* ═════════════════════════════ helpers ═════════════════════════════ */
