@@ -1,0 +1,15 @@
+{
+  "network_passphrase": "TESTNET",
+  "horizon_url": "https://horizon-testnet.stellar.org",
+  "rpc_url": "https://soroban-testnet.stellar.org",
+  "anchor_account": "G… the run's anchor account (Instaward #1: 2-of-3)",
+  "signers": { "proposer": "G…", "verifier": "G…", "third": "G…" },
+  "relay": {
+    "contract_id": "C… qwatt-issuance, deployed at the 16–17 Dec ceremony",
+    "relay_account": "G… the 2-of-2 relay account",
+    "site": "the site id registered by governance",
+    "level": 2,
+    "max_fee": 100000,
+    "signers": { "proposer": "G… relay proposer key", "verifier": "G… relay verifier key" }
+  }
+}

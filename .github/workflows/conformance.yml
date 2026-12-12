@@ -55,6 +55,15 @@ jobs:
       - name: Anchoring keys — signing through stellar-cli (V3-8)
         if: ${{ !cancelled() }}
         run: node anchor/keys.test.js
+      - name: Relay dependencies (Instaward #2, its own Stellar SDK)
+        if: ${{ !cancelled() }}
+        run: npm ci --prefix relay --no-audit --no-fund
+      - name: Relay accrual core (Instaward #2, B1)
+        if: ${{ !cancelled() }}
+        run: node relay/accrual.test.js
+      - name: Relay proposer and verifier services (Instaward #2, B1)
+        if: ${{ !cancelled() }}
+        run: node relay/services.test.js
       - name: Reconciliation (Deliverable 4) — the logic reconcile.html runs in the browser
         if: ${{ !cancelled() }}
         run: node batch/reconcile.test.js
