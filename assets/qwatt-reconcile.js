@@ -53,7 +53,7 @@
   var ACCOUNT_RULES = Object.freeze({ low: 2, med: 2, high: 3, master_weight: 0, signers: 3, signer_weight: 1 });
   var ROLE_NAMES = ['proposer', 'verifier', 'third'];
 
-  /* ─────────────────────── public keys and signatures ─────────────────────── */
+  /* == public keys and signatures == */
 
   var B32 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
   function crc16xmodem(bytes) {
@@ -160,7 +160,7 @@
     return Buffer.from(b64, 'base64').toString('ascii');   // Node without atob
   }
 
-  /* ───────────────────────────── fetching ───────────────────────────── */
+  /* == fetching == */
 
   async function getText(url, timeoutMs) {
     var opt = { cache: 'no-store' };
@@ -296,7 +296,7 @@
     return { report: report, feed: feed, anchors: anchors, account: record, verifierLog: log };
   }
 
-  /* ───────────────────────────── the account (§3) ───────────────────────────── */
+  /* == the account (§3) == */
 
   function checkAccount(account, record, recordError) {
     var problems = [];
@@ -358,7 +358,7 @@
     return { signed_by: s || 'no key', mode: s === 'proposer+verifier' ? 'normal' : s === 'proposer+third' ? 'stand-in' : 'broken' };
   }
 
-  /* ───────────────────────────── reconciling ───────────────────────────── */
+  /* == reconciling == */
 
   /**
    * @param {{run?:object|null, listed:object[], batches:object, rejected:object[]}} feed   as fetchFeed returns it (`run` = faults.json)

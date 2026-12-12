@@ -2,7 +2,8 @@
 
 /* ── hero ── */
 .q-hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
-.q-hero canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.7;pointer-events:none}
+.q-hero canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.9;pointer-events:none}
+.q-hero::before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(380px circle at var(--mx,78%) var(--my,30%),color-mix(in srgb,var(--accent) 11%,transparent),transparent 70%)}
 .q-hero-in{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;align-items:center;padding:72px var(--gut) 64px;max-width:var(--maxw-wide);margin:0 auto}
 @media(max-width:980px){.q-hero-in{grid-template-columns:1fr;gap:32px;padding-top:48px;padding-bottom:48px}}
 .q-eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:18px;min-height:1.5em}
@@ -29,13 +30,10 @@ html[data-theme="light"] .q-livecard{background:#291d13;color:#f0e8dc;--ink:#f0e
 .q-cal-k{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
 .q-cal-d{font-size:12.5px;color:var(--ink-2);line-height:1.45}
 .q-cal-mark .q-cal-k{color:var(--accent)}
-.q-team{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:18px;font-size:14px;color:var(--ink-2)}
-.q-team b{color:var(--ink);font-weight:600}
 
 /* ── week blocks ── */
 .q-weekblock{margin-top:8px}
 .q-hl-live{font-size:13px;color:var(--ink-2);line-height:1.6}
-.q-week-note{font-size:14px;color:var(--ink-2);margin:-12px 0 22px;max-width:70ch}
 
 /* ── check-it-yourself band ── */
 .q-band{background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 13%,var(--panel)),var(--panel));border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));padding:30px clamp(18px,3vw,36px);clip-path:var(--cut)}
@@ -130,7 +128,6 @@ html[data-theme="light"] .q-dark{background:#291d13;--green:#5fd39c;--red:#ef7a6
 .q-idea .q-from{font-family:var(--mono);font-size:10.5px;color:var(--ink-3);letter-spacing:.04em}
 .q-idea .q-go{margin-top:auto;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;color:var(--accent);display:inline-flex;align-items:center;min-height:32px}
 .q-idea .q-go:hover{color:var(--ink)}
-.q-idea .q-nolink{margin-top:auto;font-family:var(--mono);font-size:11px;color:var(--ink-3)}
 .q-idea[hidden]{display:none}
 
 /* ── route ── */
