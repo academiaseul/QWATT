@@ -6,7 +6,7 @@
 <title>QWATT · verificador de generación solar en Stellar testnet</title>
 <meta name="description" content="Verificador de código abierto que convierte lecturas de medidores solares en constancias verificables de forma independiente en Stellar testnet. Proyecto en desarrollo, solo testnet.">
 <link rel="canonical" href="https://qwatt.org/">
-<meta name="theme-color" content="#f6faf7">
+<meta name="theme-color" content="#faf8f2">
 <meta name="color-scheme" content="dark light">
 <meta property="og:site_name" content="QWATT">
 <meta property="og:type" content="website">
@@ -24,7 +24,7 @@
 <meta name="twitter:description" content="Verificador de código abierto que convierte lecturas de medidores solares en constancias verificables de forma independiente en Stellar testnet. Proyecto en desarrollo, solo testnet.">
 <meta name="twitter:image" content="https://qwatt.org/og-sprint.png">
 <meta name="twitter:image:alt" content="QWATT, sprint Instawards Chile 2026: lecturas solares verificables por cualquiera, con entrada simulada. Verificador de código abierto en Stellar testnet.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='21' fill='none' stroke='%232f8a57' stroke-width='7' stroke-dasharray='5.5 22 104.4'/%3E%3Cpath d='M3 -17L-8 3L-2 3L-4 17L8 -3L2 -3Z' fill='%23c96f3f' transform='translate(46 46) rotate(-45) scale(.92)'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='21' fill='none' stroke='%232e3d54' stroke-width='7' stroke-dasharray='5.5 22 104.4'/%3E%3Cpath d='M3 -17L-8 3L-2 3L-4 17L8 -3L2 -3Z' fill='%23c96f3f' transform='translate(46 46) rotate(-45) scale(.92)'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -66,13 +66,13 @@
   <canvas id="qWave" aria-hidden="true"></canvas>
   <div class="q-hero-in">
     <div>
-      <p class="q-eyebrow q-type"><span data-l="es">Sprint Instawards Chile · desde el 19 oct 2026</span><span data-l="en">Instawards Chile sprint · since 19 Oct 2026</span></p>
+      <p class="q-eyebrow q-type"><span data-l="es">Instawards Chile · Instaward #1 cerrado · Instaward #2 desde el 14 dic 2026</span><span data-l="en">Instawards Chile · Instaward #1 closed · Instaward #2 from 14 Dec 2026</span></p>
       <h1 id="h1"><span data-l="es">Lecturas solares, <b>verificables por cualquiera.</b></span><span data-l="en">Solar readings, <b>verifiable by anyone.</b></span></h1>
       <p class="q-lead"><span data-l="es">QWATT es un verificador de código abierto que convierte lecturas de medidores solares en constancias verificables de forma independiente en Stellar testnet. Toda la entrada es simulada; solo Stellar testnet.</span><span data-l="en">QWATT is an open-source verifier that turns solar meter readings into independently verifiable records on Stellar testnet. All input is simulated; Stellar testnet only.</span></p>
       <p class="q-status" role="note">
         <span class="q-part"><span class="q-chip" data-st="testnet"><span data-l="es">TESTNET</span><span data-l="en">TESTNET</span></span><span><span data-l="es">los datos en vivo de esta página se leen ahora desde Horizon testnet</span><span data-l="en">the live data on this page is read now from Horizon testnet</span></span></span>
         <span class="q-part"><span class="q-chip" data-st="prototipo"><span data-l="es">PROTOTIPO</span><span data-l="en">PROTOTYPE</span></span><span><span data-l="es">el laboratorio usa entrada simulada</span><span data-l="en">the lab uses simulated input</span></span></span>
-        <span class="q-part"><span class="q-chip" data-st="planificado"><span data-l="es">PLANIFICADO</span><span data-l="en">PLANNED</span></span><span><span data-l="es">el plan de la semana 2 aún no está construido</span><span data-l="en">the week-2 plan is not built yet</span></span></span>
+        <span class="q-part"><span class="q-chip" data-st="planificado"><span data-l="es">PLANIFICADO</span><span data-l="en">PLANNED</span></span><span><span data-l="es">el plan del Instaward #2 aún no está construido</span><span data-l="en">the Instaward #2 plan is not built yet</span></span></span>
       </p>
       <div class="q-cta">
         <a class="q-btn is-primary" href="/verificacion.html"><span data-l="es">Compruébalo tú →</span><span data-l="en">Check it yourself →</span></a>
@@ -97,8 +97,9 @@
   <div class="q-wrap is-wide">
     <div class="q-sec-head">
       <span class="q-tag"><span data-l="es">Instawards Chile · 30 días</span><span data-l="en">Instawards Chile · 30 days</span></span>
-      <h2 id="hSprint"><span data-l="es">El sprint</span><span data-l="en">The sprint</span></h2>
+      <h2 id="hSprint"><span data-l="es">El primer sprint</span><span data-l="en">The first sprint</span></h2>
       <p><span data-l="es">Instawards Chile, 30 días desde el lunes 19 de octubre de 2026 (Día 1) hasta el martes 17 de noviembre (Día 30). Equipo: Jay Kim y Diego Ostertag. El trabajo anterior al 19 oct es trabajo previo: está público, rotulado y no lo financia el programa.</span><span data-l="en">Instawards Chile, 30 days from Monday 19 October 2026 (Day 1) to Tuesday 17 November (Day 30). Team: Jay Kim and Diego Ostertag. Work from before 19 Oct is prior work: public, labeled, and not funded by the programme.</span></p>
+          <p><a class="q-link" href="/instaward-2.html"><span data-l="es">Lo que sigue: Instaward #2, 14 dic – 12 ene →</span><span data-l="en">Next: Instaward #2, 14 Dec – 12 Jan →</span></a></p>
     </div>
 <!-- q:calendar -->
 <ol class="q-cal">
@@ -286,7 +287,7 @@
         <p class="q-src" data-src="sim"><span data-l="es">Entrada simulada · assurance A0 · Stellar testnet</span><span data-l="en">Simulated input · assurance A0 · Stellar testnet</span></p></article>
       <article class="q-card q-stage"><div class="q-head"><h3><span class="q-k">03 </span><span data-l="es">Verificar</span><span data-l="en">Verify</span></h3><span class="q-chip" data-st="prototipo" data-status-of="node:verificador"><span data-l="es">PROTOTIPO</span><span data-l="en">PROTOTYPE</span></span></div>
         <p><span data-l="es">Filtros G0–G3 y un verificador independiente que vuelve a revisar cada lote solo con datos públicos (probado con entrada simulada). Hoy lo opera nuestro propio equipo: es independiente en código y en datos, no en organización.</span><span data-l="en">Filters G0–G3 and an independent verifier that re-checks every batch from public data only (tested with simulated input). Today our own team operates it: independent in code and data, not in organization.</span></p></article>
-      <article class="q-card q-stage"><div class="q-head"><h3><span class="q-k">04 </span><span data-l="es">Registrar</span><span data-l="en">Record</span></h3><span class="q-chips"><span class="q-chip" data-st="testnet"><span data-l="es">TESTNET</span><span data-l="en">TESTNET</span></span><span class="q-chip" data-st="previo"><span data-l="es">TRABAJO PREVIO · 8 OCT</span><span data-l="en">PRIOR WORK · 8 OCT</span></span><span class="q-chip" data-st="planificado" data-status-of="node:cuenta"><span data-l="es">PLANIFICADO</span><span data-l="en">PLANNED</span></span></span></div>
+      <article class="q-card q-stage"><div class="q-head"><h3><span class="q-k">04 </span><span data-l="es">Registrar</span><span data-l="en">Record</span></h3><span class="q-chips"><span class="q-chip" data-st="testnet"><span data-l="es">TESTNET</span><span data-l="en">TESTNET</span></span><span class="q-chip" data-st="previo"><span data-l="es">TRABAJO PREVIO · 8 OCT</span><span data-l="en">PRIOR WORK · 8 OCT</span></span><span class="q-chip" data-st="testnet" data-status-of="node:cuenta"><span data-l="es">TESTNET</span><span data-l="en">TESTNET</span></span></span></div>
         <p><span data-l="es">Cada lote aceptado se ancla en una transacción con su huella y su total en mWh. Ensayos del 8 oct en cuentas desechables; cuenta definitiva 2 de 3: en preparación (semana 2).</span><span data-l="en">Each accepted batch is anchored in one transaction with its fingerprint and its total in mWh. 8 Oct rehearsals on throwaway accounts; real 2-of-3 account: in preparation (week 2).</span></p></article>
       <article class="q-card q-stage"><div class="q-head"><h3><span class="q-k">05 </span><span data-l="es">Seguir</span><span data-l="en">Follow</span></h3><span class="q-chip" data-st="testnet" data-status-of="node:cualquiera"><span data-l="es">TESTNET</span><span data-l="en">TESTNET</span></span></div>
         <p><span data-l="es">Cualquiera lee en vivo desde Horizon las cuentas, sus firmantes y cada anclaje. Este sitio solo lee.</span><span data-l="en">Anyone reads the accounts, their signers and every anchor live from Horizon. This site only reads.</span></p></article>
@@ -518,7 +519,7 @@
         <a class="q-foot-home" href="/" aria-label="QWATT, inicio" data-aria-en="QWATT, home"><svg class="qm" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="21" fill="none" stroke="var(--qlogo-ink)" stroke-width="7" stroke-dasharray="5.5 22 104.4"/><path d="M3 -17L-8 3L-2 3L-4 17L8 -3L2 -3Z" fill="var(--qlogo-bolt)" transform="translate(46 46) rotate(-45) scale(.92)"/></svg><span translate="no">QWATT</span></a>
         <p class="q-foot-k"><span data-l="es">QWATT · VERIFICADOR · SOLO TESTNET</span><span data-l="en">QWATT · VERIFIER · TESTNET ONLY</span></p>
       </div>
-      <p class="q-foot-lead"><span data-l="es">Verificador de código abierto · constancias verificables en Stellar testnet · sprint Instawards Chile desde el 19 oct 2026 · Jay Kim y Diego Ostertag · Chile</span><span data-l="en">Open-source verifier · independently verifiable records on Stellar testnet · Instawards Chile sprint since 19 Oct 2026 · Jay Kim and Diego Ostertag · Chile</span></p>
+      <p class="q-foot-lead"><span data-l="es">Verificador de código abierto · constancias verificables en Stellar testnet · Instaward #1 (19 oct – 17 nov 2026) · Instaward #2 desde el 14 dic 2026 · Jay Kim y Diego Ostertag · Chile</span><span data-l="en">Open-source verifier · independently verifiable records on Stellar testnet · Instaward #1 (19 Oct – 17 Nov 2026) · Instaward #2 from 14 Dec 2026 · Jay Kim and Diego Ostertag · Chile</span></p>
       <nav class="q-foot-nav" aria-label="Pie de página" data-aria-en="Footer">
         <a href="/"><span data-l="es">Inicio</span><span data-l="en">Home</span></a>
         <a href="/verificacion.html"><span data-l="es">Verificación</span><span data-l="en">Verification</span></a>

@@ -17,7 +17,7 @@
 }(typeof self !== 'undefined' ? self : this, function (root) {
   'use strict';
 
-  /* ═══════════════════════ NAV (DESIGN Appendix C) ═══════════════════════
+  /* == NAV (DESIGN Appendix C) ==
    * pending: true = the page may be missing or not yet deployed on this branch;
    * INTEGRATE removes every flag. Dots: testnet, prototipo, planificado, none. */
   var NAV = [
@@ -28,6 +28,8 @@
           ['#como', 'Cómo funciona', 'How it works'], ['#ideas', 'Todas las ideas', 'All ideas'], ['#enlaces', 'Enlaces', 'Links']] },
       { id: 'hoja-de-ruta', href: '/hoja-de-ruta.html', file: 'hoja-de-ruta.html', status: 'mixto', parts: ['testnet', 'prototipo', 'planificado'], dot: 'none',
         es: 'Hoja de ruta', en: 'Roadmap' },
+      { id: 'instaward-2', href: '/instaward-2.html', file: 'instaward-2.html', status: 'planificado', parts: ['planificado'], dot: 'planificado',
+        es: 'Instaward #2', en: 'Instaward #2' },
       { id: 'release', href: 'https://github.com/academiaseul/QWATT/releases/tag/semana-1', ext: true, es: 'Semana 1 (release)', en: 'Week 1 (release)' },
       { id: 'changelog', href: 'https://github.com/academiaseul/QWATT/blob/main/CHANGELOG.es.md', hrefEn: 'https://github.com/academiaseul/QWATT/blob/main/CHANGELOG.md', ext: true, es: 'Registro de cambios', en: 'Changelog' }] },
     { group: { es: 'Compruébalo tú', en: 'Check it yourself' }, items: [
@@ -39,7 +41,7 @@
         es: 'La red dice que no · pruebas A–D', en: 'The network says no · tests A–D' },
       { id: 'proof', href: '/proof.html', file: 'proof.html', status: 'testnet', parts: ['testnet'], dot: 'testnet', es: 'Explorador de anclajes', en: 'Anchor explorer' },
       { id: 'respaldo', href: '/respaldo.html', file: 'respaldo.html', status: 'mixto', parts: ['testnet', 'prototipo', 'planificado'], dot: 'testnet', es: 'Cuentas públicas y evidencia', en: 'Public accounts and evidence' },
-      /* V3-9.3: a real link. Dot "testnet" now that status.json names the public run feed and the real account. */
+      /* V3-9.3: a real link (public run feed and real account). */
       { id: 'reconcile', href: '/reconcile.html', file: 'reconcile.html', status: 'testnet', parts: ['testnet'], dot: 'testnet',
         es: 'Conciliación', en: 'Reconciliation' }] },
     { group: { es: 'Stellar testnet en vivo', en: 'Live on Stellar testnet' }, items: [
@@ -134,7 +136,7 @@
     no: { es: 'NO', en: 'NO' }
   };
 
-  /* ═══════════════════════ helpers (Node and browser) ═══════════════════════ */
+  /* == helpers (Node and browser) == */
 
   function doc() { return root.document || null; }
   function lang() { var d = doc(); return d && d.documentElement.getAttribute('data-lang') === 'en' ? 'en' : 'es'; }
@@ -190,7 +192,7 @@
     shortKey: shortKey, shortHash: shortHash, onLang: onLang, _boot: boot
   };
 
-  /* ═══════════════════════ browser ═══════════════════════ */
+  /* == browser == */
 
   var QM = '<svg class="qm" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="21" fill="none" stroke="var(--qlogo-ink)" stroke-width="7" stroke-dasharray="5.5 22 104.4"/><path d="M3 -17L-8 3L-2 3L-4 17L8 -3L2 -3Z" fill="var(--qlogo-bolt)" transform="translate(46 46) rotate(-45) scale(.92)"/></svg>';
 
@@ -287,7 +289,7 @@
       var i = b.querySelector('.q-theme-i'); if (i) i.textContent = th === 'light' ? '☾' : '☀';
     }
     var m = d.querySelector('meta[name="theme-color"]');
-    if (m) m.setAttribute('content', th === 'light' ? '#f6faf7' : '#0f1813');
+    if (m) m.setAttribute('content', th === 'light' ? '#faf8f2' : '#16100a');
   }
   function toggleTheme() {
     var html = doc().documentElement;

@@ -77,7 +77,7 @@ const STORAGE_REMOVE_ONLY = ['qwatt.issuerSecret', 'qwatt.distSecret'];
 /* Pages whose whole body is Spanish + English (FD-8). The others show the EN body note. */
 const FULL_BILINGUAL = {
   'index.html': null, '404.html': null, 'terminos.html': null,
-  'como-funciona.html': null, 'pruebas.html': null, 'hoja-de-ruta.html': null,
+  'como-funciona.html': null, 'pruebas.html': null, 'hoja-de-ruta.html': null, 'instaward-2.html': null,
   'verificacion.html': ['top', 'derivar'],       // hero and §A only
   'reconcile.html': null,                        // V3-9.3: every word in both languages, like verificacion.html §A
 };
