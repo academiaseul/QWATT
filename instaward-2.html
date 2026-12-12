@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es" data-title-en="QWATT · Instaward #2: plan of the second sprint (14 Dec 2026 – 12 Jan 2027)">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QWATT · Instaward #2: plan del segundo sprint (14 dic 2026 – 12 ene 2027)</title>
+<meta name="description" content="El segundo sprint de QWATT en Stellar testnet, del 14 de diciembre de 2026 al 12 de enero de 2027: un contrato Soroban que registra cada rango de energía medida una sola vez, constancias con datos simulados y comprobaciones públicas desde el navegador.">
+<link rel="canonical" href="https://qwatt.org/instaward-2.html">
+<meta name="theme-color" content="#f6faf7">
+<meta name="color-scheme" content="dark light">
+<meta property="og:site_name" content="QWATT">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://qwatt.org/instaward-2.html">
+<meta property="og:title" content="QWATT · Instaward #2: plan del segundo sprint (14 dic 2026 – 12 ene 2027)">
+<meta property="og:description" content="El segundo sprint de QWATT en Stellar testnet, del 14 de diciembre de 2026 al 12 de enero de 2027: un contrato Soroban que registra cada rango de energía medida una sola vez, constancias con datos simulados y comprobaciones públicas desde el navegador.">
+<meta property="og:locale" content="es_CL">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://qwatt.org/og-sprint.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="QWATT, sprint Instawards Chile 2026: lecturas solares verificables por cualquiera, con entrada simulada. Verificador de código abierto en Stellar testnet.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="QWATT · Instaward #2: plan del segundo sprint (14 dic 2026 – 12 ene 2027)">
+<meta name="twitter:description" content="El segundo sprint de QWATT en Stellar testnet, del 14 de diciembre de 2026 al 12 de enero de 2027: un contrato Soroban que registra cada rango de energía medida una sola vez, constancias con datos simulados y comprobaciones públicas desde el navegador.">
+<meta name="twitter:image" content="https://qwatt.org/og-sprint.png">
+<meta name="twitter:image:alt" content="QWATT, sprint Instawards Chile 2026: lecturas solares verificables por cualquiera, con entrada simulada. Verificador de código abierto en Stellar testnet.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='21' fill='none' stroke='%232f8a57' stroke-width='7' stroke-dasharray='5.5 22 104.4'/%3E%3Cpath d='M3 -17L-8 3L-2 3L-4 17L8 -3L2 -3Z' fill='%23c96f3f' transform='translate(46 46) rotate(-45) scale(.92)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/pages/terminos.css">
+<script src="/assets/boot.js"></script>
+<script defer src="/assets/site.js"></script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/assets/qwatt-status.js"></script>
+</head>
+<body data-page="instaward-2" data-status="planificado" data-parts="planificado">
+<!-- q:header -->
+<a class="q-skip" href="#main"><span data-l="es">Saltar al contenido</span><span data-l="en">Skip to content</span></a>
+<header class="q-top">
+  <div class="q-top-in">
+    <button type="button" class="q-menu" id="qdOpen" aria-controls="qdrawer" aria-expanded="false" aria-label="Abrir menú" data-aria-en="Open menu"><span class="q-burger" aria-hidden="true"><i></i><i></i><i></i></span><span class="q-menu-w"><span data-l="es">Menú</span><span data-l="en">Menu</span></span></button>
+    <a class="q-brand" href="/" aria-label="QWATT, inicio" data-aria-en="QWATT, home"><svg class="qm" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="21" fill="none" stroke="var(--qlogo-ink)" stroke-width="7" stroke-dasharray="5.5 22 104.4"/><path d="M3 -17L-8 3L-2 3L-4 17L8 -3L2 -3Z" fill="var(--qlogo-bolt)" transform="translate(46 46) rotate(-45) scale(.92)"/></svg><span translate="no">QWATT</span><small><span data-l="es">VERIFICADOR</span><span data-l="en">VERIFIER</span></small></a>
+    <span class="q-net"><span class="q-net-dot" aria-hidden="true"></span><span class="q-net-w"><span data-l="es">SOLO TESTNET</span><span data-l="en">TESTNET ONLY</span></span></span>
+    <span class="q-top-sp"></span>
+    <div class="q-lang" role="group" aria-label="Idioma" data-aria-en="Language"><button type="button" class="q-lang-b" data-lang="es" aria-pressed="true" translate="no">ES</button><button type="button" class="q-lang-b" data-lang="en" aria-pressed="false" translate="no">EN</button></div>
+    <button type="button" class="q-theme" id="qTheme" aria-label="Modo día" data-aria-en="Day mode"><span class="q-theme-i" aria-hidden="true">☀</span></button>
+  </div>
+</header>
+<div class="q-overlay" id="qdOverlay" hidden></div>
+<div class="q-drawer" id="qdrawer" hidden></div>
+<!-- /q:header -->
+<main id="main">
+
+<section class="q-dhero" id="top" aria-labelledby="h1">
+  <div class="q-wrap">
+    <p class="q-eyebrow"><span data-l="es">Instaward #2 · solo Stellar testnet · datos simulados</span><span data-l="en">Instaward #2 · Stellar testnet only · simulated data</span></p>
+    <h1 id="h1"><span data-l="es">El segundo sprint: <b>una constancia, una sola vez</b></span><span data-l="en">The second sprint: <b>one statement, once</b></span></h1>
+    <p class="q-lead"><span data-l="es">Del lunes 14 de diciembre de 2026 al martes 12 de enero de 2027. Un contrato Soroban en testnet registra cada rango de energía medida en una sola constancia, y cualquiera lo comprueba desde el navegador.</span><span data-l="en">From Monday 14 December 2026 to Tuesday 12 January 2027. A Soroban contract on testnet records each range of measured energy in one statement only, and anyone checks it from a browser.</span></p>
+    <p class="q-status" role="note">
+      <span class="q-part"><span class="q-chip" data-st="planificado"><span data-l="es">PLANIFICADO</span><span data-l="en">PLANNED</span></span><span><span data-l="es">Plan del sprint: empieza el lunes 14 dic 2026. Lo ya hecho antes del Día 1 es trabajo previo y lleva su propio rótulo.</span><span data-l="en">Sprint plan: it starts on Monday 14 Dec 2026. What was done before Day 1 is prior work and carries its own label.</span></span></span>
+      <span class="q-part q-updated"><span data-l="es">Última actualización: 11 dic 2026</span><span data-l="en">Last updated: 11 Dec 2026</span></span>
+    </p>
+    <nav class="q-toc" aria-label="En esta página" data-aria-en="On this page">
+      <p class="q-toc-k"><span data-l="es">En esta página</span><span data-l="en">On this page</span></p>
+      <ol>
+        <li><a href="#que-es"><span class="q-toc-n">01</span><span data-l="es">Qué es</span><span data-l="en">What it is</span></a></li>
+        <li><a href="#antes"><span class="q-toc-n">02</span><span data-l="es">De dónde parte</span><span data-l="en">Where it starts from</span></a></li>
+        <li><a href="#calendario"><span class="q-toc-n">03</span><span data-l="es">Calendario</span><span data-l="en">Calendar</span></a></li>
+        <li><a href="#entregas"><span class="q-toc-n">04</span><span data-l="es">Las cuatro entregas</span><span data-l="en">The four deliverables</span></a></li>
+        <li><a href="#medidas"><span class="q-toc-n">05</span><span data-l="es">Cómo se mide el Día 30</span><span data-l="en">How Day 30 is measured</span></a></li>
+        <li><a href="#riesgos"><span class="q-toc-n">06</span><span data-l="es">Riesgos</span><span data-l="en">Risks</span></a></li>
+        <li><a href="#fuera"><span class="q-toc-n">07</span><span data-l="es">Fuera del alcance</span><span data-l="en">Out of scope</span></a></li>
+      </ol>
+    </nav>
+  </div>
+</section>
+
+<div class="q-wrap q-doc">
+
+<section class="q-dsec" id="que-es" aria-labelledby="h01">
+  <h2 id="h01"><span class="q-dsec-n" aria-hidden="true">01</span><span data-l="es">Qué es</span><span data-l="en">What it is</span></h2>
+  <p><span data-l="es">El Instaward #2 es el segundo sprint de QWATT en Instawards Chile: 30 días, del lunes 14 de diciembre de 2026 (Día 1) al martes 12 de enero de 2027 (Día 30). Equipo: Jay Kim y Diego Ostertag, en dos turnos que cubren el día, para que lo que cambia un turno lo revise el siguiente.</span><span data-l="en">Instaward #2 is QWATT's second sprint in Instawards Chile: 30 days, from Monday 14 December 2026 (Day 1) to Tuesday 12 January 2027 (Day 30). Team: Jay Kim and Diego Ostertag, in two shifts that cover the day, so that what one shift changes the next one reviews.</span></p>
+  <p><span data-l="es">El primer sprint dejó un registro público de cada lote de energía medida. Este agrega la capa siguiente: un contrato Soroban en Stellar testnet que registra cada rango de energía medida y anclada en <b>una sola constancia</b>, una sola vez, y que cualquiera puede comprobar desde el navegador con datos públicos, sin preguntarle al equipo.</span><span data-l="en">The first sprint left a public record of every batch of measured energy. This one adds the next layer: a Soroban contract on Stellar testnet that records each range of measured and anchored energy in <b>one statement only</b>, once, and that anyone can check from a browser with public data, without asking the team.</span></p>
+  <p><span data-l="es">Todo ocurre en Stellar testnet y con datos simulados. Nada se transfiere, nada queda en manos de nadie y el contrato no tiene forma de actualizarse.</span><span data-l="en">Everything happens on Stellar testnet and with simulated data. Nothing is transferred, nothing is left in anyone's hands and the contract has no way to be upgraded.</span></p>
+</section>
+
+<section class="q-dsec" id="antes" aria-labelledby="h02">
+  <h2 id="h02"><span class="q-dsec-n" aria-hidden="true">02</span><span data-l="es">De dónde parte</span><span data-l="en">Where it starts from</span></h2>
+  <p><span data-l="es"><b>Instaward #1, cerrado.</b> Corrida de siete días sin intervención, del 10 al 17 de noviembre de 2026: 168 de 168 lotes anclados, cada uno con dos firmas; 30 de 30 rechazos anunciados antes de la corrida, reproducidos, con 8 fallas inyectadas; auditoría OK; conciliación RECONCILED. Las 171 transacciones quedan archivadas fuera de testnet con manifiestos SHA-256, antes del reinicio del 16 de diciembre.</span><span data-l="en"><b>Instaward #1, closed.</b> Seven-day unattended run, 10 to 17 November 2026: 168 of 168 batches anchored, each with two signatures; 30 of 30 refusals announced before the run, reproduced, including 8 injected faults; audit OK; reconciliation RECONCILED. Its 171 transactions are archived outside testnet with SHA-256 manifests, before the 16 December reset.</span></p>
+  <p><a class="q-link" href="https://github.com/academiaseul/QWATT/blob/main/WRITEUP.md" target="_blank" rel="noopener"><span data-l="es">Informe final del Instaward #1</span><span data-l="en">Instaward #1 final report</span><span class="q-ext" aria-hidden="true">↗</span><span class="q-vh"><span data-l="es">(abre en una pestaña nueva)</span><span data-l="en">(opens in a new tab)</span></span></a> · <a class="q-link" href="/hoja-de-ruta.html"><span data-l="es">Hoja de ruta del Instaward #1</span><span data-l="en">Instaward #1 roadmap</span></a> · <a class="q-link" href="https://github.com/academiaseul/QWATT/tree/main/evidence/archive" target="_blank" rel="noopener"><span data-l="es">Archivo de la corrida</span><span data-l="en">Run archive</span><span class="q-ext" aria-hidden="true">↗</span><span class="q-vh"><span data-l="es">(abre en una pestaña nueva)</span><span data-l="en">(opens in a new tab)</span></span></a></p>
+  <p><span data-l="es"><b>Trabajo previo, no financiado por el programa.</b> Entre los dos sprints construimos un prototipo del contrato y lo probamos en una red local y, el 28 de noviembre de 2026, en Stellar testnet: 62 casos idénticos entre un modelo en JavaScript y el contrato en Rust, 1.000 secuencias aleatorias, una prueba de mutaciones (10 de 10 detectadas) y los guiones de la ceremonia de configuración, que nunca leen una clave secreta. El repositorio del contrato se publica el Día 1, con licencia MIT.</span><span data-l="en"><b>Prior work, not funded by the programme.</b> Between the two sprints we built a prototype of the contract and tested it on a local network and, on 28 November 2026, on Stellar testnet: 62 cases identical between a JavaScript model and the Rust contract, 1,000 random sequences, a mutation check (10 of 10 caught) and the setup ceremony scripts, which never read a secret key. The contract's repository goes public on Day 1, under the MIT license.</span></p>
+</section>
+
+<section class="q-dsec" id="calendario" aria-labelledby="h03">
+  <h2 id="h03"><span class="q-dsec-n" aria-hidden="true">03</span><span data-l="es">Calendario</span><span data-l="en">Calendar</span></h2>
+  <div class="q-table-wrap"><table class="q-table" aria-label="Calendario del Instaward #2" data-aria-en="Instaward #2 calendar">
+    <thead><tr><th scope="col"><span data-l="es">Semana</span><span data-l="en">Week</span></th><th scope="col"><span data-l="es">Fechas</span><span data-l="en">Dates</span></th><th scope="col"><span data-l="es">Entrega</span><span data-l="en">Deliverable</span></th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><span data-l="es">Semana 1</span><span data-l="en">Week 1</span></th><td><span data-l="es">lun 14 – dom 20 dic</span><span data-l="en">Mon 14 – Sun 20 Dec</span></td><td><span data-l="es">Entrega 1 · Reglas, ceremonia en testnet y relé en marcha</span><span data-l="en">Deliverable 1 · Rules, testnet ceremony and relay live</span></td></tr>
+      <tr><th scope="row"><span data-l="es">Semana 2</span><span data-l="en">Week 2</span></th><td><span data-l="es">lun 21 – dom 27 dic (25 dic libre)</span><span data-l="en">Mon 21 – Sun 27 Dec (25 Dec off)</span></td><td><span data-l="es">Entrega 2 · Constancias y flujos en testnet</span><span data-l="en">Deliverable 2 · Statements and flows on testnet</span></td></tr>
+      <tr><th scope="row"><span data-l="es">Semana 3</span><span data-l="en">Week 3</span></th><td><span data-l="es">lun 28 dic – dom 3 ene (1 ene libre)</span><span data-l="en">Mon 28 Dec – Sun 3 Jan (1 Jan off)</span></td><td><span data-l="es">Entrega 3 · Comprobaciones públicas, archivo y rechazos</span><span data-l="en">Deliverable 3 · Public checks, archive and refusals</span></td></tr>
+      <tr><th scope="row"><span data-l="es">Semana 4</span><span data-l="en">Week 4</span></th><td><span data-l="es">lun 4 – mar 12 ene</span><span data-l="en">Mon 4 – Tue 12 Jan</span></td><td><span data-l="es">Entrega 4 · Revisión externa, plan hacia la red principal y bitácora</span><span data-l="en">Deliverable 4 · Outside review, mainnet plan and devlog</span></td></tr>
+    </tbody>
+  </table></div>
+  <p><span data-l="es"><b>Fecha clave:</b> Stellar testnet se reinicia el miércoles 16 de diciembre (Día 3), antes de cualquier configuración del sprint. La ceremonia de configuración corre el 16 y 17 de diciembre, justo después del reinicio; respaldo, el 18 de diciembre.</span><span data-l="en"><b>Key date:</b> Stellar testnet resets on Wednesday 16 December (Day 3), before any setup of the sprint. The setup ceremony runs on 16 and 17 December, right after the reset; fallback, 18 December.</span></p>
+</section>
+
+<section class="q-dsec" id="entregas" aria-labelledby="h04">
+  <h2 id="h04"><span class="q-dsec-n" aria-hidden="true">04</span><span data-l="es">Las cuatro entregas</span><span data-l="en">The four deliverables</span></h2>
+  <h3><span data-l="es">Entrega 1 · Semana 1 (14–20 dic)</span><span data-l="en">Deliverable 1 · Week 1 (14–20 Dec)</span></h3>
+  <ul class="q-dlist">
+    <li><span data-l="es">Reglas del activo v1, firmadas por los dos fundadores: veinte reglas numeradas, cada una ligada a una prueba o a una comprobación pública.</span><span data-l="en">Asset rules v1, signed by both founders: twenty numbered rules, each tied to a test or a public check.</span></li>
+    <li><span data-l="es">Días 1 y 2, antes del reinicio: ensayo local final de la ceremonia, el relé y los flujos.</span><span data-l="en">Days 1 and 2, before the reset: final local rehearsal of the ceremony, the relay and the flows.</span></li>
+    <li><span data-l="es">16 y 17 dic: ceremonia con el tercer firmante, con los guiones ya corridos en testnet el 28 nov. Las cuentas de origen del activo quedan bloqueadas (peso maestro 0), el contrato queda como su único administrador y una cuenta de gobierno pide 2 de 3 firmas. La cuenta de anclaje se recrea con el formato v2, sin pago marcador, y el relé de dos claves queda en marcha.</span><span data-l="en">16 and 17 Dec: ceremony with the third signer, using the scripts already run on testnet on 28 Nov. The asset's origin accounts are locked (master weight 0), the contract becomes their only administrator and a governance account needs 2 of 3 signatures. The anchoring account is re-created with format v2, with no marker payment, and the two-key relay goes live.</span></li>
+    <li><span data-l="es">Video y publicación de la semana.</span><span data-l="en">Week video and public post.</span></li>
+  </ul>
+  <h3><span data-l="es">Entrega 2 · Semana 2 (21–27 dic)</span><span data-l="en">Deliverable 2 · Week 2 (21–27 Dec)</span></h3>
+  <ul class="q-dlist">
+    <li><span data-l="es">Esquemas de constancia para asignación, comprobación de consumo y autogeneración: JSON canónico, compromisos con sal, filas en un árbol de Merkle, aviso bilingüe y ningún campo monetario.</span><span data-l="en">Statement schemas for allocation, consumption check and self-generation: canonical JSON, salted commitments, rows in a Merkle tree, a bilingual disclaimer and no monetary field.</span></li>
+    <li><span data-l="es">Flujos A (techo compartido), B (comprobación de consumo, opcional) y C (autogeneración), todos con los datos simulados QWA0SIM, cada uno con su constancia publicada y su transacción en testnet.</span><span data-l="en">Flows A (shared roof), B (consumption check, stretch) and C (self-generation), all on the QWA0SIM simulated data, each with its published statement and its transaction on testnet.</span></li>
+    <li><span data-l="es">Página para registrar una constancia: la persona responsable del sitio firma en Freighter. Ninguna página pide jamás una clave secreta.</span><span data-l="en">A page to record a statement: the site's responsible party signs in Freighter. No page ever asks for a secret key.</span></li>
+    <li><span data-l="es">Video y publicación de la semana.</span><span data-l="en">Week video and public post.</span></li>
+  </ul>
+  <p><span data-l="es"><b>Límite declarado:</b> los dos fundadores tienen las dos claves del relé y dos de las tres claves de gobierno. Cada acción del relé y del gobierno es una transacción pública que la página de conciliación revisa. El contrato no tiene forma de actualizarse.</span><span data-l="en"><b>Disclosed limit:</b> the two founders hold the two relay keys and two of the three governance keys. Every relay and governance action is a public transaction that the reconciliation page checks. The contract has no upgrade path.</span></p>
+  <h3><span data-l="es">Entrega 3 · Semana 3 (28 dic – 3 ene)</span><span data-l="en">Deliverable 3 · Week 3 (28 Dec – 3 Jan)</span></h3>
+  <ul class="q-dlist">
+    <li><span data-l="es">Archivo de eventos cada hora, con manifiestos SHA-256 y una revisión de continuidad de ledgers.</span><span data-l="en">Hourly event archive, with SHA-256 manifests and a ledger-continuity check.</span></li>
+    <li><span data-l="es">Conciliación v3 en el navegador: ninguna unidad fuera de una constancia, contadores iguales a lo acumulado menos lo registrado, cada rango registrado cubierto por lotes anclados y sin solapes. Veredicto RECONCILED, PENDING o BROKEN, con una demostración de BROKEN.</span><span data-l="en">Reconciliation v3 in the browser: no unit outside a statement, counters equal to accrued minus recorded, every recorded range covered by anchored batches and no overlaps. Verdict RECONCILED, PENDING or BROKEN, with a BROKEN demonstration.</span></li>
+    <li><span data-l="es">Página de prueba: una constancia pegada se recalcula en el navegador y se compara con la cadena.</span><span data-l="en">Proof page: a pasted statement is hashed in the browser and matched on-chain.</span></li>
+    <li><span data-l="es">Doce rechazos publicados en testnet, con enlaces, códigos de motivo y un guion para reproducirlos.</span><span data-l="en">Twelve published refusals on testnet, with links, reason codes and a script to reproduce them.</span></li>
+    <li><span data-l="es">Video y publicación de la semana.</span><span data-l="en">Week video and public post.</span></li>
+  </ul>
+  <h3><span data-l="es">Entrega 4 · Semana 4 (4–12 ene)</span><span data-l="en">Deliverable 4 · Week 4 (4–12 Jan)</span></h3>
+  <ul class="q-dlist">
+    <li><span data-l="es">stellar.toml para los dos activos; términos de testnet en español e inglés.</span><span data-l="en">stellar.toml for both assets; testnet terms in Spanish and English.</span></li>
+    <li><span data-l="es">Revisión externa: una persona fuera del equipo y de su gobierno (no el tercer firmante) reproduce tres pruebas desde URL públicas en menos de 15 minutos y firma una nota.</span><span data-l="en">Outside review: one person outside the team and outside its governance (not the third signer) reproduces three proofs from public URLs in under 15 minutes and signs a note.</span></li>
+    <li><span data-l="es">Plan para llegar a la red principal: un documento, no un despliegue. Las condiciones previas a cualquier paso: auditoría de seguridad, opinión legal sobre la unidad en Chile, plan de migración escrito para un contrato sin actualizaciones, los simulacros del suplente y de caída repetidos y una verificación que no dependa solo de los fundadores, cada una con responsable, costo y fecha.</span><span data-l="en">Plan to reach mainnet: a document, not a deployment. The gates before any step: a security audit, a legal opinion on the unit in Chile, a written migration plan for a contract without upgrades, the stand-in and failure drills repeated and verification that does not depend on the founders alone, each with an owner, a cost and a date.</span></li>
+    <li><span data-l="es">Bitácora pública que enlaza cada transacción, video y publicación de la semana.</span><span data-l="en">Public devlog linking every transaction, week video and post.</span></li>
+  </ul>
+</section>
+
+<section class="q-dsec" id="medidas" aria-labelledby="h05">
+  <h2 id="h05"><span class="q-dsec-n" aria-hidden="true">05</span><span data-l="es">Cómo se mide el Día 30</span><span data-l="en">How Day 30 is measured</span></h2>
+  <ul class="q-dlist">
+    <li><span data-l="es">2 cuentas de origen bloqueadas y ninguna unidad fuera de una constancia en cada conciliación.</span><span data-l="en">2 locked origin accounts and no unit outside a statement at every reconciliation.</span></li>
+    <li><span data-l="es">100 % de casos idénticos en la integración continua.</span><span data-l="en">100% identical cases in continuous integration.</span></li>
+    <li><span data-l="es">12 de 12 rechazos publicados.</span><span data-l="en">12 of 12 refusals published.</span></li>
+    <li><span data-l="es">3 flujos con datos simulados QWA0SIM.</span><span data-l="en">3 flows on QWA0SIM simulated data.</span></li>
+    <li><span data-l="es">0 huecos en el archivo de eventos.</span><span data-l="en">0 gaps in the event archive.</span></li>
+    <li><span data-l="es">La nota del revisor externo y el plan hacia la red principal, publicados.</span><span data-l="en">The outside reviewer's note and the mainnet plan, published.</span></li>
+  </ul>
+  <p><span data-l="es"><b>Se recorta primero si hay atraso:</b> el flujo B y la página de prueba por departamento. <b>Nunca se recorta:</b> los casos, las cuentas bloqueadas, la conciliación, los rechazos de transferencia y el flujo C.</span><span data-l="en"><b>Cut first if late:</b> Flow B and the per-apartment proof page. <b>Never cut:</b> the cases, the locked accounts, reconciliation, the transfer refusals and Flow C.</span></p>
+</section>
+
+<section class="q-dsec" id="riesgos" aria-labelledby="h06">
+  <h2 id="h06"><span class="q-dsec-n" aria-hidden="true">06</span><span data-l="es">Riesgos</span><span data-l="en">Risks</span></h2>
+  <ul class="q-dlist">
+    <li><span data-l="es">El reinicio de testnet cae en el Día 3: la ceremonia está escrita en guiones y ya corrió en testnet; respaldo el 18 de diciembre.</span><span data-l="en">The testnet reset falls on Day 3: the ceremony is scripted and has already run on testnet; fallback on 18 December.</span></li>
+    <li><span data-l="es">El servidor del proponente corre solo entre turnos: si se detiene, el anclaje espera al turno siguiente, y cada pausa queda listada en el informe.</span><span data-l="en">The proposer host runs unattended between shifts: if it stops, anchoring waits for the next shift, and every pause is listed in the write-up.</span></li>
+    <li><span data-l="es">Feriados dentro del sprint: Navidad y Año Nuevo, sin trabajo esos días.</span><span data-l="en">Holidays inside the sprint: Christmas and New Year, no work on those days.</span></li>
+    <li><span data-l="es">El RPC de testnet guarda los eventos unos 7 días: por eso el archivo cada hora desde la ceremonia.</span><span data-l="en">The testnet RPC keeps events for about 7 days: hence the hourly archive from the ceremony on.</span></li>
+  </ul>
+</section>
+
+<section class="q-dsec" id="fuera" aria-labelledby="h07">
+  <h2 id="h07"><span class="q-dsec-n" aria-hidden="true">07</span><span data-l="es">Fuera del alcance</span><span data-l="en">Out of scope</span></h2>
+  <ul class="q-dlist">
+    <li><span data-l="es">La red principal de Stellar y cualquier afirmación sobre activos del mundo real.</span><span data-l="en">The Stellar main network and any real-world-asset claim.</span></li>
+    <li><span data-l="es">Cualquier transferencia o movimiento de unidades fuera de una constancia.</span><span data-l="en">Any transfer or movement of units outside a statement.</span></li>
+    <li><span data-l="es">Certificados de origen y atributos ambientales de cualquier tipo.</span><span data-l="en">Certificates of origin and environmental attributes of any kind.</span></li>
+    <li><span data-l="es">Adquisición de hardware y sitios piloto de terceros.</span><span data-l="en">Hardware acquisition and third-party pilot sites.</span></li>
+    <li><span data-l="es">Llevar las revisiones de los filtros a un contrato (la etapa siguiente).</span><span data-l="en">Moving the gate checks into a contract (the next stage).</span></li>
+    <li><span data-l="es">Auditoría de seguridad, opinión legal y estructura societaria: se nombran en el plan, no se hacen.</span><span data-l="en">Security audit, legal opinion and corporate structuring: named in the plan, not done.</span></li>
+    <li><span data-l="es">KYC y campañas de difusión.</span><span data-l="en">KYC and outreach campaigns.</span></li>
+  </ul>
+  <div class="q-disc" role="note">
+    <p lang="es">QWATT es un proyecto en desarrollo que opera solo en Stellar testnet. QWATT no es electricidad, ni una inversión, ni un valor o instrumento financiero, ni un certificado de energía renovable (REC), ni un crédito de carbono. No tiene precio y no se vende.</p>
+    <p lang="en">QWATT is a project in development that runs only on Stellar testnet. QWATT is not electricity, not an investment, not a security or financial instrument, not a renewable energy certificate (REC), and not a carbon credit. It has no price and is not for sale.</p>
+  </div>
+</section>
+
+</div>
+
+</main>
+<!-- q:footer -->
+<footer class="q-foot">
+  <div class="q-wrap">
+    <div class="q-foot-top">
+      <div>
+        <a class="q-foot-home" href="/" aria-label="QWATT, inicio" data-aria-en="QWATT, home"><svg class="qm" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="21" fill="none" stroke="var(--qlogo-ink)" stroke-width="7" stroke-dasharray="5.5 22 104.4"/><path d="M3 -17L-8 3L-2 3L-4 17L8 -3L2 -3Z" fill="var(--qlogo-bolt)" transform="translate(46 46) rotate(-45) scale(.92)"/></svg><span translate="no">QWATT</span></a>
+        <p class="q-foot-k"><span data-l="es">QWATT · VERIFICADOR · SOLO TESTNET</span><span data-l="en">QWATT · VERIFIER · TESTNET ONLY</span></p>
+      </div>
+      <p class="q-foot-lead"><span data-l="es">Verificador de código abierto · constancias verificables en Stellar testnet · Instaward #1 (19 oct – 17 nov 2026) · Instaward #2 desde el 14 dic 2026 · Jay Kim y Diego Ostertag · Chile</span><span data-l="en">Open-source verifier · independently verifiable records on Stellar testnet · Instaward #1 (19 Oct – 17 Nov 2026) · Instaward #2 from 14 Dec 2026 · Jay Kim and Diego Ostertag · Chile</span></p>
+      <nav class="q-foot-nav" aria-label="Pie de página" data-aria-en="Footer">
+        <a href="/"><span data-l="es">Inicio</span><span data-l="en">Home</span></a>
+        <a href="/verificacion.html"><span data-l="es">Verificación</span><span data-l="en">Verification</span></a>
+        <a href="/#ideas"><span data-l="es">Todas las páginas</span><span data-l="en">All pages</span></a>
+        <a href="/terminos.html"><span data-l="es">Términos, límites y privacidad</span><span data-l="en">Terms, limits and privacy</span></a>
+        <a href="https://github.com/academiaseul/QWATT" target="_blank" rel="noopener"><span translate="no">GitHub</span><span class="q-ext" aria-hidden="true">↗</span><span class="q-vh"><span data-l="es">(abre en una pestaña nueva)</span><span data-l="en">(opens in a new tab)</span></span></a>
+        <a href="https://github.com/academiaseul/QWATT/blob/main/CHANGELOG.es.md" data-href-en="https://github.com/academiaseul/QWATT/blob/main/CHANGELOG.md" target="_blank" rel="noopener"><span data-l="es">Registro de cambios</span><span data-l="en">Changelog</span><span class="q-ext" aria-hidden="true">↗</span><span class="q-vh"><span data-l="es">(abre en una pestaña nueva)</span><span data-l="en">(opens in a new tab)</span></span></a>
+      </nav>
+    </div>
+    <div class="q-disclaimer" role="note" aria-label="Aviso" data-aria-en="Notice">
+      <p lang="es">QWATT es un proyecto en desarrollo que opera solo en Stellar testnet. QWATT no es electricidad, ni una inversión, ni un valor o instrumento financiero, ni un certificado de energía renovable (REC), ni un crédito de carbono. No tiene precio y no se vende.</p>
+      <p lang="en">QWATT is a project in development that runs only on Stellar testnet. QWATT is not electricity, not an investment, not a security or financial instrument, not a renewable energy certificate (REC), and not a carbon credit. It has no price and is not for sale.</p>
+    </div>
+    <p class="q-foot-legal"><span data-l="es">© 2026 QWATT · código abierto, licencia MIT · solo Stellar testnet · sin cookies</span><span data-l="en">© 2026 QWATT · open source, MIT licence · Stellar testnet only · no cookies</span></p>
+  </div>
+</footer>
+<!-- /q:footer -->
+</body>
+</html>
