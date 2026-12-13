@@ -33,3 +33,5 @@
 .qc-verdict{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;padding:6px 0}
 .qc-verdict[data-st=ok]{color:var(--green)}
 .qc-verdict[data-st=bad]{color:var(--red)}
+.qc-verdict[data-st=wait]{color:var(--gold)}
+.qp-demo{font-size:13px;color:var(--ink-2,inherit);margin:4px 0 8px}

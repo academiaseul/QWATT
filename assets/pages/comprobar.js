@@ -5,18 +5,23 @@
  *      own code, checks format v1 and recomputes the statement's fingerprint. Nothing is sent.
  *   2. The page asks the contract for its record under that fingerprint with one read-only
  *      simulateTransaction call to the testnet RPC, and compares site, data class, range and commitment.
- *   3. Optionally, a row owner pastes their private row file (row, salt, path) and the browser recomputes
+ *   3. With a reconciliation v3 configuration, the page reads the contract's public event archive and the
+ *      anchors on Horizon (GET only) through QWATT_RECONCILE3, the same code as reconcile.html, and shows the
+ *      statement's record in the archive and the batches accrued before it that cover its range, each
+ *      checked against its anchor (SOW #2, Deliverable 4: "and to the anchored batches behind its range").
+ *   4. Optionally, a row owner pastes their private row file (row, salt, path) and the browser recomputes
  *      the path up to the statement's published root. Nothing is sent.
  * It never builds a transaction to send, never asks for a key and never stores anything.
  * Approved exceptions to the site rules: docs/CONSTANCIA-PAGE.md (D-R1, D-R3, D-R6).
  */
 (function (root) {
   'use strict';
-  var d = root.document, S = root.QWATT_SITE, C = root.QWATT_CONSTANCIA;
+  var d = root.document, S = root.QWATT_SITE, C = root.QWATT_CONSTANCIA, R3 = root.QWATT_RECONCILE3;
   if (!d || !S || !C) return;
   var pair = S.pair;
   var RPC = 'https://soroban-testnet.stellar.org';
   var EXAMPLE = '/evidence/demo/comprobar/';
+  var EXAMPLE_CONFIG = '/evidence/demo/reconcile-v3/proof/config.json';   // synthetic: ops/test-fixtures/reconcile-v3.js
   function $(id) { return d.getElementById(id); }
 
   /* == words (every es: has its en: on the same line) == */
@@ -47,7 +52,37 @@
     rowBad: { es: '✗ TU FILA NO ESTÁ EN ESTA CONSTANCIA', en: '✗ YOUR ROW IS NOT IN THIS STATEMENT' },
     rowWhat: { es: 'Fila {u}: {w} Wh · camino de {p} paso(s) hasta la raíz publicada', en: 'Row {u}: {w} Wh · path of {p} step(s) up to the published root' },
     rowWhy: { es: 'El camino no llega a la raíz de esta constancia (otra constancia, o la fila, la sal o el camino cambiaron)', en: 'The path does not reach this statement\'s root (another statement, or the row, salt or path changed)' },
-    exErr: { es: 'No pudimos cargar el ejemplo: {m}', en: 'Could not load the example: {m}' }
+    exErr: { es: 'No pudimos cargar el ejemplo: {m}', en: 'Could not load the example: {m}' },
+    cfgNone: { es: 'Falta la configuración v3. La del despliegue real se publica después de la ceremonia (16–17 dic); el ejemplo trae una de demostración.', en: 'The v3 configuration is missing. The real deployment\'s is published after the ceremony (16–17 Dec); the example brings a demonstration one.' },
+    noEngine: { es: 'El código de la conciliación v3 no cargó; recarga la página.', en: 'The reconciliation v3 code did not load; reload the page.' },
+    bReading: { es: 'Leyendo el archivo de eventos y los anclajes… {w}', en: 'Reading the event archive and the anchors… {w}' },
+    bErr: { es: 'No pudimos leer el archivo o los anclajes: {m}', en: 'Could not read the archive or the anchors: {m}' },
+    bOk: { es: '✓ EL RANGO VIENE DE LOTES ANCLADOS', en: '✓ THE RANGE COMES FROM ANCHORED BATCHES' },
+    bBad: { es: '✗ LOS LOTES NO RESPALDAN ESTE RANGO', en: '✗ THE BATCHES DO NOT BACK THIS RANGE' },
+    bWait: { es: '… ESTA CONSTANCIA AÚN NO ESTÁ EN EL ARCHIVO', en: '… THIS STATEMENT IS NOT IN THE ARCHIVE YET' },
+    bOther: { es: '✗ ESTA CONFIGURACIÓN NO INCLUYE EL SITIO DE LA CONSTANCIA', en: '✗ THIS CONFIGURATION DOES NOT LIST THE STATEMENT\'S SITE' },
+    demo: { es: 'Datos de demostración: sintéticos, hechos por el repositorio, no leídos de la red.', en: 'Demonstration data: synthetic, made by the repository, not read from the network.' },
+    recArch: { es: 'Registro en el archivo: ledger {l} · rango {a} a {b} Wh · compromiso igual al recalculado', en: 'Record in the archive: ledger {l} · range {a} to {b} Wh · commitment equal to the recomputed one' },
+    covered: { es: '{n} lote(s) acreditados antes de la constancia cubren sus {w} Wh, sin huecos', en: '{n} batch(es) accrued before the statement cover its {w} Wh, with no hole' },
+    batch: { es: 'Lote {s}: Wh {a} a {b} del rango · coincide con su anclaje · firmado por {m}', en: 'Batch {s}: Wh {a} to {b} of the range · matches its anchor · signed by {m}' },
+    batchBad: { es: 'Lote {s}: Wh {a} a {b} del rango', en: 'Batch {s}: Wh {a} to {b} of the range' },
+    mNormal: { es: 'proponente y verificador', en: 'proposer and verifier' },
+    mStand: { es: 'proponente y tercera firma (suplente)', en: 'proposer and third signer (stand-in)' },
+    full: { es: 'Conciliación v3 completa de este archivo: {v}', en: 'Full reconciliation v3 of this archive: {v}' },
+    RECONCILED: { es: 'cuadra', en: 'reconciled' },
+    PENDING: { es: 'pendiente', en: 'pending' },
+    BROKEN: { es: 'rota', en: 'broken' }
+  };
+  var PROBLEM = {
+    'not-archived': { es: 'El archivo aún no tiene el registro de esta constancia: puede ir atrasado, o la constancia no se registró (mira el paso 2).', en: 'The archive does not hold this statement\'s record yet: it may be behind, or the statement was not recorded (see step 2).' },
+    range: { es: 'El archivo registró otro rango para esta huella: {a} a {b} Wh', en: 'The archive recorded another range for this fingerprint: {a} to {b} Wh' },
+    'class': { es: 'El archivo registró otra clase de datos ({c})', en: 'The archive recorded another data class ({c})' },
+    commitment: { es: 'El compromiso del archivo no es el que recalculó tu navegador', en: 'The archive\'s commitment is not the one your browser recomputed' },
+    uncovered: { es: 'Faltan {n} Wh: los lotes acreditados antes de la constancia no cubren todo su rango', en: '{n} Wh missing: the batches accrued before the statement do not cover its whole range' },
+    'no-anchor': { es: 'El lote {s} no tiene anclaje', en: 'Batch {s} has no anchor' },
+    'anchor-differs': { es: 'El lote {s} no coincide con su anclaje (huella del lote o total acumulado)', en: 'Batch {s} does not match its anchor (batch fingerprint or running total)' },
+    'anchor-signers': { es: 'El anclaje del lote {s} no lo firman el proponente y el verificador (ni el suplente)', en: 'The anchor of batch {s} is not signed by the proposer and the verifier (nor the stand-in)' },
+    lines: { es: 'La conciliación v3 de este archivo falla en: {l}. Mira la página de conciliación.', en: 'Reconciliation v3 of this archive fails on: {l}. See the reconciliation page.' }
   };
 
   var st = null;   // { statement, args, source }
@@ -56,15 +91,15 @@
     return '<div class="qc-row" data-st="' + (ok === null ? 'wait' : ok ? 'ok' : 'bad') + '"><span class="qc-i" aria-hidden="true">' + (ok === null ? '…' : ok ? '✓' : '✗') + '</span><div>' +
       pair(words, vars) + (note ? '<small>' + S.esc(note) + '</small>' : '') + '</div></div>';
   }
-  function verdict(ok, words) { return '<p class="qc-verdict" data-st="' + (ok ? 'ok' : 'bad') + '">' + pair(words) + '</p>'; }
+  function verdict(ok, words) { return '<p class="qc-verdict" data-st="' + (ok === null ? 'wait' : ok ? 'ok' : 'bad') + '">' + pair(words) + '</p>'; }
   function wh(n) { return S.fmtNum ? S.fmtNum(Number(n)) : String(n); }
 
   /* == 1 · the statement, in the browser == */
   function check() {
     var out = [], ok = true, file, statement, args;
     st = null;
-    $('qpRecord').disabled = true; $('qpRowCheck').disabled = true;
-    $('qpRecordOut').innerHTML = ''; $('qpRowOut').innerHTML = '';
+    $('qpRecord').disabled = true; $('qpRowCheck').disabled = true; $('qpBatches').disabled = true;
+    $('qpRecordOut').innerHTML = ''; $('qpRowOut').innerHTML = ''; $('qpBatchesOut').innerHTML = '';
     try { file = JSON.parse($('qpStmt').value); out.push(row(true, T.json)); } catch (e) { $('qpLocal').innerHTML = verdict(false, T.vBad) + row(false, T.json, null, e.message); return; }
     statement = file && file.statement && file.statement.schema ? file.statement : file;
     try { args = C.prepare(statement); out.push(row(true, T.format)); } catch (e) { $('qpLocal').innerHTML = verdict(false, T.vBad) + out.join('') + row(false, T.format, null, e.message); return; }
@@ -76,9 +111,11 @@
     $('qpLocal').innerHTML = verdict(ok, ok ? T.vOk : T.vBad) + out.join('');
     if (!ok) return;
     $('qpContract').value = String(file.contract || $('qpContract').value || '').trim();
+    if (file.reconcile_config) $('qpConfig').value = String(file.reconcile_config).trim();
     st = { statement: statement, args: args, source: String(file.responsible || '') };
-    $('qpRecord').disabled = false; $('qpRowCheck').disabled = false;
+    $('qpRecord').disabled = false; $('qpRowCheck').disabled = false; $('qpBatches').disabled = false;
     readRecord();
+    if ($('qpConfig').value.trim()) readBatches();
   }
 
   /* == 2 · the contract's record (one read-only JSON-RPC call; approved exception D-R6) == */
@@ -101,12 +138,39 @@
       if (!rec) { out.innerHTML = verdict(false, T.recNone) + row(false, T.recNoneWhy); return; }
       var r = C.recordOk(asked.statement, rec);
       out.innerHTML = verdict(r.ok, r.ok ? T.recOk : T.recBad) +
-        row(r.ok, T.recRow, { l: wh(rec.ledger), a: wh(rec.start_wh), b: wh(rec.end_wh) }, r.ok ? '' : r.reasons.join(' · ')) +
+        row(r.ok, T.recRow, { l: String(rec.ledger), a: wh(rec.start_wh), b: wh(rec.end_wh) }, r.ok ? '' : r.reasons.join(' · ')) +
         (r.ok ? row(true, T.recCommit, null, rec.commitment) : '');
     }).catch(function (e) { if (st === asked) out.innerHTML = row(false, T.rpcErr, { m: e.message }); });
   }
 
-  /* == 3 · the visitor's own row, against the published root (local only) == */
+  /* == 3 · the anchored batches behind the range (event archive + Horizon, GET only, through QWATT_RECONCILE3) == */
+  function readBatches() {
+    var out = $('qpBatchesOut'), url = $('qpConfig').value.trim();
+    if (!st) { out.innerHTML = row(false, T.first); return Promise.resolve(); }
+    if (!url) { out.innerHTML = row(false, T.cfgNone); return Promise.resolve(); }
+    if (!R3 || !R3.proveStatement) { out.innerHTML = row(false, T.noEngine); return Promise.resolve(); }
+    var asked = st;
+    out.innerHTML = row(null, T.bReading, { w: '' });
+    return R3.run(url, { via: 'api', onProgress: function (w) { if (st === asked) out.innerHTML = row(null, T.bReading, { w: String(w) }); } }).then(function (rep) {
+      if (st !== asked) return;
+      var p = R3.proveStatement(rep, asked.args), html = [];
+      var head = p.state === 'ok' ? verdict(true, T.bOk) : p.state === 'pending' ? verdict(null, T.bWait) : verdict(false, p.state === 'other-site' ? T.bOther : T.bBad);
+      if (rep.demo) html.push('<p class="qp-demo">' + pair(T.demo) + '</p>');
+      if (p.record) html.push(row(p.problems.every(function (x) { return ['range', 'class', 'commitment'].indexOf(x.code) < 0; }), T.recArch, { l: String(p.record.ledger), a: wh(p.record.start_wh), b: wh(p.record.end_wh) }, p.record.tx_hash));
+      p.batches.forEach(function (b) {
+        var good = !!(b.anchor_tx && b.anchor_ok && (b.anchor_mode === 'normal' || b.anchor_mode === 'stand-in'));
+        var who = function (lg) { return (b.anchor_mode === 'stand-in' ? T.mStand : T.mNormal)[lg]; };
+        html.push(row(good, good ? T.batch : T.batchBad, { s: String(b.seq), a: wh(b.from_wh), b: wh(b.to_wh), m: who },
+          'lote/batch ' + String(b.batch_hash).slice(0, 16) + '… · anclaje/anchor ' + String(b.anchor_tx || '—').slice(0, 16) + '…'));
+      });
+      if (p.record && p.state === 'ok') html.push(row(true, T.covered, { n: String(p.batches.length), w: wh(p.covered_wh) }));
+      p.problems.forEach(function (x) { if (PROBLEM[x.code]) html.push(row(x.code === 'not-archived' ? null : false, PROBLEM[x.code], x.vars)); });
+      html.push(row(rep.verdict === 'RECONCILED' ? true : rep.verdict === 'PENDING' ? null : false, T.full, { v: function (lg) { return T[rep.verdict][lg]; } }));
+      out.innerHTML = head + html.join('');
+    }).catch(function (e) { if (st === asked) out.innerHTML = row(false, T.bErr, { m: e && e.message ? e.message : String(e) }); });
+  }
+
+  /* == 4 · the visitor's own row, against the published root (local only) == */
   function checkRow() {
     var out = $('qpRowOut'), rf, ok = false, note = '';
     if (!st) { out.innerHTML = row(false, T.first); return; }
@@ -129,7 +193,7 @@
     Promise.all(['statement.json', 'row-apt-1.json'].map(function (n) {
       return root.fetch(EXAMPLE + n, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); });
     })).then(function (t) {
-      $('qpStmt').value = t[0]; $('qpRow').value = t[1]; $('qpContract').value = '';
+      $('qpStmt').value = t[0]; $('qpRow').value = t[1]; $('qpContract').value = ''; $('qpConfig').value = EXAMPLE_CONFIG;
       check(); checkRow();
     }).catch(function (e) { $('qpLocal').innerHTML = row(false, T.exErr, { m: e.message }); });
   }
@@ -138,6 +202,7 @@
     if (!$('qpCheck')) return;
     $('qpCheck').addEventListener('click', check);
     $('qpRecord').addEventListener('click', function () { readRecord(); });
+    $('qpBatches').addEventListener('click', function () { readBatches(); });
     $('qpRowCheck').addEventListener('click', checkRow);
     $('qpExample').addEventListener('click', example);
     readFile($('qpStmtFile'), $('qpStmt'), check);

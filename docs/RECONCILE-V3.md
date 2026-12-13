@@ -1,7 +1,8 @@
 # Reconciliation v3: the contract against the anchors (Instaward #2)
 
-Status (13 Dec 2026): **built on branch `claude/stoic-hamilton-8pxo9j`** (PR #84), tested offline only. Not merged,
-not deployed. Site-rule decision D-R5 approved by both founders on 13 Dec (Diego in his PR review, Jay in chat).
+Status (13 Dec 2026): **merged and deployed** to qwatt.org with PR #84 (`145dc77`); tested offline only, with the
+synthetic sets. Site-rule decision D-R5 approved by both founders on 13 Dec (Diego in his PR review, Jay in chat).
+The run config for the real deployment is published after the ceremony (16–17 Dec).
 
 ## What it does
 `reconcile.html` gets a new section, «El contrato, contra los anclajes». In the browser it reads only public
@@ -36,7 +37,7 @@ The SOW's "counters = accrued − retired" is shown as tiles: Wh accrued, Wh in 
 - «Ejemplo roto» runs a set in which someone created units outside any statement, so the pairs and zero lines break.
 - «Cambiar un carácter» alters one character of one archived segment on its way in, so the archive line breaks.
 
-The synthetic sets are in `evidence/demo/reconcile-v3/`. They are made by `ops/test-fixtures/reconcile-v3.js`:
+The synthetic sets are in `evidence/demo/reconcile-v3/`. A third set, `proof/`, holds the proof page's example statement (see `docs/CONSTANCIA-PAGE.md`). They are made by `ops/test-fixtures/reconcile-v3.js`:
 - the real SDK encodes the XDR;
 - `archive/events.js` writes the archive;
 - `relay/accrual.js` computes the digests;

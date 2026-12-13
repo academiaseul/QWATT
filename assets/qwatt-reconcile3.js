@@ -471,7 +471,7 @@
       if (c !== p.commitment) broken('ranges', at + ': the commitment does not match its fields');
       var cover = s.accruals.filter(function (x) { return x.accrued_wh >= p.end_wh; })[0];
       s.statements.push({ statement: p.statement, start_wh: p.start_wh, end_wh: p.end_wh, class: p.class, commitment: p.commitment, ledger: e.ledger, tx_hash: e.tx_hash,
-        closed_at: e.closed_at, through_accrual: cover ? cover.seq : null });
+        closed_at: e.closed_at, through_accrual: cover ? cover.seq : null, accruals_before: s.accruals.length });
       if (p.end_wh > s.closed) s.closed = p.end_wh;
       /* its pair: exactly one create then one destroy of the range's units, on its class's asset, in this transaction, before this event */
       var units = (p.end_wh - p.start_wh) * UNITS_PER_WH, asset = byClass[p.class];
@@ -509,7 +509,8 @@
       st.accruals.forEach(function (x) {
         var an = anchors[Number(x.seq)];
         if (!an) { broken('anchors', 'accrual ' + x.seq + ' has no anchor ' + x.seq + ' on ' + sc.anchors.account.slice(0, 8) + '…'); return; }
-        x.anchor_tx = an.tx_hash; x.anchor_mode = an.mode;
+        x.anchor_tx = an.tx_hash; x.anchor_mode = an.mode; x.anchor_signed_by = an.signed_by;
+        x.anchor_ok = an.sha256 === x.batch_hash && an.cumulative_mwh != null && BigInt(an.cumulative_mwh) === x.cumulative_mwh;
         if (an.sha256 !== x.batch_hash) broken('anchors', 'accrual ' + x.seq + ': batch hash ' + x.batch_hash.slice(0, 12) + '…, anchor ' + x.seq + ' wrote ' + String(an.sha256).slice(0, 12) + '…');
         if (an.cumulative_mwh == null || BigInt(an.cumulative_mwh) !== x.cumulative_mwh) broken('anchors', 'accrual ' + x.seq + ': total ' + x.cumulative_mwh + ' mWh, anchor ' + x.seq + ' wrote ' + an.cumulative_mwh);
       });
@@ -559,6 +560,54 @@
 
   async function run(configUrl, opt) { return reconcile(await load(configUrl, opt)); }
 
-  return { FORMAT_CONFIG: FORMAT_CONFIG, CHECKS: CHECKS, UNITS_PER_WH: UNITS_PER_WH, load: load, reconcile: reconcile, run: run, verifyArchive: verifyArchive,
+  /* == one statement against the batches behind its range (comprobar.html) == */
+  var PROOF_LINES = ['archive', 'contracts', 'events', 'accruals', 'anchors', 'ranges', 'pairs'];
+  /**
+   * Where one statement's watt-hours come from, in a reconciliation report: the statement's record in the event
+   * archive, the accruals whose watt-hours its range covers (accrual n covers [Wh after n-1, Wh after n)), and
+   * each accrual's anchor. `want` is what the statement gives, recomputed in the visitor's browser:
+   * { site_id, class, start_wh, end_wh, statement_hash, commitment }.
+   * state: 'ok' · 'pending' (the archive does not hold the statement yet) · 'broken' · 'other-site' (the
+   * configuration does not list the statement's site). Problems are codes, worded by the page.
+   */
+  function proveStatement(rep, want) {
+    var out = { state: 'ok', problems: [], record: null, batches: [], covered_wh: 0n, verdict: rep.verdict, lines: [] };
+    var bad = function (code, vars) { out.state = 'broken'; out.problems.push({ code: code, vars: vars || {} }); };
+    rep.checks.forEach(function (c) { if (PROOF_LINES.indexOf(c.id) >= 0 && c.state === 'broken') out.lines.push(c.id); });
+    var id = String(want.site_id || '').toLowerCase(), hash = String(want.statement_hash || '').toLowerCase();
+    var start = BigInt(want.start_wh), end = BigInt(want.end_wh);
+    var s = rep.sites.filter(function (x) { return x.id === id; })[0];
+    if (!s) { out.state = 'other-site'; return out; }
+    var rec = s.statements.filter(function (x) { return x.statement === hash; })[0];
+    /* only the accruals archived before the statement can back it */
+    var before = rec ? s.accruals.slice(0, rec.accruals_before) : s.accruals, prev = 0n;
+    before.forEach(function (x) {
+      var from = prev, to = x.accrued_wh; prev = to;
+      if (!(from < end && to > start)) return;
+      var a = from > start ? from : start, b = to < end ? to : end;
+      out.covered_wh += b - a;
+      out.batches.push({ seq: x.seq, from_wh: a, to_wh: b, batch_hash: x.batch_hash, cumulative_mwh: x.cumulative_mwh, ledger: x.ledger, tx_hash: x.tx_hash,
+        anchor_tx: x.anchor_tx || null, anchor_mode: x.anchor_mode || null, anchor_signed_by: x.anchor_signed_by || null, anchor_ok: !!x.anchor_ok });
+    });
+    if (!rec) {
+      out.state = 'pending'; out.problems.push({ code: 'not-archived', vars: {} });
+      if (out.lines.length) bad('lines', { l: out.lines.join(', ') });
+      return out;
+    }
+    out.record = rec;
+    if (rec.start_wh !== start || rec.end_wh !== end) bad('range', { a: String(rec.start_wh), b: String(rec.end_wh) });
+    if (Number(rec['class']) !== Number(want['class'])) bad('class', { c: String(rec['class']) });
+    if (!want.commitment || rec.commitment !== String(want.commitment).toLowerCase()) bad('commitment');
+    if (out.covered_wh !== end - start) bad('uncovered', { n: String(end - start - out.covered_wh) });
+    out.batches.forEach(function (b) {
+      if (!b.anchor_tx) bad('no-anchor', { s: String(b.seq) });
+      else if (!b.anchor_ok) bad('anchor-differs', { s: String(b.seq) });
+      else if (b.anchor_mode !== 'normal' && b.anchor_mode !== 'stand-in') bad('anchor-signers', { s: String(b.seq) });
+    });
+    if (out.lines.length) bad('lines', { l: out.lines.join(', ') });
+    return out;
+  }
+
+  return { FORMAT_CONFIG: FORMAT_CONFIG, CHECKS: CHECKS, UNITS_PER_WH: UNITS_PER_WH, load: load, reconcile: reconcile, run: run, proveStatement: proveStatement, verifyArchive: verifyArchive,
     decodeScVal: decodeScVal, assetContractId: assetContractId, checkConfig: checkConfig, accrualDigest: accrualDigest, rangeCommitment: rangeCommitment, eventLine: eventLine, manifestLine: manifestLine };
 }));
