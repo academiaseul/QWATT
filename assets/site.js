@@ -39,6 +39,7 @@
         es: 'La red dice que no · pruebas A–D', en: 'The network says no · tests A–D' },
       { id: 'proof', href: '/proof.html', file: 'proof.html', status: 'testnet', parts: ['testnet'], dot: 'testnet', es: 'Explorador de anclajes', en: 'Anchor explorer' },
       { id: 'constancia', href: '/constancia.html', file: 'constancia.html', status: 'testnet', parts: ['testnet'], dot: 'testnet', es: 'Registrar una constancia', en: 'Record a statement' },
+      { id: 'comprobar', href: '/comprobar.html', file: 'comprobar.html', status: 'testnet', parts: ['testnet'], dot: 'testnet', es: 'Comprobar una constancia', en: 'Check a statement' },
       { id: 'respaldo', href: '/respaldo.html', file: 'respaldo.html', status: 'mixto', parts: ['testnet', 'prototipo', 'planificado'], dot: 'testnet', es: 'Cuentas públicas y evidencia', en: 'Public accounts and evidence' },
       /* V3-9.3: a real link (public run feed and real account). */
       { id: 'reconcile', href: '/reconcile.html', file: 'reconcile.html', status: 'testnet', parts: ['testnet'], dot: 'testnet',

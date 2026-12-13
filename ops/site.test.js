@@ -82,6 +82,7 @@ const FULL_BILINGUAL = {
   'verificacion.html': ['top', 'derivar'],       // hero and §A only
   'reconcile.html': null,                        // V3-9.3: every word in both languages, like verificacion.html §A
   'constancia.html': null,                       // D-R1..D-R4 (docs/CONSTANCIA-PAGE.md): fully bilingual
+  'comprobar.html': null,                        // D-R6 (docs/CONSTANCIA-PAGE.md): fully bilingual
 };
 
 /* V3-9.3: the reconciliation page is served, and so is the one module that pins a GitHub feed to one commit. */
@@ -137,6 +138,11 @@ const EXCEPTIONS = [
   { id: 'E5', file: 'assets/pages/constancia.js', rule: 'R-SECRET', match: ['post'],
     reason: 'D-R2: JSON-RPC to soroban-testnet.stellar.org (simulate a read; send what the visitor signed in the wallet)', fd: 'D-R2 (both founders)',
     only: /root\.fetch\(RPC, \{ method: 'POST'/ },
+  /* D-R6 (docs/CONSTANCIA-PAGE.md): comprobar.html makes one JSON-RPC call to the testnet RPC, and only
+     simulateTransaction, a read: the line itself must name that method. It never sends a transaction. */
+  { id: 'E7', file: 'assets/pages/comprobar.js', rule: 'R-SECRET', match: ['post'],
+    reason: 'D-R6: one read-only simulateTransaction call to soroban-testnet.stellar.org (the contract\'s record for a statement)', fd: 'D-R6 (both founders)',
+    only: /root\.fetch\(RPC, \{ method: 'POST', headers: \{ 'Content-Type': 'application\/json' \}, body: JSON\.stringify\(\{ jsonrpc: '2\.0', id: 1, method: 'simulateTransaction', params: \{ transaction: env \} \}\) \}\)/ },
 ];
 
 /* ═════════════════════════════ helpers ═════════════════════════════ */

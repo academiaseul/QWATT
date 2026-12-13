@@ -20,6 +20,8 @@
 .qc-alt summary{cursor:pointer;font-weight:600}
 .qc-alt p{margin:10px 0}
 .q-btn[disabled]{opacity:.45;cursor:not-allowed}
+.qp-contract{max-width:640px;margin:14px 0}
+.qp-btns{display:flex;flex-wrap:wrap;gap:10px}
 
 .qc-checks{display:grid;gap:6px;margin-top:14px}
 .qc-row{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;align-items:start;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
