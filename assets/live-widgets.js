@@ -74,7 +74,7 @@
     return w;
   }
 
-  /* ───────────────────────── ledger-livecard ───────────────────────── */
+  /* == ledger-livecard == */
   function ledgerLivecard(el) {
     var w = { el: el, seq: null, closedAt: null, gaps: [], error: null, mode: null, stop: null };
     function spark() {
@@ -126,7 +126,7 @@
     return pair({ es: 'Cuenta de anclaje 2 de 3: ', en: '2-of-3 anchoring account: ' }) + '<span translate="no">' + esc(S.shortKey(C.ANCHOR_ACCOUNT)) + '</span>';
   }
 
-  /* ───────────────────────── week-tx ───────────────────────── */
+  /* == week-tx == */
   /* Every account the repository names: the two August accounts, the four 8 Oct rehearsal accounts and the five
      other rehearsal accounts (C.OTHER_ACCOUNTS). Keys that only sign have no account and are not counted. */
   function repoAccounts() {
@@ -167,7 +167,7 @@
     }, { every: 60000 });
   }
 
-  /* ───────────────────────── anchor-slot ───────────────────────── */
+  /* == anchor-slot == */
   function anchorSlot(el) {
     var compact = el.hasAttribute('data-compact');
     return widget(el, function () {
@@ -195,7 +195,7 @@
     }, { every: 60000, needsNet: function () { return !!C.ANCHOR_ACCOUNT; } });
   }
 
-  /* ───────────────────────── account-card ───────────────────────── */
+  /* == account-card == */
   function accountCard(el) {
     var g = accountFrom(el.getAttribute('data-account'));
     return widget(el, function () {
@@ -216,7 +216,7 @@
     }, { every: 60000 });
   }
 
-  /* ───────────────────────── rehearsal-match ───────────────────────── */
+  /* == rehearsal-match == */
   function rehearsalMatch(el) {
     var R = C.REHEARSAL.abcd;
     return widget(el, function () {
@@ -238,7 +238,7 @@
     }, { every: 60000 });
   }
 
-  /* ───────────────────────── rehearsal-energy ───────────────────────── */
+  /* == rehearsal-energy == */
   function rehearsalEnergy(el) {
     var key = el.getAttribute('data-rehearsal') || 'dress';
     var R = C.REHEARSAL[key];
@@ -255,7 +255,7 @@
     }, { every: 120000 });
   }
 
-  /* ───────────────────────── tx-anatomy ───────────────────────── */
+  /* == tx-anatomy == */
   function txAnatomy(el) {
     var ref = el.getAttribute('data-tx') || 'testC';
     var hash = /^[0-9a-f]{64}$/.test(ref) ? ref : C.REHEARSAL.abcd[ref];
@@ -281,7 +281,7 @@
     });
   }
 
-  /* ───────────────────────── tests-abcd (compact) ───────────────────────── */
+  /* == tests-abcd (compact) == */
   function testsAbcd(el) {
     var R = C.REHEARSAL.abcd;
     return widget(el, function () { return L.evidence(R.evidence); }, function (ev) {
@@ -297,7 +297,7 @@
     }, { needsNet: function () { return false; } });
   }
 
-  /* ───────────────────────── ledger-chart ───────────────────────── */
+  /* == ledger-chart == */
   function ledgerChart(el) {
     var n = +(el.getAttribute('data-n') || 50);
     var w = widget(el, function () { return L.ledgers(200); }, draw, { every: 60000 });

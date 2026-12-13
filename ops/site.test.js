@@ -78,7 +78,7 @@ const STORAGE_REMOVE_ONLY = ['qwatt.issuerSecret', 'qwatt.distSecret'];
 /* Pages whose whole body is Spanish + English (FD-8). The others show the EN body note. */
 const FULL_BILINGUAL = {
   'index.html': null, '404.html': null, 'terminos.html': null,
-  'como-funciona.html': null, 'pruebas.html': null, 'hoja-de-ruta.html': null,
+  'como-funciona.html': null, 'pruebas.html': null, 'hoja-de-ruta.html': null, 'instaward-2.html': null,
   'verificacion.html': ['top', 'derivar'],       // hero and §A only
   'reconcile.html': null,                        // V3-9.3: every word in both languages, like verificacion.html §A
   'constancia.html': null,                       // D-R1..D-R4 (docs/CONSTANCIA-PAGE.md): fully bilingual
@@ -1414,7 +1414,7 @@ for (const f of STYLES.concat(SCRIPTS)) ruleLinks(f, TEXTS[f], null);
 (function ignoreRules() {
   const F = '.vercelignore';
   const lines = IGNORE_TEXT.split(/\r?\n/).map((l) => l.trim());
-  for (const need of ['mining-rig', '.env*', 'node_modules', 'vendor-src', 'assets/vendor', 'qwatt-wallet.js', 'deployment.json', 'set-home-domain.js', 'ops', 'anchor', 'batch', 'live', 'ingest', 'docs', '.github', 'og-image.png', '_headers', 'protocol/*',
+  for (const need of ['mining-rig', '.env*', 'node_modules', 'vendor-src', 'assets/vendor', 'qwatt-wallet.js', 'deployment.json', 'set-home-domain.js', 'ops', 'anchor', 'relay', 'batch', 'live', 'ingest', 'docs', '.github', 'og-image.png', '_headers', 'protocol/*',
     'assets/gates.generated.js', 'README.md', 'THIRD_PARTY_NOTICES.md', 'evidence/harness', 'evidence/dress-rehearsal/WRITEUP-dress.md', 'evidence/asset-rehearsal/asset-*.json',
     'live-state', '/video', '*.mp4', '*.mov', '__pycache__', '.gitattributes']) {
     if (!lines.includes(need)) fail(F, 0, 'R-IGNORE', need, need, `.vercelignore must list "${need}"`);

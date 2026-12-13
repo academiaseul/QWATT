@@ -343,8 +343,9 @@ test('chips: status → chip words, and a week chip computed from the date given
   eq(Q.chip('planned').st, 'planificado', 'planned');
   eq(Q.chip('out_of_scope').st, 'fuera', 'out of scope');
   eq(Q.chipFor('node:cualquiera', '2026-10-24').st, 'testnet', 'node chip');
-  eq(Q.chipFor('item:V3-4', '2026-10-30').st, 'curso', 'item chip (V3-4 in progress)');
-  eq(Q.chipFor('item:V3-11', '2026-10-30').st, 'planificado', 'item chip (V3-11 planned)');
+  eq(Q.chipFor('item:V3-4', '2026-10-30').st, 'hecho', 'item chip (V3-4 done)');
+  eq(Q.chipFor('item:V3-13', '2026-10-30').st, 'abierto', 'item chip (V3-13 open)');
+  eq(Q.chip('planned').st, 'planificado', 'planned (no item of Instaward #1 is still planned)');
   eq(Q.chipFor('week:4', '2026-11-17').st, 'hecho', 'week chip once its changelog exists');
   eq(Q.chipFor('item:NOPE', '2026-10-24'), null, 'unknown reference');
 });
