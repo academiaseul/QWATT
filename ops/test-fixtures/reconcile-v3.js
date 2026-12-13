@@ -8,11 +8,14 @@
  * funded and never used anywhere else; no secret is written. Like anchor/test-fixtures/, this folder holds
  * test data only: no service or operator tool loads it (the key policy, ops/keys-policy.test.js).
  *
- *   node ops/test-fixtures/reconcile-v3.js --write   writes the two demonstration sets to evidence/demo/reconcile-v3/
+ *   node ops/test-fixtures/reconcile-v3.js --write   writes the three demonstration sets to evidence/demo/reconcile-v3/
  *   node ops/test-fixtures/reconcile-v3.js --check   fails if the committed sets differ from what this file builds
  *
  * scenario(opts) → { config, files: { 'events/archive.json': text, … }, snapshot } ; opts.defects lists the
- * faults to plant (see DEFECTS), opts.waiting adds anchors not yet accrued.
+ * faults to plant (see DEFECTS), opts.waiting adds anchors not yet accrued. opts.siteId, opts.totals,
+ * opts.accrualLedgers and opts.closes ({ after, ledger, start, end, statement? }) replace the default site,
+ * accrual totals (mWh) and statement ranges: the `proof` set uses them to hold the proof page's example
+ * statement (evidence/demo/comprobar/statement.json).
  */
 'use strict';
 const fs = require('fs');
@@ -68,7 +71,7 @@ function scenario(opts = {}) {
   const assets = [{ class: 1, code: 'QWATT', kp: key('QWATT asset account') }, { class: 0, code: 'QWA0SIM', kp: key('QWA0SIM asset account') }]
     .map((a) => ({ ...a, account: a.kp.publicKey(), contract: new S.Asset(a.code, a.kp.publicKey()).contractId(PASSPHRASE) }));
   const sim = assets.find((a) => a.class === 0);
-  const siteId = ACC.contractSiteId('demo-site').toString('hex');
+  const siteId = opts.siteId || ACC.contractSiteId('demo-site').toString('hex');
   const level = 0;
 
   /* events, in ledger order; each { ledger, tx, contract, topic: [ScVal], value: ScVal } */
@@ -78,9 +81,9 @@ function scenario(opts = {}) {
   const push = (t, contractId, topic, value) => events.push({ t, contract: contractId, topic, value });
   for (const a of assets) { const t = tx(GENESIS + 5); push(t, a.contract, [X.sym('set_admin'), X.addr(a.account), X.str(a.code + ':' + a.account)], X.addr(contract)); }
 
-  const totals = [1234567n, 2500000n, 3999999n, 5100000n, 6000500n, 7777777n];
-  const accrualLedgers = [1100, 1400, 1800, 2100, 2600, 3000];
-  const closes = [{ after: 3, ledger: 2200, start: 0n, end: 3000n }, { after: 5, ledger: 3100, start: 3000n, end: 6000n }];
+  const totals = opts.totals || [1234567n, 2500000n, 3999999n, 5100000n, 6000500n, 7777777n];
+  const accrualLedgers = opts.accrualLedgers || [1100, 1400, 1800, 2100, 2600, 3000];
+  const closes = (opts.closes || [{ after: 3, ledger: 2200, start: 0n, end: 3000n }, { after: 5, ledger: 3100, start: 3000n, end: 6000n }]).map((c) => ({ ...c }));
   if (defects.has('range-past-accrued')) closes[1].end = 7800n;
   const batches = totals.map((_, i) => sha('demo batch ' + i).toString('hex'));
   let digest = Buffer.alloc(32), ci = 0;
@@ -91,7 +94,7 @@ function scenario(opts = {}) {
     push(tx(accrualLedgers[seq]), contract, [X.sym('accrued'), X.bytes(siteId)],
       X.map({ seq: X.u64(seq), cumulative_mwh: X.u128(cum), accrued_wh: X.u128(cum / 1000n), level: X.u32(level), batch_hash: X.bytes(batch), digest: X.bytes(written) }));
     while (ci < closes.length && closes[ci].after === seq) {
-      const c = closes[ci++], t = tx(c.ledger), stmt = sha('demo statement ' + ci).toString('hex');
+      const c = closes[ci++], t = tx(c.ledger), stmt = c.statement || sha('demo statement ' + ci).toString('hex');
       const units = (c.end - c.start) * UNITS_PER_WH;
       const commitment = sha(TAG_CLOSE, Buffer.from(siteId, 'hex'), be(0, 4), be(c.start, 16), be(c.end, 16), Buffer.from(stmt, 'hex')).toString('hex');
       push(t, sim.contract, [X.sym('mint'), X.addr(contract), X.str(sim.code + ':' + sim.account)], X.i128(units));
@@ -181,9 +184,17 @@ function asFiles(sc) {
   return out;
 }
 
+/** The proof page's example statement, retired in a synthetic archive: its range [0, 412000) Wh is covered by
+ *  accruals 0–2, and accrual 2 rests on the stand-in anchor (proposer + third). */
+const PROOF_EXAMPLE = require('../../evidence/demo/comprobar/statement.json');
 const DEMOS = {
   reconciled: { defects: [] },
   broken: { defects: ['stray-create'] },
+  proof: {
+    defects: [], siteId: PROOF_EXAMPLE.statement.site_id,
+    totals: [120000400n, 255500000n, 412000999n, 498765432n], accrualLedgers: [1100, 1400, 1800, 2400],
+    closes: [{ after: 2, ledger: 2000, start: BigInt(PROOF_EXAMPLE.statement.range.start_wh), end: BigInt(PROOF_EXAMPLE.statement.range.end_wh), statement: PROOF_EXAMPLE.statement_hash }],
+  },
 };
 
 if (require.main === module) {

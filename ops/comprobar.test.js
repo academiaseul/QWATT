@@ -50,5 +50,33 @@ t('no record, another range, another class or another commitment do not', () => 
   cases.forEach(([rec, want]) => { const r = C.recordOk(file.statement, rec); if (r.ok || !r.reasons.join(' ').includes(want === 'no record' ? 'no record' : want)) throw new Error(want + ': ' + JSON.stringify(r)); });
 });
 
-console.log('\ncomprobar: ' + pass + ' passed, ' + fail + ' failed');
-process.exit(fail ? 1 : 0);
+/* step 3: the anchored batches behind the range, read from the example's demonstration archive on disk
+   exactly as the page reads it (same engine, same files, same order) */
+async function batches() {
+  const R3 = require('../assets/qwatt-reconcile3.js');
+  const js = fs.readFileSync(path.join(ROOT, 'assets/pages/comprobar.js'), 'utf8');
+  const html = fs.readFileSync(path.join(ROOT, 'comprobar.html'), 'utf8');
+  const cfgUrl = /EXAMPLE_CONFIG = '([^']+)'/.exec(js)[1];
+  const getText = async (url) => { const f = path.join(ROOT, new URL(url).pathname); return fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : null; };
+  const rep = await R3.reconcile(await R3.load('http://site' + cfgUrl, { getText }));
+  const p = R3.proveStatement(rep, args);
+  const scripts = [...html.matchAll(/<script defer src="([^"]+)"/g)].map((m) => m[1]);
+  return { rep, p, scripts };
+}
+batches().then(({ rep, p, scripts }) => {
+  t('the page loads the v3 engine and its three dependencies before its own script', () => {
+    const at = (s) => scripts.indexOf(s);
+    ['/assets/qwatt-pin.js', '/assets/qwatt-reconcile.js', '/assets/qwatt-reconcile3-names.js', '/assets/qwatt-reconcile3.js'].forEach((s) => {
+      if (at(s) < 0 || at(s) > at('/assets/pages/comprobar.js')) throw new Error(s);
+    });
+  });
+  t('the example\'s demonstration archive is marked demo and reconciles', () => { eq(rep.demo, true, 'demo'); eq(rep.verdict, 'RECONCILED', 'verdict'); });
+  t('the example statement\'s range comes from accruals 0–2, each matching its anchor', () => {
+    eq(p.state, 'ok', 'state ' + JSON.stringify(p.problems));
+    eq(p.batches.map((b) => Number(b.seq)), [0, 1, 2], 'batches');
+    eq(String(p.covered_wh), String(args.end_wh - args.start_wh), 'covered');
+    eq(p.record.commitment, args.commitment, 'the archived commitment is the one the browser recomputes');
+  });
+  console.log('\ncomprobar: ' + pass + ' passed, ' + fail + ' failed');
+  process.exit(fail ? 1 : 0);
+}).catch((e) => { console.log('  ✗ step 3 could not run: ' + e.message); process.exit(1); });

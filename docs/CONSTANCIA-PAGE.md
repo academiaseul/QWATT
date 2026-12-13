@@ -5,9 +5,21 @@ statement) and `comprobar.html` (check one). Decisions D-R1 to D-R4 and D-R6 bel
 (Jay 11 and 13 Dec, Diego in his review of PR #85 on 13 Dec). **Not yet tried against the real testnet**: the
 contract is deployed at the ceremony (16–17 Dec), and its address goes into the pages then.
 
-**Open (SOW Deliverable 4):** the proof page matches a statement to the contract's record, but not yet to the
-anchored batches behind its range. Planned: reuse the reconciliation v3 engine (event archive and Horizon, read by
-GET, no new host) to list the accruals that cover the range and whether each matches its anchor.
+**Anchored batches (SOW Deliverable 4, added 13 Dec on branch `claude/stoic-hamilton-8pxo9j`):** step 3 of the
+proof page matches the statement to the anchored batches behind its range. With a reconciliation v3 configuration it
+runs the same engine as `reconcile.html` (`assets/qwatt-reconcile3.js`: the event archive and Horizon, GET only, no new
+host, no new site-rule exception) and `proveStatement()` shows:
+- the statement's record in the archive (range, class, commitment equal to the one the browser recomputes);
+- the accruals **archived before the statement** whose watt-hours its range covers (accrual n covers the Wh between
+  the totals after n-1 and after n), with no hole;
+- for each, that its anchor wrote the same batch fingerprint and running total, signed by the proposer and the
+  verifier (or the stand-in pair), and the full v3 verdict of the archive.
+The example uses a synthetic archive in which the example statement is recorded (`evidence/demo/reconcile-v3/proof/`,
+made by `ops/test-fixtures/reconcile-v3.js`). The real deployment's configuration is published after the ceremony.
+Tested: `ops/reconcile-v3.test.js` (4 new cases: match, changed statement, wrong range/class/commitment, anchor
+mismatch, wrong signers, not archived yet, range past what was accrued), `ops/comprobar.test.js` (3 new), and a
+Chromium run against a local server (example, edited statement, another deployment's config, missing config,
+English, 390 px). **Not tested against a real archive or Horizon**: none exists before the ceremony.
 
 ## What was built
 | File | What it is |

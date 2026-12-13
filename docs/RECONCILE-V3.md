@@ -37,7 +37,7 @@ The SOW's "counters = accrued − retired" is shown as tiles: Wh accrued, Wh in 
 - «Ejemplo roto» runs a set in which someone created units outside any statement, so the pairs and zero lines break.
 - «Cambiar un carácter» alters one character of one archived segment on its way in, so the archive line breaks.
 
-The synthetic sets are in `evidence/demo/reconcile-v3/`. They are made by `ops/test-fixtures/reconcile-v3.js`:
+The synthetic sets are in `evidence/demo/reconcile-v3/`. A third set, `proof/`, holds the proof page's example statement (see `docs/CONSTANCIA-PAGE.md`). They are made by `ops/test-fixtures/reconcile-v3.js`:
 - the real SDK encodes the XDR;
 - `archive/events.js` writes the archive;
 - `relay/accrual.js` computes the digests;

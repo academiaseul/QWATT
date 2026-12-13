@@ -244,6 +244,57 @@ test('the demonstration sets on disk are current, and the terminal script gives 
   eq(spawnSync(process.execPath, ['ops/reconcile-v3.js'], { cwd: root }).status, 2, 'usage');
 });
 
+/* == one statement against the batches behind its range (the proof page, comprobar.html) == */
+const C = require('../assets/qwatt-constancia.js');
+const EXAMPLE = require('../evidence/demo/comprobar/statement.json');
+const want = () => C.prepare(EXAMPLE.statement);   // what the visitor's browser recomputes from the file
+const proofFiles = (over) => F.asFiles(F.scenario({ ...F.DEMOS.proof, ...(over || {}) }));
+const codes = (p) => p.problems.map((x) => x.code + (x.vars.s ? ':' + x.vars.s : '')).join(' ');
+
+test('proof set: the example statement is in the archive, and accruals 0–2 cover its 412,000 Wh, each matching its anchor', async () => {
+  const rep = await run(proofFiles());
+  eq(rep.verdict, 'RECONCILED', 'the proof set reconciles');
+  const p = R3.proveStatement(rep, want());
+  eq(p.state, 'ok', 'state (' + codes(p) + ')');
+  eq(p.record.statement, EXAMPLE.statement_hash, 'the archived record is the example statement');
+  eq(p.record.ledger, 2000, 'record ledger');
+  eq(p.batches.map((b) => b.seq).join(','), '0,1,2', 'covering accruals');
+  eq(p.batches.map((b) => `${b.from_wh}-${b.to_wh}`).join(' '), '0-120000 120000-255500 255500-412000', 'the part of the range each accrual covers');
+  eq(p.covered_wh, 412000n, 'covered');
+  assert(p.batches.every((b) => b.anchor_ok && b.anchor_tx), 'every batch matches its anchor');
+  eq(p.batches.map((b) => b.anchor_mode).join(','), 'normal,normal,stand-in', 'accrual 2 rests on the stand-in anchor');
+  eq(want().commitment, p.record.commitment, 'the browser\'s commitment equals the archived one');
+});
+
+test('proof: a changed statement, a range or class the archive disagrees with, or a wrong commitment is never a match', async () => {
+  const rep = await run(proofFiles());
+  const edited = JSON.parse(JSON.stringify(EXAMPLE.statement)); edited.note = (edited.note || '') + '.';
+  const p1 = R3.proveStatement(rep, C.prepare(edited));
+  eq(p1.state, 'pending', 'an edited statement has another fingerprint, which the archive does not hold'); eq(codes(p1), 'not-archived', 'codes');
+  const w = want();
+  eq(codes(R3.proveStatement(rep, { ...w, end_wh: 411999 })), 'range', 'range');
+  eq(codes(R3.proveStatement(rep, { ...w, class: 1 })), 'class', 'class');
+  eq(codes(R3.proveStatement(rep, { ...w, commitment: sha('x') })), 'commitment', 'commitment');
+  eq(codes(R3.proveStatement(rep, { ...w, commitment: '' })), 'commitment', 'a missing commitment is not a match');
+  eq(R3.proveStatement(rep, { ...w, site_id: sha('another site') }).state, 'other-site', 'a site the config does not list');
+});
+
+test('proof: a batch whose anchor differs, or an anchor with the wrong signers, breaks the proof and names the batch', async () => {
+  const p1 = R3.proveStatement(await run(proofFiles({ defects: ['accrual-anchor-mismatch'] })), want());
+  eq(p1.state, 'broken', 'mismatch state'); eq(codes(p1), 'anchor-differs:2 lines', 'mismatch codes'); eq(p1.lines.join(), 'anchors', 'line');
+  const p2 = R3.proveStatement(await run(proofFiles({ defects: ['anchor-one-key'] })), want());
+  eq(p2.state, 'broken', 'signers state'); eq(codes(p2), 'anchor-signers:1 lines', 'signers codes');
+});
+
+test('proof: not archived yet is pending; a range past what was accrued is broken', async () => {
+  const p1 = R3.proveStatement(await run(proofFiles({ closes: [] })), want());
+  eq(p1.state, 'pending', 'no record yet'); eq(codes(p1), 'not-archived', 'codes'); eq(p1.batches.length, 3, 'the batches are still listed');
+  const short = { totals: [120000400n, 255500000n, 400000000n, 498765432n] };   // accrual 2 reaches 400,000 Wh only
+  const p2 = R3.proveStatement(await run(proofFiles(short)), want());
+  eq(p2.state, 'broken', 'past accrued'); eq(codes(p2), 'uncovered lines', 'codes'); eq(p2.lines.join(), 'ranges', 'the ranges line is broken too');
+  eq(p2.covered_wh, 400000n, 'accrual 3 would cover the rest, but it was archived after the statement, so it cannot back it');
+});
+
 (async () => {
   for (const t of tests) {
     try { await t.fn(); passed++; console.log('PASS  ' + t.name); } catch (e) { failed++; console.log('FAIL  ' + t.name + '\n      ' + (e.stack || e.message).split('\n').slice(0, 4).join('\n      ')); }
