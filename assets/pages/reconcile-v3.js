@@ -13,7 +13,9 @@
   'use strict';
   var d = root.document;
   if (!d) return;
-  var R3 = root.QWATT_RECONCILE3;
+  var R3 = root.QWATT_RECONCILE3, CT = root.QWATT_CONTRACT;
+  /* the published QWATT contract (evidence/testnet/contract.json): which run is QWATT's, and its config */
+  var pub = CT ? CT.load() : Promise.resolve({ state: 'unreadable', record: null, problems: ['assets/qwatt-contract.js did not load'] });
   var $ = function (id) { return d.getElementById(id); };
 
   var DEMO = { reconciled: '/evidence/demo/reconcile-v3/reconciled/config.json', broken: '/evidence/demo/reconcile-v3/broken/config.json' };
@@ -56,6 +58,13 @@
     failed: { es: 'No se pudo conciliar: {m}', en: 'Could not reconcile: {m}' },
     noUrl: { es: 'Escribe la URL de una configuración v3.', en: 'Enter the URL of a v3 configuration.' },
     noEngine: { es: 'El código de conciliación no cargó; recarga la página.', en: 'The reconciliation code did not load; reload the page.' },
+    pubRun: { es: 'Corrida de Instaward #2 en Stellar testnet: el contrato publicado de QWATT {c}, desplegado en la ceremonia del {d}.', en: 'The Instaward #2 run on Stellar testnet: the published QWATT contract {c}, deployed at the ceremony of {d}.' },
+    pubGo: { es: 'Conciliar la corrida publicada', en: 'Reconcile the published run' },
+    pubWait: { es: 'Contrato publicado {c}, desplegado el {d}. Su configuración v3 se publica cuando el archivo de eventos esté en marcha.', en: 'Published contract {c}, deployed on {d}. Its v3 configuration is published once the event archive is running.' },
+    isPub: { es: 'Es el contrato publicado de QWATT.', en: 'It is the published QWATT contract.' },
+    notPub: { es: 'No es el contrato publicado de QWATT ({p}): esta corrida describe otro despliegue y no prueba nada sobre QWATT.', en: 'It is not the published QWATT contract ({p}): this run describes another deployment and proves nothing about QWATT.' },
+    noPub: { es: 'El contrato de QWATT aún no está publicado (ceremonia en testnet, 16–17 dic): esta corrida no es la de QWATT.', en: 'The QWATT contract is not published yet (testnet ceremony, 16–17 Dec): this run is not QWATT\'s.' },
+    pubUnread: { es: 'No pudimos leer el contrato publicado: no sabemos si esta corrida es la de QWATT.', en: 'Could not read the published contract: we cannot tell whether this run is QWATT\'s.' },
     ok: { es: 'sin observaciones', en: 'nothing found' }
   };
   var WHAT = { archive: { es: 'el archivo de eventos', en: 'the event archive' }, snapshot: { es: 'las respuestas de ejemplo', en: 'the example answers' },
@@ -91,11 +100,17 @@
   function render(rep, how) {
     var box = $('v3Verdict');
     box.textContent = '';
-    box.className = 'q-verdict ' + (rep.verdict === 'RECONCILED' ? 'v-ok' : rep.verdict === 'PENDING' ? 'v-pending' : 'v-broken');
+    /* a run that is not on the published QWATT contract (and not one of the examples) proves nothing about QWATT:
+       it says so first, and its verdict word is not shown as a QWATT verdict (no green, no red) */
+    var jj = rep.demo || !rep.pub ? null : CT ? CT.judge(rep.pub, rep.contract) : 'unreadable';
+    var foreign = jj !== null && jj !== 'ok';
+    box.className = 'q-verdict ' + (foreign ? 'v-foreign' : rep.verdict === 'RECONCILED' ? 'v-ok' : rep.verdict === 'PENDING' ? 'v-pending' : 'v-broken');
     box.appendChild(el('p', 'v-word', W[rep.verdict]));
     var body = el('div', 'v-body');
+    if (foreign) body.appendChild(el('p', 'v-other', jj === 'pending' ? T.noPub : jj === 'unreadable' ? T.pubUnread : T.notPub, { p: rep.pub.record ? rep.pub.record.contract : '' }));
     body.appendChild(el('p', null, V[rep.verdict]));
     if (rep.demo) body.appendChild(el('p', 'v-intro', T.demo));
+    else if (jj === 'ok') body.appendChild(el('p', 'v-intro', T.isPub));
     if (how === 'tamper') body.appendChild(el('p', 'v-intro', T.tampered));
     body.appendChild(el('p', 'v-intro', T.read, { t: when(rep.read_at), src: rep.demo ? T.srcDemo : (rep.commit ? 'commit ' + rep.commit.slice(0, 7) : '—') }));
     box.appendChild(body);
@@ -181,6 +196,7 @@
         onProgress: function (w) { var k = String(w).split(' ')[0]; say(T.loading, { what: WHAT[k] || w }); }
       });
       $('v3Progress').textContent = '';
+      rep.pub = await pub;
       render(rep, how);
     } catch (e) {
       say(T.failed, { m: e && e.message ? e.message : String(e) });
@@ -203,6 +219,21 @@
       run(u, 'url');
     });
     $('v3In').addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); $('v3Go').click(); } });
+    pub.then(showPublished);
+  }
+
+  /** After the ceremony, the note above the examples names the published contract and runs its config. */
+  function showPublished(info) {
+    var box = $('v3Run');
+    if (!box || !info || info.state !== 'live') return;
+    var r = info.record, url = CT.configUrl(info);
+    put(box, url ? T.pubRun : T.pubWait, { c: r.contract, d: r.deployed });
+    if (!url) return;
+    var b = el('button', 'q-btn', T.pubGo);
+    b.type = 'button'; b.setAttribute('data-v3', 'published');
+    b.addEventListener('click', function () { run(url, 'published'); });
+    box.appendChild(d.createTextNode(' '));
+    box.appendChild(b);
   }
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', start); else start();
 }(typeof self !== 'undefined' ? self : this));

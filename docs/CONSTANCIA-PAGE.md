@@ -3,9 +3,12 @@
 Status (13 Dec 2026): **merged and deployed** to qwatt.org with PR #85 (`38ffcda`): `constancia.html` (record a
 statement) and `comprobar.html` (check one). Decisions D-R1 to D-R4 and D-R6 below were approved by both founders
 (Jay 11 and 13 Dec, Diego in his review of PR #85 on 13 Dec). **Not yet tried against the real testnet**: the
-contract is deployed at the ceremony (16–17 Dec), and its address goes into the pages then.
+contract is deployed at the ceremony (16–17 Dec). Its address goes into `evidence/testnet/contract.json`, and both
+pages accept only that contract (`docs/CONTRACT-RECORD.md`, added 13 Dec).
 
-**Anchored batches (SOW Deliverable 4, added 13 Dec on branch `claude/stoic-hamilton-8pxo9j`):** step 3 of the
+**Anchored batches** were merged and deployed with PR #86 (`dd11186`, 13 Dec).
+
+**Anchored batches (SOW Deliverable 4):** step 3 of the
 proof page matches the statement to the anchored batches behind its range. With a reconciliation v3 configuration it
 runs the same engine as `reconcile.html` (`assets/qwatt-reconcile3.js`: the event archive and Horizon, GET only, no new
 host, no new site-rule exception) and `proveStatement()` shows:

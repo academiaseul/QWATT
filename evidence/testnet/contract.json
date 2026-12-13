@@ -1,0 +1,7 @@
+{
+ "format": "qwatt-contract/v1",
+ "network": "testnet",
+ "network_passphrase": "Test SDF Network ; September 2015",
+ "status": "pending",
+ "note": "The QWATT contract is deployed at the setup ceremony on Stellar testnet (16–17 Dec 2026). After it, ops/contract-record.js writes this file from the ceremony's config and its C1–C5 check."
+}

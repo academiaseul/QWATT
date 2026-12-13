@@ -397,7 +397,7 @@
 
   /**
    * @param {{config:object, archive:object, horizon:{accounts:object, assets:object, anchors:object}, read_at:string}} input  as load() returns it
-   * @returns {Promise<{verdict:string, checks:object[], sites:object[], assets:object[], archive:object, read_at:string, demo:boolean}>}
+   * @returns {Promise<{verdict:string, checks:object[], sites:object[], assets:object[], archive:object, read_at:string, demo:boolean, contract:string}>}
    */
   async function reconcile(input) {
     var cfg = input.config, ar = input.archive, hz = input.horizon || { accounts: {}, assets: {}, anchors: {} };
@@ -554,7 +554,7 @@
 
     var checks = CHECKS.map(function (id) { return lines[id]; });
     var verdict = checks.some(function (x) { return x.state === 'broken'; }) ? 'BROKEN' : checks.some(function (x) { return x.state === 'pending'; }) ? 'PENDING' : 'RECONCILED';
-    return { verdict: verdict, checks: checks, sites: siteOut, assets: assetOut, demo: !!cfg.demo, read_at: input.read_at, commit: input.commit || null,
+    return { verdict: verdict, checks: checks, sites: siteOut, assets: assetOut, demo: !!cfg.demo, contract: cfg.contract, read_at: input.read_at, commit: input.commit || null,
       archive: { windows: ar.windows, events: ar.events.length, gaps: ar.gaps.length, head: ar.head, behind_s: behind, genesis_ledger: ar.header ? ar.header.genesis_ledger : null } };
   }
 

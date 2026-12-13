@@ -86,7 +86,7 @@ const FULL_BILINGUAL = {
 };
 
 /* V3-9.3: the reconciliation page is served, and so is the one module that pins a GitHub feed to one commit. */
-const MUST_SERVE = ['reconcile.html', 'assets/qwatt-pin.js'];
+const MUST_SERVE = ['reconcile.html', 'assets/qwatt-pin.js', 'assets/qwatt-contract.js', 'evidence/testnet/contract.json'];   // + the published QWATT contract the pages judge against
 /* api.github.com (the evidence's head commit) and the bare raw.githubusercontent.com origin are named only by the
    pin module; every other file reaches raw.githubusercontent.com only under the two evidence repositories. */
 const PIN_FILE = 'assets/qwatt-pin.js';

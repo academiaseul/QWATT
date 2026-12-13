@@ -81,5 +81,7 @@ still never shows amounts or site ids: the notes name events, not quantities.
 ## After the ceremony (16–17 Dec)
 1. Publish the run's v3 config: contract id, the two assets, relay keys, site id and level, anchor keys, and
    the archive URL under `qwatt-verifier-log/<run>/events/`.
-2. Add it to the page as the «Instaward #2» source.
+2. Name it in `evidence/testnet/contract.json` (`ops/contract-record.js --reconcile-config`, `docs/CONTRACT-RECORD.md`).
+   The page then offers it as the published run, and the proof page uses it. Before that, flow sites A, B and C
+   need a v3 entry for simulated sites (see `docs/CONTRACT-RECORD.md`, Open).
 3. Run it once from a founder's PC and record the verdict.
