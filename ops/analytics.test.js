@@ -3,7 +3,9 @@
  * Google Analytics consent (D-GA1, docs/ANALYTICS.md): the real assets/qwatt-analytics.js, run in a small
  * simulated browser (node:vm, no dependencies). It checks what the site promises:
  *   - before a choice, with "No, thanks", with a stored "denied" or with Global Privacy Control, Google
- *     Analytics never loads (no script, no dataLayer, no cookie write);
+ *     Analytics never loads (nothing inserted but the banner, nothing naming Google, no dataLayer, no cookie write);
+ *   - with Global Privacy Control, only an Accept given while it is on counts;
+ *   - the clicks go through the real buttons: the banner's markup and terminos.html#analitica, by their labels;
  *   - Accept loads gtag.js once, with the measurement ID, advertising off and a 13-month cookie;
  *   - a referrer from this site reaches Google as its origin only;
  *   - Decline (on this page, in another tab, or on a page back from the back/forward cache) stops it,
@@ -16,6 +18,19 @@ const path = require('path');
 const vm = require('vm');
 
 const SRC = fs.readFileSync(path.join(__dirname, '..', 'assets', 'qwatt-analytics.js'), 'utf8');
+const TERMS = fs.readFileSync(path.join(__dirname, '..', 'terminos.html'), 'utf8');
+const GOOGLE = /googletagmanager|google-analytics|analytics\.google|gtag/i;
+
+/** The <button>s of some markup that carry `attr`: their attributes and visible text (both languages). */
+function buttons(html, attr) {
+  return [...html.matchAll(/<button\b([^>]*)>([\s\S]*?)<\/button>/g)].map((m) => ({
+    attrs: Object.fromEntries([...m[1].matchAll(/([\w-]+)="([^"]*)"/g)].map((a) => [a[1], a[2]])),
+    text: m[2].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(),
+  })).filter((b) => attr in b.attrs);
+}
+/* The terms page control, as published. */
+const CTL = (TERMS.match(/<div class="q-consent-ctl" id="analitica">([\s\S]*?)<\/div>/) || [])[1] || '';
+const TERM_BUTTONS = buttons(CTL, 'data-q-analytics-set');
 const ID = 'G-ESWGGQ9742';
 const GTAG = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
 
@@ -53,8 +68,8 @@ function browser(opts) {
   const head = el('head'), body = el('body'), html = el('html');
   const skip = el('a'); skip.className = 'q-skip'; body.children.push(skip); skip.parentNode = body;
   const main = el('main'); body.children.push(main); main.parentNode = body;
-  const stateEls = opts.terms ? [el('b')] : [];
-  const setBtns = opts.terms ? ['granted', 'denied'].map((v) => { const b = el('button'); b.attrs['data-q-analytics-set'] = v; return b; }) : [];
+  const stateEls = opts.terms && /<b data-q-analytics-state>/.test(CTL) ? [el('b')] : [];
+  const setBtns = opts.terms ? TERM_BUTTONS.map((x) => { const b = el('button'); Object.assign(b.attrs, x.attrs); b.text = x.text; return b; }) : [];
 
   const document = {
     readyState: 'complete', head, body, documentElement: html,
@@ -92,21 +107,34 @@ function browser(opts) {
   const ctx = vm.createContext(win);
   vm.runInContext(SRC, ctx, { filename: 'qwatt-analytics.js' });
 
-  const scripts = () => head.children.filter((c) => c.tagName === 'SCRIPT').map((c) => c.src);
+  const scripts = () => appended.filter((c) => c.tagName === 'SCRIPT').map((c) => c.src);
   const banner = () => document.getElementById('q-consent');
   return {
-    win, document, store, writes, skip, main, body, html, stateEls, setBtns,
+    win, document, store, writes, skip, main, body, html, stateEls, setBtns, appended,
     scripts, banner, reloads: () => reloads, jar: () => jar.slice(),
     dataLayer: () => (win.dataLayer ? win.dataLayer.map((a) => JSON.parse(JSON.stringify(Array.from(a)))) : undefined),
-    clickBanner(v) { const b = banner(); ok(b, 'no banner to click'); const target = { closest: () => ({ getAttribute: () => v }) }; b.listeners.click.forEach((fn) => fn({ target })); },
-    clickControl(v) { const b = setBtns.find((x) => x.attrs['data-q-analytics-set'] === v); b.listeners.click.forEach((fn) => fn.call(b)); },
+    /* Click the banner button with this label, as the banner's own markup has it. */
+    clickBanner(label) {
+      const b = banner(); ok(b, 'no banner to click');
+      const btn = buttons(b.innerHTML, 'data-q-consent').find((x) => x.text.includes(label)); ok(btn, 'no banner button "' + label + '"');
+      const target = { closest: (sel) => (sel === '[data-q-consent]' ? { getAttribute: (k) => (k in btn.attrs ? btn.attrs[k] : null) } : null) };
+      b.listeners.click.forEach((fn) => fn({ target }));
+    },
+    /* Click the terms-page button with this label, as terminos.html has it. */
+    clickControl(label) { const b = setBtns.find((x) => x.text.includes(label)); ok(b, 'no terms button "' + label + '"'); b.listeners.click.forEach((fn) => fn.call(b)); },
     fire(type, ev) { (listeners.window[type] || []).forEach((fn) => fn(ev)); },
   };
 }
 
 const CONSENT = ['consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' }];
 const CONFIG = ['config', ID, { allow_google_signals: false, allow_ad_personalization_signals: false, cookie_expires: 34128000 }];
-const nothing = (b, what) => { eq(b.scripts(), [], what + ': scripts'); eq(b.dataLayer(), undefined, what + ': dataLayer'); eq(b.writes, [], what + ': cookie writes'); };
+/* Nothing from Google Analytics: only the banner may be inserted, nothing inserted names Google, no dataLayer, no cookie write. */
+const nothing = (b, what) => {
+  eq(b.appended.filter((e) => e.id !== 'q-consent').map((e) => e.tagName), [], what + ': inserted elements');
+  const named = b.appended.filter((e) => GOOGLE.test([e.src, e.href, e.innerHTML].concat(Object.values(e.attrs)).join(' ')));
+  eq(named.map((e) => e.tagName), [], what + ': elements naming Google');
+  eq(b.dataLayer(), undefined, what + ': dataLayer'); eq(b.win.gtag, undefined, what + ': gtag'); eq(b.writes, [], what + ': cookie writes');
+};
 const expiry = /^_ga(_[A-Z0-9]+)?=; Max-Age=0; path=\/(; domain=\.?[a-z0-9.-]+)?$/;
 
 console.log('Google Analytics consent (assets/qwatt-analytics.js)');
@@ -121,7 +149,7 @@ t('first visit: a banner, and nothing from Google Analytics', () => {
 
 t('"No, thanks": nothing loads, the choice is kept, the room is given back', () => {
   const b = browser();
-  b.clickBanner('denied');
+  b.clickBanner('No, gracias');
   nothing(b, 'after no');
   eq(b.store['qwatt.analytics'], 'denied', 'stored');
   eq(b.banner(), null, 'banner');
@@ -146,7 +174,7 @@ t('the terms page shows the control, not the banner', () => {
 
 t('Accept: gtag.js once, with the ID, advertising off and a 13-month cookie', () => {
   const b = browser();
-  b.clickBanner('granted');
+  b.clickBanner('Aceptar');
   eq(b.scripts(), [GTAG], 'scripts');
   const dl = b.dataLayer();
   eq(dl[0], CONSENT, 'consent default'); eq(dl[1][0], 'js', 'js'); eq(dl[2], CONFIG, 'config');
@@ -172,7 +200,7 @@ t('a referrer from this site goes to Google as its origin only; another site\'s 
 t('Decline on the terms page after accepting: stops, expires every _ga cookie on host and parent domain, reloads', () => {
   const b = browser({ terms: true, host: 'www.qwatt.org', store: { 'qwatt.analytics': 'granted' }, cookies: ['_ga', '_ga_ESWGGQ9742'] });
   eq(b.scripts(), [GTAG], 'loaded');
-  b.clickControl('denied');
+  b.clickControl('Rechazar');
   eq(b.win['ga-disable-' + ID], true, 'ga-disable');
   eq(b.store['qwatt.analytics'], 'denied', 'stored');
   eq(b.reloads(), 1, 'reloads');
@@ -184,7 +212,7 @@ t('Decline on the terms page after accepting: stops, expires every _ga cookie on
 
 t('Decline before anything loaded: no reload, nothing loads', () => {
   const b = browser({ terms: true });
-  b.clickControl('denied');
+  b.clickControl('Rechazar');
   eq(b.reloads(), 0, 'reloads'); nothing(b, 'declined');
   ok(/rechazada/.test(b.stateEls[0].innerHTML), 'state');
 });
@@ -213,18 +241,50 @@ t('back from the back/forward cache after a decline elsewhere: stops and reloads
 
 t('storage unavailable: Accept then Decline still stops and reloads, and the control shows the choice', () => {
   const b = browser({ terms: true, noStorage: true, cookies: ['_ga'] });
-  b.clickControl('granted');
+  b.clickControl('Aceptar Google Analytics');
   eq(b.scripts(), [GTAG], 'loaded');
   ok(/aceptada/.test(b.stateEls[0].innerHTML), 'state after accept: ' + b.stateEls[0].innerHTML);
-  b.clickControl('denied');
+  b.clickControl('Rechazar');
   eq(b.reloads(), 1, 'reloads'); eq(b.win['ga-disable-' + ID], true, 'ga-disable');
 });
 
 t('the banner follows its height while it shows (ResizeObserver)', () => {
   const b = browser({ resizeObserver: true });
   ok(b.banner(), 'banner'); ok(parseFloat(b.body.style.paddingBottom) >= 160, 'padding');
-  b.clickBanner('granted');
+  b.clickBanner('Aceptar');
   eq([b.body.style.paddingBottom, b.html.style.scrollPaddingBottom], ['', ''], 'padding after');
+});
+
+t('the real buttons: Accept grants and No, thanks / Decline denies, on the banner and on the terms page', () => {
+  const b = browser();
+  const ban = buttons(b.banner().innerHTML, 'data-q-consent').map((x) => [x.text, x.attrs['data-q-consent']]);
+  eq(ban, [['Aceptar Accept', 'granted'], ['No, gracias No, thanks', 'denied']], 'banner buttons');
+  eq(TERM_BUTTONS.map((x) => [x.text, x.attrs['data-q-analytics-set']]), [['Aceptar Google Analytics Accept Google Analytics', 'granted'], ['Rechazar Decline', 'denied']], 'terms buttons');
+  ok(/<b data-q-analytics-state>/.test(CTL), 'terms state element');
+});
+
+t('Global Privacy Control after an Accept given without it: Google Analytics stays off until accepted again on the terms page', () => {
+  const b = browser({ gpc: true, terms: true, store: { 'qwatt.analytics': 'granted' } });
+  nothing(b, 'GPC with an earlier grant');
+  ok(/Global Privacy Control/.test(b.stateEls[0].innerHTML), 'state: ' + b.stateEls[0].innerHTML);
+  eq(b.setBtns.map((x) => x.attrs['aria-pressed']), ['false', 'false'], 'no button pressed');
+  b.clickControl('Aceptar Google Analytics');
+  eq(b.store['qwatt.analytics'], 'granted-gpc', 'stored');
+  eq(b.scripts(), [GTAG], 'loaded');
+  eq(b.setBtns.map((x) => x.attrs['aria-pressed']), ['true', 'false'], 'Accept pressed');
+});
+
+t('an Accept given with Global Privacy Control on keeps counting, with or without it', () => {
+  for (const gpc of [true, false]) {
+    const b = browser({ gpc, store: { 'qwatt.analytics': 'granted-gpc' } });
+    eq(b.scripts(), [GTAG], 'loaded (gpc ' + gpc + ')'); eq(b.banner(), null, 'banner (gpc ' + gpc + ')');
+  }
+});
+
+t('with Global Privacy Control, a page restored from the cache after an earlier grant stays off', () => {
+  const b = browser({ gpc: true, store: { 'qwatt.analytics': 'granted' } });
+  b.fire('pageshow', { persisted: true });
+  nothing(b, 'GPC pageshow'); eq(b.reloads(), 0, 'reloads');
 });
 
 t('the file names one measurement ID and one script URL, and no other host', () => {

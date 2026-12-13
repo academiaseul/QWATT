@@ -115,11 +115,14 @@ const SEC_HEADERS = ['X-Content-Type-Options', 'X-Frame-Options', 'Referrer-Poli
    D-R3 (docs/CONSTANCIA-PAGE.md): and the Soroban testnet RPC for constancia.html. */
 const CSP_CANON = "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://horizon-testnet.stellar.org https://soroban-testnet.stellar.org https://api.github.com https://raw.githubusercontent.com; frame-src 'none'; object-src 'none'; form-action 'none'; base-uri 'self'; frame-ancestors 'self'";
 /* D-GA1 (docs/ANALYTICS.md): Google Analytics, asked for by Jay Kim on 13 Dec 2026, loads only after the visitor accepts.
-   One file loads it and every other page carries its one script tag and CSP_GA. The pages that check records or touch
-   keys never load it and keep CSP_CANON, so there the browser itself refuses Google's script. */
+   One file loads it and every other page carries its one script tag and CSP_GA. The pages where a visitor types or
+   pastes data (any form field), or that check records or touch keys, never load it and keep CSP_CANON, so there the
+   browser itself refuses Google's script. */
 const GA_FILE = 'assets/qwatt-analytics.js';
 const GA_TAG = '<script defer src="/assets/qwatt-analytics.js"></script>';
-const NO_ANALYTICS = ['verificacion.html', 'comprobar.html', 'reconcile.html', 'constancia.html', 'proof.html', 'console.html', 'backup.html'];
+const NO_ANALYTICS = ['verificacion.html', 'comprobar.html', 'reconcile.html', 'constancia.html', 'proof.html', 'console.html', 'backup.html', 'red.html'];
+/* A form field in a page, or made by one of its page scripts: where a visitor can type or paste (an address, a key). */
+const FIELD_RE = /<(?:input|textarea|select)\b|contenteditable|createElement\(\s*['"](?:input|textarea|select)['"]\s*\)/i;
 const CSP_GA = CSP_CANON
   .replace("script-src 'self'", "script-src 'self' https://*.googletagmanager.com")
   .replace("img-src 'self' data:", "img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com")
@@ -165,7 +168,7 @@ const EXCEPTIONS = [
   /* D-GA1 (docs/ANALYTICS.md): when a visitor withdraws consent, the analytics file expires Google Analytics' own
      cookies (_ga, _ga_…). The line must be exactly that expiry: an empty value with Max-Age=0. */
   { id: 'E8', file: GA_FILE, rule: 'R-SECRET', match: ['cookie'],
-    sha256: '2805ff8f7d33ed4b486195965ee603ff503f076444fec516ad32d3b93c628804',
+    sha256: 'c8f957a63bf475abda3d710cfaf00e3dd4adb45baa8e6c8641e76f863ad37151',
     reason: 'D-GA1: expire the _ga cookies when the visitor withdraws consent; it never writes a value', fd: 'D-GA1 (asked for by Jay Kim 13 Dec; Diego approves in review)',
     only: /document\.cookie = name \+ '=; Max-Age=0; path=\/' \+ \(d \? '; domain=' \+ d : ''\)/ },
 ];
@@ -584,10 +587,12 @@ function ruleAnalytics(file, text) {
   });
 }
 /** D-GA1: every page loads the consent file exactly once, except the NO_ANALYTICS pages, which never name it. */
-function ruleAnalyticsTag(file, text) {
+function ruleAnalyticsTag(file, text, pageScripts) {
   const n = text.split(GA_TAG).length - 1;
   const other = /qwatt-analytics\.js/.test(text.split(GA_TAG).join(''));
-  if (NO_ANALYTICS.includes(file)) { if (n || other) fail(file, 0, 'R-ANALYTICS', 'no-analytics-page', GA_TAG, 'this page checks records or touches keys: it never loads Google Analytics'); return; }
+  if (NO_ANALYTICS.includes(file)) { if (n || other) fail(file, 0, 'R-ANALYTICS', 'no-analytics-page', GA_TAG, 'this page takes typed data, checks records or touches keys: it never loads Google Analytics'); return; }
+  const field = [text].concat(pageScripts || []).map((t) => (t.match(FIELD_RE) || [])[0]).find(Boolean);
+  if (field) fail(file, 0, 'R-ANALYTICS', 'field', field, 'a visitor can type or paste on this page (an address, a key): add it to NO_ANALYTICS and to both vercel.json sources, and drop the GA tag');
   if (n !== 1 || other) fail(file, 0, 'R-ANALYTICS', 'tag', `${n} tags`, `load the consent file exactly once, as ${GA_TAG}`);
 }
 function ruleHosts(file, text) {
@@ -798,7 +803,7 @@ function selfTest() {
   expectFail('asset page link', () => ruleHosts('x.html', '<a href="https://stellar.expert/explorer/testnet/asset/QWATT-G">x</a>'), 'R-HOSTS');
   expectFail('seed-shaped string', () => ruleSecretLiteral('x.txt', 'key ' + seed + ' end'), 'R-SECRET-LITERAL');
   expectFail('gtag(', () => ruleAnalytics('x.html', "gtag('js', new Date())"), 'R-ANALYTICS');
-  // D-GA1: Google Analytics from one file, one tag per page, never on the pages that check records
+  // D-GA1: Google Analytics from one file, one tag per page, never where a visitor types data or on the checking and key pages
   expectPass('Google Analytics in its own file', () => ruleAnalytics(GA_FILE, "gtag('config', 'G-ESWGGQ9742')"), 'R-ANALYTICS');
   expectFail('Google Analytics in a page script', () => ruleAnalytics('assets/pages/x.js', "gtag('config', 'G-ESWGGQ9742')"), 'R-ANALYTICS');
   expectFail('another analytics vendor, even in the GA file', () => ruleAnalytics(GA_FILE, "s.src = 'https://plausible.io/js/script.js'"), 'R-ANALYTICS');
@@ -808,6 +813,8 @@ function selfTest() {
   expectFail('a page without the GA tag', () => ruleAnalyticsTag('index.html', '<p>x</p>'), 'R-ANALYTICS');
   expectFail('a page with the GA tag twice', () => ruleAnalyticsTag('index.html', GA_TAG + GA_TAG), 'R-ANALYTICS');
   expectPass('a page with the GA tag once', () => ruleAnalyticsTag('index.html', GA_TAG), 'R-ANALYTICS');
+  expectFail('a GA page with a text field', () => ruleAnalyticsTag('index.html', GA_TAG + '<input id="w" type="text">'), 'R-ANALYTICS');
+  expectFail('a GA page whose script makes a text field', () => ruleAnalyticsTag('index.html', GA_TAG, ["var t = d.createElement('textarea');"]), 'R-ANALYTICS');
   expectFail('googletagmanager outside the GA file', () => ruleHosts('assets/pages/x.js', "s.src = 'https://www.googletagmanager.com/gtag/js?id=G'"), 'R-HOSTS');
   expectPass('the GA file loads gtag.js', () => ruleHosts(GA_FILE, "s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;"), 'R-HOSTS');
   expectFail('any other cookie write in the GA file', () => ruleSecret(GA_FILE, "document.cookie = 'x=1; path=/';"), 'R-SECRET');
@@ -1346,7 +1353,7 @@ function ruleWeight(table) {
     }
     let total = Buffer.byteLength(TEXTS[p]);
     for (const r of refs) total += TEXTS[r] != null ? Buffer.byteLength(TEXTS[r]) : fs.statSync(path.join(ROOT, r)).size;
-    /* index.html: 310 KB since D-GA1 (docs/ANALYTICS.md) added the consent file and its styles (about 7 KB) to a page
+    /* index.html: 310 KB since D-GA1 (docs/ANALYTICS.md) added the consent file and its styles (about 9.6 KB) to a page
        that was already at 299 KB. Google's own script is not counted: it loads from Google, and only after consent. */
     const cap = p === 'verificacion.html' ? 400 : p === 'index.html' ? 310 : 300;
     table.push({ page: p, html: Buffer.byteLength(TEXTS[p]), total, cap: cap * KB });
@@ -1379,7 +1386,7 @@ for (const f of SCRIPTS.filter((x) => READERS.includes(x))) ruleFieldsReader(f, 
 if (BATCH_ID_ON_SCREEN.some((f) => DEPLOYED_SET.has(f))) ruleLiveSiteId(exists('live/run.js') ? readText('live/run.js') : '');
 
 // pages
-for (const f of PAGES) { rulePage(f, TEXTS[f], TREES[f]); ruleLinks(f, TEXTS[f], TREES[f]); ruleI18n(f, TEXTS[f], TREES[f]); ruleA11y(f, TEXTS[f], TREES[f]); ruleAnalyticsTag(f, TEXTS[f]); }
+for (const f of PAGES) { rulePage(f, TEXTS[f], TREES[f]); ruleLinks(f, TEXTS[f], TREES[f]); ruleI18n(f, TEXTS[f], TREES[f]); ruleA11y(f, TEXTS[f], TREES[f]); ruleAnalyticsTag(f, TEXTS[f], [...TEXTS[f].matchAll(/<script[^>]*\ssrc="\/(assets\/pages\/[^"]+\.js)"/g)].map((m) => TEXTS[m[1]] || '')); }
 for (const f of STYLES.concat(SCRIPTS)) ruleLinks(f, TEXTS[f], null);
 
 // R-NAV
