@@ -59,12 +59,9 @@ pages that read a contract now judge it against this file, through `assets/qwatt
   - a real `ceremony-out` folder;
   - `--no-verify` left off against the real Horizon.
 
-## Open
-- **Simulated flow sites and reconciliation v3.** The v3 engine expects every site with contract events to be in the
-  config, and every accrual to match an anchor written by the Instaward #1 pipeline. The flow sites A, B and C are
-  accrued at level A0 from published simulated batch files (qwatt-soroban `docs/OPERATIONS.md`), with no anchors.
-  Once the flows run, the published run would read BROKEN. Proposed fix:
-  - a config entry for simulated sites that checks each accrual against its published batch file (sha256 and total)
-    instead of an anchor;
-  - shown as simulated, never as anchored.
-  To do before the flows run on testnet.
+## Resolved
+- **Simulated flow sites and reconciliation v3** (13 Dec, same PR). The flow sites A, B and C are accrued at level
+  A0 from published simulated batch files, with no anchors, so the published run would have read BROKEN. v3 now
+  takes a simulated site entry and checks each accrual against its published batch file (SHA-256, site, seq and
+  total) on a twelfth line, «Lotes simulados». Shown as simulated, never as anchored. See `docs/RECONCILE-V3.md`,
+  Simulated sites.

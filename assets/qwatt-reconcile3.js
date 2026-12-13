@@ -13,8 +13,13 @@
  *              archive covers the QWATT contract and both asset contracts
  *   events     every archived event decodes (XDR, read here) and is one the contracts are meant to write
  *   accruals   per site: seq 0, 1, 2… with no hole, the digest chain recomputed, accrued Wh = floor(mWh/1000)
- *   anchors    accrual n carries anchor n's batch hash and total, and anchor n is signed proposer+verifier
- *              (or the stand-in proposer+third); anchors not accrued yet make the verdict PENDING
+ *   anchors    for a site with anchors: accrual n carries anchor n's batch hash and total, and anchor n is
+ *              signed proposer+verifier (or the stand-in proposer+third); anchors not accrued yet make the
+ *              verdict PENDING
+ *   simulated  for a simulated site (level 0, no anchors: accrued by the relay account from a published
+ *              file, qwatt-soroban scripts/operate.mjs accrue-simulated): each accrual's batch file is
+ *              published at <batches>/<batch_hash>.json, its SHA-256 is the batch hash, and it says
+ *              qwatt-simulated-batch/v1, data_class simulated, and the accrual's own site, seq and total
  *   ranges     statement ranges run from 0 with no hole and no overlap, never past what was accrued
  *              before them, each statement once, each commitment recomputed
  *   pairs      each statement's transaction creates exactly its range's units on its class's asset and
@@ -24,8 +29,14 @@
  *   relay      Horizon: the relay account is 2-of-2 (proposer + verifier, thresholds 2/2/2, master 0)
  * Verdict: BROKEN if any line is broken; else PENDING if any line is pending; else RECONCILED.
  *
+ * A site in the config is backed one way or the other: { id, level, anchors: { account, proposer, verifier,
+ * third } }, or, level 0 only, { id, level: 0, simulated: { batches: "<URL, relative to the config>" } }.
+ * A simulated site's file is the whole evidence of its input: it is published before the accrual is sent,
+ * so an archived accrual whose file is missing is BROKEN, never waiting.
+ *
  * API: load(configUrl, opt) → input; reconcile(input) → report; run(configUrl, opt) → report;
- *      verifyArchive(files); decodeScVal(b64); assetContractId(code, account, passphrase); FORMAT_CONFIG.
+ *      verifyArchive(files); decodeScVal(b64); assetContractId(code, account, passphrase); FORMAT_CONFIG;
+ *      checkBatch(text, accrual); siteIdOf(label).
  */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory(require('./qwatt-reconcile3-names.js'), require('./qwatt-reconcile.js'), require('./qwatt-pin.js'));
@@ -39,7 +50,9 @@
   var MWH_PER_WH = 1000n;
   var ZERO64 = '0'.repeat(64);
   var EMPTY_SHA = 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855';   // SHA-256 of no bytes
-  var CHECKS = ['archive', 'fresh', 'contracts', 'events', 'accruals', 'anchors', 'ranges', 'pairs', 'zero', 'locked', 'relay'];
+  var FORMAT_BATCH = 'qwatt-simulated-batch/v1';
+  var SITE_TAG = 'QWATT/site/v1\u0000';   // site id = SHA-256(SITE_TAG ‖ label), as relay/accrual.js and the contract's tools
+  var CHECKS = ['archive', 'fresh', 'contracts', 'events', 'accruals', 'anchors', 'simulated', 'ranges', 'pairs', 'zero', 'locked', 'relay'];
   var HEX64 = /^[0-9a-f]{64}$/;
   var G_RE = /^G[A-Z2-7]{55}$/, C_RE = /^C[A-Z2-7]{55}$/;
 
@@ -210,7 +223,8 @@
     if (!hOk) { bad('archive.json: not a ' + FORMAT_ARCHIVE + ' header'); return out(header, null); }
     var canon = JSON.stringify({ format: header.format, network_passphrase: header.network_passphrase, contracts: header.contracts.map(function (c) { return { name: c.name, id: c.id }; }),
       genesis_ledger: header.genesis_ledger, window_ledgers: header.window_ledgers });
-    if (canon !== f.header.replace(/\n$/, '')) bad('archive.json: not in canonical form');
+    /* as archive/events.js checkArchive: the same keys and values in the same order; the archiver writes it indented */
+    if (canon !== JSON.stringify(header)) bad('archive.json: not in canonical form');
     var W = header.window_ledgers, ids = {};
     header.contracts.forEach(function (c) { ids[c.id] = true; });
     var text = f.manifest == null ? '' : f.manifest;
@@ -289,10 +303,19 @@
     var rl = c.relay || {};
     if (!['account', 'proposer', 'verifier'].every(function (k) { return G_RE.test(rl[k] || ''); })) p.push('relay needs account, proposer and verifier (G…)');
     if (!Array.isArray(c.sites) || !c.sites.length) p.push('sites must list at least one site');
+    var ids = {};
     (c.sites || []).forEach(function (s, i) {
-      var an = (s && s.anchors) || {};
-      if (!s || !HEX64.test(s.id || '') || [0, 1, 2].indexOf(s.level) < 0) p.push('sites[' + i + '] needs id (64 hex) and level (0, 1 or 2)');
-      if (!['account', 'proposer', 'verifier', 'third'].every(function (k) { return G_RE.test(an[k] || ''); })) p.push('sites[' + i + '].anchors needs account, proposer, verifier and third (G…)');
+      if (!s || !HEX64.test(s.id || '') || [0, 1, 2].indexOf(s.level) < 0) { p.push('sites[' + i + '] needs id (64 hex) and level (0, 1 or 2)'); return; }
+      if (ids[s.id]) p.push('sites[' + i + '] repeats site ' + s.id.slice(0, 12) + '…');
+      ids[s.id] = true;
+      if (s.anchors && s.simulated) p.push('sites[' + i + '] has both anchors and simulated: a site is backed one way or the other');
+      else if (s.simulated) {
+        if (s.level !== 0) p.push('sites[' + i + '] is simulated, so its level must be 0 (simulated input)');
+        if (typeof s.simulated.batches !== 'string' || !s.simulated.batches) p.push('sites[' + i + '].simulated needs batches (the URL of its batch files)');
+      } else {
+        var an = s.anchors || {};
+        if (!['account', 'proposer', 'verifier', 'third'].every(function (k) { return G_RE.test(an[k] || ''); })) p.push('sites[' + i + '].anchors needs account, proposer, verifier and third (G…)');
+      }
     });
     if (typeof c.archive !== 'string' || !c.archive) p.push('archive (the events/ URL) is missing');
     return p;
@@ -340,11 +363,27 @@
       }
       for (var k = 0; k < config.assets.length; k++) { var a = config.assets[k]; h.assets[a.code + ':' + a.account] = await fetchAssetRecord(hz, a.code, a.account); }
       for (var s = 0; s < config.sites.length; s++) {
+        if (!config.sites[s].anchors) continue;
         var acct = config.sites[s].anchors.account;
         if (!h.anchors[acct]) { say('anchors'); h.anchors[acct] = await R2.fetchAnchors(hz, acct); }
       }
     }
-    return { config: config, archive: archive, horizon: h, commit: pinned.commit, base: pinned.base, read_at: config.demo && config.now ? config.now : new Date().toISOString() };
+    /* simulated sites: the batch file of every archived accrual, by its hash (content-addressed, so no pin is needed) */
+    var simulated = {};
+    config.sites.forEach(function (sc) { if (sc.simulated) simulated[sc.id] = { base: new URL(sc.simulated.batches, new URL(configUrl, here)).href, files: {} }; });
+    var wanted = [];
+    archive.events.forEach(function (e) {
+      if (e.contract_id !== config.contract) return;
+      var p;
+      try { p = parseEvent(e, config, {}); } catch (x) { return; }   // reconcile() reports it
+      if (p.kind === 'accrued' && simulated[p.site] && !(p.batch_hash in simulated[p.site].files)) { simulated[p.site].files[p.batch_hash] = null; wanted.push([p.site, p.batch_hash]); }
+    });
+    for (var b = 0; b < wanted.length; b++) {
+      if (b % 10 === 0) say('batches ' + b);
+      var sim = simulated[wanted[b][0]];
+      sim.files[wanted[b][1]] = await get(joinUrl(sim.base, wanted[b][1] + '.json'), opt.timeoutMs);
+    }
+    return { config: config, archive: archive, horizon: h, simulated: simulated, commit: pinned.commit, base: pinned.base, read_at: config.demo && config.now ? config.now : new Date().toISOString() };
   }
 
   /* == reconciling == */
@@ -355,6 +394,37 @@
   }
   async function rangeCommitment(site, klass, start, end, statement) {
     return shaHex(cat([utf8(N.TAG_CLOSE), hb(site), be(klass, 4), be(start, 16), be(end, 16), hb(statement)]));
+  }
+
+  /** The contract's site id for a site label. */
+  async function siteIdOf(label) { return shaHex(utf8(SITE_TAG + label)); }
+
+  /**
+   * A simulated batch file against the accrual that carries its hash: { ok, code, why }. code is
+   * 'no-file' (not published) or 'file-differs' (its bytes or what it says are not the accrual's).
+   * The file's bytes are hashed as published (UTF-8, no byte-order mark); site is the label, or
+   * site_id the 64-hex id; seq a whole number; cumulative_mwh a whole number as a decimal string.
+   * @param {string|null} text
+   * @param {{site:string, seq:bigint, cumulative_mwh:bigint, batch_hash:string}} x
+   */
+  async function checkBatch(text, x) {
+    var name = x.batch_hash.slice(0, 12) + '….json';
+    var no = function (why) { return { ok: false, code: 'file-differs', why: name + ' ' + why }; };
+    if (text == null) return { ok: false, code: 'no-file', why: 'batch file ' + name + ' is not published' };
+    var h = await shaHex(utf8(text));
+    if (h !== x.batch_hash) return no('hashes to ' + h.slice(0, 12) + '…, not to the batch hash');
+    var f;
+    try { f = JSON.parse(text); } catch (e) { return no('is not JSON'); }
+    if (!f || typeof f !== 'object' || Array.isArray(f)) return no('is not a JSON object');
+    if (f.format !== FORMAT_BATCH) return no('is not ' + FORMAT_BATCH);
+    if (f.data_class !== 'simulated') return no('says data_class ' + JSON.stringify(f.data_class) + ', not "simulated"');
+    if (f.site == null && f.site_id == null) return no('names no site (site or site_id)');
+    if (f.site_id != null && String(f.site_id).toLowerCase() !== x.site) return no('is for site ' + String(f.site_id).slice(0, 12) + '…, not ' + x.site.slice(0, 12) + '…');
+    if (f.site != null && (typeof f.site !== 'string' || !f.site || await siteIdOf(f.site) !== x.site)) return no('is for site "' + f.site + '", not ' + x.site.slice(0, 12) + '…');
+    var whole = function (v) { return (typeof v === 'number' && Number.isSafeInteger(v) && v >= 0) || (typeof v === 'string' && /^(0|[1-9][0-9]*)$/.test(v)); };
+    if (!whole(f.seq) || BigInt(f.seq) !== x.seq) return no('says seq ' + JSON.stringify(f.seq) + ', the accrual is seq ' + x.seq);
+    if (typeof f.cumulative_mwh !== 'string' || !whole(f.cumulative_mwh) || BigInt(f.cumulative_mwh) !== x.cumulative_mwh) return no('says total ' + JSON.stringify(f.cumulative_mwh) + ' mWh, the accrual says ' + x.cumulative_mwh);
+    return { ok: true, code: null, why: '' };
   }
 
   /** One archived event → what it says, or an Error when it is not an event these contracts are meant to write. */
@@ -494,10 +564,24 @@
     });
     cfg.assets.forEach(function (x) { if (created[x.code] !== destroyed[x.code]) broken('zero', x.code + ': in the archive, what was created and what was destroyed do not net to zero'); });
 
-    /* accruals against anchors */
+    /* accruals against anchors, or against published batch files (simulated sites) */
     var siteOut = [];
     for (var si = 0; si < cfg.sites.length; si++) {
-      var sc = cfg.sites[si], st = sites[sc.id], anchors = hz.anchors[sc.anchors.account];
+      var sc = cfg.sites[si], st = sites[sc.id];
+      if (sc.simulated) {
+        var sim = (input.simulated || {})[sc.id] || { base: null, files: {} };
+        for (var j = 0; j < st.accruals.length; j++) {
+          var xa = st.accruals[j];
+          var fc = await checkBatch(sim.files[xa.batch_hash], { site: sc.id, seq: xa.seq, cumulative_mwh: xa.cumulative_mwh, batch_hash: xa.batch_hash });
+          xa.batch_url = sim.base ? joinUrl(sim.base, xa.batch_hash + '.json') : null;
+          xa.sim_ok = fc.ok; xa.sim_problem = fc.code;
+          if (!fc.ok) broken('simulated', 'site ' + sc.id.slice(0, 8) + '… accrual ' + xa.seq + ': ' + fc.why);
+        }
+        siteOut.push({ id: st.id, level: st.level, class: st.klass, simulated: true, accruals: st.accruals, statements: st.statements, anchors: 0, waiting: 0,
+          modes: { normal: 0, 'stand-in': 0, broken: 0 }, accrued_wh: st.accrued, closed_wh: st.closed, open_wh: st.accrued - st.closed, cumulative_mwh: st.cum });
+        continue;
+      }
+      var anchors = hz.anchors[sc.anchors.account];
       var roles = { proposer: sc.anchors.proposer, verifier: sc.anchors.verifier, third: sc.anchors.third };
       if (!Array.isArray(anchors)) { broken('anchors', 'no anchors were read for ' + sc.anchors.account); anchors = []; }
       var modes = { normal: 0, 'stand-in': 0, broken: 0 };
@@ -516,7 +600,7 @@
       });
       var waiting = anchors.length - st.accruals.length;
       if (waiting > 0) pending('anchors', waiting + ' anchor' + (waiting === 1 ? '' : 's') + ' of ' + sc.anchors.account.slice(0, 8) + '… not accrued yet (the relay is behind, or the archive is)');
-      siteOut.push({ id: st.id, level: st.level, class: st.klass, accruals: st.accruals, statements: st.statements, anchors: anchors.length, waiting: Math.max(0, waiting), modes: modes,
+      siteOut.push({ id: st.id, level: st.level, class: st.klass, simulated: false, accruals: st.accruals, statements: st.statements, anchors: anchors.length, waiting: Math.max(0, waiting), modes: modes,
         accrued_wh: st.accrued, closed_wh: st.closed, open_wh: st.accrued - st.closed, cumulative_mwh: st.cum });
     }
     if (!siteOut.some(function (x) { return x.accruals.length; })) pending('accruals', 'no accrual archived yet');
@@ -561,23 +645,24 @@
   async function run(configUrl, opt) { return reconcile(await load(configUrl, opt)); }
 
   /* == one statement against the batches behind its range (comprobar.html) == */
-  var PROOF_LINES = ['archive', 'contracts', 'events', 'accruals', 'anchors', 'ranges', 'pairs'];
+  var PROOF_LINES = ['archive', 'contracts', 'events', 'accruals', 'anchors', 'simulated', 'ranges', 'pairs'];
   /**
    * Where one statement's watt-hours come from, in a reconciliation report: the statement's record in the event
    * archive, the accruals whose watt-hours its range covers (accrual n covers [Wh after n-1, Wh after n)), and
-   * each accrual's anchor. `want` is what the statement gives, recomputed in the visitor's browser:
+   * each accrual's anchor, or, for a simulated site, its published batch file. `want` is what the statement gives, recomputed in the visitor's browser:
    * { site_id, class, start_wh, end_wh, statement_hash, commitment }.
    * state: 'ok' · 'pending' (the archive does not hold the statement yet) · 'broken' · 'other-site' (the
    * configuration does not list the statement's site). Problems are codes, worded by the page.
    */
   function proveStatement(rep, want) {
-    var out = { state: 'ok', problems: [], record: null, batches: [], covered_wh: 0n, verdict: rep.verdict, lines: [] };
+    var out = { state: 'ok', problems: [], record: null, batches: [], covered_wh: 0n, verdict: rep.verdict, lines: [], simulated: false };
     var bad = function (code, vars) { out.state = 'broken'; out.problems.push({ code: code, vars: vars || {} }); };
     rep.checks.forEach(function (c) { if (PROOF_LINES.indexOf(c.id) >= 0 && c.state === 'broken') out.lines.push(c.id); });
     var id = String(want.site_id || '').toLowerCase(), hash = String(want.statement_hash || '').toLowerCase();
     var start = BigInt(want.start_wh), end = BigInt(want.end_wh);
     var s = rep.sites.filter(function (x) { return x.id === id; })[0];
     if (!s) { out.state = 'other-site'; return out; }
+    out.simulated = !!s.simulated;
     var rec = s.statements.filter(function (x) { return x.statement === hash; })[0];
     /* only the accruals archived before the statement can back it */
     var before = rec ? s.accruals.slice(0, rec.accruals_before) : s.accruals, prev = 0n;
@@ -587,7 +672,8 @@
       var a = from > start ? from : start, b = to < end ? to : end;
       out.covered_wh += b - a;
       out.batches.push({ seq: x.seq, from_wh: a, to_wh: b, batch_hash: x.batch_hash, cumulative_mwh: x.cumulative_mwh, ledger: x.ledger, tx_hash: x.tx_hash,
-        anchor_tx: x.anchor_tx || null, anchor_mode: x.anchor_mode || null, anchor_signed_by: x.anchor_signed_by || null, anchor_ok: !!x.anchor_ok });
+        anchor_tx: x.anchor_tx || null, anchor_mode: x.anchor_mode || null, anchor_signed_by: x.anchor_signed_by || null, anchor_ok: !!x.anchor_ok,
+        batch_url: x.batch_url || null, sim_ok: !!x.sim_ok, sim_problem: x.sim_problem || null });
     });
     if (!rec) {
       out.state = 'pending'; out.problems.push({ code: 'not-archived', vars: {} });
@@ -600,6 +686,7 @@
     if (!want.commitment || rec.commitment !== String(want.commitment).toLowerCase()) bad('commitment');
     if (out.covered_wh !== end - start) bad('uncovered', { n: String(end - start - out.covered_wh) });
     out.batches.forEach(function (b) {
+      if (out.simulated) { if (!b.sim_ok) bad(b.sim_problem === 'no-file' ? 'no-file' : 'file-differs', { s: String(b.seq) }); return; }
       if (!b.anchor_tx) bad('no-anchor', { s: String(b.seq) });
       else if (!b.anchor_ok) bad('anchor-differs', { s: String(b.seq) });
       else if (b.anchor_mode !== 'normal' && b.anchor_mode !== 'stand-in') bad('anchor-signers', { s: String(b.seq) });
@@ -608,6 +695,6 @@
     return out;
   }
 
-  return { FORMAT_CONFIG: FORMAT_CONFIG, CHECKS: CHECKS, UNITS_PER_WH: UNITS_PER_WH, load: load, reconcile: reconcile, run: run, proveStatement: proveStatement, verifyArchive: verifyArchive,
+  return { FORMAT_CONFIG: FORMAT_CONFIG, FORMAT_BATCH: FORMAT_BATCH, CHECKS: CHECKS, checkBatch: checkBatch, siteIdOf: siteIdOf, UNITS_PER_WH: UNITS_PER_WH, load: load, reconcile: reconcile, run: run, proveStatement: proveStatement, verifyArchive: verifyArchive,
     decodeScVal: decodeScVal, assetContractId: assetContractId, checkConfig: checkConfig, accrualDigest: accrualDigest, rangeCommitment: rangeCommitment, eventLine: eventLine, manifestLine: manifestLine };
 }));

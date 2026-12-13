@@ -72,6 +72,8 @@
     bReading: { es: 'Leyendo el archivo de eventos y los anclajes… {w}', en: 'Reading the event archive and the anchors… {w}' },
     bErr: { es: 'No pudimos leer el archivo o los anclajes: {m}', en: 'Could not read the archive or the anchors: {m}' },
     bOk: { es: '✓ EL RANGO VIENE DE LOTES ANCLADOS', en: '✓ THE RANGE COMES FROM ANCHORED BATCHES' },
+    bOkSim: { es: '✓ EL RANGO VIENE DE LOTES SIMULADOS PUBLICADOS', en: '✓ THE RANGE COMES FROM PUBLISHED SIMULATED BATCHES' },
+    simSite: { es: 'Sitio simulado (nivel A0, sin anclajes): cada lote es un archivo publicado, y su SHA-256 es la huella que guardó el contrato. Datos simulados, no mediciones.', en: 'Simulated site (level A0, no anchors): each batch is a published file, and its SHA-256 is the fingerprint the contract stored. Simulated data, not measurements.' },
     bBad: { es: '✗ LOS LOTES NO RESPALDAN ESTE RANGO', en: '✗ THE BATCHES DO NOT BACK THIS RANGE' },
     bWait: { es: '… ESTA CONSTANCIA AÚN NO ESTÁ EN EL ARCHIVO', en: '… THIS STATEMENT IS NOT IN THE ARCHIVE YET' },
     bOther: { es: '✗ ESTA CONFIGURACIÓN NO INCLUYE EL SITIO DE LA CONSTANCIA', en: '✗ THIS CONFIGURATION DOES NOT LIST THE STATEMENT\'S SITE' },
@@ -80,6 +82,7 @@
     covered: { es: '{n} lote(s) acreditados antes de la constancia cubren sus {w} Wh, sin huecos', en: '{n} batch(es) accrued before the statement cover its {w} Wh, with no hole' },
     batch: { es: 'Lote {s}: Wh {a} a {b} del rango · coincide con su anclaje · firmado por {m}', en: 'Batch {s}: Wh {a} to {b} of the range · matches its anchor · signed by {m}' },
     batchBad: { es: 'Lote {s}: Wh {a} a {b} del rango', en: 'Batch {s}: Wh {a} to {b} of the range' },
+    batchSim: { es: 'Lote {s}: Wh {a} a {b} del rango · su archivo publicado tiene la huella del contrato y dice el mismo sitio, número y total', en: 'Batch {s}: Wh {a} to {b} of the range · its published file has the contract\'s fingerprint and says the same site, number and total' },
     mNormal: { es: 'proponente y verificador', en: 'proposer and verifier' },
     mStand: { es: 'proponente y tercera firma (suplente)', en: 'proposer and third signer (stand-in)' },
     full: { es: 'Conciliación v3 completa de este archivo: {v}', en: 'Full reconciliation v3 of this archive: {v}' },
@@ -96,6 +99,8 @@
     'no-anchor': { es: 'El lote {s} no tiene anclaje', en: 'Batch {s} has no anchor' },
     'anchor-differs': { es: 'El lote {s} no coincide con su anclaje (huella del lote o total acumulado)', en: 'Batch {s} does not match its anchor (batch fingerprint or running total)' },
     'anchor-signers': { es: 'El anclaje del lote {s} no lo firman el proponente y el verificador (ni el suplente)', en: 'The anchor of batch {s} is not signed by the proposer and the verifier (nor the stand-in)' },
+    'no-file': { es: 'El archivo del lote {s} no está publicado', en: 'The file of batch {s} is not published' },
+    'file-differs': { es: 'El archivo publicado del lote {s} no es el que acreditó el contrato (otra huella, o dice otro sitio, número o total)', en: 'The published file of batch {s} is not the one the contract accrued (another fingerprint, or it says another site, number or total)' },
     lines: { es: 'La conciliación v3 de este archivo falla en: {l}. Mira la página de conciliación.', en: 'Reconciliation v3 of this archive fails on: {l}. See the reconciliation page.' }
   };
 
@@ -196,10 +201,16 @@
       if (!rep || st !== asked) return;
       if (!isExample && (rep.demo || CT.judge(info, rep.contract) !== 'ok')) { out.innerHTML = verdict(false, T.cfgOther) + row(false, T.runOther, { c: String(rep.contract || '—') }); return; }
       var p = R3.proveStatement(rep, asked.args), html = [];
-      var head = p.state === 'ok' ? verdict(true, T.bOk) : p.state === 'pending' ? verdict(null, T.bWait) : verdict(false, p.state === 'other-site' ? T.bOther : T.bBad);
+      var head = p.state === 'ok' ? verdict(true, p.simulated ? T.bOkSim : T.bOk) : p.state === 'pending' ? verdict(null, T.bWait) : verdict(false, p.state === 'other-site' ? T.bOther : T.bBad);
       if (rep.demo) html.push('<p class="qp-demo">' + pair(T.demo) + '</p>');
+      if (p.simulated) html.push('<p class="qp-demo">' + pair(T.simSite) + '</p>');
       if (p.record) html.push(row(p.problems.every(function (x) { return ['range', 'class', 'commitment'].indexOf(x.code) < 0; }), T.recArch, { l: String(p.record.ledger), a: wh(p.record.start_wh), b: wh(p.record.end_wh) }, p.record.tx_hash));
       p.batches.forEach(function (b) {
+        if (p.simulated) {
+          html.push(row(!!b.sim_ok, b.sim_ok ? T.batchSim : T.batchBad, { s: String(b.seq), a: wh(b.from_wh), b: wh(b.to_wh) },
+            'lote/batch ' + String(b.batch_hash).slice(0, 16) + '… · archivo/file ' + String(b.batch_url || '—')));
+          return;
+        }
         var good = !!(b.anchor_tx && b.anchor_ok && (b.anchor_mode === 'normal' || b.anchor_mode === 'stand-in'));
         var who = function (lg) { return (b.anchor_mode === 'stand-in' ? T.mStand : T.mNormal)[lg]; };
         html.push(row(good, good ? T.batch : T.batchBad, { s: String(b.seq), a: wh(b.from_wh), b: wh(b.to_wh), m: who },

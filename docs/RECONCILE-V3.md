@@ -9,11 +9,12 @@ The run config for the real deployment is published after the ceremony (16–17 
 sources by GET:
 - the event archive (`archive/archiver.js` output: `archive.json`, `manifest.jsonl`, `segments/`), read at
   one commit;
-- Horizon: the anchors, the relay account, the two origin accounts and the two assets.
+- Horizon: the anchors, the relay account, the two origin accounts and the two assets;
+- for a simulated site, the published batch file of each of its accruals.
 
 It needs no RPC, no SDK and no key. The site's CSP `connect-src` is unchanged.
 
-Eleven lines, each **ok / pending / broken**:
+Twelve lines, each **ok / pending / broken**:
 
 | Line | Broken when |
 |---|---|
@@ -22,7 +23,8 @@ Eleven lines, each **ok / pending / broken**:
 | contracts | an asset contract id does not follow from its code + origin account, or the archive misses a contract |
 | events | an event does not decode, or is not one these contracts write |
 | accruals | seq not 0,1,2…; digest chain; Wh ≠ floor(mWh/1000); level |
-| anchors | accrual n ≠ anchor n (hash or total); an anchor not signed proposer+verifier or proposer+third. Anchors not accrued yet: pending |
+| anchors | (sites with anchors) accrual n ≠ anchor n (hash or total); an anchor not signed proposer+verifier or proposer+third. Anchors not accrued yet: pending |
+| simulated | (simulated sites) an accrual's batch file is not published, does not hash to its batch hash, or does not say `qwatt-simulated-batch/v1`, `simulated`, and the accrual's site, seq and total |
 | ranges | statement ranges not contiguous from 0, past what was accrued, a statement twice, a commitment that does not recompute |
 | pairs | a statement's transaction without exactly one create then one destroy of its range on its class's asset; any other asset event (the admin change to the contract is allowed) |
 | zero | Horizon shows any unit held (accounts, claimable, pools, contracts), or the archive's creates and destroys do not net to zero |
@@ -46,6 +48,30 @@ The synthetic sets are in `evidence/demo/reconcile-v3/`. A third set, `proof/`, 
 **Reproduction script** (same code, no browser): `node ops/reconcile-v3.js --config <config>`. Exit codes:
 0 RECONCILED, 3 PENDING, 1 BROKEN.
 
+## Simulated sites (added 13 Dec 2026, PR #87)
+The flow sites of Instaward #2 (qwatt-soroban `docs/OPERATIONS.md`) are accrued at level A0 by the relay account
+from a batch file, with `operate.mjs plan --op accrue-simulated --batch-file <file>`. There is no anchor: the
+file is the whole evidence of the input, and the accrual carries its SHA-256 as the batch hash.
+
+A site in the config is backed one way or the other, never both:
+- anchors: `{ "id": "<64 hex>", "level": 0|1|2, "anchors": { "account", "proposer", "verifier", "third" } }`;
+- simulated, level 0 only: `{ "id": "<64 hex>", "level": 0, "simulated": { "batches": "batches/" } }`.
+  `batches` is a URL relative to the config.
+
+The batch file, `qwatt-simulated-batch/v1`, as `operate.mjs batch` writes it (one line of JSON, UTF-8, no BOM):
+```json
+{"format":"qwatt-simulated-batch/v1","site":"flow-a-shared-roof","data_class":"simulated","seq":0,"cumulative_mwh":"412000000","note":"…"}
+```
+- `site` is the site label (its id is SHA-256 of `QWATT/site/v1\0` + label), or `site_id` the 64-hex id;
+- `seq` is a whole number, `cumulative_mwh` a whole number as a decimal string; other fields are allowed.
+
+It is published content-addressed, at `<batches>/<batch_hash>.json`, so its place proves nothing and its
+hash proves everything; no commit pin is needed. **Publish the file before sending the accrual.** An archived
+accrual whose file is missing reads BROKEN, not pending, because nothing else can show where its Wh came from.
+
+The pages say so: the reconciliation line «Lotes simulados», and on the proof page «✓ EL RANGO VIENE DE LOTES
+SIMULADOS PUBLICADOS», with «Sitio simulado (nivel A0, sin anclajes) … Datos simulados, no mediciones».
+
 ## Decision D-R5 (approved by both founders, 13 Dec 2026)
 R-VOCAB refuses "mint", "burn", "retire" and "issuance" in any served file, code included. The engine has
 to match the events by those protocol names. The proposal:
@@ -59,7 +85,57 @@ The engine `assets/qwatt-reconcile3.js` is added to the site test's ENGINE list,
 That list exempts it from R-FIELDS, which forbids `.amount` and `.site` in page scripts. The page script
 still never shows amounts or site ids: the notes name events, not quantities.
 
+## Fixed on 13 Dec: the archive header (PR #87)
+The real archiver writes `archive.json` indented (`archive/archiver.js`). The browser engine compared it with
+the compact text, so **every real archive would have read BROKEN** («archive.json: not in canonical form»).
+The Node checker (`archive/events.js`) compares keys and values in order, ignoring layout. The browser now
+does the same. The synthetic sets had a compact header, so no test saw it. The fixture now writes the header
+the way the archiver does, and a test checks that both write the same text. Found by the local end-to-end run below.
+
+## Local end to end (`ops/reconcile-v3-local.js`)
+v3 on real data: the contract's own events on a local network, the real archiver, real Horizon, and a batch
+file written by `operate.mjs batch`. It runs as phase 4 of qwatt-soroban's `scripts/rehearse-local.sh` when
+QWATT is checked out beside it and the network runs Horizon:
+```bash
+QUICKSTART_ENABLE=core,rpc,horizon scripts/local-network.sh
+```
+```bash
+scripts/rehearse-local.sh
+```
+It reads the contract's config by simulation, and the relay's keys and the asset accounts from Horizon. It
+archives the events with `archive/event-archive.js` and lists flow A's site as simulated. Checks:
+- L1: RECONCILED, twelve lines ok;
+- L2: every accrual matches its published batch file;
+- L3: every statement proves from published simulated batches;
+- L4: with the first accrual's file removed, BROKEN on the simulated line alone.
+
+It writes `reconcile-v3-local.json` beside the rehearsal record, with the QWATT commit. Local only: it
+refuses any other network.
+
 ## Tested and not tested
+- **Tested (13 Dec, local end to end, PR #87 with qwatt-soroban PR #8):** the rehearsal's own contract on
+  quickstart with Horizon:
+  - the rehearsal: 42 of 42;
+  - `reconcile-v3-local.js`: 4 of 4: RECONCILED, the accrual matches its file, the flow A statement proves,
+    and the removed file breaks the simulated line alone.
+
+  Before the header fix, the same run read BROKEN on the archive line only.
+- **Tested (13 Dec, simulated sites, PR #87):**
+  - `ops/reconcile-v3.test.js`: 24 of 24 pass. The 6 new tests cover:
+    - a simulated site that reconciles;
+    - ten bad files, each BROKEN on the simulated line alone: missing, one byte changed, another total, a
+      number for the total, another seq, site or site id, measured data, another format, no site;
+    - config refusals: simulated at level 1, both anchors and simulated, no `batches`, a repeated site;
+    - a simulated site next to an anchored one;
+    - the proof of a statement on a simulated site, with a missing and a different file;
+    - `archive.json` written by the fixture exactly as by the archiver; indented or compact accepted by both
+      checkers, another key order or an extra key refused by both.
+  - 11 of 11 code mutants caught; the old header rule fails 17 tests. The three demo sets changed only in
+    `events/archive.json` (now indented, as the archiver writes it).
+  - Chromium on a local server, with the example paths routed to simulated sets: 14 of 14. Both pages give
+    the simulated verdicts and reasons, the anchored example is unchanged, twelve lines, no page errors, no
+    horizontal scroll at 390 px.
+  - `npm test` passes; site rules: 0 failures.
 - **Tested (12 Dec):**
   - `ops/reconcile-v3.test.js`: 14 of 14 pass. It covers:
     - the XDR reader against the SDK for every value type;
@@ -72,16 +148,16 @@ still never shows amounts or site ids: the notes name events, not quantities.
   - Playwright on a local server, desktop 1280 px and phone 390 px: the three buttons give CONCILIADO, ROTO
     and ROTO; ES/EN switching works; no horizontal scroll; no page errors.
 - **Not tested:**
-  - anything on the network: real testnet events, the real Horizon, the published archive on GitHub;
-  - the reading of contract events from a real ceremony.
+  - anything on testnet: real testnet events, the testnet Horizon, the published archive on GitHub;
+  - anchored sites on real data (the local run has only a simulated site, no relay services).
 - **Not checked by v3 (yet):**
   - the live `site()` counters: reading them needs the RPC (D-R2/D-R3, on branch `statements-browser`);
   - the governance account's 2-of-3.
 
 ## After the ceremony (16–17 Dec)
-1. Publish the run's v3 config: contract id, the two assets, relay keys, site id and level, anchor keys, and
-   the archive URL under `qwatt-verifier-log/<run>/events/`.
+1. Publish the run's v3 config: contract id, the two assets, relay keys, each site with its level and its
+   anchor keys or (flow sites) `simulated.batches`, and the archive URL under `qwatt-verifier-log/<run>/events/`.
+   The flow sites' batch files go beside it, in `qwatt-verifier-log/<run>/batches/`, before each accrual is sent.
 2. Name it in `evidence/testnet/contract.json` (`ops/contract-record.js --reconcile-config`, `docs/CONTRACT-RECORD.md`).
-   The page then offers it as the published run, and the proof page uses it. Before that, flow sites A, B and C
-   need a v3 entry for simulated sites (see `docs/CONTRACT-RECORD.md`, Open).
+   The page then offers it as the published run, and the proof page uses it.
 3. Run it once from a founder's PC and record the verdict.

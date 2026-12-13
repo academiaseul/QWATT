@@ -39,7 +39,8 @@ async function main() {
       for (const n of c.notes.slice(0, 8)) console.log(`             ${n}`);
       if (c.notes.length > 8) console.log(`             … and ${c.notes.length - 8} more`);
     }
-    for (const s of rep.sites) console.log(`site ${s.id.slice(0, 12)}… level A${s.level}: ${s.accruals.length} accruals, ${s.anchors} anchors (${s.waiting} waiting), accrued ${s.accrued_wh} Wh, in statements ${s.closed_wh} Wh, open ${s.open_wh} Wh, ${s.statements.length} statements`);
+    for (const s of rep.sites) console.log(`site ${s.id.slice(0, 12)}… level A${s.level}: ${s.accruals.length} accruals, ` +
+      (s.simulated ? `simulated: ${s.accruals.filter((x) => x.sim_ok).length} match their published batch file` : `${s.anchors} anchors (${s.waiting} waiting)`) + `, accrued ${s.accrued_wh} Wh, in statements ${s.closed_wh} Wh, open ${s.open_wh} Wh, ${s.statements.length} statements`);
     for (const a of rep.assets) console.log(`asset ${a.code}: created ${a.created}, destroyed ${a.destroyed} (units), held on Horizon: ${a.held.length ? a.held.join(', ') : 'none'}, account ${a.locked ? 'locked' : 'NOT locked'}`);
   }
   return rep.verdict === 'RECONCILED' ? 0 : rep.verdict === 'PENDING' ? 3 : 1;

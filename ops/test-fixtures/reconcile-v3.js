@@ -15,7 +15,9 @@
  * faults to plant (see DEFECTS), opts.waiting adds anchors not yet accrued. opts.siteId, opts.totals,
  * opts.accrualLedgers and opts.closes ({ after, ledger, start, end, statement? }) replace the default site,
  * accrual totals (mWh) and statement ranges: the `proof` set uses them to hold the proof page's example
- * statement (evidence/demo/comprobar/statement.json).
+ * statement (evidence/demo/comprobar/statement.json). opts.simulated makes the site a simulated one (no anchors):
+ * each accrual's batch is a published qwatt-simulated-batch/v1 file, batches/<sha256>.json, and opts.batchEdit
+ * (seq, doc) may change a file's contents before it is hashed (a file that says something else).
  */
 'use strict';
 const fs = require('fs');
@@ -73,6 +75,7 @@ function scenario(opts = {}) {
   const sim = assets.find((a) => a.class === 0);
   const siteId = opts.siteId || ACC.contractSiteId('demo-site').toString('hex');
   const level = 0;
+  const simulated = !!opts.simulated;
 
   /* events, in ledger order; each { ledger, tx, contract, topic: [ScVal], value: ScVal } */
   const events = [];
@@ -85,7 +88,15 @@ function scenario(opts = {}) {
   const accrualLedgers = opts.accrualLedgers || [1100, 1400, 1800, 2100, 2600, 3000];
   const closes = (opts.closes || [{ after: 3, ledger: 2200, start: 0n, end: 3000n }, { after: 5, ledger: 3100, start: 3000n, end: 6000n }]).map((c) => ({ ...c }));
   if (defects.has('range-past-accrued')) closes[1].end = 7800n;
-  const batches = totals.map((_, i) => sha('demo batch ' + i).toString('hex'));
+  const files = {};
+  const batches = totals.map((cum, i) => {
+    if (!simulated) return sha('demo batch ' + i).toString('hex');
+    const doc = { format: 'qwatt-simulated-batch/v1', ...(opts.siteId ? { site_id: siteId } : { site: 'demo-site' }), data_class: 'simulated', seq: i, cumulative_mwh: String(cum),
+      note: 'Demonstration: simulated input made by ops/test-fixtures/reconcile-v3.js. Not a measurement, not from the network.' };
+    const text = JSON.stringify(opts.batchEdit ? opts.batchEdit(i, doc) || doc : doc) + '\n', h = sha(text).toString('hex');
+    files['batches/' + h + '.json'] = text;
+    return h;
+  });
   let digest = Buffer.alloc(32), ci = 0;
   totals.forEach((cum, seq) => {
     const batch = defects.has('accrual-anchor-mismatch') && seq === 2 ? sha('another batch').toString('hex') : batches[seq];
@@ -108,7 +119,7 @@ function scenario(opts = {}) {
   /* the archive, as the archiver writes it: fixed windows from genesis, a chained manifest */
   const header = EV.makeHeader({ network_passphrase: PASSPHRASE, genesis_ledger: GENESIS, window_ledgers: WINDOW,
     contracts: [{ name: 'qwatt-contract', id: contract }].concat(assets.map((a) => ({ name: a.code.toLowerCase() + '-asset', id: a.contract }))) });
-  const files = { 'events/archive.json': JSON.stringify(header) + '\n' };
+  files['events/archive.json'] = JSON.stringify(header, null, 2) + '\n';   // as archive/archiver.js writes it
   const nWindows = 4;
   let prev = EV.ZERO, manifest = '';
   const byTx = {};
@@ -134,7 +145,7 @@ function scenario(opts = {}) {
   const head = GENESIS + nWindows * WINDOW - 1;
 
   /* anchors on Horizon: one per batch (plus waiting ones), proposer + verifier, anchor 2 by the stand-in pair */
-  const nAnchors = totals.length + (opts.waiting || 0);
+  const nAnchors = simulated ? 0 : totals.length + (opts.waiting || 0);
   const anchors = [];
   for (let n = 0; n < nAnchors; n++) {
     const h = sha('demo anchor tx ' + n).toString('hex');
@@ -154,7 +165,7 @@ function scenario(opts = {}) {
           : [signer(relay.proposer.publicKey(), 1), signer(relay.verifier.publicKey(), 1), signer(relay.account.publicKey(), 0)] },
     },
     assets: {},
-    anchors: { [key('anchor account').publicKey()]: anchors },
+    anchors: simulated ? {} : { [key('anchor account').publicKey()]: anchors },
   };
   for (const a of assets) {
     const open = defects.has('asset-unlocked') && a.class === 1;
@@ -172,12 +183,13 @@ function scenario(opts = {}) {
     network_passphrase: PASSPHRASE, archive: 'events/', snapshot: 'horizon.json', now: closedAt(head + 360),
     contract, assets: assets.map((a) => ({ class: a.class, code: a.code, account: a.account, contract: a.contract })),
     relay: { account: relay.account.publicKey(), proposer: relay.proposer.publicKey(), verifier: relay.verifier.publicKey() },
-    sites: [{ id: siteId, level, anchors: { account: key('anchor account').publicKey(), proposer: roles.proposer.publicKey(), verifier: roles.verifier.publicKey(), third: roles.third.publicKey() } }],
+    sites: [simulated ? { id: siteId, level, simulated: { batches: 'batches/' } }
+      : { id: siteId, level, anchors: { account: key('anchor account').publicKey(), proposer: roles.proposer.publicKey(), verifier: roles.verifier.publicKey(), third: roles.third.publicKey() } }],
   };
   return { config, files, snapshot };
 }
 
-/** All of a scenario as files: config.json, horizon.json and events/… */
+/** All of a scenario as files: config.json, horizon.json, events/… and (simulated) batches/… */
 function asFiles(sc) {
   const out = { 'config.json': JSON.stringify(sc.config, null, 1) + '\n', 'horizon.json': JSON.stringify(sc.snapshot, null, 1) + '\n' };
   Object.assign(out, sc.files);

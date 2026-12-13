@@ -155,7 +155,7 @@
 <section class="q-sec q-v3" id="contrato" aria-labelledby="hV3">
   <div class="q-wrap is-wide">
     <div class="q-head"><h2 id="hV3"><span data-l="es">El contrato, contra los anclajes · conciliación v3</span><span data-l="en">The contract, against the anchors · reconciliation v3</span></h2></div>
-    <p class="q-sub"><span data-l="es">Desde la ceremonia de testnet (16–17 dic, Instaward #2), el contrato QWATT lleva el registro: el relé de dos claves acumula cada lote anclado, y cada constancia cierra un tramo de Wh ya acumulado. Esta parte descarga el archivo público de eventos del contrato y lee Horizon, y vuelve a comprobar todo en tu navegador: once líneas, cada una bien, pendiente o rota.</span><span data-l="en">From the testnet ceremony on (16–17 Dec, Instaward #2), the QWATT contract keeps the record: the two-key relay accrues every anchored batch, and every statement closes a range of Wh already accrued. This part downloads the contract's public event archive and reads Horizon, and checks everything again in your browser: eleven lines, each ok, pending or broken.</span></p>
+    <p class="q-sub"><span data-l="es">Desde la ceremonia de testnet (16–17 dic, Instaward #2), el contrato QWATT lleva el registro: el relé de dos claves acumula cada lote (anclado, o en un sitio simulado, publicado como archivo), y cada constancia cierra un tramo de Wh ya acumulado. Esta parte descarga el archivo público de eventos del contrato y lee Horizon, y vuelve a comprobar todo en tu navegador: doce líneas, cada una bien, pendiente o rota.</span><span data-l="en">From the testnet ceremony on (16–17 Dec, Instaward #2), the QWATT contract keeps the record: the two-key relay accrues every batch (anchored, or on a simulated site, published as a file), and every statement closes a range of Wh already accrued. This part downloads the contract's public event archive and reads Horizon, and checks everything again in your browser: twelve lines, each ok, pending or broken.</span></p>
     <p class="q-v3-run" id="v3Run" role="note"><span data-l="es">La corrida de Instaward #2 aparece aquí después de la ceremonia. Hasta entonces, prueba la comprobación con los dos ejemplos: datos sintéticos hechos por el repositorio, nunca leídos de la red.</span><span data-l="en">The Instaward #2 run appears here after the ceremony. Until then, try the check on the two examples: synthetic data made by the repository, never read from the network.</span></p>
     <div class="q-v3-pick" role="group" aria-label="Qué conciliar" data-aria-en="What to reconcile">
       <button type="button" class="q-btn is-primary" data-v3="reconciled"><span data-l="es">Ejemplo que cuadra</span><span data-l="en">Example that matches</span></button>
@@ -182,14 +182,14 @@
       <p class="q-a0 q-v3-a0"><span data-l="es">Entrada simulada · assurance A0 · Stellar testnet</span><span data-l="en">Simulated input · assurance A0 · Stellar testnet</span></p>
       <div class="q-table-wrap">
         <table class="q-table q-v3-checks">
-          <caption><span data-l="es">Las once líneas de la conciliación</span><span data-l="en">The eleven lines of the reconciliation</span></caption>
+          <caption><span data-l="es">Las doce líneas de la conciliación</span><span data-l="en">The twelve lines of the reconciliation</span></caption>
           <thead><tr><th scope="col"><span data-l="es">Comprobación</span><span data-l="en">Check</span></th><th scope="col"><span data-l="es">Estado</span><span data-l="en">State</span></th><th scope="col"><span data-l="es">Lo que encontró el código (en inglés)</span><span data-l="en">What the code found</span></th></tr></thead>
           <tbody id="v3Checks"></tbody>
         </table>
       </div>
       <section class="q-rc-part" aria-labelledby="hV3St">
         <h3 id="hV3St"><span data-l="es">Constancias</span><span data-l="en">Statements</span></h3>
-        <p class="q-note"><span data-l="es">Cada tramo cerrado, en orden. «Cubierto por» son las acumulaciones (cada una, un lote anclado) que ya sumaban el final del tramo cuando se cerró.</span><span data-l="en">Every closed range, in order. "Covered by" are the accruals (each one an anchored batch) that already added up to the end of the range when it was closed.</span></p>
+        <p class="q-note"><span data-l="es">Cada tramo cerrado, en orden. «Cubierto por» son las acumulaciones (cada una, un lote anclado o un archivo de lote simulado publicado) que ya sumaban el final del tramo cuando se cerró.</span><span data-l="en">Every closed range, in order. "Covered by" are the accruals (each one an anchored batch, or a published simulated batch file) that already added up to the end of the range when it was closed.</span></p>
         <div class="q-table-wrap">
           <table class="q-table">
             <caption><span data-l="es">Tramos cerrados por constancias</span><span data-l="en">Ranges closed by statements</span></caption>

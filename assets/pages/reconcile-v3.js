@@ -24,7 +24,7 @@
 
   var W = { RECONCILED: { es: 'CONCILIADO', en: 'RECONCILED' }, PENDING: { es: 'PENDIENTE', en: 'PENDING' }, BROKEN: { es: 'ROTO', en: 'BROKEN' } };
   var V = {
-    RECONCILED: { es: 'El registro del contrato cuadra con los anclajes: cada acumulación es un lote anclado con dos firmas, cada constancia cierra un tramo ya acumulado y ninguna unidad queda fuera de una constancia.', en: "The contract's record matches the anchors: every accrual is a batch anchored with two signatures, every statement closes a range already accrued, and no unit is left outside a statement." },
+    RECONCILED: { es: 'El registro del contrato cuadra con sus lotes: cada acumulación es un lote anclado con dos firmas (o, en un sitio simulado, un archivo de lote publicado), cada constancia cierra un tramo ya acumulado y ninguna unidad queda fuera de una constancia.', en: "The contract's record matches its batches: every accrual is a batch anchored with two signatures (or, on a simulated site, a published batch file), every statement closes a range already accrued, and no unit is left outside a statement." },
     PENDING: { es: 'Nada se contradice, pero falta algo por llegar: anclajes que el relé aún no acumula, o un archivo de eventos atrasado. Es normal mientras la corrida avanza.', en: 'Nothing contradicts anything, but something has not arrived yet: anchors the relay has not accrued, or an event archive that is behind. Normal while the run goes on.' },
     BROKEN: { es: 'Algo no cuadra. Cada línea rota dice qué encontró y dónde.', en: 'Something does not match. Each broken line says what it found and where.' }
   };
@@ -34,7 +34,8 @@
     contracts: { t: { es: 'Contratos', en: 'Contracts' }, d: { es: 'Los dos contratos de activo salen de su código y su cuenta de origen en esta red, y el archivo cubre el contrato QWATT y los dos.', en: 'Both asset contracts follow from their code and origin account on this network, and the archive covers the QWATT contract and both of them.' } },
     events: { t: { es: 'Eventos', en: 'Events' }, d: { es: 'Cada evento archivado se decodifica aquí (XDR) y es uno de los que estos contratos deben escribir.', en: 'Every archived event is decoded here (XDR) and is one these contracts are meant to write.' } },
     accruals: { t: { es: 'Acumulaciones', en: 'Accruals' }, d: { es: 'Por sitio: n.º 0, 1, 2… sin huecos, el resumen encadenado recalculado y Wh = piso(mWh / 1000).', en: 'Per site: numbers 0, 1, 2… with no hole, the chained digest recomputed, and Wh = floor(mWh / 1000).' } },
-    anchors: { t: { es: 'Anclajes', en: 'Anchors' }, d: { es: 'La acumulación n lleva la huella y el total del anclaje n, firmado por proponente + verificador (o proponente + tercer firmante, el suplente).', en: 'Accrual n carries the hash and total of anchor n, signed by proposer + verifier (or proposer + third signer, the stand-in).' } },
+    anchors: { t: { es: 'Anclajes', en: 'Anchors' }, d: { es: 'En un sitio con anclajes: la acumulación n lleva la huella y el total del anclaje n, firmado por proponente + verificador (o proponente + tercer firmante, el suplente).', en: 'On a site with anchors: accrual n carries the hash and total of anchor n, signed by proposer + verifier (or proposer + third signer, the stand-in).' } },
+    simulated: { t: { es: 'Lotes simulados', en: 'Simulated batches' }, d: { es: 'En un sitio simulado (nivel A0, sin anclajes): el archivo de cada lote está publicado, su SHA-256 es la huella de la acumulación, y dice datos simulados y el mismo sitio, número y total.', en: 'On a simulated site (level A0, no anchors): each batch file is published, its SHA-256 is the accrual\'s hash, and it says simulated data and the same site, number and total.' } },
     ranges: { t: { es: 'Tramos de las constancias', en: 'Statement ranges' }, d: { es: 'Desde 0 Wh, sin huecos ni solapes, nunca más allá de lo acumulado antes; cada constancia una sola vez, con su compromiso recalculado.', en: 'From 0 Wh, with no hole and no overlap, never past what was accrued before; each statement once, its commitment recomputed.' } },
     pairs: { t: { es: 'Unidades de cada constancia', en: "Each statement's units" }, d: { es: 'La transacción de cada constancia crea las unidades de su tramo y las destruye en la misma llamada, en el activo de su clase. Ningún otro evento de activo.', en: "Each statement's transaction creates its range's units and destroys them in the same call, on its class's asset. No other asset event." } },
     zero: { t: { es: 'Ninguna unidad fuera de una constancia', en: 'No unit outside a statement' }, d: { es: 'Horizon: nadie tiene unidades de los dos activos (cuentas, pools ni contratos), y en el archivo lo creado y lo destruido suman cero.', en: 'Horizon: nobody holds units of either asset (accounts, pools or contracts), and in the archive what was created and destroyed nets to zero.' } },
@@ -68,7 +69,7 @@
     ok: { es: 'sin observaciones', en: 'nothing found' }
   };
   var WHAT = { archive: { es: 'el archivo de eventos', en: 'the event archive' }, snapshot: { es: 'las respuestas de ejemplo', en: 'the example answers' },
-    horizon: { es: 'Horizon', en: 'Horizon' }, anchors: { es: 'los anclajes', en: 'the anchors' } };
+    horizon: { es: 'Horizon', en: 'Horizon' }, anchors: { es: 'los anclajes', en: 'the anchors' }, batches: { es: 'los archivos de lotes simulados', en: 'the simulated batch files' } };
 
   /* == helpers (both languages into a node, as a data-l pair) == */
 
