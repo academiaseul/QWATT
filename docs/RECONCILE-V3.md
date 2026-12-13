@@ -1,7 +1,7 @@
 # Reconciliation v3: the contract against the anchors (Instaward #2)
 
-Status (12 Dec 2026): **built on branch `claude/stoic-hamilton-8pxo9j`**, tested offline only. Not merged,
-not deployed. One site-rule decision (D-R5) needs both founders.
+Status (13 Dec 2026): **built on branch `claude/stoic-hamilton-8pxo9j`** (PR #84), tested offline only. Not merged,
+not deployed. Site-rule decision D-R5 approved by both founders on 13 Dec (Diego in his PR review, Jay in chat).
 
 ## What it does
 `reconcile.html` gets a new section, «El contrato, contra los anclajes». In the browser it reads only public
@@ -45,7 +45,7 @@ The synthetic sets are in `evidence/demo/reconcile-v3/`. They are made by `ops/t
 **Reproduction script** (same code, no browser): `node ops/reconcile-v3.js --config <config>`. Exit codes:
 0 RECONCILED, 3 PENDING, 1 BROKEN.
 
-## Decision needed: D-R5 (both founders)
+## Decision D-R5 (approved by both founders, 13 Dec 2026)
 R-VOCAB refuses "mint", "burn", "retire" and "issuance" in any served file, code included. The engine has
 to match the events by those protocol names. The proposal:
 - Put the names in one 1 KB file of identifiers, `assets/qwatt-reconcile3-names.js`, which is never page text.
