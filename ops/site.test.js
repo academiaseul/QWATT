@@ -115,14 +115,14 @@ const SEC_HEADERS = ['X-Content-Type-Options', 'X-Frame-Options', 'Referrer-Poli
    D-R3 (docs/CONSTANCIA-PAGE.md): and the Soroban testnet RPC for constancia.html. */
 const CSP_CANON = "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://horizon-testnet.stellar.org https://soroban-testnet.stellar.org https://api.github.com https://raw.githubusercontent.com; frame-src 'none'; object-src 'none'; form-action 'none'; base-uri 'self'; frame-ancestors 'self'";
 /* D-GA1 (docs/ANALYTICS.md): Google Analytics, asked for by Jay Kim on 13 Dec 2026, loads only after the visitor accepts.
-   One file loads it and every other page carries its one script tag and CSP_GA. The pages where a visitor types or
-   pastes data (any form field), or that check records or touch keys, never load it and keep CSP_CANON, so there the
-   browser itself refuses Google's script. */
+   One file loads it and every other page carries its one script tag and CSP_GA. Eight pages never load it and keep
+   CSP_CANON, so there the browser itself refuses Google's script: every page where a visitor types or pastes data
+   (any form field), the pages that touch keys, and the anchor explorer. */
 const GA_FILE = 'assets/qwatt-analytics.js';
 const GA_TAG = '<script defer src="/assets/qwatt-analytics.js"></script>';
 const NO_ANALYTICS = ['verificacion.html', 'comprobar.html', 'reconcile.html', 'constancia.html', 'proof.html', 'console.html', 'backup.html', 'red.html'];
-/* A form field in a page, or made by one of its page scripts: where a visitor can type or paste (an address, a key). */
-const FIELD_RE = /<(?:input|textarea|select)\b|contenteditable|createElement\(\s*['"](?:input|textarea|select)['"]\s*\)/i;
+/* A form field in a page, or made by any script it loads: where a visitor can type or paste (an address, a key). */
+const FIELD_RE = /<(?:input|textarea|select)\b|contenteditable|designMode|\bprompt\s*\(|createElement\(\s*['"`](?:input|textarea|select)['"`]\s*\)/i;
 const CSP_GA = CSP_CANON
   .replace("script-src 'self'", "script-src 'self' https://*.googletagmanager.com")
   .replace("img-src 'self' data:", "img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com")
@@ -815,6 +815,7 @@ function selfTest() {
   expectPass('a page with the GA tag once', () => ruleAnalyticsTag('index.html', GA_TAG), 'R-ANALYTICS');
   expectFail('a GA page with a text field', () => ruleAnalyticsTag('index.html', GA_TAG + '<input id="w" type="text">'), 'R-ANALYTICS');
   expectFail('a GA page whose script makes a text field', () => ruleAnalyticsTag('index.html', GA_TAG, ["var t = d.createElement('textarea');"]), 'R-ANALYTICS');
+  expectFail('a GA page whose script makes a field with backticks', () => ruleAnalyticsTag('index.html', GA_TAG, ['var t = d.createElement(`input`);']), 'R-ANALYTICS');
   expectFail('googletagmanager outside the GA file', () => ruleHosts('assets/pages/x.js', "s.src = 'https://www.googletagmanager.com/gtag/js?id=G'"), 'R-HOSTS');
   expectPass('the GA file loads gtag.js', () => ruleHosts(GA_FILE, "s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;"), 'R-HOSTS');
   expectFail('any other cookie write in the GA file', () => ruleSecret(GA_FILE, "document.cookie = 'x=1; path=/';"), 'R-SECRET');
@@ -1386,7 +1387,13 @@ for (const f of SCRIPTS.filter((x) => READERS.includes(x))) ruleFieldsReader(f, 
 if (BATCH_ID_ON_SCREEN.some((f) => DEPLOYED_SET.has(f))) ruleLiveSiteId(exists('live/run.js') ? readText('live/run.js') : '');
 
 // pages
-for (const f of PAGES) { rulePage(f, TEXTS[f], TREES[f]); ruleLinks(f, TEXTS[f], TREES[f]); ruleI18n(f, TEXTS[f], TREES[f]); ruleA11y(f, TEXTS[f], TREES[f]); ruleAnalyticsTag(f, TEXTS[f], [...TEXTS[f].matchAll(/<script[^>]*\ssrc="\/(assets\/pages\/[^"]+\.js)"/g)].map((m) => TEXTS[m[1]] || '')); }
+/* Every same-origin script a page loads, from its parsed tree (any quoting, relative or absolute src, query string). */
+function loadedScripts(f) {
+  return all(TREES[f], (e) => e.tag === 'script' && e.attrs.src != null)
+    .map((e) => new URL(e.attrs.src, 'https://qwatt.org/' + f))
+    .filter((u) => u.origin === 'https://qwatt.org').map((u) => decodeURIComponent(u.pathname).slice(1));
+}
+for (const f of PAGES) { rulePage(f, TEXTS[f], TREES[f]); ruleLinks(f, TEXTS[f], TREES[f]); ruleI18n(f, TEXTS[f], TREES[f]); ruleA11y(f, TEXTS[f], TREES[f]); ruleAnalyticsTag(f, TEXTS[f], loadedScripts(f).filter((s) => s !== GA_FILE).map((s) => TEXTS[s] || '')); }
 for (const f of STYLES.concat(SCRIPTS)) ruleLinks(f, TEXTS[f], null);
 
 // R-NAV

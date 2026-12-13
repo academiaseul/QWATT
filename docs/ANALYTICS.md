@@ -3,7 +3,7 @@
 **Decision, 13 Dec 2026.** Jay Kim asked to measure qwatt.org with Google Analytics, measurement ID
 `G-ESWGGQ9742`. The same ID was removed in week 1 ([PR #3](https://github.com/academiaseul/QWATT/pull/3)), when the
 site promised "no Google Analytics" and "no cookies". It comes back **only with the visitor's consent**, and never
-on eight pages: every page where a visitor can type or paste data, and the ones that check records or touch keys.
+on eight pages: every page where a visitor can type or paste data, the pages that touch keys, and the anchor explorer.
 Diego Ostertag approves it in the pull request review.
 
 What the site may say: "Google Analytics only if you accept / does not load until you accept". It may **not** say
@@ -63,8 +63,8 @@ the eight pages with their menu labels.
 - **R-ANALYTICS:** Google Analytics names (`gtag(`, `dataLayer`, the ID, Google's hosts) only in
   `assets/qwatt-analytics.js`; terminos.html may name the hosts in `code.q-host`. Every GA page loads the file
   exactly once; the eight pages never name it; no other script may name or inject it. **A page with a form field**
-  (`input`, `textarea`, `select`, `contenteditable`, in its HTML or made by one of its page scripts) **must be one of
-  the eight.** Other vendors stay banned everywhere, the GA file included.
+  (`input`, `textarea`, `select`, `contenteditable`, `designMode`, `prompt(`, in its HTML or in any same-origin script
+  it loads) **must be one of the eight.** Other vendors stay banned everywhere, the GA file included.
 - **R-HOSTS:** `www.googletagmanager.com` is allowed only in the GA file.
 - **R-STORAGE:** `qwatt.analytics` joins the three UI keys.
 - **R-SECRET / E8:** the GA file may write `document.cookie` only to expire `_ga` cookies (empty value,
@@ -95,9 +95,10 @@ preconnect to Google before a choice, an earlier grant counting under GPC, a GPC
 
 ## Tested (13 Dec 2026, in Claude's cloud machine)
 
-- `npm test`: exit 0. Site rules 0 failures; self-test 23 must-flag, 22 must-pass, 63 controls (17 for D-GA1).
+- `npm test`: exit 0. Site rules 0 failures; self-test 23 must-flag, 22 must-pass, 64 controls (18 for D-GA1).
   `ops/analytics.test.js` 20/20. `batch/reconcile.test.js` reads the CSP Vercel sends for `/reconcile.html`. The
-  form-field rule fails when a GA page script creates an `input`, and when `red.html` is put back among the GA pages.
+  form-field rule fails when a GA page's own script or a shared script creates a field (any quoting, any `src`
+  spelling), and when `red.html` is put back among the GA pages.
 - Vercel's own routing package (`@vercel/routing-utils` 6.6.2) on `vercel.json`: each of 26 paths gets exactly one CSP
   and `Referrer-Policy: strict-origin`; strict on the eight pages, `/red`, `/proof` and `/proof/abc123`; the GA policy
   on look-alikes (`/redes.html`, `/proofx.html`, `/backups.html`).
