@@ -1,14 +1,20 @@
 /* QWATT home page: hero, live card, flow, lab, ideas, links. Shared design values live in /assets/site.css. */
 
 /* ── hero ── */
-.q-hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
-.q-hero canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.9;pointer-events:none}
-.q-hero::before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(380px circle at var(--mx,78%) var(--my,30%),color-mix(in srgb,var(--accent) 11%,transparent),transparent 70%)}
-.q-hero-in{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;align-items:center;padding:72px var(--gut) 64px;max-width:var(--maxw-wide);margin:0 auto}
-@media(max-width:980px){.q-hero-in{grid-template-columns:1fr;gap:32px;padding-top:48px;padding-bottom:48px}}
-.q-eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:18px;min-height:1.5em}
-.q-hero h1{max-width:18ch}
-.q-hero .q-lead{max-width:56ch}
+.q-hero{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 62% 0,#1d130a,#0c0805 60%);color:var(--ink);border-bottom:1px solid var(--line);
+  --ink:#f3ebde;--ink-2:#cdbfac;--ink-3:#a8957f;--accent:#d08a57;--copper:#d08a57;--gold:#e2b96b;--green:#5fd39c;--red:#ef7a6f;--neutral:#b3a48f;--line:#3a2b1b;--line-2:#2b2115;--bg:#0d0905;--panel:#211810;--panel-2:#1a120b;--panel-3:#2a1f14;--accent-ink:#16100a}
+.q-hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.q-hero::before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(380px circle at var(--mx,62%) var(--my,30%),color-mix(in srgb,var(--gold) 10%,transparent),transparent 70%)}
+.q-hero-in{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;align-items:center;padding:calc(var(--hz,170px) + 40px) var(--gut) 72px;max-width:var(--maxw-wide);margin:0 auto}
+@media(max-width:980px){.q-hero-in{grid-template-columns:1fr;gap:32px;padding-top:calc(var(--hz,90px) + 28px);padding-bottom:48px}}
+.q-eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:18px;min-height:1.5em}
+.q-hero h1{max-width:15ch;font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:clamp(2.5rem,1.2rem + 4.4vw,4.8rem);line-height:1.04;letter-spacing:-.022em;font-variation-settings:'opsz' 144}
+.q-hero h1 b{font-weight:400;font-style:italic;color:var(--gold)}
+.q-hero .q-lead{max-width:56ch;color:var(--ink-2)}
+.q-hero .q-cta .q-btn{justify-content:space-between;border-radius:99px;padding:6px 6px 6px 20px;gap:14px;font:500 15px/1 var(--sans);letter-spacing:0;background:transparent;border:1px solid color-mix(in srgb,var(--ink) 55%,transparent);color:var(--ink)}
+.q-hero .q-cta .q-btn:hover{border-color:var(--gold);color:var(--ink)}
+.q-hero .q-cta .q-btn i{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--gold);color:#16100a;font-style:normal;transition:transform .2s}
+.q-hero .q-cta .q-btn:hover i{transform:translateX(3px)}
 
 /* ── the live card ── */
 .q-livecard{position:relative;background:var(--navy);color:var(--ink);padding:22px 22px 18px;clip-path:var(--cut);border:1px solid var(--line);min-width:0}
