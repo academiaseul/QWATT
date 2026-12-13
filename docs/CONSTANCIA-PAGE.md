@@ -1,10 +1,10 @@
 # Constancia page (retire) and proof page (Deliverable 2 and 3, SOW #2)
 
-Proof page (13 Dec 2026): **built on local branch `proof-page`** as `comprobar.html` (on top of
-`statements-browser` plus `main`). It needs decision **D-R6** below from both founders. Not merged, not deployed.
+Proof page (13 Dec 2026): **built on branch `proof-page`** (PR #85) as `comprobar.html` (on top of
+`statements-browser` plus `main`). Decision **D-R6** below approved by both founders on 13 Dec. Not merged, not deployed.
 
 Status (11 Dec 2026): **built on branch `statements-browser`** as `constancia.html`. D-R1 to D-R4 below
-are approved by Jay; **Diego's review is pending**. Not merged, not deployed.
+were approved by Jay on 11 Dec and by Diego in his review of PR #85 on 13 Dec. Not merged, not deployed.
 
 ## What was built
 | File | What it is |
@@ -71,7 +71,7 @@ tested against SDK-made vectors.
 - **Next:** after the ceremony, list the published statements on the page (each with its contract and account),
   so a visitor can pick one instead of pasting.
 
-## Decisions (D-R1 to D-R4 approved by Jay 11 Dec; Diego to review. D-R6: both founders)
+## Decisions (D-R1 to D-R4: Jay 11 Dec, Diego 13 Dec. D-R6: both founders 13 Dec)
 | # | Site rule today | Proposal |
 |---|---|---|
 | D-R1 | **R-VOCAB** refuses "retire", "issuance", "price"… in any served file, including generated engines. | Keep R-VOCAB for page text. Exempt only the generated `assets/qwatt-constancia.js` for the `protocol/statements.js` module (function names, the tags, the forbidden-field list), through one R-EXCEPTION entry with a reason. Page text keeps saying "constancia / record". |

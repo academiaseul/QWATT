@@ -141,7 +141,7 @@ const EXCEPTIONS = [
   /* D-R6 (docs/CONSTANCIA-PAGE.md): comprobar.html makes one JSON-RPC call to the testnet RPC, and only
      simulateTransaction, a read: the line itself must name that method. It never sends a transaction. */
   { id: 'E7', file: 'assets/pages/comprobar.js', rule: 'R-SECRET', match: ['post'],
-    reason: 'D-R6: one read-only simulateTransaction call to soroban-testnet.stellar.org (the contract\'s record for a statement)', fd: 'D-R6 (both founders)',
+    reason: 'D-R6: one read-only simulateTransaction call to soroban-testnet.stellar.org (the contract\'s record for a statement)', fd: 'D-R6 (both founders, approved 13 Dec)',
     only: /root\.fetch\(RPC, \{ method: 'POST', headers: \{ 'Content-Type': 'application\/json' \}, body: JSON\.stringify\(\{ jsonrpc: '2\.0', id: 1, method: 'simulateTransaction', params: \{ transaction: env \} \}\) \}\)/ },
 ];
 
