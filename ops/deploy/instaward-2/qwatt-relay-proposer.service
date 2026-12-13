@@ -1,0 +1,21 @@
+# ANCHOR (PROPOSER) HOST ONLY. Instaward #2 relay, decision B1: writes the next signed accrue(n) into the
+# evidence feed (relay/pending/<n>.xdr); qwatt-feed-publisher.service publishes it like the rest of the feed.
+[Unit]
+Description=QWATT relay proposer (accrue on qwatt-issuance, testnet)
+After=network-online.target time-sync.target
+Wants=network-online.target
+
+[Service]
+User=qwatt
+WorkingDirectory=/opt/qwatt
+# /etc/qwatt/relay.json holds public values only (relay/relay.config.example.json). The relay proposer key is the
+# stellar-cli identity qwatt-relay-proposer of user qwatt, generated on this host; never in a file or the environment
+# (a QWATT_RELAY_SECRET or QWATT_PROPOSER_SECRET in the environment stops the service with exit 2).
+ExecStart=/usr/bin/node relay/relay-proposer.js --config /etc/qwatt/relay.json --feed /var/lib/qwatt/feed --sign-with-key qwatt-relay-proposer --state /var/lib/qwatt/relay-proposer --interval 60
+# Restarted after a crash only; exit 2 (arguments, config or key) stays failed: a restart cannot fix it.
+Restart=on-failure
+RestartSec=10
+RestartPreventExitStatus=2
+
+[Install]
+WantedBy=multi-user.target

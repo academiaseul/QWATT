@@ -66,6 +66,11 @@ const E = require('../protocol/evidence');
 
 const NAME = '[A-Za-z0-9._-]+';                         // no slash: temporary names (x.json.tmp-123) never match
 const rx = (s) => new RegExp(`^(?:${s})$`);
+/* Instaward #2 relay (B1): the proposer's signed accrue(n), one file per accrual seq */
+const RELAY_PENDING = 'relay/pending/(?:0|[1-9][0-9]{0,15})\\.xdr';
+/* Instaward #2 event archive (archive/events.js): written-once segments, listed by a grow-only manifest */
+const EVENT_SEGMENT = 'events/segments/[0-9]{1,10}-[0-9]{1,10}\\.jsonl';
+const STATUS_REL = /^(?:relay\/|events\/)?status\.json$/;
 
 const KINDS = {
   evidence: {
@@ -73,17 +78,18 @@ const KINDS = {
     author: { name: 'QWATT evidence publisher (proposer host)', email: 'evidence@qwatt.invalid' },
     twoPhase: true,
     layout: ['index\\.json', 'faults\\.json', `batches/${NAME}\\.json`, `raw/${NAME}\\.jsonl`, `samples/${NAME}\\.csv`, 'samples/manifest\\.jsonl',
-      'ledger/(?:batches|accepted|rejected)\\.jsonl', `pending/${NAME}\\.xdr`, `anchored/${NAME}\\.json`].map(rx),
-    mutable: ['index\\.json', `pending/${NAME}\\.xdr`].map(rx),
+      'ledger/(?:batches|accepted|rejected)\\.jsonl', `pending/${NAME}\\.xdr`, `anchored/${NAME}\\.json`, RELAY_PENDING].map(rx),
+    mutable: ['index\\.json', `pending/${NAME}\\.xdr`, RELAY_PENDING].map(rx),
     growOnly: ['ledger/(?:batches|accepted|rejected)\\.jsonl', 'samples/manifest\\.jsonl'].map(rx),
   },
   'verifier-log': {
     repo: 'qwatt-verifier-log',
     author: { name: 'QWATT verifier log publisher (verifier host)', email: 'verifier-log@qwatt.invalid' },
     twoPhase: false,
-    layout: ['decisions\\.jsonl', 'refusals\\.jsonl', 'status\\.json'].map(rx),
-    mutable: [rx('status\\.json')],                       // DV-8: replaced on each publication
-    growOnly: ['decisions\\.jsonl', 'refusals\\.jsonl'].map(rx),
+    layout: ['decisions\\.jsonl', 'refusals\\.jsonl', 'status\\.json', 'relay/decisions\\.jsonl', 'relay/status\\.json',
+      'events/archive\\.json', 'events/manifest\\.jsonl', EVENT_SEGMENT, 'events/status\\.json'].map(rx),
+    mutable: ['status\\.json', 'relay/status\\.json', 'events/status\\.json'].map(rx),     // DV-8: replaced on each publication
+    growOnly: ['decisions\\.jsonl', 'refusals\\.jsonl', 'relay/decisions\\.jsonl', 'events/manifest\\.jsonl'].map(rx),
   },
 };
 /** Written once at the repository root: serve bytes verbatim (no EOL conversion, no Jekyll). */
@@ -249,13 +255,32 @@ function snapshot(kind, dir, clock = Date.now) {
       const pend = read(`pending/${id}.xdr`);
       if (pend) pending.set(`pending/${id}.xdr`, pend);
     }
+    /* (h) the relay's pending accruals: not tied to a batch file (they follow the anchors on the chain), so phase 1 */
+    for (const rel of walk(dir).files) if (rel.startsWith('relay/pending/') && matches(K.layout, rel)) { const b = read(rel); if (b) files.set(rel, b); }
   } else {
-    for (const rel of ['decisions.jsonl', 'refusals.jsonl']) {
+    for (const rel of ['decisions.jsonl', 'refusals.jsonl', 'relay/decisions.jsonl']) {
       const c = completeLines(read(rel) || EMPTY);
       if (c.length) files.set(rel, c);
     }
-    const st = read('status.json');
-    if (st) { try { JSON.parse(st.toString('utf8')); files.set('status.json', st); } catch (e) { /* being replaced: next tick */ } }
+    /* the event archive: its header, the manifest up to its last whole line, and only the segments it lists
+       (a segment is written before its line; one not listed yet waits) */
+    const hdr = read('events/archive.json');
+    if (hdr) {
+      files.set('events/archive.json', hdr);
+      const man = completeLines(read('events/manifest.jsonl') || EMPTY);
+      for (const l of jsonLines(man, 'events/manifest.jsonl')) {
+        if (l.obj.gap) continue;
+        const rel = `events/segments/${l.obj.from_ledger}-${l.obj.to_ledger}.jsonl`;
+        const b = matches(K.layout, rel) ? read(rel) : null;
+        if (!b) throw new IntegrityError([`events/manifest.jsonl lists ${rel}, which is not there`]);
+        files.set(rel, b);
+      }
+      if (man.length) files.set('events/manifest.jsonl', man);
+    }
+    for (const rel of ['status.json', 'relay/status.json', 'events/status.json']) {
+      const st = read(rel);
+      if (st) { try { JSON.parse(st.toString('utf8')); files.set(rel, st); } catch (e) { /* being replaced: next tick */ } }
+    }
   }
 
   /* everything else: outside the layout → skipped; in the layout but not yet eligible → waits */
@@ -496,9 +521,9 @@ function publishOnce(o) {
      commits at once, together with the current status (DV-8: status.json is replaced) */
   let writes1 = p1.writes, deferred = [];
   const statusKey = `${kind}|${o.run}|${target.key || ''}`;
-  if (kind === 'verifier-log' && o.statusEvery > 0 && writes1.length && writes1.every((w) => w.rel === 'status.json')) {
+  if (kind === 'verifier-log' && o.statusEvery > 0 && writes1.length && writes1.every((w) => STATUS_REL.test(w.rel))) {
     const last = statusCommittedAt.get(statusKey);
-    if (last != null && nowMs - last < o.statusEvery * 1000) { deferred = ['status.json']; writes1 = []; }
+    if (last != null && nowMs - last < o.statusEvery * 1000) { deferred = writes1.map((w) => w.rel); writes1 = []; }
   }
 
   /* phase 1: everything except proposals */
@@ -508,7 +533,7 @@ function publishOnce(o) {
     ? (n) => `feed ${at} · head ${snap.head || '—'} · ${n} file(s)`
     : () => `log ${at} · ${phase1.join(', ') || 'root files'}`;
   if (target.commit(msg1)) {
-    if (phase1.includes('status.json')) statusCommittedAt.set(statusKey, nowMs);
+    if (phase1.some((r) => STATUS_REL.test(r))) statusCommittedAt.set(statusKey, nowMs);
     pushed = target.push() || pushed;
   }
 
