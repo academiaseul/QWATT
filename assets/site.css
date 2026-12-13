@@ -277,9 +277,18 @@ html[data-theme="light"] .q-foot{background:var(--panel)}
 .q-pages{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:6px 18px;margin-top:22px}
 .q-pages li{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--ink-2);min-height:32px}
 
+/* ── Google Analytics consent (assets/qwatt-analytics.js, docs/ANALYTICS.md) ── */
+.q-consent{position:fixed;left:16px;right:16px;bottom:16px;z-index:95;max-width:520px;margin-left:auto;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.28);color:var(--ink);font-size:14px;line-height:1.5}
+.q-consent p{margin:0 0 8px}
+.q-consent-h{font-weight:600}
+.q-consent-p{color:var(--ink-2)}
+.q-consent-b{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.q-consent-ctl{margin:14px 0;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.q-consent-ctl .q-btn[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
+
 /* ── print ── */
 @media print{
-  .q-top,.q-drawer,.q-overlay,.q-skip,.q-cta,.q-lang,.q-theme{display:none !important}
+  .q-top,.q-drawer,.q-overlay,.q-skip,.q-cta,.q-lang,.q-theme,.q-consent{display:none !important}
   body{padding-top:0;margin-left:0 !important;background:#fff;color:#000}
   .q-card{clip-path:none;border:1px solid #ccc}
 }
