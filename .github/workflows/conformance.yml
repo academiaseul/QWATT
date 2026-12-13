@@ -100,6 +100,9 @@ jobs:
       - name: "Site: hard rules on every deployed file, status, links, languages, accessibility, weight"
         if: ${{ !cancelled() }}
         run: node ops/site.test.js
+      - name: "Site: Google Analytics loads only after Accept, stops on Decline in every tab (consent file in a simulated browser)"
+        if: ${{ !cancelled() }}
+        run: node ops/analytics.test.js
       - name: "Site: live testnet helper with Horizon stubbed (no amounts, no secrets, right network)"
         if: ${{ !cancelled() }}
         run: node ops/site-live.test.js

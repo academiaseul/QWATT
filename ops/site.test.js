@@ -7,9 +7,10 @@
  * and refuses the merge when any of them:
  *   - says what QWATT is not (price, amounts, trade, investment, peg, tokens…);
  *   - names a place, or the other company;
- *   - handles a secret key, signs, posts, stores anything but three UI keys,
- *     loads third-party analytics (only Vercel Web Analytics, first-party and cookieless,
- *     at /_vercel/insights, which terminos.html discloses) or talks to a host that is not on the list;
+ *   - handles a secret key, signs, posts, stores anything but four UI keys,
+ *     loads third-party analytics (only Vercel Web Analytics, first-party and cookieless, at
+ *     /_vercel/insights, and Google Analytics from GA_FILE once the visitor accepts, never on the
+ *     NO_ANALYTICS pages; terminos.html discloses both) or talks to a host that is not on the list;
  *   - reads a Horizon or evidence field that must never reach the screen;
  *   - lacks the label line, the source badge on a number, the shared header and
  *     footer, both disclaimers, or the Spanish/English pairs;
@@ -63,6 +64,7 @@ const ALLOWED_HOSTS = new Set([
   'youtube.com', 'www.youtube.com', 'x.com', 'fonts.googleapis.com', 'fonts.gstatic.com', 'schema.org',
   'json-schema.org', 'www.w3.org', 'data.openei.org', 'www.nrel.gov', 'creativecommons.org', 'developers.stellar.org',
   'soroban-testnet.stellar.org',   // D-R3 (docs/CONSTANCIA-PAGE.md): the testnet RPC that constancia.html reads and sends to
+  'www.googletagmanager.com',      // D-GA1 (docs/ANALYTICS.md): Google's gtag.js, named only in GA_FILE
 ]);
 const NAMED_BAD_HOSTS = ['esm.sh', 'unpkg.com', 'cdn.jsdelivr.net', 'cdnjs.cloudflare.com', 'skypack', 'api.coingecko.com', 'api.awattar.de',
   'formspree.io', 'friendbot.stellar.org', 'horizon.stellar.org', 'laboratory.stellar.org', 'albedo.link', 'xbull.app', 'lobstr.co',
@@ -72,7 +74,7 @@ const PAGE_STATUSES = ['testnet', 'prototipo', 'planificado', 'mixto', 'info'];
 const PARTS = ['testnet', 'prototipo', 'planificado'];
 const DOTS = ['testnet', 'prototipo', 'planificado', 'none'];
 const SRC_KINDS = ['vivo', 'sim', 'ensayo', 'demo', 'publico', 'dato', 'plan', 'recalculado', 'archivo'];
-const STORAGE_KEYS = ['qwatt.theme', 'qwatt.drawer', 'wc-lang'];
+const STORAGE_KEYS = ['qwatt.theme', 'qwatt.drawer', 'wc-lang', 'qwatt.analytics'];   // qwatt.analytics: D-GA1, the visitor's consent choice
 const STORAGE_REMOVE_ONLY = ['qwatt.issuerSecret', 'qwatt.distSecret'];
 
 /* Pages whose whole body is Spanish + English (FD-8). The others show the EN body note. */
@@ -86,7 +88,7 @@ const FULL_BILINGUAL = {
 };
 
 /* V3-9.3: the reconciliation page is served, and so is the one module that pins a GitHub feed to one commit. */
-const MUST_SERVE = ['reconcile.html', 'assets/qwatt-pin.js'];
+const MUST_SERVE = ['reconcile.html', 'assets/qwatt-pin.js', 'assets/qwatt-analytics.js'];   // + D-GA1: the consent file every other page loads
 /* api.github.com (the evidence's head commit) and the bare raw.githubusercontent.com origin are named only by the
    pin module; every other file reaches raw.githubusercontent.com only under the two evidence repositories. */
 const PIN_FILE = 'assets/qwatt-pin.js';
@@ -112,6 +114,21 @@ const SEC_HEADERS = ['X-Content-Type-Options', 'X-Frame-Options', 'Referrer-Poli
 /* V3-9.3: connect-src adds the two GitHub hosts the reconciliation page reads the public evidence from (approved by both founders).
    D-R3 (docs/CONSTANCIA-PAGE.md): and the Soroban testnet RPC for constancia.html. */
 const CSP_CANON = "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://horizon-testnet.stellar.org https://soroban-testnet.stellar.org https://api.github.com https://raw.githubusercontent.com; frame-src 'none'; object-src 'none'; form-action 'none'; base-uri 'self'; frame-ancestors 'self'";
+/* D-GA1 (docs/ANALYTICS.md): Google Analytics, asked for by Jay Kim on 13 Dec 2026, loads only after the visitor accepts.
+   One file loads it and every other page carries its one script tag and CSP_GA. Eight pages never load it and keep
+   CSP_CANON, so there the browser itself refuses Google's script: every page where a visitor types or pastes data
+   (any form field), the pages that touch keys, and the anchor explorer. */
+const GA_FILE = 'assets/qwatt-analytics.js';
+const GA_TAG = '<script defer src="/assets/qwatt-analytics.js"></script>';
+const NO_ANALYTICS = ['verificacion.html', 'comprobar.html', 'reconcile.html', 'constancia.html', 'proof.html', 'console.html', 'backup.html', 'red.html'];
+/* A form field in a page, or made by any script it loads: where a visitor can type or paste (an address, a key). */
+const FIELD_RE = /<(?:input|textarea|select)\b|contenteditable|designMode|\bprompt\s*\(|createElement\(\s*['"`](?:input|textarea|select)['"`]\s*\)/i;
+const CSP_GA = CSP_CANON
+  .replace("script-src 'self'", "script-src 'self' https://*.googletagmanager.com")
+  .replace("img-src 'self' data:", "img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com")
+  .replace(/(connect-src [^;]+)/, '$1 https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com');
+const cspFor = (page) => (NO_ANALYTICS.includes(page) ? CSP_CANON : CSP_GA);
+const GA_HOSTS = ['https://*.googletagmanager.com', 'https://*.google-analytics.com', 'https://*.analytics.google.com'];
 
 /* ═════════════════════════════ exceptions (§7.6) ═════════════════════════════
  * Each entry: file, rule, match (sub-rule ids, or '*'), reason, fd. An entry whose
@@ -148,6 +165,12 @@ const EXCEPTIONS = [
   { id: 'E7', file: 'assets/pages/comprobar.js', rule: 'R-SECRET', match: ['post'],
     reason: 'D-R6: one read-only simulateTransaction call to soroban-testnet.stellar.org (the contract\'s record for a statement)', fd: 'D-R6 (both founders, approved 13 Dec)',
     only: /root\.fetch\(RPC, \{ method: 'POST', headers: \{ 'Content-Type': 'application\/json' \}, body: JSON\.stringify\(\{ jsonrpc: '2\.0', id: 1, method: 'simulateTransaction', params: \{ transaction: env \} \}\) \}\)/ },
+  /* D-GA1 (docs/ANALYTICS.md): when a visitor withdraws consent, the analytics file expires Google Analytics' own
+     cookies (_ga, _ga_…). The line must be exactly that expiry: an empty value with Max-Age=0. */
+  { id: 'E8', file: GA_FILE, rule: 'R-SECRET', match: ['cookie'],
+    sha256: 'c8f957a63bf475abda3d710cfaf00e3dd4adb45baa8e6c8641e76f863ad37151',
+    reason: 'D-GA1: expire the _ga cookies when the visitor withdraws consent; it never writes a value', fd: 'D-GA1 (asked for by Jay Kim 13 Dec; Diego approves in review)',
+    only: /document\.cookie = name \+ '=; Max-Age=0; path=\/' \+ \(d \? '; domain=' \+ d : ''\)/ },
 ];
 
 /* ═════════════════════════════ helpers ═════════════════════════════ */
@@ -512,7 +535,7 @@ const SECRET_PATTERNS = [
   ['secret-names', /\b(issuerSecret|distSecret|secretKey|secret_key|secretSeed|privateKey|private_key)\b/],
   ['signing', /signTransaction|submitTransaction|TransactionBuilder|\.sign\(/], ['sdk', /StellarSdk|stellar-sdk|stellar-wallets-kit|qwatt-wallet\.js|assets\/vendor\//],
   ['post', /method\s*:\s*['"`]post['"`]/i], ['transport', /XMLHttpRequest|sendBeacon|WebSocket/], ['storage-db', /indexedDB/],
-  ['cookie', /document\.cookie\s*=/], ['eval', /\beval\s*\(|new\s+Function\s*\(/], ['js-url', /javascript:/i],
+  ['cookie', /document\.cookie\s*=|document\s*\[\s*['"`]cookie['"`]\s*\]\s*=/], ['eval', /\beval\s*\(|new\s+Function\s*\(/], ['js-url', /javascript:/i],
   ['secret-input', /placeholder\s*=\s*["']S(\.\.\.|…|&hellip;)|<(input|textarea)\b[^>]*\b(id|name)\s*=\s*["'][^"']*(secret|seed|priv)/i],
   ['webcrypto-keys', /\bsubtle\s*\.\s*(encrypt|decrypt|deriveKey|deriveBits|wrapKey|unwrapKey|generateKey|exportKey)\b/],
 ];
@@ -521,7 +544,7 @@ function ruleSecret(file, text) {
   lines.forEach((l, i) => {
     for (const [id, re] of SECRET_PATTERNS) {
       if (!re.test(l)) continue;
-      const ex = EXCEPTIONS.find((e) => e.only && e.file === file && e.match.includes(id));
+      const ex = EXCEPTIONS.find((e) => e.only && e.file === file && e.match.includes(id) && exceptionActive(e));
       if (ex && ex.only.test(l) && !l.replace(new RegExp(ex.only.source, 'g'), '').match(re)) { markUsed(ex); continue; }
       fail(file, i + 1, 'R-SECRET', id, l, 'no page creates, reads, stores or uses a secret key, signs or posts');
     }
@@ -550,9 +573,27 @@ function ruleStorage(file, text) {
     }
   });
 }
-const ANALYTICS = /googletagmanager|google-analytics|gtag\(|dataLayer|G-ESWGGQ9742|plausible\.io|umami|hotjar|mixpanel|segment\.(io|com)|clarity\.ms|fbq\(|connect\.facebook/;
+const ANALYTICS_OTHER = /plausible\.io|umami|hotjar|mixpanel|segment\.(io|com)|clarity\.ms|fbq\(|connect\.facebook/;
+const ANALYTICS_GOOGLE = /googletagmanager|google-analytics|analytics\.google|gtag\(|dataLayer|G-ESWGGQ9742/;
 function ruleAnalytics(file, text) {
-  text.split('\n').forEach((l, i) => { const m = ANALYTICS.exec(l); if (m) fail(file, i + 1, 'R-ANALYTICS', m[0], l, 'no third-party analytics: the only counter is Vercel Web Analytics (same-origin, no cookies), disclosed in terminos.html'); });
+  text.split('\n').forEach((l, i) => {
+    const o = ANALYTICS_OTHER.exec(l);
+    if (o) fail(file, i + 1, 'R-ANALYTICS', o[0], l, `no other analytics: only Vercel Web Analytics and, once the visitor accepts, Google Analytics from ${GA_FILE}`);
+    if (file === GA_FILE) return;
+    if (ext(file) === 'js' && /qwatt-analytics/.test(l)) fail(file, i + 1, 'R-ANALYTICS', 'loader', l, 'only pages load the consent file, through their one script tag: a script that injects it would reach the NO_ANALYTICS pages');
+    /* terminos.html names the Google hosts the browser may connect to (code.q-host), as it names every other host */
+    const g = ANALYTICS_GOOGLE.exec(file === 'terminos.html' ? l.replace(/<code class="q-host">[^<]*<\/code>/g, '') : l);
+    if (g) fail(file, i + 1, 'R-ANALYTICS', g[0], l, `Google Analytics only from ${GA_FILE}, through its one script tag (docs/ANALYTICS.md)`);
+  });
+}
+/** D-GA1: every page loads the consent file exactly once, except the NO_ANALYTICS pages, which never name it. */
+function ruleAnalyticsTag(file, text, pageScripts) {
+  const n = text.split(GA_TAG).length - 1;
+  const other = /qwatt-analytics\.js/.test(text.split(GA_TAG).join(''));
+  if (NO_ANALYTICS.includes(file)) { if (n || other) fail(file, 0, 'R-ANALYTICS', 'no-analytics-page', GA_TAG, 'this page takes typed data, checks records or touches keys: it never loads Google Analytics'); return; }
+  const field = [text].concat(pageScripts || []).map((t) => (t.match(FIELD_RE) || [])[0]).find(Boolean);
+  if (field) fail(file, 0, 'R-ANALYTICS', 'field', field, 'a visitor can type or paste on this page (an address, a key): add it to NO_ANALYTICS and to both vercel.json sources, and drop the GA tag');
+  if (n !== 1 || other) fail(file, 0, 'R-ANALYTICS', 'tag', `${n} tags`, `load the consent file exactly once, as ${GA_TAG}`);
 }
 function ruleHosts(file, text) {
   const lines = text.split('\n');
@@ -570,6 +611,7 @@ function ruleHosts(file, text) {
       if (!ALLOWED_HOSTS.has(host)) { fail(file, i + 1, 'R-HOSTS', 'host', l, `host ${host} is not on the allowlist`); continue; }
       if (host === 'api.github.com' && file !== PIN_FILE) fail(file, i + 1, 'R-HOSTS', 'api-github', l, `api.github.com only in ${PIN_FILE} (it finds the evidence's head commit)`);
       if (host === 'raw.githubusercontent.com' && !/^\/academiaseul\/(qwatt-evidence|qwatt-verifier-log)\//.test(p) && !(file === PIN_FILE && p === '/')) fail(file, i + 1, 'R-HOSTS', 'raw-path', l, `raw.githubusercontent.com only for the two evidence repositories (the bare origin only in ${PIN_FILE})`);
+      if (host === 'www.googletagmanager.com' && file !== GA_FILE) fail(file, i + 1, 'R-HOSTS', 'ga-host', l, `www.googletagmanager.com only in ${GA_FILE} (D-GA1)`);
       if (host === 'json-schema.org' && file !== 'assets/qwatt-protocol.js') fail(file, i + 1, 'R-HOSTS', 'json-schema', l, 'json-schema.org only inside the generated protocol build');
     }
     if (/stellar\.expert\/explorer\/testnet\/asset\//i.test(l)) fail(file, i + 1, 'R-HOSTS', 'asset-page', l, 'never link the asset page (it shows the August amount)');
@@ -761,6 +803,25 @@ function selfTest() {
   expectFail('asset page link', () => ruleHosts('x.html', '<a href="https://stellar.expert/explorer/testnet/asset/QWATT-G">x</a>'), 'R-HOSTS');
   expectFail('seed-shaped string', () => ruleSecretLiteral('x.txt', 'key ' + seed + ' end'), 'R-SECRET-LITERAL');
   expectFail('gtag(', () => ruleAnalytics('x.html', "gtag('js', new Date())"), 'R-ANALYTICS');
+  // D-GA1: Google Analytics from one file, one tag per page, never where a visitor types data or on the checking and key pages
+  expectPass('Google Analytics in its own file', () => ruleAnalytics(GA_FILE, "gtag('config', 'G-ESWGGQ9742')"), 'R-ANALYTICS');
+  expectFail('Google Analytics in a page script', () => ruleAnalytics('assets/pages/x.js', "gtag('config', 'G-ESWGGQ9742')"), 'R-ANALYTICS');
+  expectFail('another analytics vendor, even in the GA file', () => ruleAnalytics(GA_FILE, "s.src = 'https://plausible.io/js/script.js'"), 'R-ANALYTICS');
+  expectPass('terminos names the Google hosts', () => ruleAnalytics('terminos.html', '<li><code class="q-host">*.google-analytics.com</code></li>'), 'R-ANALYTICS');
+  expectFail('terminos loading gtag outside a host name', () => ruleAnalytics('terminos.html', '<code class="q-host">x</code> gtag("js")'), 'R-ANALYTICS');
+  expectFail('the GA tag on a page that checks records', () => ruleAnalyticsTag('comprobar.html', GA_TAG), 'R-ANALYTICS');
+  expectFail('a page without the GA tag', () => ruleAnalyticsTag('index.html', '<p>x</p>'), 'R-ANALYTICS');
+  expectFail('a page with the GA tag twice', () => ruleAnalyticsTag('index.html', GA_TAG + GA_TAG), 'R-ANALYTICS');
+  expectPass('a page with the GA tag once', () => ruleAnalyticsTag('index.html', GA_TAG), 'R-ANALYTICS');
+  expectFail('a GA page with a text field', () => ruleAnalyticsTag('index.html', GA_TAG + '<input id="w" type="text">'), 'R-ANALYTICS');
+  expectFail('a GA page whose script makes a text field', () => ruleAnalyticsTag('index.html', GA_TAG, ["var t = d.createElement('textarea');"]), 'R-ANALYTICS');
+  expectFail('a GA page whose script makes a field with backticks', () => ruleAnalyticsTag('index.html', GA_TAG, ['var t = d.createElement(`input`);']), 'R-ANALYTICS');
+  expectFail('googletagmanager outside the GA file', () => ruleHosts('assets/pages/x.js', "s.src = 'https://www.googletagmanager.com/gtag/js?id=G'"), 'R-HOSTS');
+  expectPass('the GA file loads gtag.js', () => ruleHosts(GA_FILE, "s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;"), 'R-HOSTS');
+  expectFail('any other cookie write in the GA file', () => ruleSecret(GA_FILE, "document.cookie = 'x=1; path=/';"), 'R-SECRET');
+  expectFail("a cookie write through document['cookie']", () => ruleSecret('x.js', "document['cookie'] = 'x=1';"), 'R-SECRET');
+  expectFail('a script that injects the consent file', () => ruleAnalytics('assets/site.js', "s.src = '/assets/qwatt-analytics.js';"), 'R-ANALYTICS');
+  expectPass("localStorage.getItem('qwatt.analytics')", () => ruleStorage(GA_FILE, "try { return localStorage.getItem('qwatt.analytics'); } catch (e) { return null; }"), 'R-STORAGE');
   expectFail('READERS file with innerHTML', () => ruleFieldsReader('assets/qwatt-live.js', 'el.innerHTML = x;'), 'R-FIELDS');
   expectFail('page JS with entry.batch_id', () => ruleFieldsPageJS('assets/pages/x.js', 'row.textContent = entry.batch_id;'), 'R-FIELDS');
   expectFail('page JS with tx.memo', () => ruleFieldsPageJS('assets/pages/x.js', 'cell.textContent = tx.memo;'), 'R-FIELDS');
@@ -1014,9 +1075,15 @@ function evidenceRules(list, owner, f) {
 /* ═════════════════════════════ vercel.json, links ═════════════════════════════ */
 
 let VERCEL = null;
+/** The connect-src hosts that every deployed page gets (D-GA1: the GA pages add Google's hosts, the NO_ANALYTICS pages do not). */
 function cspConnect() {
-  const hdr = cspHeader(); if (!hdr) return [];
-  const d = cspDirectives(hdr); return d['connect-src'] || [];
+  let common = null;
+  for (const p of PAGES) {
+    const h = headersFor(p === 'index.html' ? '/' : '/' + p).find((x) => x.key.toLowerCase() === 'content-security-policy');
+    const c = h ? (cspDirectives(h.value)['connect-src'] || []) : [];
+    common = common === null ? c.slice() : common.filter((x) => c.includes(x));
+  }
+  return common || [];
 }
 /** A vercel.json `source` (path-to-regexp subset: raw groups, :name, :name*) as a RegExp. */
 function vercelSourceRe(src) {
@@ -1046,6 +1113,16 @@ function cspHeader() {
   return h.length ? h[0].value : null;
 }
 function cspDirectives(v) { const d = {}; v.split(';').map((s) => s.trim()).filter(Boolean).forEach((s) => { const [k, ...rest] = s.split(/\s+/); d[k.toLowerCase()] = rest; }); return d; }
+/** The same directives and sources, in any order; connect-src may add a configured feed host. */
+function sameCsp(v, wantStr) {
+  const d = cspDirectives(v), w = cspDirectives(wantStr), feed = FEED_HOSTS.map((h) => 'https://' + h);
+  for (const k of new Set(Object.keys(d).concat(Object.keys(w)))) {
+    const got = (d[k] || []).slice().sort(), want = (w[k] || []).slice().sort();
+    if (k === 'connect-src' && got.every((c) => want.includes(c) || feed.includes(c)) && want.every((c) => got.includes(c))) continue;
+    if (JSON.stringify(got) !== JSON.stringify(want)) return false;
+  }
+  return true;
+}
 function redirectSources() { return VERCEL && Array.isArray(VERCEL.redirects) ? VERCEL.redirects.map((r) => r.source) : []; }
 function rewriteSources() { return VERCEL && Array.isArray(VERCEL.rewrites) ? VERCEL.rewrites.map((r) => r.source) : []; }
 function pendingFiles() { return navEntries().filter((e) => e.pending && e.file).map((e) => e.file); }
@@ -1277,7 +1354,9 @@ function ruleWeight(table) {
     }
     let total = Buffer.byteLength(TEXTS[p]);
     for (const r of refs) total += TEXTS[r] != null ? Buffer.byteLength(TEXTS[r]) : fs.statSync(path.join(ROOT, r)).size;
-    const cap = p === 'verificacion.html' ? 400 : 300;
+    /* index.html: 310 KB since D-GA1 (docs/ANALYTICS.md) added the consent file and its styles (about 9.6 KB) to a page
+       that was already at 299 KB. Google's own script is not counted: it loads from Google, and only after consent. */
+    const cap = p === 'verificacion.html' ? 400 : p === 'index.html' ? 310 : 300;
     table.push({ page: p, html: Buffer.byteLength(TEXTS[p]), total, cap: cap * KB });
     if (total > cap * KB) fail(p, 0, 'R-WEIGHT', 'page-total', `${total} bytes with its scripts and styles`, `page total budget ${cap} KB`);
   }
@@ -1308,7 +1387,13 @@ for (const f of SCRIPTS.filter((x) => READERS.includes(x))) ruleFieldsReader(f, 
 if (BATCH_ID_ON_SCREEN.some((f) => DEPLOYED_SET.has(f))) ruleLiveSiteId(exists('live/run.js') ? readText('live/run.js') : '');
 
 // pages
-for (const f of PAGES) { rulePage(f, TEXTS[f], TREES[f]); ruleLinks(f, TEXTS[f], TREES[f]); ruleI18n(f, TEXTS[f], TREES[f]); ruleA11y(f, TEXTS[f], TREES[f]); }
+/* Every same-origin script a page loads, from its parsed tree (any quoting, relative or absolute src, query string). */
+function loadedScripts(f) {
+  return all(TREES[f], (e) => e.tag === 'script' && e.attrs.src != null)
+    .map((e) => new URL(e.attrs.src, 'https://qwatt.org/' + f))
+    .filter((u) => u.origin === 'https://qwatt.org').map((u) => decodeURIComponent(u.pathname).slice(1));
+}
+for (const f of PAGES) { rulePage(f, TEXTS[f], TREES[f]); ruleLinks(f, TEXTS[f], TREES[f]); ruleI18n(f, TEXTS[f], TREES[f]); ruleA11y(f, TEXTS[f], TREES[f]); ruleAnalyticsTag(f, TEXTS[f], loadedScripts(f).filter((s) => s !== GA_FILE).map((s) => TEXTS[s] || '')); }
 for (const f of STYLES.concat(SCRIPTS)) ruleLinks(f, TEXTS[f], null);
 
 // R-NAV
@@ -1380,27 +1465,49 @@ for (const f of STYLES.concat(SCRIPTS)) ruleLinks(f, TEXTS[f], null);
   /* Every deployed page gets exactly one CSP, equal to the canonical one (connect-src may add the feed host).
      Only a page under an active, hash-pinned exception (E5) may add the sha256 of its own inline scripts. */
   const CANON = cspDirectives(CSP_CANON);
+  const connectBase = [];
   for (const p of PAGES) {
+    const WANT = cspDirectives(cspFor(p));   // D-GA1: CSP_GA, or CSP_CANON on the NO_ANALYTICS pages
     const urlPath = p === 'index.html' ? '/' : '/' + p;
     const hs = headersFor(urlPath);
+    const rp = hs.filter((h) => h.key.toLowerCase() === 'referrer-policy');
+    if (rp.length !== 1 || rp[0].value !== 'strict-origin') fail(F, 0, 'R-VERCEL', '3', `${urlPath} Referrer-Policy ${rp.map((h) => h.value).join(', ') || '(missing)'}`, "exactly one Referrer-Policy: strict-origin (D-GA1: a page's address, with what was typed into it, never becomes the next page's referrer)");
     const csps = hs.filter((h) => h.key.toLowerCase() === 'content-security-policy');
     for (const k of SEC_HEADERS) if (!hs.some((h) => h.key.toLowerCase() === k.toLowerCase())) fail(F, 0, 'R-VERCEL', '3', `${urlPath} ${k}`, 'every page keeps the six security headers');
     if (csps.length !== 1) { fail(F, 0, 'R-VERCEL', '3', `${urlPath}: ${csps.length} CSP headers`, 'every deployed page gets exactly one Content-Security-Policy'); continue; }
     const v = csps[0].value, d = cspDirectives(v);
+    connectBase.push([urlPath, (d['connect-src'] || []).filter((c) => !GA_HOSTS.includes(c)).sort().join(' ')]);
     if (/unsafe-eval/.test(v)) fail(F, 0, 'R-VERCEL', '3', `${urlPath} unsafe-eval`, "no 'unsafe-eval'");
     const pinned = EXCEPTIONS.some((e) => e.file === p && e.sha256 && exceptionActive(e));
     const inlineHashes = all(TREES[p], (e) => e.tag === 'script' && e.attrs.src == null && (e.attrs.type || '') !== 'application/ld+json')
       .map((s) => `'sha256-${crypto.createHash('sha256').update(s.inner || '', 'utf8').digest('base64')}'`).sort();
-    for (const k of new Set(Object.keys(CANON).concat(Object.keys(d)))) {
-      const got = (d[k] || []).slice().sort(), want = (CANON[k] || []).slice().sort();
+    for (const k of new Set(Object.keys(WANT).concat(Object.keys(d)))) {
+      const got = (d[k] || []).slice().sort(), want = (WANT[k] || []).slice().sort();
       if (k === 'script-src' && pinned && got.includes("'self'") && JSON.stringify(got.filter((x) => x !== "'self'").sort()) === JSON.stringify(inlineHashes)) continue;
       if (k === 'connect-src' && got.every((c) => want.includes(c) || FEED_HOSTS.map((h) => 'https://' + h).includes(c)) && want.every((c) => got.includes(c))) continue;
       if (JSON.stringify(got) !== JSON.stringify(want)) {
         fail(F, 0, 'R-VERCEL', '3', `${urlPath} ${k} ${got.join(' ') || '(missing)'}`, k === 'script-src'
-          ? (pinned ? "script-src: 'self' plus exactly the sha256 of this page's inline scripts" : "script-src exactly 'self' (a per-page CSP is allowed only while the page is under a hash-pinned exception)")
+          ? (pinned ? "script-src: 'self' plus exactly the sha256 of this page's inline scripts" : `script-src must be: ${want.join(' ')} (${NO_ANALYTICS.includes(p) ? 'this page never loads Google Analytics' : 'D-GA1: this page may load Google Analytics after consent'}; inline-script hashes only under a hash-pinned exception)`)
           : `${k} must be: ${want.join(' ') || '(absent)'}`);
       }
     }
+  }
+  /* D-GA1: apart from Google's hosts, every page may connect to the same hosts, so a feed host added to one CSP is added to both */
+  if (new Set(connectBase.map((x) => x[1])).size > 1) fail(F, 0, 'R-VERCEL', '3', connectBase.map((x) => `${x[0]}: ${x[1]}`).filter((x, i, a) => a.findIndex((y) => y.split(': ')[1] === x.split(': ')[1]) === i).join(' | '), 'connect-src must be the same on every page apart from the Google Analytics hosts');
+  /* D-GA1: a path rewritten to a page (today /proof and /proof/:id) gets that page's CSP */
+  for (const r of VERCEL.rewrites || []) {
+    const dest = String(r.destination || '').replace(/^\//, '');
+    if (!PAGES.includes(dest)) continue;
+    const sample = r.source.replace(/:[A-Za-z_]\w*[*+?]?/g, 'x');
+    const c = headersFor(sample).filter((h) => h.key.toLowerCase() === 'content-security-policy');
+    if (c.length !== 1 || !sameCsp(c[0].value, cspFor(dest))) fail(F, 0, 'R-VERCEL', '3', `${sample} (→ ${dest}): ${c.length} CSP headers`, `a rewritten path gets the CSP of the page it serves (${NO_ANALYTICS.includes(dest) ? 'CSP_CANON' : 'CSP_GA'}, D-GA1)`);
+  }
+  /* D-GA1: the two CSP blocks of vercel.json name exactly the NO_ANALYTICS pages */
+  const NA = NO_ANALYTICS.map((f) => f.replace(/\.html$/, '')).join('|');
+  for (const [src, want, name] of [[`/((?!(?:${NA})(?:\\.html)?(?:/|$)).*)`, CSP_GA, 'CSP_GA'], [`/((?:${NA})(?:\\.html)?(?:/.*)?)`, CSP_CANON, 'CSP_CANON']]) {
+    const b = (VERCEL.headers || []).filter((h) => h.source === src);
+    const c = b.flatMap((h) => h.headers || []).filter((h) => h.key.toLowerCase() === 'content-security-policy');
+    if (b.length !== 1 || c.length !== 1 || !sameCsp(c[0].value, want)) fail(F, 0, 'R-VERCEL', '3', src, `vercel.json needs exactly one block with this source and ${name}: NO_ANALYTICS and vercel.json must name the same pages, in the same order`);
   }
   const toml = (VERCEL.headers || []).find((h) => h.source === '/.well-known/stellar.toml');
   if (!toml || !(toml.headers || []).some((h) => h.key === 'Access-Control-Allow-Origin' && h.value === '*')) fail(F, 0, 'R-VERCEL', '4', 'stellar.toml CORS', 'keep the stellar.toml CORS header block');
