@@ -1,0 +1,85 @@
+# Constancia page (retire) and proof page (Deliverable 2 and 3, SOW #2)
+
+Proof page (13 Dec 2026): **built on branch `proof-page`** (PR #85) as `comprobar.html` (on top of
+`statements-browser` plus `main`). Decision **D-R6** below approved by both founders on 13 Dec. Not merged, not deployed.
+
+Status (11 Dec 2026): **built on branch `statements-browser`** as `constancia.html`. D-R1 to D-R4 below
+were approved by Jay on 11 Dec and by Diego in his review of PR #85 on 13 Dec. Not merged, not deployed.
+
+## What was built
+| File | What it is |
+|---|---|
+| `constancia.html`, `assets/pages/constancia.{js,css}` | The page: 1 check, 2 sign in Freighter and send, 3 read the contract's record. Fully bilingual. |
+| `comprobar.html`, `assets/pages/comprobar.js` | The proof page: 1 paste a statement, the browser checks format v1 and recomputes the fingerprint; 2 one read-only `simulateTransaction` of `statement(fingerprint)` and `checkRecord`: MATCH / NO RECORD / MISMATCH; 3 (optional) a row owner checks their private row file (row, salt, path) against the published root with `verifyRow`, locally. Reuses `constancia.css` and the bundle. |
+| `evidence/demo/comprobar/` | The page's example: the `allocation` statement and the `apt-1` row from `statements-v1.json`, unchanged (no contract, so the example never calls the network). |
+| `protocol/statements.js` | Statements v1 in the browser (canonical JSON, hashes, rows, `checkStatement`, `retireArgs`, `checkRecord`). Same results as qwatt-soroban `statements/`. |
+| `protocol/soroban-lite.js` | SDK-free reader: strkeys, the XDR subset for `retire` and `statement`, `inspectRetire` (the transaction makes exactly this one call from the responsible account, source-account auth only, nothing else), `checkSigned` (the signed envelope is the same transaction, signed by the responsible key only), the read-only `statement()` view and its result. |
+| `assets/qwatt-constancia.js` | Generated bundle of the two (`node protocol/build-constancia.js`, 38.5 KB, budget 40 KB). Kept apart from `assets/qwatt-protocol.js` so `verificacion.html` stays under its 400 KB budget. |
+| `protocol/conformance/statements-v1.json`, `soroban-lite-v1.json` | Vectors made in qwatt-soroban (the second one with the real `@stellar/stellar-sdk` 17.4.0, test keys from public labels, never funded). |
+
+Exceptions in `ops/site.test.js`: **E4** (D-R1, R-VOCAB in the generated `qwatt-constancia.js` only) and
+**E5** (D-R2, R-SECRET: only the one `fetch(RPC, { method: 'POST' …` line in `assets/pages/constancia.js`).
+D-R3: `https://soroban-testnet.stellar.org` added to the CSP `connect-src`, the host allowlist and
+`terminos.html`. D-R4: no SDK, no CDN; Freighter is reached by its extension messaging
+(`FREIGHTER_EXTERNAL_MSG_REQUEST`), with a `stellar tx sign` + paste fallback.
+
+## Tested and not tested
+- **Tested (11 Dec):** `protocol/statements.test.js` 10/10, `protocol/soroban-lite.test.js` 12/12,
+  `build-constancia.js --check` (the bundle in a bare VM against both vector files), site rules 0 failures,
+  full `npm test`. A Playwright run of the page with a **fake Freighter and a fake RPC** (scratch script,
+  not in the repository): happy path to "record matches", wrong account selected, no wallet, signed by
+  another key (refused before sending), tampered statement (sign button stays off); no horizontal scroll at 390 px.
+- **Not tested:** a real Freighter signature and a real `sendTransaction` on testnet. The testnet RPC is
+  not reachable from the build container; this needs a run on a founder's PC before the 16 Dec ceremony.
+
+## What the SOW asks
+- **Retire page (Week 2, Jay):** the site's responsible party signs `retire()` in Freighter. No page ever
+  asks for a secret key.
+- **Proof page (Week 3, Diego):** a pasted statement is hashed in the browser and matched on-chain.
+- Each row owner can check their own row against the published statement (the per-apartment proof is
+  the first thing cut if late).
+
+## Design: the page never builds a transaction
+1. The operator runs `node scripts/flows.mjs retire-xdr` (qwatt-soroban). It checks the site on chain,
+   simulates `retire`, refuses unless the simulation returns the expected commitment, and writes the
+   **unsigned** `retire.xdr` with a manifest. Both are published next to the statement.
+2. The retire page loads `statement.json`, `retire.xdr` and the manifest. With `QWATT_CONSTANCIA`
+   (the repository's own code, no SDK) it recomputes the statement hash, the retire arguments and the
+   expected commitment, and shows them in plain words: site, range in Wh, the disclaimer.
+3. The visitor presses one button: Freighter shows the transaction and signs it. The page never sees a
+   key. It submits the signed XDR to the testnet RPC with one JSON-RPC `sendTransaction` call and polls
+   `getTransaction`.
+4. The proof page (and the retire page after submission) reads `statement(statement_hash)` with one
+   JSON-RPC `simulateTransaction` call and runs `checkRecord`: MATCH, NOT RETIRED or MISMATCH.
+
+So the browser needs no Stellar SDK: hashing and checks come from `protocol/statements.js`; signing is
+Freighter's; the RPC calls are two small JSON requests. The hard part was encoding the
+`statement()` read call and decoding its result as XDR without the SDK; a small hand-written
+encoder for exactly that call (one contract, one function, one 32-byte argument) (`protocol/soroban-lite.js`) is
+tested against SDK-made vectors.
+
+## Proof page: tested and not tested
+- **Tested (13 Dec):** `ops/comprobar.test.js` 8/8 (the example files equal the vectors; the fingerprint, every
+  vector row against the root, changed row / salt / path refused, record match and four kinds of mismatch).
+  Site rules 0 failures; changing the page's call to `sendTransaction` makes E7 fail, as intended.
+  Playwright with a **fake RPC** (scratch script, not in the repository): example (valid, no network call, row
+  in), published file with a matching record, no record, other range, RPC down, a changed statement (refused
+  before any call), a changed row, the EN toggle, 390 px without horizontal scroll, no page errors. The request
+  the page sent was checked byte for byte against `viewTx(responsible, contract, 'statement', [fingerprint])`.
+- **Not tested:** the real testnet RPC (not reachable from the build container). The read uses the statement's
+  responsible account as the simulation source; it must exist on testnet, which it does once it has recorded.
+- **Next:** after the ceremony, list the published statements on the page (each with its contract and account),
+  so a visitor can pick one instead of pasting.
+
+## Decisions (D-R1 to D-R4: Jay 11 Dec, Diego 13 Dec. D-R6: both founders 13 Dec)
+| # | Site rule today | Proposal |
+|---|---|---|
+| D-R1 | **R-VOCAB** refuses "retire", "issuance", "price"… in any served file, including generated engines. | Keep R-VOCAB for page text. Exempt only the generated `assets/qwatt-constancia.js` for the `protocol/statements.js` module (function names, the tags, the forbidden-field list), through one R-EXCEPTION entry with a reason. Page text keeps saying "constancia / record". |
+| D-R2 | **R-SECRET** refuses any page that signs or posts. | One exception, for the retire page only: it may ask Freighter to sign the prepared XDR and post it to the testnet RPC. It never creates, reads or stores a key (Freighter holds it). |
+| D-R3 | **CSP connect-src** allows Horizon testnet and two GitHub hosts. | Add `https://soroban-testnet.stellar.org` (the RPC for `simulateTransaction`, `sendTransaction`, `getTransaction`). |
+| D-R6 | **R-SECRET** refuses any page that posts; D-R2 allows it only on the retire page. | One exception (**E7**) for `assets/pages/comprobar.js`: exactly one `fetch` POST to the testnet RPC, and the line itself must name `simulateTransaction` (a read). Turning it into `sendTransaction` fails the site rules. The page signs and sends nothing. |
+| D-R4 | **R-WEIGHT** refuses bundled SDKs; scripts load only from the site (`script-src 'self'`). | No SDK. Freighter is reached through its extension messaging with a small reviewed file in `assets/` (no CDN), or the visitor signs with `stellar tx sign` and pastes the signed XDR (a fallback that needs no extension). |
+
+## Not decided here
+Which statements are published, when, and by which responsible accounts: that is the flows plan
+(`docs/STATEMENTS.md` in qwatt-soroban, `scripts/flows.example.json`).

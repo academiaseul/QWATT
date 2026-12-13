@@ -1,0 +1,54 @@
+'use strict';
+/**
+ * comprobar.html (the proof page): the example files it loads, and the three checks it runs, with the
+ * same bundle the page uses (assets/qwatt-constancia.js).
+ *   - evidence/demo/comprobar/ holds the "allocation" statement and the apt-1 row from
+ *     protocol/conformance/statements-v1.json, unchanged
+ *   - the fingerprint, the row path to the published root, and the record comparison
+ * Run: node ops/comprobar.test.js
+ */
+const fs = require('fs');
+const path = require('path');
+const C = require('../assets/qwatt-constancia.js');
+
+const ROOT = path.join(__dirname, '..');
+const V = JSON.parse(fs.readFileSync(path.join(ROOT, 'protocol/conformance/statements-v1.json'), 'utf8'));
+const demo = (n) => JSON.parse(fs.readFileSync(path.join(ROOT, 'evidence/demo/comprobar', n), 'utf8'));
+
+let pass = 0, fail = 0;
+function t(name, fn) {
+  try { fn(); pass++; console.log('  ✓ ' + name); } catch (e) { fail++; console.log('  ✗ ' + name + ': ' + e.message); }
+}
+function eq(a, b, what) { if (JSON.stringify(a) !== JSON.stringify(b)) throw new Error((what || 'value') + ': ' + JSON.stringify(a) + ' ≠ ' + JSON.stringify(b)); }
+
+const file = demo('statement.json'), mine = demo('row-apt-1.json');
+const vec = V.statements.allocation;
+const args = C.prepare(file.statement);
+const recordFor = (a, over) => Object.assign({ site_id: a.site_id, class: a['class'], start_wh: String(a.start_wh), end_wh: String(a.end_wh), commitment: a.commitment, ledger: 123 }, over || {});
+
+console.log('comprobar.html (proof page)');
+t('the example statement is the conformance vector, unchanged', () => { eq(file.statement, vec.statement, 'statement'); eq(file.statement_hash, vec.hash, 'declared hash'); });
+t('the example row is the apt-1 vector row, unchanged', () => { const r = V.allocation_rows[0]; eq({ row: mine.row, salt: mine.salt, proof: mine.proof }, { row: r.row, salt: r.salt, proof: r.proof }); });
+t('the fingerprint recomputed in the browser bundle equals the vector', () => { eq(args.statement_hash, vec.hash); eq(args.commitment, vec.retire.commitment, 'commitment'); });
+t('one changed character changes the fingerprint', () => {
+  const s = JSON.parse(JSON.stringify(file.statement)); s.range.end_wh += 1;
+  if (C.prepare(s).statement_hash === vec.hash) throw new Error('same fingerprint after a change');
+});
+t('every vector row reaches the published root', () => {
+  V.allocation_rows.forEach((r, i) => { if (!C.verifyRow(r.row, r.salt, r.proof, vec.statement.rows.root)) throw new Error('row ' + i); });
+});
+t('a row with other watt-hours, another salt or a cut path does not', () => {
+  const root = vec.statement.rows.root;
+  if (C.verifyRow(Object.assign({}, mine.row, { wh: mine.row.wh + 1 }), mine.salt, mine.proof, root)) throw new Error('changed wh accepted');
+  if (C.verifyRow(mine.row, mine.salt.replace(/^./, (c) => (c === '0' ? '1' : '0')), mine.proof, root)) throw new Error('changed salt accepted');
+  if (C.verifyRow(mine.row, mine.salt, mine.proof.slice(1), root)) throw new Error('cut path accepted');
+  if (C.verifyRow(mine.row, mine.salt, mine.proof, V.statements.billing_check.statement.rows.root)) throw new Error('another statement\'s root accepted');
+});
+t('a record equal to the statement matches', () => { const r = C.recordOk(file.statement, recordFor(args)); if (!r.ok) throw new Error(r.reasons.join('; ')); });
+t('no record, another range, another class or another commitment do not', () => {
+  const cases = [[null, 'no record'], [recordFor(args, { end_wh: '411999' }), 'range differs'], [recordFor(args, { class: 1 }), 'class differs'], [recordFor(args, { commitment: '00'.repeat(32) }), 'commitment differs']];
+  cases.forEach(([rec, want]) => { const r = C.recordOk(file.statement, rec); if (r.ok || !r.reasons.join(' ').includes(want === 'no record' ? 'no record' : want)) throw new Error(want + ': ' + JSON.stringify(r)); });
+});
+
+console.log('\ncomprobar: ' + pass + ' passed, ' + fail + ' failed');
+process.exit(fail ? 1 : 0);

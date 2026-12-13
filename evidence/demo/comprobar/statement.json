@@ -1,0 +1,22 @@
+{
+  "statement": {
+    "schema": "qwatt.statement/v1",
+    "type": "allocation",
+    "site_id": "a0496e71c294cfadb1a5c5f5ac95aa3fb36c96c19b560b706de30f7ced35d2e7",
+    "data_class": "simulated",
+    "range": {
+      "start_wh": 0,
+      "end_wh": 412000
+    },
+    "issued": "2026-12-21",
+    "rows": {
+      "count": 7,
+      "root": "7d1557b51b2b0f69ddca51967a43740360aa8e8e3a66baea988688539c381c7a"
+    },
+    "disclaimer": {
+      "es": "Registro de energía medida en Stellar testnet. No es un certificado, un crédito ni un atributo ambiental, y no tiene precio.",
+      "en": "A record of measured energy on Stellar testnet. It is not a certificate, a credit or an environmental attribute, and it has no price."
+    }
+  },
+  "statement_hash": "f633c1f873d0cc9b91c36823d866c127a9ce13cd8f1ebe703859e2079ae57b9c"
+}

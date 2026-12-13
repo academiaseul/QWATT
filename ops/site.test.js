@@ -62,6 +62,7 @@ const ALLOWED_HOSTS = new Set([
   'qwatt.org', HORIZON_HOST, 'stellar.expert', 'github.com', 'academiaseul.github.io', 'raw.githubusercontent.com', 'api.github.com',
   'youtube.com', 'www.youtube.com', 'x.com', 'fonts.googleapis.com', 'fonts.gstatic.com', 'schema.org',
   'json-schema.org', 'www.w3.org', 'data.openei.org', 'www.nrel.gov', 'creativecommons.org', 'developers.stellar.org',
+  'soroban-testnet.stellar.org',   // D-R3 (docs/CONSTANCIA-PAGE.md): the testnet RPC that constancia.html reads and sends to
 ]);
 const NAMED_BAD_HOSTS = ['esm.sh', 'unpkg.com', 'cdn.jsdelivr.net', 'cdnjs.cloudflare.com', 'skypack', 'api.coingecko.com', 'api.awattar.de',
   'formspree.io', 'friendbot.stellar.org', 'horizon.stellar.org', 'laboratory.stellar.org', 'albedo.link', 'xbull.app', 'lobstr.co',
@@ -80,6 +81,8 @@ const FULL_BILINGUAL = {
   'como-funciona.html': null, 'pruebas.html': null, 'hoja-de-ruta.html': null, 'instaward-2.html': null,
   'verificacion.html': ['top', 'derivar'],       // hero and §A only
   'reconcile.html': null,                        // V3-9.3: every word in both languages, like verificacion.html §A
+  'constancia.html': null,                       // D-R1..D-R4 (docs/CONSTANCIA-PAGE.md): fully bilingual
+  'comprobar.html': null,                        // D-R6 (docs/CONSTANCIA-PAGE.md): fully bilingual
 };
 
 /* V3-9.3: the reconciliation page is served, and so is the one module that pins a GitHub feed to one commit. */
@@ -102,12 +105,13 @@ const KNOWN_PRIOR_ACCOUNTS = [
   'GDWVD7H2CKN3S2XZ756I7EITTQF2J3FBBFAMRL3RHBDRALEVOMNRF3I2',
 ];
 
-const ENGINE = ['assets/gates.browser.js', 'assets/qwatt-gates.js', 'assets/qwatt-reconcile.js', 'assets/qwatt-protocol.js', 'assets/qwatt-reconcile3.js', 'assets/qwatt-reconcile3-names.js'];
+const ENGINE = ['assets/gates.browser.js', 'assets/qwatt-gates.js', 'assets/qwatt-reconcile.js', 'assets/qwatt-protocol.js', 'assets/qwatt-reconcile3.js', 'assets/qwatt-reconcile3-names.js', 'assets/qwatt-constancia.js'];
 const READERS = ['assets/qwatt-live.js', 'assets/qwatt-feed.js'];
 const SEC_HEADERS = ['X-Content-Type-Options', 'X-Frame-Options', 'Referrer-Policy', 'Strict-Transport-Security', 'Permissions-Policy', 'Cross-Origin-Opener-Policy'];
 /* DESIGN §6.6: the browser itself refuses outside scripts, inline scripts, frames, forms and any host not listed. */
-/* V3-9.3: connect-src adds the two GitHub hosts the reconciliation page reads the public evidence from (approved by both founders). */
-const CSP_CANON = "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://horizon-testnet.stellar.org https://api.github.com https://raw.githubusercontent.com; frame-src 'none'; object-src 'none'; form-action 'none'; base-uri 'self'; frame-ancestors 'self'";
+/* V3-9.3: connect-src adds the two GitHub hosts the reconciliation page reads the public evidence from (approved by both founders).
+   D-R3 (docs/CONSTANCIA-PAGE.md): and the Soroban testnet RPC for constancia.html. */
+const CSP_CANON = "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://horizon-testnet.stellar.org https://soroban-testnet.stellar.org https://api.github.com https://raw.githubusercontent.com; frame-src 'none'; object-src 'none'; form-action 'none'; base-uri 'self'; frame-ancestors 'self'";
 
 /* ═════════════════════════════ exceptions (§7.6) ═════════════════════════════
  * Each entry: file, rule, match (sub-rule ids, or '*'), reason, fd. An entry whose
@@ -129,6 +133,21 @@ const EXCEPTIONS = [
   { id: 'E6', file: 'assets/qwatt-reconcile3-names.js', rule: 'R-VOCAB', match: ['mint', 'burn', 'retire', 'issuance'],
     sha256: '0bdf83a0fc77259201227f829105e1baf75d22b44d55f46d8979ef5afa586140',
     reason: 'Reconciliation v3: the event names and hash tags of the QWATT contract and the Stellar asset contracts, exactly as the network writes them', fd: 'D-R5 (docs/RECONCILE-V3.md): approved by both founders 13 Dec' },
+  /* D-R2 (docs/CONSTANCIA-PAGE.md): constancia.html posts JSON-RPC to the testnet RPC: simulateTransaction (a read),
+     and sendTransaction of a transaction the visitor signed in Freighter or stellar-cli. It never holds a key. */
+  /* D-R1 (docs/CONSTANCIA-PAGE.md): the generated constancia bundle embeds protocol/statements.js and
+     protocol/soroban-lite.js verbatim: contract function names, hashing tags and the list of refused field
+     names. None of it is page text; constancia.html shows its own bilingual wording. */
+  { id: 'E4', file: 'assets/qwatt-constancia.js', rule: 'R-VOCAB', match: ['retire', 'issuance', 'price-en', 'market', 'token', 'funding', 'fiat', 'buy-sell-en', 'crypto'],
+    reason: 'D-R1: generated bundle, code of protocol/statements.js and protocol/soroban-lite.js (identifiers, tags, refused-field list), never rendered', fd: 'D-R1 (both founders)' },
+  { id: 'E5', file: 'assets/pages/constancia.js', rule: 'R-SECRET', match: ['post'],
+    reason: 'D-R2: JSON-RPC to soroban-testnet.stellar.org (simulate a read; send what the visitor signed in the wallet)', fd: 'D-R2 (both founders)',
+    only: /root\.fetch\(RPC, \{ method: 'POST'/ },
+  /* D-R6 (docs/CONSTANCIA-PAGE.md): comprobar.html makes one JSON-RPC call to the testnet RPC, and only
+     simulateTransaction, a read: the line itself must name that method. It never sends a transaction. */
+  { id: 'E7', file: 'assets/pages/comprobar.js', rule: 'R-SECRET', match: ['post'],
+    reason: 'D-R6: one read-only simulateTransaction call to soroban-testnet.stellar.org (the contract\'s record for a statement)', fd: 'D-R6 (both founders, approved 13 Dec)',
+    only: /root\.fetch\(RPC, \{ method: 'POST', headers: \{ 'Content-Type': 'application\/json' \}, body: JSON\.stringify\(\{ jsonrpc: '2\.0', id: 1, method: 'simulateTransaction', params: \{ transaction: env \} \}\) \}\)/ },
 ];
 
 /* ═════════════════════════════ helpers ═════════════════════════════ */

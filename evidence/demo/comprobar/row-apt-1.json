@@ -1,0 +1,21 @@
+{
+  "row": {
+    "unit": "apt-1",
+    "wh": 68000
+  },
+  "salt": "93c87864cde9b6f0012e7069ea12f9e9a2d0a8ae80a4315004d1f1cbdf204535",
+  "proof": [
+    {
+      "side": "right",
+      "hash": "eb118ad4876a4bcb74ffa087e3ca41235bdc829c21ed3a9c13679ef722ccc4ee"
+    },
+    {
+      "side": "right",
+      "hash": "d3a3407393ba86718e8a67b4a9b997c441129cf639a4b06994732d366b19c089"
+    },
+    {
+      "side": "right",
+      "hash": "4116242ab77e1d37820ee09dd21185708e415bea3b9248c815633ce155aa43e9"
+    }
+  ]
+}

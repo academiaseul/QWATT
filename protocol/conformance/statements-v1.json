@@ -1,0 +1,273 @@
+{
+  "about": "statements v1 vectors from qwatt-soroban statements/ (statements.mjs, retire.mjs). Regenerate there with node statements/export-conformance.mjs.",
+  "statements": {
+    "allocation": {
+      "statement": {
+        "schema": "qwatt.statement/v1",
+        "type": "allocation",
+        "site_id": "a0496e71c294cfadb1a5c5f5ac95aa3fb36c96c19b560b706de30f7ced35d2e7",
+        "data_class": "simulated",
+        "range": {
+          "start_wh": 0,
+          "end_wh": 412000
+        },
+        "issued": "2026-12-21",
+        "rows": {
+          "count": 7,
+          "root": "7d1557b51b2b0f69ddca51967a43740360aa8e8e3a66baea988688539c381c7a"
+        },
+        "disclaimer": {
+          "es": "Registro de energía medida en Stellar testnet. No es un certificado, un crédito ni un atributo ambiental, y no tiene precio.",
+          "en": "A record of measured energy on Stellar testnet. It is not a certificate, a credit or an environmental attribute, and it has no price."
+        }
+      },
+      "hash": "f633c1f873d0cc9b91c36823d866c127a9ce13cd8f1ebe703859e2079ae57b9c",
+      "retire": {
+        "site_id": "a0496e71c294cfadb1a5c5f5ac95aa3fb36c96c19b560b706de30f7ced35d2e7",
+        "class": 0,
+        "start_wh": 0,
+        "end_wh": 412000,
+        "statement_hash": "f633c1f873d0cc9b91c36823d866c127a9ce13cd8f1ebe703859e2079ae57b9c",
+        "commitment": "7ef446ac44017ea9c53e6983b8cb18e4504680f005e8757e3be12935a4046de7"
+      }
+    },
+    "billing_check": {
+      "statement": {
+        "schema": "qwatt.statement/v1",
+        "type": "billing_check",
+        "site_id": "a0496e71c294cfadb1a5c5f5ac95aa3fb36c96c19b560b706de30f7ced35d2e7",
+        "data_class": "simulated",
+        "range": {
+          "start_wh": 412000,
+          "end_wh": 500000
+        },
+        "issued": "2026-12-22",
+        "rows": {
+          "count": 1,
+          "root": "a8708e0a29d33418c260f3524748aa6cb0cdc1fef0938e9a217ae97895b27006"
+        },
+        "disclaimer": {
+          "es": "Registro de energía medida en Stellar testnet. No es un certificado, un crédito ni un atributo ambiental, y no tiene precio.",
+          "en": "A record of measured energy on Stellar testnet. It is not a certificate, a credit or an environmental attribute, and it has no price."
+        }
+      },
+      "hash": "7f1d52683c3a6d32f45c33fedc8a02fde3df03871beb685aca049935e12e8ce3",
+      "retire": {
+        "site_id": "a0496e71c294cfadb1a5c5f5ac95aa3fb36c96c19b560b706de30f7ced35d2e7",
+        "class": 0,
+        "start_wh": 412000,
+        "end_wh": 500000,
+        "statement_hash": "7f1d52683c3a6d32f45c33fedc8a02fde3df03871beb685aca049935e12e8ce3",
+        "commitment": "289a9678ca6445ce0fe92b6500c2c4651648e2676851afed41b8652ebda45ca6"
+      }
+    },
+    "self_generation": {
+      "statement": {
+        "schema": "qwatt.statement/v1",
+        "type": "self_generation",
+        "site_id": "a0496e71c294cfadb1a5c5f5ac95aa3fb36c96c19b560b706de30f7ced35d2e7",
+        "data_class": "simulated",
+        "range": {
+          "start_wh": 500000,
+          "end_wh": 505000
+        },
+        "issued": "2026-12-23",
+        "rows": {
+          "count": 1,
+          "root": "fdc982b2029ab590e37c03daa020a1f1b91463af426a11dcd7c88b54113bc68e"
+        },
+        "disclaimer": {
+          "es": "Registro de energía medida en Stellar testnet. No es un certificado, un crédito ni un atributo ambiental, y no tiene precio.",
+          "en": "A record of measured energy on Stellar testnet. It is not a certificate, a credit or an environmental attribute, and it has no price."
+        }
+      },
+      "hash": "fafac582e459b81f2b0255ecfed7c5b2cc063e8e3676cb1352140c743b6c7334",
+      "retire": {
+        "site_id": "a0496e71c294cfadb1a5c5f5ac95aa3fb36c96c19b560b706de30f7ced35d2e7",
+        "class": 0,
+        "start_wh": 500000,
+        "end_wh": 505000,
+        "statement_hash": "fafac582e459b81f2b0255ecfed7c5b2cc063e8e3676cb1352140c743b6c7334",
+        "commitment": "02a87f6d36a9f1385418748ea9455d5a8bab8af48dec040f6f96b511a13350e6"
+      }
+    }
+  },
+  "allocation_rows": [
+    {
+      "row": {
+        "unit": "apt-1",
+        "wh": 68000
+      },
+      "salt": "93c87864cde9b6f0012e7069ea12f9e9a2d0a8ae80a4315004d1f1cbdf204535",
+      "commitment": "571214d820807c6dcca2f7b0c664482aff930fc3fd38be20f4ce9b59aa7c2a45",
+      "proof": [
+        {
+          "side": "right",
+          "hash": "eb118ad4876a4bcb74ffa087e3ca41235bdc829c21ed3a9c13679ef722ccc4ee"
+        },
+        {
+          "side": "right",
+          "hash": "d3a3407393ba86718e8a67b4a9b997c441129cf639a4b06994732d366b19c089"
+        },
+        {
+          "side": "right",
+          "hash": "4116242ab77e1d37820ee09dd21185708e415bea3b9248c815633ce155aa43e9"
+        }
+      ]
+    },
+    {
+      "row": {
+        "unit": "apt-2",
+        "wh": 68000
+      },
+      "salt": "84d217821d87b7c93dec958e7de393c13b5d0db9ba0fdf5e18d127ea1e6e4854",
+      "commitment": "eb118ad4876a4bcb74ffa087e3ca41235bdc829c21ed3a9c13679ef722ccc4ee",
+      "proof": [
+        {
+          "side": "left",
+          "hash": "571214d820807c6dcca2f7b0c664482aff930fc3fd38be20f4ce9b59aa7c2a45"
+        },
+        {
+          "side": "right",
+          "hash": "d3a3407393ba86718e8a67b4a9b997c441129cf639a4b06994732d366b19c089"
+        },
+        {
+          "side": "right",
+          "hash": "4116242ab77e1d37820ee09dd21185708e415bea3b9248c815633ce155aa43e9"
+        }
+      ]
+    },
+    {
+      "row": {
+        "unit": "apt-3",
+        "wh": 68000
+      },
+      "salt": "12bb1cf4bd173482c478db7262033b33bbc09e73502902067189e919a0f45bc8",
+      "commitment": "0fd6b6e2b48e0fe6758f53f67c8a2f1c81a57d1ad024b098a82ecf609cad5404",
+      "proof": [
+        {
+          "side": "right",
+          "hash": "a3442d19906252d8332ad8ee08b930e5de35ae6d165499e373d13842913c6f32"
+        },
+        {
+          "side": "left",
+          "hash": "47f3bd0dda8fbb9600a59be357e7cadc489547c4327912eeaf00597173ae8f36"
+        },
+        {
+          "side": "right",
+          "hash": "4116242ab77e1d37820ee09dd21185708e415bea3b9248c815633ce155aa43e9"
+        }
+      ]
+    },
+    {
+      "row": {
+        "unit": "apt-4",
+        "wh": 68000
+      },
+      "salt": "f90d9ac69bb2e4bb8c8f85a3e27893f8f208fdc45032dafb3005c45b99b848c6",
+      "commitment": "a3442d19906252d8332ad8ee08b930e5de35ae6d165499e373d13842913c6f32",
+      "proof": [
+        {
+          "side": "left",
+          "hash": "0fd6b6e2b48e0fe6758f53f67c8a2f1c81a57d1ad024b098a82ecf609cad5404"
+        },
+        {
+          "side": "left",
+          "hash": "47f3bd0dda8fbb9600a59be357e7cadc489547c4327912eeaf00597173ae8f36"
+        },
+        {
+          "side": "right",
+          "hash": "4116242ab77e1d37820ee09dd21185708e415bea3b9248c815633ce155aa43e9"
+        }
+      ]
+    },
+    {
+      "row": {
+        "unit": "apt-5",
+        "wh": 68000
+      },
+      "salt": "7e728fae1621efb954c59c05076961af50be609279ec19b125fe882a8225e1c5",
+      "commitment": "14d95a5ee10449ae90df202e9aae06e86db3a61a59e920610506cccafd48aac9",
+      "proof": [
+        {
+          "side": "right",
+          "hash": "1c5ff21df4de8d1fbd0c93d5640043e78d48513ddb6b7da679b220db89df3ab2"
+        },
+        {
+          "side": "right",
+          "hash": "9fa15e7d8627039d54f9266d537b526177b95e6dce8b7395069e4815e0d4cdb7"
+        },
+        {
+          "side": "left",
+          "hash": "f05d8d66a5f673486d5ea2825454caa1843866ea9145b19f820cd0648e139d2e"
+        }
+      ]
+    },
+    {
+      "row": {
+        "unit": "apt-6",
+        "wh": 68000
+      },
+      "salt": "1a26b12cf13b4413c7cdfa48d9f46620cf0e3a98508b9133f447c61b1cf377b1",
+      "commitment": "1c5ff21df4de8d1fbd0c93d5640043e78d48513ddb6b7da679b220db89df3ab2",
+      "proof": [
+        {
+          "side": "left",
+          "hash": "14d95a5ee10449ae90df202e9aae06e86db3a61a59e920610506cccafd48aac9"
+        },
+        {
+          "side": "right",
+          "hash": "9fa15e7d8627039d54f9266d537b526177b95e6dce8b7395069e4815e0d4cdb7"
+        },
+        {
+          "side": "left",
+          "hash": "f05d8d66a5f673486d5ea2825454caa1843866ea9145b19f820cd0648e139d2e"
+        }
+      ]
+    },
+    {
+      "row": {
+        "unit": "common",
+        "wh": 4000
+      },
+      "salt": "6abcf431b5e6d176ace037acb60f968e636a1e3c551cb9363345b31d2fd008dd",
+      "commitment": "9fa15e7d8627039d54f9266d537b526177b95e6dce8b7395069e4815e0d4cdb7",
+      "proof": [
+        {
+          "side": "left",
+          "hash": "b9415d3d305b16e7f708d31746bd97bcfe967b28e42845c3bd47b1de61f3efe8"
+        },
+        {
+          "side": "left",
+          "hash": "f05d8d66a5f673486d5ea2825454caa1843866ea9145b19f820cd0648e139d2e"
+        }
+      ]
+    }
+  ],
+  "commitments": [
+    {
+      "site_id": "1111111111111111111111111111111111111111111111111111111111111111",
+      "class": 1,
+      "start_wh": "18446744073709551621",
+      "end_wh": "1180591620717411303424",
+      "statement_hash": "2222222222222222222222222222222222222222222222222222222222222222",
+      "commitment": "b2bb25d6ff696cc8b4541a49261c24f7f4c37e710ab3ca157d242a5f86fafa3c"
+    },
+    {
+      "site_id": "0000000000000000000000000000000000000000000000000000000000000000",
+      "class": 0,
+      "start_wh": 0,
+      "end_wh": 1,
+      "statement_hash": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "commitment": "81374e76b6a55ccee80bd213e6b063fc1aba15e699c2aeb2f2cf2f348da19ebf"
+    },
+    {
+      "site_id": "abababababababababababababababababababababababababababababababab",
+      "class": 1,
+      "start_wh": "340282366920938463463374607431768211454",
+      "end_wh": "340282366920938463463374607431768211455",
+      "statement_hash": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+      "commitment": "0bb33ee2325f633a638eec03256afaa4c0a34c2e9f7f8aca167d5af55d5f311d"
+    }
+  ]
+}

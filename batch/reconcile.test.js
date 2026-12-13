@@ -1293,7 +1293,7 @@ test('V3-9.3: the page writes the check into its own address (so a link carries 
 test('V3-9.3: with no public run feed yet, the page offers only what the site\'s CSP lets a browser read: a feed published on this site or in a public GitHub repository, with its account; for any other host it points to reconcile-cli', async () => {
   const csp = (JSON.parse(fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8')).headers || []).flatMap((h) => h.headers || []).find((h) => h.key === 'Content-Security-Policy');
   const connect = ((csp && csp.value) || '').split(';').map((d) => d.trim()).find((d) => d.startsWith('connect-src ')) || '';
-  eq(connect, "connect-src 'self' https://horizon-testnet.stellar.org https://api.github.com https://raw.githubusercontent.com", 'what a browser on qwatt.org may read: this site, Horizon testnet and the two GitHub hosts (a github.io feed is read from its repository at one commit)');
+  eq(connect, "connect-src 'self' https://horizon-testnet.stellar.org https://soroban-testnet.stellar.org https://api.github.com https://raw.githubusercontent.com", 'what a browser on qwatt.org may read: this site, Horizon testnet, the two GitHub hosts (a github.io feed is read from its repository at one commit), and the Soroban testnet RPC, which serves no feed (constancia.html, D-R3)');
   const noNet = async (u) => { throw new Error(`no network in tests: ${u}`); };
   const dom = await runPage('', { click: false, fetch: noNet, status: statusWith(null, null) });
   const info = need(dom, 'runFeed'), e = flat(en(info)), s = flat(es(info));
