@@ -1,23 +1,34 @@
 /**
- * QWATT — Google Analytics, only with the visitor's consent (docs/ANALYTICS.md)
+ * QWATT — Google Analytics, only with the visitor's consent (docs/ANALYTICS.md, D-GA1)
  * ---------------------------------------------------------------------------
- * Nothing from Google loads until the visitor presses Accept. The choice is kept in this
+ * Google Analytics does not load until the visitor presses Accept. The choice is kept in this
  * browser's local storage as 'qwatt.analytics' ('granted' or 'denied'); a browser that sends
- * Global Privacy Control counts as 'denied' until the visitor accepts on terminos.html.
- * Advertising signals stay off (Google signals, ad storage and ad personalisation).
+ * Global Privacy Control is not asked, and can still accept on terminos.html#analitica.
+ * Advertising stays off (Google signals, ad storage, ad user data, ad personalisation), the _ga
+ * cookie lasts 13 months, and a referrer from this site is reduced to its origin.
+ * A withdrawal reaches every open tab (storage event) and pages restored from the back/forward
+ * cache (pageshow): each stops, expires the _ga cookies and reloads without Google Analytics.
  *
  * The pages that check records or touch keys never load this file, and their
  * Content-Security-Policy refuses Google's script (NO_ANALYTICS in ops/site.test.js).
  * This is the only deployed file that may name Google Analytics or its measurement ID.
+ * Behaviour tests: ops/analytics.test.js. Any edit also needs exception E8 re-pinned in ops/site.test.js.
  */
 (function () {
   'use strict';
   var ID = 'G-ESWGGQ9742';
   var loaded = false;
+  var mem = null;   // the choice made on this page, for browsers whose storage is unavailable
 
   function choice() { try { return localStorage.getItem('qwatt.analytics'); } catch (e) { return null; } }
-  function remember(v) { try { localStorage.setItem('qwatt.analytics', v); } catch (e) { /* private mode: ask again next time */ } }
+  function remember(v) { try { localStorage.setItem('qwatt.analytics', v); } catch (e) { /* storage unavailable: kept in mem */ } }
+  function current() { return choice() || mem; }
   function gpc() { try { return navigator.globalPrivacyControl === true; } catch (e) { return false; } }
+
+  /* Only the origin of a referrer from this site (the site sends Referrer-Policy: strict-origin too). */
+  function referrer() {
+    try { var r = new URL(document.referrer); return r.origin === location.origin ? r.origin + '/' : null; } catch (e) { return null; }
+  }
 
   function load() {
     if (loaded) return;
@@ -26,9 +37,12 @@
     window.dataLayer = window.dataLayer || [];
     var gtag = function () { window.dataLayer.push(arguments); };
     window.gtag = gtag;
+    var cfg = { allow_google_signals: false, allow_ad_personalization_signals: false, cookie_expires: 34128000 };
+    var ref = referrer();
+    if (ref) cfg.page_referrer = ref;
     gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
     gtag('js', new Date());
-    gtag('config', ID, { allow_google_signals: false, allow_ad_personalization_signals: false });
+    gtag('config', ID, cfg);
     var s = document.createElement('script');
     s.async = true;
     s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
@@ -56,7 +70,7 @@
 
   /* The control on terminos.html#analitica: shows the choice and changes it. */
   function paintControls() {
-    var v = choice();
+    var v = current();
     var shown = v === 'granted' || v === 'denied' ? v : 'none';
     var els = document.querySelectorAll('[data-q-analytics-state]');
     for (var i = 0; i < els.length; i++) els[i].innerHTML = STATE[shown];
@@ -64,13 +78,26 @@
     for (var j = 0; j < bs.length; j++) bs[j].setAttribute('aria-pressed', String(bs[j].getAttribute('data-q-analytics-set') === v));
   }
 
-  function decide(v) {
-    var before = choice();
-    remember(v);
+  /* While the banner shows, keep the page's end and any focused element clear of it. */
+  var watcher = null, basePad = null;
+  function makeRoom(h) {
+    var b = document.body, r = document.documentElement;
+    if (basePad === null) { try { basePad = parseFloat(getComputedStyle(b).paddingBottom) || 0; } catch (e) { basePad = 0; } }
+    b.style.paddingBottom = h ? (basePad + h + 16) + 'px' : '';
+    r.style.scrollPaddingBottom = h ? (h + 16) + 'px' : '';
+  }
+  function closeBanner() {
     var b = document.getElementById('q-consent');
-    if (b) b.parentNode.removeChild(b);
+    if (watcher) { watcher.disconnect(); watcher = null; }
+    if (b) { b.parentNode.removeChild(b); makeRoom(0); }
+  }
+
+  function decide(v) {
+    mem = v;
+    remember(v);
+    closeBanner();
     if (v === 'granted') load();
-    else { forget(); if (before === 'granted' && loaded) { location.reload(); return; } }
+    else { forget(); if (loaded) { location.reload(); return; } }
     paintControls();
   }
 
@@ -82,25 +109,44 @@
     box.setAttribute('aria-labelledby', 'q-consent-h');
     box.innerHTML =
       '<p class="q-consent-h" id="q-consent-h"><span data-l="es">¿Contamos tu visita con Google Analytics?</span><span data-l="en">May we count your visit with Google Analytics?</span></p>' +
-      '<p class="q-consent-p"><span data-l="es">Usa cookies de Google. Si no aceptas, no se carga nada de Google. Las páginas que comprueban registros nunca lo cargan.</span>' +
-      '<span data-l="en">It uses Google cookies. If you do not accept, nothing from Google loads. The pages that check records never load it.</span> ' +
+      '<p class="q-consent-p"><span data-l="es">Usa cookies de Google. Si no aceptas, Google Analytics no se carga. Siete páginas nunca lo cargan.</span>' +
+      '<span data-l="en">It uses Google cookies. If you do not accept, Google Analytics does not load. Seven pages never load it.</span> ' +
       '<a class="q-link" href="/terminos.html#analitica"><span data-l="es">Más</span><span data-l="en">More</span></a></p>' +
       '<p class="q-consent-b"><button type="button" class="q-btn is-small is-primary" data-q-consent="granted"><span data-l="es">Aceptar</span><span data-l="en">Accept</span></button>' +
       '<button type="button" class="q-btn is-small" data-q-consent="denied"><span data-l="es">No, gracias</span><span data-l="en">No, thanks</span></button></p>';
     box.addEventListener('click', function (e) {
-      var t = e.target.closest ? e.target.closest('[data-q-consent]') : null;
+      var t = e.target && e.target.closest ? e.target.closest('[data-q-consent]') : null;
       if (t) decide(t.getAttribute('data-q-consent'));
     });
-    document.body.appendChild(box);
+    /* early in the document, so the keyboard reaches it right after the skip link */
+    var skip = document.querySelector('.q-skip');
+    if (skip && skip.parentNode === document.body) document.body.insertBefore(box, skip.nextSibling);
+    else document.body.insertBefore(box, document.body.firstChild);
+    if (typeof ResizeObserver === 'function') {
+      watcher = new ResizeObserver(function () { makeRoom(box.offsetHeight); });
+      watcher.observe(box);
+    }
+    makeRoom(box.offsetHeight);
+  }
+
+  /* Another tab changed the choice, or this page came back from the back/forward cache. */
+  function recheck() {
+    var v = current();
+    if (v === 'granted' || v === 'denied') closeBanner();
+    if (loaded && v !== 'granted') { forget(); location.reload(); return; }
+    if (!loaded && v === 'granted') load();
+    paintControls();
   }
 
   function init() {
-    var v = choice();
+    var v = current();
     if (v === 'granted') load();
     else if (v !== 'denied' && !gpc() && !document.querySelector('[data-q-analytics-state]')) banner();
     var bs = document.querySelectorAll('[data-q-analytics-set]');
     for (var i = 0; i < bs.length; i++) bs[i].addEventListener('click', function () { decide(this.getAttribute('data-q-analytics-set')); });
     paintControls();
+    window.addEventListener('storage', function (e) { if (e.key === 'qwatt.analytics' || e.key === null) { mem = null; recheck(); } });
+    window.addEventListener('pageshow', function (e) { if (e.persisted) recheck(); });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

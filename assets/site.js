@@ -5,7 +5,7 @@
  * time formatting, reveal on scroll and copy buttons. Every page loads it.
  *
  * Storage: only 'qwatt.theme', 'qwatt.drawer' and 'wc-lang' (UI preferences); the Google Analytics
- * consent choice, 'qwatt.analytics', is kept by assets/qwatt-analytics.js.
+ * consent choice, 'qwatt.analytics', is kept by the consent file (docs/ANALYTICS.md).
  * In Node (ops/site.test.js) it exports NAV and the dictionaries without touching
  * any page. UMD: window.QWATT_SITE in the browser.
  */

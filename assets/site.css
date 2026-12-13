@@ -284,7 +284,6 @@ html[data-theme="light"] .q-foot{background:var(--panel)}
 .q-consent-p{color:var(--ink-2)}
 .q-consent-b{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
 .q-consent-ctl{margin:14px 0;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
-.q-consent-ctl .q-btn[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
 
 /* ── print ── */
 @media print{
