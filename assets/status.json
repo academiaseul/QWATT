@@ -105,7 +105,7 @@
             { "kind": "doc", "url": "https://github.com/academiaseul/QWATT/blob/main/docs/PRIOR-WORK.md" } ] },
         { "id": "h-quitamos", "status": "done", "label": "info", "live": null,
           "title": { "es": "Quitamos lo que no correspondía", "en": "We removed what did not belong" },
-          "text": { "es": "Google Analytics, las páginas de agosto (vuelven ahora, rotuladas) y la página de conciliación, hasta que lea desde Stellar los firmantes y los umbrales.", "en": "Google Analytics, the August pages (back now, labeled) and the reconciliation page, until it reads signers and thresholds from Stellar." },
+          "text": { "es": "Google Analytics (vuelve el 13 dic, solo si lo aceptas), las páginas de agosto (vuelven ahora, rotuladas) y la página de conciliación, hasta que lea desde Stellar los firmantes y los umbrales.", "en": "Google Analytics (back on 13 Dec, only if you accept), the August pages (back now, labeled) and the reconciliation page, until it reads signers and thresholds from Stellar." },
           "evidence": [
             { "kind": "pr", "url": "https://github.com/academiaseul/QWATT/pull/3" },
             { "kind": "commit", "url": "https://github.com/academiaseul/QWATT/commit/8175ba9" },
