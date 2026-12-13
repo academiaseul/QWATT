@@ -1,10 +1,13 @@
 # Constancia page (retire) and proof page (Deliverable 2 and 3, SOW #2)
 
-Proof page (13 Dec 2026): **built on branch `proof-page`** (PR #85) as `comprobar.html` (on top of
-`statements-browser` plus `main`). Decision **D-R6** below approved by both founders on 13 Dec. Not merged, not deployed.
+Status (13 Dec 2026): **merged and deployed** to qwatt.org with PR #85 (`38ffcda`): `constancia.html` (record a
+statement) and `comprobar.html` (check one). Decisions D-R1 to D-R4 and D-R6 below were approved by both founders
+(Jay 11 and 13 Dec, Diego in his review of PR #85 on 13 Dec). **Not yet tried against the real testnet**: the
+contract is deployed at the ceremony (16–17 Dec), and its address goes into the pages then.
 
-Status (11 Dec 2026): **built on branch `statements-browser`** as `constancia.html`. D-R1 to D-R4 below
-were approved by Jay on 11 Dec and by Diego in his review of PR #85 on 13 Dec. Not merged, not deployed.
+**Open (SOW Deliverable 4):** the proof page matches a statement to the contract's record, but not yet to the
+anchored batches behind its range. Planned: reuse the reconciliation v3 engine (event archive and Horizon, read by
+GET, no new host) to list the accruals that cover the range and whether each matches its anchor.
 
 ## What was built
 | File | What it is |
