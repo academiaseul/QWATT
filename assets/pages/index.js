@@ -1,5 +1,5 @@
 /**
- * QWATT home page: the copper waveform behind the hero (decorative), the mini
+ * QWATT home page: the energy field behind the hero (decorative), the mini
  * "try to fool the verifier" lab (the real gate engine, simulated input, sends
  * nothing) and the filter of the "every idea" index.
  */
@@ -10,42 +10,53 @@
   var pair = S.pair, esc = S.esc;
   var reduced = root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ───────────── waveform (aria-hidden, paused when off screen or reduced motion) ───────────── */
-  function wave() {
-    var cv = d.getElementById('qWave');
+  /* == hero: gold dust riding an energy wave and its 3rd and 5th harmonics; the pointer stirs the dust, a click adds a 7th harmonic that dies away (decorative) == */
+  function field() {
+    var cv = d.getElementById('qWave'), H = cv && cv.parentElement;
     if (!cv || !cv.getContext) return;
-    var ctx = cv.getContext('2d'), ph = 0, on = true, raf = 0;
-    function size() { var r = cv.parentElement.getBoundingClientRect(), k = root.devicePixelRatio || 1; cv.width = r.width * k; cv.height = r.height * k; }
-    function colour() { return root.getComputedStyle(d.documentElement).getPropertyValue('--accent').trim() || '#d08a57'; }
-    function draw() {
-      var w = cv.width, h = cv.height, k = root.devicePixelRatio || 1, c = colour();
-      ctx.clearRect(0, 0, w, h);
-      for (var l = 0; l < 3; l++) {
-        ctx.beginPath();
-        var amp = h * 0.05 * (1 + l * 0.6), yc = h * (0.66 + l * 0.09), f = 0.0035 / k * (1 + l * 0.3);
-        for (var x = 0; x <= w; x += 6 * k) {
-          var y = yc + Math.sin(x * f + ph * (1 + l * 0.35)) * amp * Math.sin(x / w * Math.PI);
-          if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-        }
-        ctx.strokeStyle = c; ctx.globalAlpha = [0.22, 0.11, 0.08][l]; ctx.lineWidth = 1.5 * k; ctx.stroke();
+    var X = cv.getContext('2d'), C = [1, 1, 1, 0, 0, 2], A = [0.45, 0.75, 1, 0.5, 0.85, 1], k, w, h, B, P = [], on = 1, raf, t = 0, z = 0, mx = -1e5, my = -1e5, M = Math;
+    function rnd() { return M.random(); }
+    function seed() {
+      var r = H.getBoundingClientRect(), n, e;
+      k = M.min(root.devicePixelRatio || 1, 1.5); cv.width = w = r.width * k; cv.height = h = r.height * k;
+      B = M.min(h * 0.6, 170 * k + w * 0.26);
+      for (P = [], n = M.min(16000, w * B / 28 / k / k | 0); n--;) {
+        e = rnd();
+        P.push({ j: e < 0.6 ? 1 : e < 0.85 ? 3 : 5, u: rnd(), o: (rnd() + rnd() + rnd() - 1.5) * (rnd() < 0.15 ? 4 : 1), v: 4e-5 + rnd() * 1e-4, s: (rnd() < 0.08 ? 2 : 1.1) * k, dx: 0, dy: 0 });
       }
-      ctx.globalAlpha = 1;
-      ph += 0.012;
-      if (!reduced && on && !d.hidden) raf = root.requestAnimationFrame(draw);
     }
-    size(); draw();
-    root.addEventListener('resize', function () { size(); if (reduced) draw(); });
-    root.addEventListener('qwatt-theme', function () { if (reduced) draw(); });
-    if ('IntersectionObserver' in root && !reduced) {
-      new root.IntersectionObserver(function (es) {
-        on = es[0].isIntersecting;
-        if (on) { root.cancelAnimationFrame(raf); raf = root.requestAnimationFrame(draw); }
-      }).observe(cv);
+    function frame() {
+      var R2 = 12000 * k * k, cs = root.getComputedStyle(H), c = [cs.getPropertyValue('--accent'), cs.getPropertyValue('--gold'), cs.getPropertyValue('--ink')], b, i, p, a, x, y, e, l, f;
+      X.clearRect(0, 0, w, h);
+      for (b = 0; b < 6; b++) {
+        X.globalAlpha = M.min(1, A[b] * (0.8 + 0.2 * M.sin(t * 2.3 + b * 1.7) + z * 0.4)); X.fillStyle = c[C[b]]; X.beginPath();
+        for (i = b; p = P[i]; i += 6) {
+          if (!reduced && (p.u += p.v) > 1) p.u--;
+          a = p.u * 5 - t * 0.3; x = p.u * w;
+          y = (0.45 + 0.28 * M.sin(a) + (p.j > 1) * 0.3 / p.j * M.sin(p.j * a + p.j) + z * 0.07 * M.sin(7 * a - t * 9) + p.o * 0.2 * (1.1 + M.sin(p.u * 9 + p.j - t * 0.3)) / p.j) * B;
+          e = x + p.dx - mx; l = y + p.dy - my; f = e * e + l * l;
+          if (f < R2) { f = (1 - f / R2) * 9 * k / (M.sqrt(f) + 1); p.dx += e * f; p.dy += l * f; }
+          X.rect(x + (p.dx *= 0.93), y + (p.dy *= 0.93), p.s, p.s);
+        }
+        X.fill();
+      }
+      X.globalAlpha = 1; t += 0.01; z *= 0.99;
+      if (!reduced && on && !d.hidden) raf = root.requestAnimationFrame(frame);
     }
-    d.addEventListener('visibilitychange', function () { if (!d.hidden && on && !reduced) { root.cancelAnimationFrame(raf); raf = root.requestAnimationFrame(draw); } });
+    function go() { root.cancelAnimationFrame(raf); raf = root.requestAnimationFrame(frame); }
+    function fit() { seed(); if (reduced) frame(); }
+    seed(); frame();
+    if (root.ResizeObserver) new root.ResizeObserver(fit).observe(H); else root.addEventListener('resize', fit);
+    root.addEventListener('qwatt-theme', function () { if (reduced) frame(); });
+    if (reduced) return;
+    H.addEventListener('pointermove', function (e) { var r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; mx = x * k; my = y * k; H.style.setProperty('--mx', x + 'px'); H.style.setProperty('--my', y + 'px'); });
+    H.addEventListener('pointerleave', function () { mx = my = -1e5; });
+    H.addEventListener('pointerdown', function (e) { if (!e.target.closest('a,button,[data-widget]')) z = 1; });
+    if (root.IntersectionObserver) new root.IntersectionObserver(function (es) { on = es[0].isIntersecting; if (on) go(); }).observe(cv);
+    d.addEventListener('visibilitychange', function () { if (!d.hidden && on) go(); });
   }
 
-  /* ───────────── mini lab: three attempts against the real gate engine ───────────── */
+  /* == mini lab: three attempts against the real gate engine == */
   var PRESETS = {
     honest: { ts: '2026-09-20T16:30:00Z', a: 9800, b: 9650, title: { es: 'Intervalo honesto', en: 'Honest interval' } },
     night: { ts: '2026-09-20T06:00:00Z', a: 8000, b: 7900, title: { es: 'Generar de noche', en: 'Generate at night' } },
@@ -117,7 +128,7 @@
     S.onLang(renderLab);
   }
 
-  /* ───────────── "every idea" filter ───────────── */
+  /* == "every idea" filter == */
   function ideas() {
     var bar = d.getElementById('ideaFilters');
     if (!bar) return;
@@ -137,6 +148,6 @@
     });
   }
 
-  function start() { wave(); lab(); ideas(); }
+  function start() { field(); lab(); ideas(); }
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', start); else start();
 }(typeof self !== 'undefined' ? self : this));

@@ -70,7 +70,7 @@
 
   var POLICY = { timeoutMs: 8000, retryMs: 1500, maxInFlight: 4, ttlMs: 30000, backoff429Ms: 60000, pollMs: 6000 };
 
-  /* ───────────────────────────── state ───────────────────────────── */
+  /* == state == */
 
   var cache = {};          // url → { at, promise }
   var inFlight = 0, queue = [];
@@ -86,7 +86,7 @@
   function err(code, message) { var e = new Error(message || code); e.code = code; return e; }
   function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
 
-  /* ───────────────────────────── pure helpers ───────────────────────────── */
+  /* == pure helpers == */
 
   function maskMemo(m) { return typeof m === 'string' && /^QW#\d+$/.test(m) ? m : null; }
 
@@ -145,7 +145,7 @@
     } catch (e) { return null; }
   }
 
-  /* ───────────────────────────── requests ───────────────────────────── */
+  /* == requests == */
 
   function slot() {
     if (inFlight < POLICY.maxInFlight) { inFlight++; return Promise.resolve(); }
@@ -194,7 +194,7 @@
   function hz(path, opts) { return get(CONFIG.HORIZON + path, opts); }
   function sameHorizon(href) { return typeof href === 'string' && href.indexOf(CONFIG.HORIZON + '/') === 0; }
 
-  /* ───────────────────────────── status.json ───────────────────────────── */
+  /* == status.json == */
 
   function iso03(day, addDays) {
     var t = new Date(day + 'T03:00:00Z');
@@ -227,7 +227,7 @@
     return readyPromise;
   }
 
-  /* ───────────────────────────── reads ───────────────────────────── */
+  /* == reads == */
 
   /* A 404 from a path that always exists ('/', '/ledgers') means a wrong Horizon URL, not a missing account:
      report it as a network error, so no ledger card or chart says "account not found". */
