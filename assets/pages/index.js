@@ -10,62 +10,48 @@
   var pair = S.pair, esc = S.esc;
   var reduced = root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* == hero: a halftone sun rising over copper dust; the pointer stirs the dust and swells the sun's dots, a click sends a pulse (decorative) == */
+  /* == hero: gold dust riding an energy wave and its 3rd and 5th harmonics; the pointer stirs the dust, a click adds a 7th harmonic that dies away (decorative) == */
   function field() {
     var cv = d.getElementById('qWave'), H = cv && cv.parentElement;
     if (!cv || !cv.getContext) return;
-    var X = cv.getContext('2d'), k, w, h, hz, cx, cy, R, P = [], S = [], Q = [], on = 1, raf, t = 0, mx = -1e5, my = -1e5, M = Math;
-    function home(p) { p.hx = p.u * w; p.hy = hz + 6 * k + M.abs(p.o) * (h - hz) * (0.12 + 0.5 * (1 - p.u)) + M.sin(t + p.f) * 3 * k; }
+    var X = cv.getContext('2d'), C = [1, 1, 1, 0, 0, 2], A = [0.45, 0.75, 1, 0.5, 0.85, 1], k, w, h, B, P = [], on = 1, raf, t = 0, z = 0, mx = -1e5, my = -1e5, M = Math;
+    function rnd() { return M.random(); }
     function seed() {
-      var r = H.getBoundingClientRect(), n, x, y, e, g;
-      k = M.min(root.devicePixelRatio || 1, 2); w = r.width * k;
-      R = M.max(0.5 * w, 280 * k); cx = 0.62 * w; cy = 18 * k + R; hz = 18 * k + 0.22 * R;
-      H.style.setProperty('--hz', (hz / k | 0) + 'px');
-      h = H.getBoundingClientRect().height * k; cv.width = w; cv.height = h;
-      for (S = [], g = 6 * k, y = 18 * k; y < hz; y += g) for (x = (y / g & 1) * g / 2; x < w; x += g) { e = M.hypot(x - cx, y - cy) / R; if (e < 1) S.push([x, y, e * e]); }
-      for (P = [], n = M.min(1100, r.width * r.height / 900 | 0); n--;) {
-        var p = { u: M.random(), o: M.random() + M.random() + M.random() - 1.5, f: M.random() * 7, v: 1e-4 + M.random() * 3e-4,
-          s: (M.random() < 0.1 ? 2.4 : 1.4) * k, a: 0.25 + M.random() * 0.65, g: M.random() < 0.7, vx: 0, vy: 0 };
-        home(p); p.x = p.hx; p.y = p.hy; P.push(p);
+      var r = H.getBoundingClientRect(), n, e;
+      k = M.min(root.devicePixelRatio || 1, 1.5); cv.width = w = r.width * k; cv.height = h = r.height * k;
+      B = M.min(h * 0.6, 170 * k + w * 0.26);
+      for (P = [], n = M.min(16000, w * B / 28 / k / k | 0); n--;) {
+        e = rnd();
+        P.push({ j: e < 0.6 ? 1 : e < 0.85 ? 3 : 5, u: rnd(), o: (rnd() + rnd() + rnd() - 1.5) * (rnd() < 0.15 ? 4 : 1), v: 4e-5 + rnd() * 1e-4, s: (rnd() < 0.08 ? 2 : 1.1) * k, dx: 0, dy: 0 });
       }
     }
     function frame() {
-      var R2 = 14400 * k * k, cs = root.getComputedStyle(H), c = [cs.getPropertyValue('--accent'), cs.getPropertyValue('--gold')], i, j, p, q, x, y, e, l;
+      var R2 = 12000 * k * k, cs = root.getComputedStyle(H), c = [cs.getPropertyValue('--accent'), cs.getPropertyValue('--gold'), cs.getPropertyValue('--ink')], b, i, p, a, x, y, e, l, f;
       X.clearRect(0, 0, w, h);
-      for (X.fillStyle = c[1], i = 0; q = S[i]; i++) {
-        x = q[0] - mx; y = q[1] - my; e = x * x + y * y;
-        l = (0.4 + 0.6 * q[2]) * (0.75 + 0.25 * M.sin(q[2] * 30 - t * 4)) * 1.7 * k * (e < R2 ? 2.4 - 1.4 * e / R2 : 1);
-        X.globalAlpha = 0.14 + 0.5 * q[2]; X.fillRect(q[0] - l / 2, q[1] - l / 2, l, l);
-      }
-      for (j = Q.length; j--;) { Q[j].r += 7 * k; if ((Q[j].l -= 0.016) <= 0) Q.splice(j, 1); }
-      for (i = 0; i < P.length; i++) {
-        p = P[i]; x = p.x - mx; y = p.y - my; e = x * x + y * y; l = 0;
-        if (!reduced && (p.u += p.v) > 1) { p.u--; p.x = 0; }
-        home(p);
-        if (e < R2) { l = 1 - e / R2; e = l * 1.8 / (M.sqrt(e) + 1); p.vx += x * e; p.vy += y * e; }
-        for (j = 0; q = Q[j]; j++) {
-          x = p.x - q.x; y = p.y - q.y; e = M.sqrt(x * x + y * y) + 1;
-          if (M.abs(e - q.r) < 24 * k) { p.vx += x / e * 2.2 * k * q.l; p.vy += y / e * 2.2 * k * q.l; l = M.max(l, q.l); }
+      for (b = 0; b < 6; b++) {
+        X.globalAlpha = M.min(1, A[b] * (0.8 + 0.2 * M.sin(t * 2.3 + b * 1.7) + z * 0.4)); X.fillStyle = c[C[b]]; X.beginPath();
+        for (i = b; p = P[i]; i += 6) {
+          if (!reduced && (p.u += p.v) > 1) p.u--;
+          a = p.u * 5 - t * 0.3; x = p.u * w;
+          y = (0.45 + 0.28 * M.sin(a) + (p.j > 1) * 0.3 / p.j * M.sin(p.j * a + p.j) + z * 0.07 * M.sin(7 * a - t * 9) + p.o * 0.2 * (1.1 + M.sin(p.u * 9 + p.j - t * 0.3)) / p.j) * B;
+          e = x + p.dx - mx; l = y + p.dy - my; f = e * e + l * l;
+          if (f < R2) { f = (1 - f / R2) * 9 * k / (M.sqrt(f) + 1); p.dx += e * f; p.dy += l * f; }
+          X.rect(x + (p.dx *= 0.93), y + (p.dy *= 0.93), p.s, p.s);
         }
-        p.x += p.vx = (p.vx + (p.hx - p.x) * 0.012) * 0.9; p.y += p.vy = (p.vy + (p.hy - p.y) * 0.012) * 0.9;
-        X.globalAlpha = M.min(1, p.a * (0.65 + 0.35 * M.sin(t * 3 + p.f)) * M.min(1, p.u * 12, (1 - p.u) * 12) + l * 0.7);
-        X.fillStyle = c[+p.g]; X.fillRect(p.x, p.y, p.s * (1 + l), p.s * (1 + l));
+        X.fill();
       }
-      X.strokeStyle = c[1]; X.lineWidth = k;
-      for (j = 0; q = Q[j]; j++) { X.globalAlpha = q.l * 0.35; X.beginPath(); X.arc(q.x, q.y, q.r, 0, 7); X.stroke(); }
-      X.globalAlpha = 1; t += 0.01;
+      X.globalAlpha = 1; t += 0.01; z *= 0.99;
       if (!reduced && on && !d.hidden) raf = root.requestAnimationFrame(frame);
     }
     function go() { root.cancelAnimationFrame(raf); raf = root.requestAnimationFrame(frame); }
-    function at(e) { var r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * k, (e.clientY - r.top) * k, e.clientX - r.left, e.clientY - r.top]; }
     function fit() { seed(); if (reduced) frame(); }
     seed(); frame();
     if (root.ResizeObserver) new root.ResizeObserver(fit).observe(H); else root.addEventListener('resize', fit);
     root.addEventListener('qwatt-theme', function () { if (reduced) frame(); });
     if (reduced) return;
-    H.addEventListener('pointermove', function (e) { e = at(e); mx = e[0]; my = e[1]; H.style.setProperty('--mx', e[2] + 'px'); H.style.setProperty('--my', e[3] + 'px'); });
+    H.addEventListener('pointermove', function (e) { var r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; mx = x * k; my = y * k; H.style.setProperty('--mx', x + 'px'); H.style.setProperty('--my', y + 'px'); });
     H.addEventListener('pointerleave', function () { mx = my = -1e5; });
-    H.addEventListener('pointerdown', function (e) { if (!e.target.closest('a,button,[data-widget]') && Q.length < 5) { e = at(e); Q.push({ x: e[0], y: e[1], r: 0, l: 1 }); } });
+    H.addEventListener('pointerdown', function (e) { if (!e.target.closest('a,button,[data-widget]')) z = 1; });
     if (root.IntersectionObserver) new root.IntersectionObserver(function (es) { on = es[0].isIntersecting; if (on) go(); }).observe(cv);
     d.addEventListener('visibilitychange', function () { if (!d.hidden && on) go(); });
   }
