@@ -21,7 +21,7 @@
 
   var S = null, loading = null;
 
-  /* ───────────────────────────── chips ───────────────────────────── */
+  /* == chips == */
 
   var WORDS = {
     testnet: ['TESTNET', 'TESTNET'], prototipo: ['PROTOTIPO', 'PROTOTYPE'], planificado: ['PLANIFICADO', 'PLANNED'],
@@ -45,7 +45,7 @@
     return { st: st, es: w[0] + suffix[0], en: w[1] + suffix[1] };
   }
 
-  /* ───────────────────────────── data access ───────────────────────────── */
+  /* == data access == */
 
   function deepFreeze(o) { if (o && typeof o === 'object' && !Object.isFrozen(o)) { Object.freeze(o); Object.keys(o).forEach(function (k) { deepFreeze(o[k]); }); } return o; }
   function init(status) {
@@ -102,7 +102,7 @@
     var w = week(m[2]); return w ? weekChip(w, now) : null;
   }
 
-  /* ───────────────────────────── HTML helpers ───────────────────────────── */
+  /* == HTML helpers == */
 
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function pair(o, tag) {
@@ -122,7 +122,7 @@
   }
   function rangePair(from, to) { return { es: fmtRange(from, to, 'es'), en: fmtRange(from, to, 'en') }; }
 
-  /* ───────────────────────────── evidence links ───────────────────────────── */
+  /* == evidence links == */
 
   var EVIDENCE = {
     pr: /^https:\/\/github\.com\/academiaseul\/QWATT\/pull\/(\d+)$/,
@@ -164,7 +164,7 @@
     return out.length ? '<ul class="q-ev-list">' + out.map(function (a) { return '<li>' + a + '</li>'; }).join('') + '</ul>' : '';
   }
 
-  /* ───────────────────────────── renderers ───────────────────────────── */
+  /* == renderers == */
 
   var FALLBACK = '<p class="q-fallback">' + pair({ es: 'Este dato se lee en vivo desde Horizon testnet al abrir la página.', en: 'This value is read live from Horizon testnet when the page opens.' }) + '</p>';
 
