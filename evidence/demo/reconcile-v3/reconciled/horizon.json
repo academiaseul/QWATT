@@ -1,0 +1,180 @@
+{
+ "note": "Synthetic Horizon answers for the reconciliation v3 demonstration: not read from the network.",
+ "accounts": {
+  "GBRKEB665Z2Y5RLA4AP7GCQ5D74LLUENVJB4GYDMNRWVJ5A43AOPWHAK": {
+   "id": "GBRKEB665Z2Y5RLA4AP7GCQ5D74LLUENVJB4GYDMNRWVJ5A43AOPWHAK",
+   "thresholds": {
+    "low_threshold": 2,
+    "med_threshold": 2,
+    "high_threshold": 2
+   },
+   "signers": [
+    {
+     "weight": 1,
+     "key": "GCUISPTSDCMGUKNW4VKIREKZQA4GUTVYOZDWEX6E6Y5W6VO3PMLRFUDS",
+     "type": "ed25519_public_key"
+    },
+    {
+     "weight": 1,
+     "key": "GBCJBDAKFQ3B4OXSVDV54WC5OPM46QEWRJK3Y43G3GUGP7ELSXC6J7R7",
+     "type": "ed25519_public_key"
+    },
+    {
+     "weight": 0,
+     "key": "GBRKEB665Z2Y5RLA4AP7GCQ5D74LLUENVJB4GYDMNRWVJ5A43AOPWHAK",
+     "type": "ed25519_public_key"
+    }
+   ]
+  },
+  "GCX6Q3PAILR66WIAKDN7F3NBAS3YP2KDHCVK3YB67V7ERUVQ2I5DWZCG": {
+   "id": "GCX6Q3PAILR66WIAKDN7F3NBAS3YP2KDHCVK3YB67V7ERUVQ2I5DWZCG",
+   "thresholds": {
+    "low_threshold": 0,
+    "med_threshold": 0,
+    "high_threshold": 0
+   },
+   "signers": [
+    {
+     "weight": 0,
+     "key": "GCX6Q3PAILR66WIAKDN7F3NBAS3YP2KDHCVK3YB67V7ERUVQ2I5DWZCG",
+     "type": "ed25519_public_key"
+    }
+   ]
+  },
+  "GD6RVR2SFGCZGZCMLSHCQLYOEYRVVIIV5YFKU4X7NQYMN64SXY7OBWLW": {
+   "id": "GD6RVR2SFGCZGZCMLSHCQLYOEYRVVIIV5YFKU4X7NQYMN64SXY7OBWLW",
+   "thresholds": {
+    "low_threshold": 0,
+    "med_threshold": 0,
+    "high_threshold": 0
+   },
+   "signers": [
+    {
+     "weight": 0,
+     "key": "GD6RVR2SFGCZGZCMLSHCQLYOEYRVVIIV5YFKU4X7NQYMN64SXY7OBWLW",
+     "type": "ed25519_public_key"
+    }
+   ]
+  }
+ },
+ "assets": {
+  "QWATT:GCX6Q3PAILR66WIAKDN7F3NBAS3YP2KDHCVK3YB67V7ERUVQ2I5DWZCG": {
+   "asset_type": "credit_alphanum12",
+   "asset_code": "QWATT",
+   "asset_issuer": "GCX6Q3PAILR66WIAKDN7F3NBAS3YP2KDHCVK3YB67V7ERUVQ2I5DWZCG",
+   "accounts": {
+    "authorized": 0,
+    "authorized_to_maintain_liabilities": 0,
+    "unauthorized": 0
+   },
+   "num_claimable_balances": 0,
+   "num_liquidity_pools": 0,
+   "num_contracts": 0,
+   "balances": {
+    "authorized": "0.0000000",
+    "authorized_to_maintain_liabilities": "0.0000000",
+    "unauthorized": "0.0000000"
+   },
+   "claimable_balances_amount": "0.0000000",
+   "liquidity_pools_amount": "0.0000000",
+   "contracts_amount": "0.0000000"
+  },
+  "QWA0SIM:GD6RVR2SFGCZGZCMLSHCQLYOEYRVVIIV5YFKU4X7NQYMN64SXY7OBWLW": {
+   "asset_type": "credit_alphanum12",
+   "asset_code": "QWA0SIM",
+   "asset_issuer": "GD6RVR2SFGCZGZCMLSHCQLYOEYRVVIIV5YFKU4X7NQYMN64SXY7OBWLW",
+   "accounts": {
+    "authorized": 0,
+    "authorized_to_maintain_liabilities": 0,
+    "unauthorized": 0
+   },
+   "num_claimable_balances": 0,
+   "num_liquidity_pools": 0,
+   "num_contracts": 0,
+   "balances": {
+    "authorized": "0.0000000",
+    "authorized_to_maintain_liabilities": "0.0000000",
+    "unauthorized": "0.0000000"
+   },
+   "claimable_balances_amount": "0.0000000",
+   "liquidity_pools_amount": "0.0000000",
+   "contracts_amount": "0.0000000"
+  }
+ },
+ "anchors": {
+  "GC5JT6PTCRM2UPYPKCKIZUPAGGQ4ZA6J5LG435JTIL4LEQCHW3CRX3CV": [
+   {
+    "tx_hash": "c10619a2f02a4f5c6d972997143bb721b6dcd19635a54b20d7dbac0e078fcbaf",
+    "ledger": 1060,
+    "created_at": "2026-12-16T15:05:00Z",
+    "memo": "QW#1",
+    "signatures": [
+     "JEFw7EopQp6Xm6VJkT+1gQFUWpjaI0fZiYlDsTwPmQ3TeIWOzTnzGpQy4MaM3vN4TY6LWLZztZqTgpFgsAbMBg==",
+     "WhLYioC1L1i2VB617fyvraXT0mN7bb3qWFsrSNvTqJ4zjl0Z20vRUADjta6yzMn8wDn3PHYENHHMPV+zd1mQCA=="
+    ],
+    "sha256": "e5ab5341aab114d01ab8b12eadba6b41183e2dfd18556643f79eb802afd6855d",
+    "cumulative_mwh": 1234567
+   },
+   {
+    "tx_hash": "253fe2007e088427ec93a0e16c894a81b80edaf865d44bcc4a8b6db044d97eb5",
+    "ledger": 1360,
+    "created_at": "2026-12-16T15:30:00Z",
+    "memo": "QW#2",
+    "signatures": [
+     "FnUhTxRcSP9D7xkRtf/RFiuDgK86K+16wKGzQLdUP/pLr05jyThZDFmbwRF+sXK1MAwydReOJ+tR/9DWimw7Bg==",
+     "H73jmPu8WvOWyk1h9o/WeZW/r5r4gF7HIfhMLTznZlEqxGLTGqmhMb1JeeJvGwTLcEAVEAh6MpYhwZm8KtIaDg=="
+    ],
+    "sha256": "b3194c9a4c42c422b96a416af2d8a5db084ee6a122a8d5c9b4134bba31eaa88b",
+    "cumulative_mwh": 2500000
+   },
+   {
+    "tx_hash": "8e4f8a626793aa8475b17521cdc034c0ac1c00dd28b3112b31080157db99f287",
+    "ledger": 1760,
+    "created_at": "2026-12-16T16:03:20Z",
+    "memo": "QW#3",
+    "signatures": [
+     "+MbnPg4q45CR9WBTqA/PqMkvRD6l8Nic73VPVPxTHr1FEKy/AaUDwSWJVDhnhd1FIoTYK2Csrt9CUo0xAs0mAA==",
+     "9pxNLYtrFzYcOSj72XeaktoE7EfyOy9iiVqnzVzaHeWJIOKpbMsqoHGJyZSnRcKiGQWrCRgMwNmT7YttPHbLCg=="
+    ],
+    "sha256": "603662893c0aff3c1379e25487d141246d9563ce89147e482772f4d3f1f0dacb",
+    "cumulative_mwh": 3999999
+   },
+   {
+    "tx_hash": "37b4457db002744fb373fe83d570aa8972b5a702a1c572ce197ddd4f1fa7cd0b",
+    "ledger": 2060,
+    "created_at": "2026-12-16T16:28:20Z",
+    "memo": "QW#4",
+    "signatures": [
+     "tpmAzySUEo1l3+M3bQ+G1HE/0IOQMCZRUhyHJwGBsNo2YXfS3ZH6gp5zbavT+v7ssvPZNRsiMeWHha7fqSsiDQ==",
+     "N/86HrhvVQ0CMs8VIHJEcoPL3ZljCwirM8ciDi23dM4XsliwasOpYmZinzmw7gCXZvuBGvrwjQeNZ6xcaS+BDA=="
+    ],
+    "sha256": "6cd5d02d5aba91543191c546dc32caf4ebfce4f441b8b23b6b001b21e76388de",
+    "cumulative_mwh": 5100000
+   },
+   {
+    "tx_hash": "b68c3f1c6d1e5aa19b763798a2240aaedb3790fb572e15b26cf4ff9b133a6906",
+    "ledger": 2560,
+    "created_at": "2026-12-16T17:10:00Z",
+    "memo": "QW#5",
+    "signatures": [
+     "5esJr6L1v2imPw357pcJEtx7uszlH85LPaMDd35u0Mm1CC0w8eRyZGhOUsKo1EQGeVxN3KxnvSGhb35uYLogBw==",
+     "Vm/CADx3QkA75bCAI06VuxiQ2FBkyTuXpZEHZJrWLEXOPPr5pcz0cOR6gIShqNZfrA1SifClta/7JcayIEBABQ=="
+    ],
+    "sha256": "42d67fcb3b76fd7f8a14c48ead94cd2ee2087b789f2d6d711c2fbdc9f38540c4",
+    "cumulative_mwh": 6000500
+   },
+   {
+    "tx_hash": "8ad83e0ed3ff3261d70a70088c31e2d8370bce5f81b0471d0ea73cb6986e532c",
+    "ledger": 2960,
+    "created_at": "2026-12-16T17:43:20Z",
+    "memo": "QW#6",
+    "signatures": [
+     "fKCOwOqYELRnphO6U+bX46h55Si0NNZWLYLwoDB4z0vCGi8DOt2rwWksrwWOcD1rromlNFvV2D7R3zirrCiqDA==",
+     "k45X/U56EHWBHFH7mliHv+sZYNwwwX8xqRZIBTS7LvX6HBGUVP20ZaHpdT4rVTy3HXi15HnDzofqqTqFmhxaDw=="
+    ],
+    "sha256": "cfb66d8b0a4900c641c05beacf85747115a3800643f27df86df6e44cc4e8374a",
+    "cumulative_mwh": 7777777
+   }
+  ]
+ }
+}

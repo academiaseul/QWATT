@@ -398,6 +398,91 @@ test('verifier log: a change to status.json alone is committed at most every --s
   eq(cli('--kind', 'evidence', '--feed', state, '--run', 'run', '--dir', out, '--status-every', '300', '--once').status, 2, '--status-every with evidence is a usage error');
 });
 
+test('relay (Instaward #2, B1): the evidence feed carries relay/pending/<n>.xdr (replaceable, kept when removed locally); the verifier log carries relay/decisions.jsonl (grow-only) and relay/status.json (replaceable)', () => {
+  const w = setup();
+  w.add(13);
+  const pend = (n) => w.f('relay', 'pending', `${n}.xdr`);
+  fs.mkdirSync(path.dirname(pend(0)), { recursive: true });
+  fs.writeFileSync(pend(0), 'AAAA-relay-0\n');
+  fs.writeFileSync(w.f('relay', 'pending', 'notes.xdr'), 'not an accrual seq\n');
+  const r = PF.publishOnce(w.o);
+  assert(r.phase1.includes('relay/pending/0.xdr'), 'relay pending in phase 1: ' + r.phase1);
+  assert(r.skipped.includes('relay/pending/notes.xdr'), 'a name that is not an accrual seq is skipped');
+  fs.writeFileSync(pend(0), 'AAAA-relay-0-rebuilt\n');
+  PF.publishOnce(w.o);
+  eq(showRun(w.remote, 'relay/pending/0.xdr').toString(), 'AAAA-relay-0-rebuilt\n', 'a rebuilt accrual replaces the pending');
+  fs.unlinkSync(pend(0));
+  PF.publishOnce(w.o);
+  assert(tree(w.remote).includes('run/relay/pending/0.xdr'), 'removed locally, kept published');
+
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'qwatt-vlog-relay-'));
+  roots.push(root);
+  const remote = bare(path.join(root, 'qwatt-verifier-log.git'));
+  const state = path.join(root, 'state');
+  fs.mkdirSync(path.join(state, 'relay'), { recursive: true });
+  const feed = 'https://raw.githubusercontent.com/academiaseul/qwatt-evidence/main/run';
+  fs.writeFileSync(path.join(state, 'status.json'), JSON.stringify({ last_tick: 't0', feed }) + '\n');
+  fs.writeFileSync(path.join(state, 'relay', 'decisions.jsonl'), '{"action":"signed","n":"0"}\n{"action":"landed","n":"0"}\n{"action":"sig');
+  fs.writeFileSync(path.join(state, 'relay', 'status.json'), JSON.stringify({ service: 'qwatt-relay-verifier', last_tick: 't0' }) + '\n');
+  const o = { kind: 'verifier-log', feed: state, run: 'run', remote, branch: 'main', work: path.join(root, 'work'), statusEvery: 300, now: () => 0 };
+  PF.publishOnce(o);
+  eq(tree(remote).join(','), '.gitattributes,.nojekyll,run/relay/decisions.jsonl,run/relay/status.json,run/status.json', 'relay log under run/relay/');
+  eq(show(remote, 'run/relay/decisions.jsonl').toString().split('\n').length, 3, 'only whole lines');
+  const n = count(remote);
+  fs.writeFileSync(path.join(state, 'relay', 'status.json'), JSON.stringify({ service: 'qwatt-relay-verifier', last_tick: 't1' }) + '\n');
+  const r2 = PF.publishOnce(o);
+  eq(count(remote), n, 'a relay status change alone waits --status-every');
+  eq(JSON.stringify(r2.deferred), '["relay/status.json"]', 'deferred');
+  fs.writeFileSync(path.join(state, 'relay', 'decisions.jsonl'), '{"action":"refused","n":"0"}\n');
+  const e = throwsIntegrity(() => PF.publishOnce(o));
+  assert(e.problems.some((p) => p.includes('run/relay/decisions.jsonl')), JSON.stringify(e.problems));
+});
+
+test('event archive (Instaward #2): the verifier log carries events/ — archive.json once, segments once and only when the manifest lists them, the manifest only grows; the published copy passes the continuity check', () => {
+  const EV = require('../archive/events');
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'qwatt-vlog-events-'));
+  roots.push(root);
+  const remote = bare(path.join(root, 'qwatt-verifier-log.git'));
+  const state = path.join(root, 'state'), ev = path.join(state, 'events');
+  fs.mkdirSync(path.join(ev, 'segments'), { recursive: true });
+  const cid = 'C' + 'A'.repeat(55);
+  const header = EV.makeHeader({ network_passphrase: 'Test SDF Network ; September 2015', contracts: [{ name: 'qwatt-issuance', id: cid }], genesis_ledger: 1000, window_ledgers: 10 });
+  fs.writeFileSync(path.join(ev, 'archive.json'), JSON.stringify(header, null, 2) + '\n');
+  let prev = EV.ZERO, seq = 0;
+  const segment = (from, n) => {
+    const toid = (l) => String(BigInt(l) << 32n).padStart(19, '0');
+    const body = Array.from({ length: n }, (_, i) => EV.eventLine({ id: `${toid(from + i)}-0000000000`, ledger: from + i, ledgerClosedAt: '2026-12-16T15:00:00Z', txHash: 'ab'.repeat(32), transactionIndex: 0, operationIndex: 0, contractId: cid, type: 'contract', topic: ['AAAADwAAAAZhY2NydWUAAA=='], value: 'AAAAAQ==' })).join('\n') + (n ? '\n' : '');
+    fs.writeFileSync(path.join(ev, 'segments', `${from}-${from + 9}.jsonl`), body);
+    return { from, body };
+  };
+  const list = ({ from, body }) => {
+    const line = EV.manifestLine({ seq: seq++, from_ledger: from, to_ledger: from + 9, events: body ? body.trim().split('\n').length : 0, sha256: EV.sha256(body), end_ledger_hash: 'cd'.repeat(32), end_ledger_closed_at: '2026-12-16T15:01:00Z', prev });
+    prev = EV.sha256(line);
+    fs.appendFileSync(path.join(ev, 'manifest.jsonl'), line + '\n');
+  };
+  list(segment(1000, 3)); list(segment(1010, 0)); const s3 = segment(1020, 2);       // the third: written, not listed yet
+  fs.writeFileSync(path.join(ev, 'status.json'), JSON.stringify({ service: 'qwatt-event-archive', last_tick: 't0' }) + '\n');
+  const o = { kind: 'verifier-log', feed: state, run: 'run', remote, branch: 'main', work: path.join(root, 'work'), statusEvery: 300, now: () => 0 };
+  PF.publishOnce(o);
+  eq(tree(remote).filter((f) => f.startsWith('run/events/')).join(','), 'run/events/archive.json,run/events/manifest.jsonl,run/events/segments/1000-1009.jsonl,run/events/segments/1010-1019.jsonl,run/events/status.json', 'listed segments only');
+  list(s3);
+  PF.publishOnce(o);
+  assert(tree(remote).includes('run/events/segments/1020-1029.jsonl'), 'published once listed');
+  const out = path.join(root, 'published');
+  for (const f of tree(remote).filter((x) => x.startsWith('run/events/'))) { const d = path.join(out, f.slice('run/events/'.length)); fs.mkdirSync(path.dirname(d), { recursive: true }); fs.writeFileSync(d, show(remote, f)); }
+  const c = EV.checkArchive(out);
+  assert(c.ok && c.windows === 3 && c.events === 5, `published archive checks: ${c.problems.join('; ')}`);
+  const n = count(remote);
+  fs.appendFileSync(path.join(ev, 'segments', '1000-1009.jsonl'), 'x\n');
+  const e = throwsIntegrity(() => PF.publishOnce(o));
+  assert(e.problems.some((p) => p.includes('run/events/segments/1000-1009.jsonl')), JSON.stringify(e.problems));
+  eq(count(remote), n, 'nothing pushed');
+  fs.writeFileSync(path.join(ev, 'segments', '1000-1009.jsonl'), segment(1000, 3).body);
+  fs.unlinkSync(path.join(ev, 'segments', '1020-1029.jsonl'));
+  const e2 = throwsIntegrity(() => PF.publishOnce(o));
+  assert(e2.problems.some((p) => /lists events\/segments\/1020-1029\.jsonl, which is not there/.test(p)), JSON.stringify(e2.problems));
+});
+
 test('a local-directory target applies the same rules (tests and local runs)', () => {
   const w = setup();
   w.add(12);

@@ -1,0 +1,22 @@
+# VERIFIER HOST ONLY (Jay's machine, a different provider from the proposer). Instaward #2 relay, decision B1.
+# Its inputs are the public chain and the public feed URL; never a path or address of the proposer.
+[Unit]
+Description=QWATT relay verifier (co-signs accrue on qwatt-issuance, testnet)
+After=network-online.target time-sync.target
+Wants=network-online.target
+
+[Service]
+User=qwatt
+WorkingDirectory=/opt/qwatt
+# The state dir is inside the verifier's, so qwatt-verifier-log.service publishes it as <run>/relay/
+# (decisions.jsonl grows only, status.json is replaced).
+ExecStart=/usr/bin/node relay/relay-verifier.js --config /etc/qwatt/relay.json --feed-url ${QWATT_FEED_URL} --sign-with-key qwatt-relay-verifier --state /var/lib/qwatt/verifier/relay --interval 60
+# verifier.env holds only QWATT_FEED_URL=https://… (public). The relay verifier key is the stellar-cli identity
+# qwatt-relay-verifier of user qwatt; a QWATT_RELAY_SECRET or QWATT_VERIFIER_SECRET in the environment stops the service.
+EnvironmentFile=/etc/qwatt/verifier.env
+Restart=on-failure
+RestartSec=10
+RestartPreventExitStatus=2
+
+[Install]
+WantedBy=multi-user.target

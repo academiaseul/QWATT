@@ -495,5 +495,5 @@
 
   return { canonical: canonical, sha256Hex: sha256Hex, batchSha256: batchSha256, fetchFeed: fetchFeed, fetchAnchors: fetchAnchors, fetchAccount: fetchAccount, check: check, reconcile: reconcile,
     fetchRefusals: fetchRefusals, verifierLogFor: verifierLogFor,
-    publicKeyBytes: publicKeyBytes, signedBy: signedBy, INPUT_LABEL: INPUT_LABEL, ACCOUNT_RULES: ACCOUNT_RULES, ROLE_NAMES: ROLE_NAMES, ANCHOR_KEY: ANCHOR_KEY, CUMULATIVE_KEY: CUMULATIVE_KEY };
+    publicKeyBytes: publicKeyBytes, signedBy: signedBy, classify: classify, INPUT_LABEL: INPUT_LABEL, ACCOUNT_RULES: ACCOUNT_RULES, ROLE_NAMES: ROLE_NAMES, ANCHOR_KEY: ANCHOR_KEY, CUMULATIVE_KEY: CUMULATIVE_KEY };
 }));

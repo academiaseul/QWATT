@@ -1,0 +1,253 @@
+/**
+ * Reconciliation v3 — tests (offline: synthetic archives and Horizon answers; no network, no key)
+ * Run: node ops/reconcile-v3.test.js
+ *
+ * Events are encoded with the real @stellar/stellar-sdk (relay/'s copy) and archived with archive/events.js,
+ * so the page's own XDR reader, archive check and contract arithmetic are held to independent code.
+ */
+'use strict';
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+const crypto = require('crypto');
+const { spawnSync } = require('child_process');
+const S = require('../relay/node_modules/@stellar/stellar-sdk');
+const R3 = require('../assets/qwatt-reconcile3.js');
+const NAMES = require('../assets/qwatt-reconcile3-names.js');
+const F = require('./test-fixtures/reconcile-v3.js');
+const EV = require('../archive/events.js');
+const ACC = require('../relay/accrual.js');
+
+let passed = 0, failed = 0;
+const tests = [];
+const test = (name, fn) => tests.push({ name, fn });
+function assert(c, m) { if (!c) throw new Error(m || 'assertion failed'); }
+function eq(a, b, w) { if (a !== b) throw new Error(`${w}: expected ${JSON.stringify(b, big)}, got ${JSON.stringify(a, big)}`); }
+const big = (k, v) => (typeof v === 'bigint' ? v.toString() + 'n' : v);
+const sha = (s) => crypto.createHash('sha256').update(s).digest('hex');
+
+/** Reconcile a set of files as the page would, from an in-memory "server". */
+async function run(files) {
+  const getText = async (url) => { const rel = url.replace(/^mem:\/\/x\//, ''); return Object.prototype.hasOwnProperty.call(files, rel) ? files[rel] : null; };
+  return R3.reconcile(await R3.load('mem://x/config.json', { getText }));
+}
+const filesOf = (o) => F.asFiles(F.scenario(o || {}));
+const states = (rep) => Object.fromEntries(rep.checks.map((c) => [c.id, c.state]));
+const notOk = (rep) => rep.checks.filter((c) => c.state !== 'ok').map((c) => c.id + ':' + c.state).sort().join(' ');
+
+/** Recompute every segment's hash and count and the manifest chain, as an archiver would have written them. */
+function rebuild(files) {
+  let prev = EV.ZERO;
+  const out = files['events/manifest.jsonl'].trim().split('\n').map((t) => {
+    const l = JSON.parse(t);
+    l.prev = prev;
+    if (!l.gap) {
+      const rel = 'events/' + EV.segmentRel(l.from_ledger, l.to_ledger), text = files[rel] || '';
+      l.sha256 = EV.sha256(Buffer.from(text)); l.events = text ? text.split('\n').length - 1 : 0;
+    }
+    const line = EV.manifestLine(l); prev = EV.sha256(line); return line;
+  });
+  files['events/manifest.jsonl'] = out.join('\n') + '\n';
+  return files;
+}
+/** Edit the archived events of one segment (parsed), then rebuild the manifest. */
+function editEvents(files, rel, fn) {
+  const rows = files[rel].trim().split('\n').map((l) => JSON.parse(l));
+  files[rel] = fn(rows).map((e) => R3.eventLine(e) + '\n').join('');
+  return rebuild(files);
+}
+
+test('the XDR reader agrees with the SDK on every value type the events use', async () => {
+  const kp = F.key('xdr test');
+  const muxed = new S.MuxedAccount(new S.Account(kp.publicKey(), '0'), '18446744073709551615').accountId();
+  const contract = S.StrKey.encodeContract(Buffer.alloc(32, 7));
+  const cases = [
+    [S.xdr.ScVal.scvBool(true), 'bool', true], [S.xdr.ScVal.scvVoid(), 'void', null], [S.xdr.ScVal.scvU32(4294967295), 'u32', 4294967295],
+    [S.xdr.ScVal.scvI32(-5), 'i32', -5], [S.nativeToScVal(18446744073709551615n, { type: 'u64' }), 'u64', 18446744073709551615n],
+    [S.nativeToScVal(-9223372036854775808n, { type: 'i64' }), 'i64', -9223372036854775808n],
+    [S.nativeToScVal(2n ** 128n - 1n, { type: 'u128' }), 'u128', 2n ** 128n - 1n], [S.nativeToScVal(-(2n ** 127n), { type: 'i128' }), 'i128', -(2n ** 127n)],
+    [S.nativeToScVal(-123456789012345678901234567890n, { type: 'i128' }), 'i128', -123456789012345678901234567890n],
+    [S.nativeToScVal(2n ** 255n + 3n, { type: 'u256' }), 'u256', 2n ** 255n + 3n], [S.nativeToScVal(-(2n ** 200n), { type: 'i256' }), 'i256', -(2n ** 200n)],
+    [S.xdr.ScVal.scvBytes(Buffer.from('00ff10', 'hex')), 'bytes', '00ff10'], [S.xdr.ScVal.scvString('QWA0SIM:Ñandú ⚡'), 'string', 'QWA0SIM:Ñandú ⚡'],
+    [S.xdr.ScVal.scvSymbol('accrued'), 'symbol', 'accrued'], [new S.Address(kp.publicKey()).toScVal(), 'address', kp.publicKey()],
+    [new S.Address(contract).toScVal(), 'address', contract], [new S.Address(muxed).toScVal(), 'address', muxed],
+  ];
+  for (const [v, t, want] of cases) {
+    const got = R3.decodeScVal(v.toXDR('base64'));
+    eq(got.t, t, 'type'); eq(got.v, want, t);
+  }
+  const m = R3.decodeScVal(S.nativeToScVal({ a: 1, b: [true, 'x'] }, { type: { a: ['symbol', 'u32'], b: ['symbol', null] } }).toXDR('base64'));
+  eq(m.t, 'map', 'map'); eq(m.v[0].k.v, 'a', 'key'); eq(m.v[0].v.v, 1, 'u32 in map'); eq(m.v[1].v.t, 'vec', 'vec'); eq(m.v[1].v.v[1].v, 'x', 'vec item');
+  let threw = false; try { R3.decodeScVal(S.xdr.ScVal.scvU32(1).toXDR('base64') + 'AAAAAA=='); } catch (e) { threw = /trailing|XDR/.test(e.message) || e; }
+  assert(threw, 'trailing bytes must be refused');
+});
+
+test('asset contract ids are derived exactly as the SDK derives them', async () => {
+  for (const code of ['QWATT', 'QWA0SIM', 'ABC', 'ABCD', 'ABCDE', 'ABCDEFGHIJKL']) {
+    const acct = F.key('asset ' + code).publicKey();
+    for (const net of [S.Networks.TESTNET, S.Networks.FUTURENET]) eq(await R3.assetContractId(code, acct, net), new S.Asset(code, acct).contractId(net), code);
+  }
+});
+
+test('the protocol names match the contract and the relay', () => {
+  eq(NAMES.TAG_ACCRUE, ACC.TAG_ACCRUE.toString(), 'accrual tag');
+  const lib = path.join(__dirname, '..', '..', 'qwatt-soroban', 'contracts', 'qwatt-issuance', 'src', 'lib.rs');
+  if (fs.existsSync(lib)) {                     // the contract repository next to this one, when checked out
+    const src = fs.readFileSync(lib, 'utf8');
+    assert(src.includes('b"' + NAMES.TAG_CLOSE.replace('\u0000', '\\x00') + '"'), 'statement tag');
+    assert(src.includes(`topics = ["${NAMES.ACCRUED}"]`) && src.includes(`topics = ["${NAMES.CLOSED}"]`), 'event names');
+  }
+});
+
+test('a clean run is RECONCILED, with the counters it implies', async () => {
+  const rep = await run(filesOf());
+  eq(rep.verdict, 'RECONCILED', 'verdict'); eq(notOk(rep), '', 'every line ok');
+  const s = rep.sites[0];
+  eq(s.accruals.length, 6, 'accruals'); eq(s.anchors, 6, 'anchors'); eq(s.waiting, 0, 'waiting');
+  eq(s.accrued_wh, 7777n, 'accrued'); eq(s.closed_wh, 6000n, 'in statements'); eq(s.open_wh, 1777n, 'open = accrued − in statements');
+  eq(s.statements.length, 2, 'statements'); eq(s.statements[0].through_accrual, 2n, 'first range is covered by accruals 0–2');
+  eq(s.modes['stand-in'], 1, 'one stand-in anchor'); eq(s.accruals[2].anchor_mode, 'stand-in', 'accrual 2 rests on the stand-in anchor');
+  const sim = rep.assets.find((a) => a.code === 'QWA0SIM');
+  eq(sim.created, 60000n, 'created'); eq(sim.destroyed, 60000n, 'destroyed'); assert(rep.assets.every((a) => a.locked && !a.held.length), 'locked, nothing held');
+  eq(rep.archive.gaps, 0, 'gaps'); eq(rep.archive.windows, 4, 'windows');
+});
+
+test('anchors not accrued yet make it PENDING, never BROKEN', async () => {
+  const rep = await run(filesOf({ waiting: 2 }));
+  eq(rep.verdict, 'PENDING', 'verdict'); eq(notOk(rep), 'anchors:pending', 'only the anchors line'); eq(rep.sites[0].waiting, 2, 'waiting');
+});
+
+test('a stale archive makes it PENDING', async () => {
+  const files = filesOf(), c = JSON.parse(files['config.json']);
+  c.now = '2026-12-17T03:00:00Z'; files['config.json'] = JSON.stringify(c);
+  const rep = await run(files);
+  eq(rep.verdict, 'PENDING', 'verdict'); eq(notOk(rep), 'fresh:pending', 'only freshness');
+});
+
+test('an archive with no window yet is PENDING (before the ceremony)', async () => {
+  const files = filesOf();
+  files['events/manifest.jsonl'] = '';
+  const c = JSON.parse(files['config.json']); c.sites[0].anchors.account = F.key('fresh account').publicKey(); files['config.json'] = JSON.stringify(c);
+  const h = JSON.parse(files['horizon.json']); h.anchors[c.sites[0].anchors.account] = []; files['horizon.json'] = JSON.stringify(h);
+  const rep = await run(files);
+  eq(rep.verdict, 'PENDING', 'verdict'); eq(notOk(rep), 'accruals:pending fresh:pending', 'nothing yet');
+});
+
+test('every planted fault is BROKEN, on its own line', async () => {
+  const expect = {
+    'stray-create': 'pairs:broken zero:broken', 'range-past-accrued': 'ranges:broken', 'accrual-anchor-mismatch': 'anchors:broken',
+    'digest-break': 'accruals:broken', 'anchor-one-key': 'anchors:broken', 'asset-unlocked': 'locked:broken', 'relay-one-key': 'relay:broken',
+    'archive-gap': 'anchors:pending archive:broken',
+  };
+  eq(Object.keys(expect).sort().join(), Object.keys(F.DEFECTS).sort().join(), 'every defect has an expectation');
+  for (const [d, want] of Object.entries(expect)) {
+    const rep = await run(filesOf({ defects: [d] }));
+    eq(rep.verdict, 'BROKEN', d); eq(notOk(rep), want, d);
+  }
+});
+
+test('the archive: one changed byte, a reordered manifest, a missing segment, a foreign event are all BROKEN', async () => {
+  let files = filesOf();
+  const rel = 'events/segments/1720-2439.jsonl';
+  files[rel] = files[rel].replace('"ledger":2100', '"ledger":2101');
+  let rep = await run(files);
+  eq(rep.verdict, 'BROKEN', 'byte'); assert(rep.checks[0].notes.some((n) => /SHA-256 differs/.test(n)), 'hash');
+
+  files = filesOf();
+  const ls = files['events/manifest.jsonl'].trim().split('\n'); [ls[1], ls[2]] = [ls[2], ls[1]];
+  files['events/manifest.jsonl'] = ls.join('\n') + '\n';
+  rep = await run(files);
+  eq(states(rep).archive, 'broken', 'reorder'); assert(rep.checks[0].notes.some((n) => /chain/.test(n)), 'chain');
+
+  files = filesOf(); delete files[rel];
+  rep = await run(files);
+  eq(states(rep).archive, 'broken', 'missing'); assert(rep.checks[0].notes.some((n) => /missing/.test(n)), 'missing');
+
+  files = editEvents(filesOf(), rel, (rows) => { rows[0].contract_id = S.StrKey.encodeContract(Buffer.alloc(32, 9)); return rows; });
+  rep = await run(files);
+  eq(states(rep).archive, 'broken', 'foreign contract'); assert(rep.checks[0].notes.some((n) => /not one of the archived/.test(n)), 'foreign');
+});
+
+test('an event the contracts are not meant to write is BROKEN; a muxed create body is read', async () => {
+  const sym = (s) => S.xdr.ScVal.scvSymbol(s).toXDR('base64');
+  let files = editEvents(filesOf(), 'events/segments/1000-1719.jsonl', (rows) => {
+    const e = { ...rows[rows.length - 1] };
+    e.id = e.id.replace(/-\d{10}$/, '-0000000009'); e.topic = [sym('paused')]; e.value = S.xdr.ScVal.scvBool(true).toXDR('base64');
+    return rows.concat([e]);
+  });
+  let rep = await run(files);
+  eq(rep.verdict, 'BROKEN', 'unknown event'); eq(notOk(rep), 'events:broken', 'events line');
+
+  files = editEvents(filesOf(), 'events/segments/1720-2439.jsonl', (rows) => rows.map((e) => {
+    if (R3.decodeScVal(e.topic[0]).v !== NAMES.CREATE) return e;
+    const amount = R3.decodeScVal(e.value).v;
+    return { ...e, value: S.nativeToScVal({ amount, to_muxed_id: 7n }, { type: { amount: ['symbol', 'i128'], to_muxed_id: ['symbol', 'u64'] } }).toXDR('base64') };
+  }));
+  rep = await run(files);
+  eq(rep.verdict, 'RECONCILED', 'muxed body');
+});
+
+test('a create and destroy pair on the wrong asset, or of the wrong size, is BROKEN', async () => {
+  const sc = F.scenario(), live = sc.config.assets.find((a) => a.class === 1);
+  let files = editEvents(F.asFiles(sc), 'events/segments/1720-2439.jsonl', (rows) => rows.map((e) => {
+    const n = R3.decodeScVal(e.topic[0]).v;
+    if (n !== NAMES.CREATE && n !== NAMES.DESTROY) return e;
+    return { ...e, contract_id: live.contract, topic: [e.topic[0], e.topic[1], S.xdr.ScVal.scvString(live.code + ':' + live.account).toXDR('base64')] };
+  }));
+  let rep = await run(files);
+  eq(rep.verdict, 'BROKEN', 'wrong asset'); assert(states(rep).pairs === 'broken', 'pairs');
+
+  files = editEvents(filesOf(), 'events/segments/1720-2439.jsonl', (rows) => rows.map((e) => {
+    if (R3.decodeScVal(e.topic[0]).v !== NAMES.DESTROY) return e;
+    return { ...e, value: S.nativeToScVal(29990n, { type: 'i128' }).toXDR('base64') };
+  }));
+  rep = await run(files);
+  eq(rep.verdict, 'BROKEN', 'wrong size'); eq(notOk(rep), 'pairs:broken zero:broken', 'pairs and zero');
+});
+
+test('the browser archive check agrees with archive/events.js on the same directories', async () => {
+  const cases = [filesOf(), filesOf({ defects: ['archive-gap'] }), (() => { const f = filesOf(); f['events/segments/1000-1719.jsonl'] += 'x\n'; return f; })()];
+  for (const files of cases) {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'r3-'));
+    for (const [rel, text] of Object.entries(files)) if (rel.startsWith('events/')) { fs.mkdirSync(path.dirname(path.join(dir, rel)), { recursive: true }); fs.writeFileSync(path.join(dir, rel), text); }
+    const node = EV.checkArchive(path.join(dir, 'events'));
+    const web = await R3.verifyArchive({ header: files['events/archive.json'], manifest: files['events/manifest.jsonl'], segment: async (rel) => files['events/' + rel] == null ? null : files['events/' + rel] });
+    eq(web.ok, node.ok, 'ok'); eq(web.gaps.length, node.gaps.length, 'gaps'); eq(web.problems.length, node.problems.length, 'problem count');
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('the config is checked before anything is read', async () => {
+  const base = JSON.parse(filesOf()['config.json']);
+  const bad = [
+    [{ network_passphrase: 'Public Global Stellar Network ; September 2015' }, /public network/],
+    [{ relay: { account: base.relay.account } }, /relay needs/],
+    [{ assets: base.assets.slice(0, 1) }, /two classes/],
+    [{ sites: [{ id: 'nothex', level: 0, anchors: base.sites[0].anchors }] }, /64 hex/],
+    [{ snapshot: undefined }, /snapshot/],
+  ];
+  for (const [patch, re] of bad) {
+    const files = filesOf(); files['config.json'] = JSON.stringify({ ...base, ...patch });
+    let msg = ''; try { await run(files); } catch (e) { msg = e.message; }
+    assert(re.test(msg), `${JSON.stringify(patch)} → ${msg || 'no error'}`);
+  }
+});
+
+test('the demonstration sets on disk are current, and the terminal script gives their verdicts', () => {
+  const root = path.join(__dirname, '..');
+  const chk = spawnSync(process.execPath, ['ops/test-fixtures/reconcile-v3.js', '--check'], { cwd: root, encoding: 'utf8' });
+  eq(chk.status, 0, 'fixture --check: ' + chk.stderr);
+  const ok = spawnSync(process.execPath, ['ops/reconcile-v3.js', '--config', 'evidence/demo/reconcile-v3/reconciled/config.json'], { cwd: root, encoding: 'utf8' });
+  eq(ok.status, 0, 'reconciled exit'); assert(/^RECONCILED/.test(ok.stdout), ok.stdout);
+  const br = spawnSync(process.execPath, ['ops/reconcile-v3.js', '--config', 'evidence/demo/reconcile-v3/broken/config.json', '--json'], { cwd: root, encoding: 'utf8' });
+  eq(br.status, 1, 'broken exit'); eq(JSON.parse(br.stdout).verdict, 'BROKEN', 'broken verdict');
+  eq(spawnSync(process.execPath, ['ops/reconcile-v3.js'], { cwd: root }).status, 2, 'usage');
+});
+
+(async () => {
+  for (const t of tests) {
+    try { await t.fn(); passed++; console.log('PASS  ' + t.name); } catch (e) { failed++; console.log('FAIL  ' + t.name + '\n      ' + (e.stack || e.message).split('\n').slice(0, 4).join('\n      ')); }
+  }
+  console.log(`\n${passed} passed, ${failed} failed`);
+  process.exit(failed ? 1 : 0);
+})();
