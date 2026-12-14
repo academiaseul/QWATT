@@ -2,10 +2,10 @@
   "network_passphrase": "TESTNET",
   "horizon_url": "https://horizon-testnet.stellar.org",
   "rpc_url": "https://soroban-testnet.stellar.org",
-  "anchor_account": "G… the run's anchor account (Instaward #1: 2-of-3)",
+  "anchor_account": "G… the Instaward #2 anchoring account (format v2, 2-of-3), set up with anchor/setup-account.js after the 16 Dec testnet reset",
   "signers": { "proposer": "G…", "verifier": "G…", "third": "G…" },
   "relay": {
-    "contract_id": "C… qwatt-issuance, deployed at the 16–17 Dec ceremony",
+    "contract_id": "C… qwatt-issuance, deployed at the ceremony after the 16 Dec testnet reset (17 Dec planned, 18 Dec fallback)",
     "relay_account": "G… the 2-of-2 relay account",
     "site": "the site label (the relay hashes it into the site id), registered by governance as class simulated (QWA0SIM) in v1: all input is A0",
     "level": 0,

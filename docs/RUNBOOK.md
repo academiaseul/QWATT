@@ -516,6 +516,10 @@ The testnet reset of Wed 16 Dec 2026 removes every testnet account: the run, reh
 accounts, and the 24 Aug QWATT's issuer and treasury. The keys survive. Instaward #2 anchors in
 format v2 (D1): no marker payment, so the new account needs no asset, no trustline and no funding.
 
+The order: the reset; this account and the run's name and fresh state (steps 1 to 6); then the event
+archive and the relay, which start after the ceremony, the same day (`ops/deploy/instaward-2/README.md`).
+They write inside this run's folders, so the run's name and folders come first.
+
 1. **Only after the reset.** An account created before it is lost with it.
 2. **The three public keys** from setup step 2: proposer `G_P`, verifier `G_V` and the third
    signer's `G_T`. On a call, the third signer reads `stellar keys address qwatt-third` aloud, and
@@ -540,9 +544,24 @@ format v2 (D1): no marker payment, so the new account needs no asset, no trustli
    checks the config and the account against the signers `anchor.json` names; in v2 there is no
    trustline or balance check. Then copy `anchor.json` to `/etc/qwatt/anchor.json` on both hosts and
    run `keys.js check` on each (setup step 6).
-6. **A new run name and a fresh feed.** A published run name is never reused (setup step 7): not
-   `run`, not `drill-2026-12-15`, not a rehearsal's. Set it in `publish.env`, `verifier-log.env` and
-   every URL. Start from an empty `/var/lib/qwatt/feed` and an empty `/var/lib/qwatt/verifier`.
+6. **A new run name and fresh state, before the event archive starts.** A published run name is
+   never reused (setup step 7): not `run`, not `drill-2026-12-15`, not a rehearsal's. Set it in
+   `publish.env`, `verifier-log.env` and every URL before any Instaward #2 unit starts. The event
+   archive writes `/var/lib/qwatt/verifier/events/`, and the relay writes `/var/lib/qwatt/verifier/relay/`
+   and `/var/lib/qwatt/feed/relay/pending/`. All three are published under this run's name, with its
+   feed and its verifier log.
+   - Before the event archive or a relay unit starts, `/var/lib/qwatt/feed` and
+     `/var/lib/qwatt/verifier` hold nothing from an earlier run. The drill's close moves its state
+     aside (`docs/DRILLS.md`, section C). Check with
+     `sudo ls -la /var/lib/qwatt /var/lib/qwatt/feed /var/lib/qwatt/verifier`. If an earlier run's
+     files are left, stop every unit and move them aside as root, as the drill does:
+     `sudo sh -c 'cd /var/lib/qwatt && for d in feed verifier ops; do [ -e $d ] && mv $d $d.<old run>; done; install -d -o qwatt -g qwatt -m 750 feed verifier ops'`
+     (on the proposer host, also `refused.json` to `refused.<old run>.json`).
+   - Once the event archive or a relay unit has started, never move or empty `/var/lib/qwatt/feed` or
+     `/var/lib/qwatt/verifier` again: `verifier/events/`, `verifier/relay/` and `feed/relay/pending/`
+     belong to this run. If an earlier run's files turn up after that, stop and ask both founders:
+     move aside only those files, and leave the three folders where they are.
+   - Move aside, never delete.
 7. **`QWATT_RUN_DAYS` for the sprint** in `live.env` (setup step 9): the run's length in whole days,
    so that it ends by Day 30 (Tue 12 Jan 2027). The `7` in `ops/deploy/env.example` is the
    Instaward #1 run's.

@@ -12,7 +12,7 @@ const path = require('path');
 const crypto = require('crypto');
 const S = require('@stellar/stellar-sdk');
 const A = require('./accrual');
-const { RelayProposer, RelayVerifier, KEEP_MARGIN_S } = require('./services');
+const { RelayProposer, RelayVerifier, KEEP_MARGIN_S, runLoop } = require('./services');
 const SG = require('./signer');
 const { makeHorizonHistory } = require('./history');
 
@@ -344,6 +344,21 @@ test('S19 v1 (relay.config.example.json): level 0 on the site registered as simu
   eq((await live.proposer.tick()).plan.reason, 'relay.level_mismatch', 'proposer');
   eq((await live.verifier.tick()).plan.reason, 'relay.level_mismatch', 'verifier');
   eq(live.rpc.st.sent.length, 0, 'nothing sent');
+});
+
+test('S20 --once prints the plan\'s reason: an unregistered site logs relay.site_missing, a live site relay.level_mismatch; a tick\'s own reason is kept', async () => {
+  const once = async (service) => { const lines = []; await runLoop(service, { once: true, log: (l) => lines.push(l) }); eq(lines.length, 1, 'one line'); return JSON.parse(lines[0]); };
+  const missing = await once(world({ registered: false }).proposer);
+  eq(missing.action, 'blocked', 'action'); eq(missing.reason, 'relay.site_missing', 'reason'); eq(missing.n, null, 'n');
+  eq(missing.detail, 'site cl-test-site is not registered in the contract', 'detail');
+  eq(missing.tx_hash, null, 'tx_hash');
+  eq(Object.keys(missing).join(','), 'at,action,reason,n,tx_hash,detail', 'the fields of a line');
+  const v1 = { ...CFG, relay: { ...CFG.relay, level: 0 } };
+  const live = await once(world({ cfg: v1, siteClass: 1 }).verifier);
+  eq(live.action, 'blocked', 'verifier action'); eq(live.reason, 'relay.level_mismatch', 'verifier reason'); assert(/level 0 does not fit/.test(live.detail), live.detail);
+  eq((await once(world().verifier)).reason, 'relay.no_pending', 'a waiting tick keeps its own reason');
+  const fee = await once(world({ resourceFee: 200000 }).proposer);
+  eq(fee.reason, 'relay.fee_too_high', 'a blocked fee keeps its own reason'); assert(/above max_fee/.test(fee.detail), fee.detail);
 });
 
 (async () => {
