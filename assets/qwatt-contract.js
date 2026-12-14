@@ -2,10 +2,10 @@
  * QWATT · the published QWATT contract on Stellar testnet (evidence/testnet/contract.json).
  *
  * One file says which contract is QWATT's: before the setup ceremony (16–17 Dec 2026) its status is "pending";
- * after it, ops/contract-record.js writes it from the ceremony's own config and its C1–C5 check. The pages that
- * read a contract (comprobar.html, constancia.html, reconcile.html) judge every contract they are given against
- * this file: a statement, a record or a reconciliation run on any other contract proves nothing about QWATT,
- * because anyone can deploy a contract that answers whatever they like.
+ * after it, ops/contract-record.js writes it from the ceremony's own config and its check (C1–C5, with C4b and C4c
+ * for both assets). The pages that read a contract (comprobar.html, constancia.html, reconcile.html) judge every
+ * contract they are given against this file: a statement, a record or a reconciliation run on any other contract
+ * proves nothing about QWATT, because anyone can deploy a contract that answers whatever they like.
  *
  * Browser: QWATT_CONTRACT. Node: module.exports (ops/contract-record.test.js). No network in Node.
  */
@@ -19,7 +19,9 @@
   var FORMAT = 'qwatt-contract/v1';
   var TESTNET = 'Test SDF Network ; September 2015';
   var C_RE = /^C[A-Z2-7]{55}$/, G_RE = /^G[A-Z2-7]{55}$/, HEX64 = /^[0-9a-f]{64}$/, DAY = /^\d{4}-\d{2}-\d{2}$/;
-  var CHECKS = ['C1', 'C2', 'C3-live', 'C3-sim', 'C4-live', 'C4-sim', 'C5'];
+  /* every check qwatt-soroban `ceremony.mjs check` reports, in its order. C4b: each asset's origin account has the
+     home domain qwatt.org. C4c: that account carries no authorization flag. */
+  var CHECKS = ['C1', 'C5', 'C2', 'C3-live', 'C4-live', 'C4b-live', 'C4c-live', 'C3-sim', 'C4-sim', 'C4b-sim', 'C4c-sim'];
   var STEPS = ['gov-setup', 'relay-setup', 'sac-live', 'sac-sim', 'wasm-upload', 'contract-deploy', 'admin-live', 'admin-sim', 'lock-live', 'lock-sim'];
   /* where a published reconciliation config may live: this site, or the founders' GitHub */
   var CONFIG_RE = /^(\/evidence\/[A-Za-z0-9._\/-]+\.json|https:\/\/raw\.githubusercontent\.com\/academiaseul\/[A-Za-z0-9._\/-]+\.json)$/;

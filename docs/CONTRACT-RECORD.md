@@ -31,7 +31,8 @@ pages that read a contract now judge it against this file, through `assets/qwatt
 
    It refuses anything that falls short:
    - a network other than testnet;
-   - any of C1–C5 not PASS;
+   - any of the eleven checks not PASS: C1, C5, C2, then for each issuer C3, C4, C4b (home domain) and C4c (no
+     authorization flag), in the order `ceremony.mjs check` reports them;
    - a checked contract that is not the address that follows from the deployer and the salt;
    - a step manifest missing, out of order or for another network;
    - a transaction that Horizon testnet does not show as successful.
@@ -54,6 +55,10 @@ pages that read a contract now judge it against this file, through `assets/qwatt
   to sign on the published contract, English, 390 px and no page error.
   - In the two published-run checks the engine's result was replaced by the demonstration run relabelled as published.
   - The engine itself is covered by `ops/reconcile-v3.test.js`.
+- **14 Dec 2026: C4b and C4c added.** `node ops/contract-record.test.js`: 10/10. The record now needs the eleven checks
+  `ceremony.mjs check` reports, in its order, and the test compares the list with `ceremony.mjs` itself when
+  qwatt-soroban is checked out beside QWATT (a stand-in RPC that only names its network; no chain). A build missing
+  or failing C4b or C4c for either issuer is refused. The Chromium check above was not run again.
 - **NOT TESTED:**
   - the real testnet RPC and Horizon (not reachable from the build container);
   - a real `ceremony-out` folder;

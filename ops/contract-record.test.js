@@ -2,8 +2,9 @@
 /**
  * The published QWATT contract (evidence/testnet/contract.json, format qwatt-contract/v1):
  *   - the committed file is valid, served, and "pending" until the ceremony;
- *   - ops/contract-record.js builds it from the ceremony's public inputs and refuses anything short of C1–C5 PASS
- *     on the address that follows from deployer and salt (reference values from qwatt-soroban scripts/ceremony.mjs);
+ *   - ops/contract-record.js builds it from the ceremony's public inputs and refuses anything short of every check PASS
+ *     (C1–C5, with C4b and C4c for both issuers, as qwatt-soroban scripts/ceremony.mjs check reports them) on the
+ *     address that follows from deployer and salt (reference values from qwatt-soroban scripts/ceremony.mjs);
  *   - assets/qwatt-contract.js reads and judges it the same way in the three pages that load it.
  * Keys here are derived from public labels: test keys, never used on a network. Run: node ops/contract-record.test.js
  */
@@ -55,7 +56,7 @@ t('contract and asset addresses equal the ceremony script\'s', () => {
   eq(r.ceremony.transactions.map((x) => x.step), CT.STEPS, 'ten steps in order');
   eq([r.relay.proposer, r.relay.verifier], ceremony.relay_signers, 'relay keys');
 });
-t('build refuses anything short of the testnet deployment with C1–C5 PASS', () => {
+t('build refuses anything short of the testnet deployment with every check PASS (C1–C5, C4b and C4c)', () => {
   const steps = REC.readSteps(manifests());
   const b = (o) => () => REC.build({ ceremony, check: check(), steps, deployed: '2026-12-16', ...o });
   throws(b({ ceremony: { ...ceremony, network: 'local' } }), /testnet deployment only/);
@@ -64,6 +65,10 @@ t('build refuses anything short of the testnet deployment with C1–C5 PASS', ()
   throws(b({ ceremony: { ...ceremony, salt: '00'.repeat(32) } }), /deployer and salt give/);
   throws(b({ check: check({ checks: check().checks.filter((x) => x.id !== 'C5') }) }), /not PASS: C5/);
   throws(b({ check: check({ checks: check().checks.map((x) => (x.id === 'C4-live' ? { ...x, result: 'FAIL' } : x)) }) }), /not PASS: C4-live/);
+  for (const id of ['C4b-live', 'C4c-live', 'C4b-sim', 'C4c-sim']) {
+    throws(b({ check: check({ checks: check().checks.filter((x) => x.id !== id) }) }), new RegExp('not PASS: ' + id + '$'));
+    throws(b({ check: check({ checks: check().checks.map((x) => (x.id === id ? { ...x, result: 'FAIL' } : x)) }) }), new RegExp('not PASS: ' + id + '$'));
+  }
   throws(b({ deployed: '16 Dec' }), /deployed must be/);
   throws(b({ reconcileConfig: 'https://example.com/config.json' }), /reconcile_config/);
 });
@@ -84,7 +89,9 @@ t('validate catches a changed record', () => {
   bad((x) => { x.assets[1]['class'] = 1; return x; }, /class 0/);
   bad((x) => { x.status = 'pending'; return x; }, /names no contract/);
   bad((x) => { x.status = 'done'; return x; }, /pending or live/);
-  bad((x) => { x.ceremony.checks.pop(); return x; }, /C5 must be PASS/);
+  bad((x) => { x.ceremony.checks.pop(); return x; }, /C4c-sim must be PASS/);
+  bad((x) => { x.ceremony.checks = x.ceremony.checks.filter((c) => c.id !== 'C5'); return x; }, /C5 must be PASS/);
+  bad((x) => { x.ceremony.checks = x.ceremony.checks.filter((c) => c.id !== 'C4b-live'); return x; }, /C4b-live must be PASS/);
   bad((x) => { x.ceremony.checks[0].result = 'FAIL'; return x; }, /C1 must be PASS/);
 });
 t('judge: only the published contract is QWATT\'s', () => {
@@ -101,6 +108,18 @@ t('judge: only the published contract is QWATT\'s', () => {
 });
 
 const asyncTests = [
+  ['the checks are the ones qwatt-soroban ceremony.mjs check reports, in its order (compared when qwatt-soroban is beside QWATT; no network)', async () => {
+    eq(CT.CHECKS, ['C1', 'C5', 'C2', 'C3-live', 'C4-live', 'C4b-live', 'C4c-live', 'C3-sim', 'C4-sim', 'C4b-sim', 'C4c-sim'], 'CHECKS');
+    eq(live().ceremony.checks.map((x) => x.id), CT.CHECKS, 'the record lists them in that order');
+    const file = path.join(ROOT, '..', 'qwatt-soroban', 'scripts', 'ceremony.mjs');
+    if (!fs.existsSync(file)) { console.log('    (qwatt-soroban is not beside QWATT: the comparison with ceremony.mjs is skipped)'); return; }
+    const C = await import(require('url').pathToFileURL(file).href);
+    /* a stand-in RPC that only names its network: every check fails, and each is still reported, in order */
+    const r = await C.check({ ...ceremony, home_domain: 'qwatt.org' }, { rpcServer: { getNetwork: async () => ({ passphrase: CT.TESTNET }) } });
+    eq(r.checks.map((x) => x.id), CT.CHECKS, 'ceremony.mjs check ids');
+    eq([r.contract, r.pass], [WANT.contract, false], 'the same contract; nothing passes with no chain');
+    eq(C.STEPS, CT.STEPS, 'the ten steps');
+  }],
   ['load: missing, not JSON, invalid, a failing read, pending and live', async () => {
     eq((await CT.load(async () => null)).state, 'unreadable', 'missing');
     eq((await CT.load(async () => '{')).state, 'unreadable', 'not JSON');

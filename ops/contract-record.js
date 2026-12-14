@@ -9,7 +9,8 @@
  *   --ceremony  the ceremony config the holders used (qwatt-soroban docs/CEREMONY.md): public keys, Wasm hash, salt
  *   --check     the output of `node scripts/ceremony.mjs check --config ceremony.json --json`
  *   --steps     the ceremony-out folder: the ten <NN>-<step>.json manifests, each with its tx_hash
- * Refuses unless: the network is testnet; every check C1–C5 is PASS; the checked contract is the address that
+ * Refuses unless: the network is testnet; every check is PASS (C1–C5, with C4b and C4c for both issuers: CHECKS in
+ * assets/qwatt-contract.js, in the order ceremony.mjs check reports them); the checked contract is the address that
  * follows from the deployer and the salt; the ten manifests are there, in order, for testnet. Unless --no-verify,
  * it also asks Horizon testnet that each of the ten transactions landed and succeeded.
  * The asset contracts are computed from each asset's code and origin account, as the reconciliation does.
