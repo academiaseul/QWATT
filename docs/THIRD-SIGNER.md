@@ -2,10 +2,81 @@
 
 A one-page brief for the signer from outside the QWATT team. Thank you for holding the third key.
 Everything below happens on Stellar **testnet** only: no real funds, nothing on mainnet. The QWATT
-testnet asset is used only as the anchoring vehicle; it is not electricity, not an investment, not
-a security, not a renewable energy certificate and not a carbon credit.
+testnet asset is not electricity, not an investment, not a security, not a renewable energy
+certificate and not a carbon credit.
 
-## What your key does
+The first part is for Instaward #2 (from Mon 14 Dec 2026). The Instaward #1 brief follows, kept as
+history: its steps still say how the key is made, backed up and used, but its dates are past.
+
+## Instaward #2
+
+### What your key does
+
+Your key is one of three signers on two testnet accounts. It is the same key, `qwatt-third`, on
+both. No single key, yours included, can send a transaction for either account.
+
+- **The governance account of the qwatt-issuance contract.** Three keys of weight 1: the two
+  founders' and yours. Master key weight 0, thresholds 2/2/3 (low 2, medium 2, high 3). Any two
+  keys can register a site, freeze or unfreeze one, pause or unpause the contract, or rotate the
+  relay (the two-key account that records energy in the contract). The founders normally sign these
+  together. You co-sign with one founder only when needed, for example when the other cannot be
+  reached. Adding, removing or replacing a signer, or changing a threshold, needs all three keys.
+  Governance cannot record energy (only the relay can), and the contract cannot be upgraded.
+- **The new anchoring account** (anchor format v2: no marker payment). The same arrangement as in
+  Instaward #1 (below): the proposer, the verifier and you, weight 1 each, master weight 0,
+  thresholds 2/2/3. Your role is the stand-in: if the verifier is down, an anchor is
+  **proposer + third**, and the public reconciliation marks it STAND-IN. Changing a signer needs
+  all three keys.
+
+### Dates
+
+| When | What |
+|---|---|
+| Tue 15 Dec | Stand-in drill, about 45 minutes of your time, between about 10:45 and 11:45 Chile time, on a throwaway rehearsal account on testnet, never on an account a run depends on (`docs/DRILLS.md`). The evening before, a short check of your computer with a founder on a call (A5 there). |
+| Wed 16 Dec | Stellar testnet reset: every testnet account is deleted, the Instaward #1 accounts included. A key is not an account, so your key stays. |
+| After the reset: Thu 17 Dec planned, Fri 18 Dec fallback | The ceremony. Your public key goes into the governance account at its first step, and into the new anchoring account. Nothing in the ceremony needs your signature. |
+| Through Tue 12 Jan 2027 (Day 30) | Instaward #2 runs to its end. Stay reachable. |
+
+### What we ask
+
+1. **Confirm your public key by voice before the ceremony.** `stellar keys address qwatt-third`
+   prints it. Read its first and last four characters to both founders on a call. If you still
+   hold the Instaward #1 key, it is `GCA6IH2O4N3UOCLTEBEFQ6DA4Y4367G6SWRUTE47Y7VGBHIV64BAMBSD`
+   (`GCA6…MBSD`). If you do not, make a new one (steps 2 to 4 below) and send only the new public
+   key. It then replaces `GCA6…MBSD` everywhere, before either account exists.
+2. **Keep a tested paper backup.** The backup of `GCA6…MBSD` restored the right key on Fri 6 Nov
+   2026. A new key's backup is tested before the ceremony: restore it from paper as in step 5 below,
+   check that `stellar keys address qwatt-third-restored` prints the same `G…` line, then
+   `stellar keys rm qwatt-third-restored`.
+3. **Stay reachable through Tue 12 Jan 2027 (Day 30):** for a stand-in anchor (it works as in
+   step 6 below, with the `anchor.json`, feed URL and commit the founders send you), for a
+   governance action when a founder cannot be reached, and for any change of signers.
+4. **Never send a secret key or the recovery words** to anyone, the founders included. Only the
+   `G…` line and signed envelopes leave your computer, and both are public.
+5. **Sign nothing else** unless both founders confirm it to you by voice. If you lose the key, or
+   someone else may have seen the recovery words, tell both founders at once.
+
+A governance co-signature: the founders send you the transaction file and read its hash to you by
+voice. `stellar tx hash --network testnet < <file>` must print the same hash. Then
+`stellar tx sign --sign-with-key qwatt-third --network testnet < <file> > signed.xdr` prints the
+same hash again (`Signing transaction: …`). Send `signed.xdr` back to both founders: it is public
+data.
+
+> **Resumen (Instaward #2).** Tu clave `qwatt-third` es una de las tres firmantes de dos cuentas en
+> Stellar testnet. En la cuenta de gobierno del contrato qwatt-issuance (2 de 3, umbrales 2/2/3)
+> firmas con un fundador solo si hace falta: registrar un sitio, congelar, pausar o cambiar el
+> relé; cambiar firmantes requiere las tres claves. En la nueva cuenta de anclaje (formato v2,
+> 2 de 3) eres el suplente si el verificador está caído. Simulacro del suplente: martes 15 dic.
+> Ceremonia: después del reinicio de testnet del 16 dic (17 dic previsto, 18 dic de respaldo).
+> Te pedimos: confirmar tu clave pública por voz antes de la ceremonia, guardar un respaldo en papel
+> ya probado, estar disponible hasta el martes 12 ene 2027 (día 30) y nunca enviar tu clave secreta
+> ni tus palabras de respaldo a nadie. Solo testnet, sin fondos reales.
+
+## Instaward #1 (19 Oct – 17 Nov 2026), kept as history
+
+In Instaward #1 the QWATT testnet asset was used only as the anchoring vehicle.
+
+### What your key does
 
 The anchoring account has three signers of weight 1: the proposer service, the independent
 verifier service, and you. Its master key has weight 0 and its thresholds are 2/2/3 (low 2,
@@ -20,7 +91,7 @@ medium 2, high 3):
   verifier code against the public feed and co-sign. The public reconciliation marks it STAND-IN;
   any other pair counts as BROKEN.
 
-## Steps
+### Steps
 
 The stellar-cli command forms below are to confirm with stellar-cli 28.1.0 (founder step 0); the
 founders send this brief once they have checked them on that release.
@@ -49,8 +120,8 @@ founders send this brief once they have checked them on that release.
    - `stellar tx sign drill.xdr --sign-with-key qwatt-third-restored --network testnet` prints one
      line, the signed envelope. Email that line back to both founders; it is public data.
    - `stellar keys rm qwatt-third-restored`.
-6. **Be reachable through Day 30 (Tue 17 Nov).** Before the run the founders run one stand-in drill
-   (proposer + third) and will ask you to co-sign it. When they confirm by voice that the verifier
+6. **Instaward #1: be reachable through Day 30 (Tue 17 Nov).** Before the run the founders run one
+   stand-in drill (proposer + third) and will ask you to co-sign it. When they confirm by voice that the verifier
    service is stopped and a proposal is published, you run, on your own computer (Node.js 24 and a
    copy of the repository at the commit they name, `npm ci --prefix anchor`):
    - `node anchor/verifier.js --stand-in --feed <public feed URL> --config anchor.json --sign-with-key qwatt-third --state ./stand-in-state`
@@ -63,8 +134,8 @@ founders send this brief once they have checked them on that release.
 7. **A lost key, or recovery words that someone else may have seen:** tell both founders at once.
 8. **Sign nothing else** unless both founders confirm it to you by voice.
 
-> **Resumen.** Eres el firmante externo al equipo: una de las tres claves de la cuenta de anclaje
-> en Stellar testnet. Ninguna clave sola puede enviar transacciones; dos claves anclan; cambiar
+> **Resumen (Instaward #1).** Eres el firmante externo al equipo: una de las tres claves de la cuenta
+> de anclaje en Stellar testnet. Ninguna clave sola puede enviar transacciones; dos claves anclan; cambiar
 > firmantes o umbrales requiere las tres. Instala stellar-cli 28.1.0 desde la publicación oficial,
 > genera tu clave en tu propio computador (`stellar keys generate qwatt-third`) y envía solo la
 > clave pública (`stellar keys address qwatt-third`, la línea que empieza con `G`) a los dos
