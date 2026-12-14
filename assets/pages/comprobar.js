@@ -34,7 +34,7 @@
     vOk: { es: '✓ CONSTANCIA VÁLIDA (FORMATO V1)', en: '✓ VALID STATEMENT (FORMAT V1)' },
     vBad: { es: '✗ ESTA CONSTANCIA NO SE PUEDE COMPROBAR', en: '✗ THIS STATEMENT CANNOT BE CHECKED' },
     json: { es: 'El archivo es JSON válido', en: 'The file is valid JSON' },
-    format: { es: 'Sigue el formato v1 (campos, rango, aviso bilingüe, ningún campo prohibido)', en: 'It follows format v1 (fields, range, bilingual notice, no forbidden field)' },
+    format: { es: 'Sigue el formato v1 (campos, rango, el aviso bilingüe de su clase de datos, ningún campo prohibido)', en: 'It follows format v1 (fields, range, the bilingual notice of its data class, no forbidden field)' },
     hash: { es: 'Huella recalculada en tu navegador', en: 'Fingerprint recomputed in your browser' },
     same: { es: 'La huella coincide con la que declara el archivo', en: 'The fingerprint matches the one the file declares' },
     range: { es: 'Rango: {a} a {b} Wh ({n} Wh) · datos {c}', en: 'Range: {a} to {b} Wh ({n} Wh) · {c} data' },

@@ -14,9 +14,9 @@
       "root": "7d1557b51b2b0f69ddca51967a43740360aa8e8e3a66baea988688539c381c7a"
     },
     "disclaimer": {
-      "es": "Registro de energía medida en Stellar testnet. No es un certificado, un crédito ni un atributo ambiental, y no tiene precio.",
-      "en": "A record of measured energy on Stellar testnet. It is not a certificate, a credit or an environmental attribute, and it has no price."
+      "es": "Registro de energía simulada en Stellar testnet; no es generación real. No es un certificado, un crédito ni un atributo ambiental, y no tiene precio.",
+      "en": "A record of simulated energy on Stellar testnet, not real generation. It is not a certificate, a credit or an environmental attribute, and it has no price."
     }
   },
-  "statement_hash": "f633c1f873d0cc9b91c36823d866c127a9ce13cd8f1ebe703859e2079ae57b9c"
+  "statement_hash": "19b7941a16064c0ec54442f96874fa677f22348384643b15e422f47727ed5d45"
 }

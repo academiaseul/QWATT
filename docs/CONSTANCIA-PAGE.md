@@ -8,6 +8,17 @@ pages accept only that contract (`docs/CONTRACT-RECORD.md`, added 13 Dec).
 
 **Anchored batches** were merged and deployed with PR #86 (`dd11186`, 13 Dec).
 
+**Disclaimer by data class (14 Dec, not deployed yet):** as in qwatt-soroban `statements/`, a statement carries the
+disclaimer of its data class. Live keeps the old text, unchanged. Simulated now reads "A record of simulated energy
+on Stellar testnet, not real generation. …" (es: "Registro de energía simulada en Stellar testnet; no es generación
+real. …"). `checkStatement` refuses the other class's text with its own message, `disclaimer: the live text on a
+simulated statement (the disclaimer must match data_class)`, so both pages refuse such a file at step 1. The vectors
+(qwatt-soroban's export, which now also holds one live statement), the page's example statement and the `proof`
+archive were made again with their generators. Tested: `protocol/statements.test.js` 14/14 (2 new tests, run in Node
+and through the browser shim), `build-constancia.js --check`, `ops/comprobar.test.js` 12/12 (1 new: the bundle
+refuses the live text on the example), `ops/reconcile-v3.test.js` 24/24 and `npm test`. Not tested: the pages in a
+browser, and any network.
+
 **Anchored batches (SOW Deliverable 4):** step 3 of the
 proof page matches the statement to the anchored batches behind its range. With a reconciliation v3 configuration it
 runs the same engine as `reconcile.html` (`assets/qwatt-reconcile3.js`: the event archive and Horizon, GET only, no new
@@ -32,7 +43,7 @@ English, 390 px). **Not tested against a real archive or Horizon**: none exists 
 | `evidence/demo/comprobar/` | The page's example: the `allocation` statement and the `apt-1` row from `statements-v1.json`, unchanged (no contract, so the example never calls the network). |
 | `protocol/statements.js` | Statements v1 in the browser (canonical JSON, hashes, rows, `checkStatement`, `retireArgs`, `checkRecord`). Same results as qwatt-soroban `statements/`. |
 | `protocol/soroban-lite.js` | SDK-free reader: strkeys, the XDR subset for `retire` and `statement`, `inspectRetire` (the transaction makes exactly this one call from the responsible account, source-account auth only, nothing else), `checkSigned` (the signed envelope is the same transaction, signed by the responsible key only), the read-only `statement()` view and its result. |
-| `assets/qwatt-constancia.js` | Generated bundle of the two (`node protocol/build-constancia.js`, 38.5 KB, budget 40 KB). Kept apart from `assets/qwatt-protocol.js` so `verificacion.html` stays under its 400 KB budget. |
+| `assets/qwatt-constancia.js` | Generated bundle of the two (`node protocol/build-constancia.js`, 39.5 KB since 14 Dec, budget 40 KB). Kept apart from `assets/qwatt-protocol.js` so `verificacion.html` stays under its 400 KB budget. |
 | `protocol/conformance/statements-v1.json`, `soroban-lite-v1.json` | Vectors made in qwatt-soroban (the second one with the real `@stellar/stellar-sdk` 17.4.0, test keys from public labels, never funded). |
 
 Exceptions in `ops/site.test.js`: **E4** (D-R1, R-VOCAB in the generated `qwatt-constancia.js` only) and
