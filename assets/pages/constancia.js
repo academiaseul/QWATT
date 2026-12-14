@@ -30,7 +30,7 @@
     vOk: { es: '✓ TODO COINCIDE: SE PUEDE FIRMAR', en: '✓ EVERYTHING MATCHES: READY TO SIGN' },
     vBad: { es: '✗ NO FIRMES ESTA TRANSACCIÓN', en: '✗ DO NOT SIGN THIS TRANSACTION' },
     json: { es: 'El archivo de la constancia es JSON válido', en: 'The statement file is valid JSON' },
-    format: { es: 'La constancia sigue el formato v1 (campos, rango, aviso bilingüe, ningún campo prohibido)', en: 'The statement follows format v1 (fields, range, bilingual notice, no forbidden field)' },
+    format: { es: 'La constancia sigue el formato v1 (campos, rango, el aviso bilingüe de su clase de datos, ningún campo prohibido)', en: 'The statement follows format v1 (fields, range, the bilingual notice of its data class, no forbidden field)' },
     hash: { es: 'Huella de la constancia recalculada en tu navegador', en: 'Statement fingerprint recomputed in your browser' },
     same: { es: 'La huella coincide con la que declara el archivo', en: 'The fingerprint matches the one the file declares' },
     resp: { es: 'El archivo nombra la cuenta responsable del sitio', en: 'The file names the site\'s responsible account' },
