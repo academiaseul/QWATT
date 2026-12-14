@@ -57,10 +57,31 @@ Instaward #2.
 | Archive of the testnet runs | 91 transactions, including all 59 cited transactions that reached a ledger (the others were refused before one); re-archived byte-identical, 13 Dec |
 | CI on GitHub Actions | runs on pushes to `main` and on pull requests into `main`; it builds the pinned Wasm and checks its hash |
 
+## Built in this repository (QWATT) before Day 1
+
+The site and the services around the contract were also started before Day 1, also unfunded. Times are
+Chile time, the time each pull request was merged.
+
+| Merged | Pull request | What it holds |
+|---|---|---|
+| 26 Nov | #75 | Anchor format v2 (no marker payment) in `anchor/tx.js`; the plan for the stand-in drill and the kill tests (`docs/DRILLS.md`, a plan only) |
+| 1 Dec | #77 | Account check: an anchoring account in format v2 needs no QWATT balance |
+| 12 Dec | #79 | Relay accrual core and its local-network check |
+| 12 Dec | #84 | Relay proposer and verifier services; event archive with ledger-continuity check (tested against a fake RPC only); reconciliation v3 page with its BROKEN demonstration |
+| 12 Dec | #85 | Proof page (`comprobar.html`) and retire page (`constancia.html`, signed in Freighter), tested offline |
+| 12 Dec, night | #86 | Proof page: a statement matched to the anchored batches behind its range |
+
+None of these has run against a deployment of the contract on testnet: the real one does not exist
+until the ceremony after the 16 Dec reset. Running them on it is sprint work.
+
 ## Not done before Day 1
 
 - The ceremony on testnet with the pinned Wasm, after the 16 Dec reset.
-- The relay service running, the retire page in Freighter, the event archive for the new contract, the
-  proof page, stellar.toml.
+- The anchoring account in format v2 for the new run: the setup script still writes a format v1 account.
+- Everything above run on the real deployment: the relay live, the event archive running from the
+  ceremony, a retirement signed in Freighter on the retire page, a statement matched on the proof page,
+  the reconciliation of the real deployment, including the governance account (not checked yet).
+- The stand-in drill and the kill tests (`docs/KEY-MANAGEMENT.md`, "Still open").
+- The twelve refusals on testnet, stellar.toml for both assets, testnet terms for the contract.
 - A security audit: named in the plan as a condition before mainnet, not done in this sprint. In week 4
   one person outside the team reproduces three proofs from public URLs and signs a note.
