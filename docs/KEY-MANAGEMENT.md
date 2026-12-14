@@ -91,11 +91,12 @@ into this table after the drill closes.
 | Flow A responsible party (shared roof) | to name | own computer: Freighter, or a stellar-cli identity | to make: Mon 14 evening, or Tue 15 after the drill | to do, by its owner |
 | Flow B responsible party (billing check) | to name | own computer: Freighter, or a stellar-cli identity | to make: Mon 14 evening, or Tue 15 after the drill | to do, by its owner |
 | Flow C responsible party (self-generation) | to name | own computer: Freighter, or a stellar-cli identity | to make: Mon 14 evening, or Tue 15 after the drill | to do, by its owner |
-| The relay's site responsible party | to name | own computer: Freighter, or a stellar-cli identity | to make: Mon 14 evening, or Tue 15 after the drill | to do, by its owner |
+| The relay's site responsible party | Jay (decided Mon 14 Dec), with a key of its own: not his governance, relay or anchoring key | own computer: Freighter, or a stellar-cli identity | to make: Mon 14 evening, or Tue 15 after the drill; read aloud to Diego before the ceremony | to do |
 
 - The two issuers are locked at the ceremony (master weight 0, no signers). After that their keys can
   sign nothing, so their backups matter only until then.
-- Governance registers the relay's site with a responsible party too, so that key is in the table.
+- Governance registers the relay's site with a responsible party too, so that key is in the table. It is the only
+  key that can retire statements on that site, including the relay's own retirement in the sprint.
 - Not in the table: the master keys of the governance and relay accounts, and the key that sets up the
   new anchoring account. Each signs only its own account's setup (ceremony steps 1 and 2; the anchoring
   account's setup), which sets its weight to 0. After that it can sign nothing for that account.
