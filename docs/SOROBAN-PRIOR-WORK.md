@@ -31,7 +31,7 @@ Instaward #2.
 
 - **Two-key accrual.** `accrue` records verified energy for a site only when the relay account authorizes
   it. The setup ceremony gives that account exactly two signers, the proposer's and the verifier's keys,
-  and requires both (check C5, run again after any relay rotation). Each accrual takes the exact next
+  and requires both (check C5; we re-run and publish it after any relay rotation). Each accrual takes the exact next
   sequence number and a total that never goes down.
 - **Retire in one call.** `retire` mints and burns the same amount in one transaction, through a
   Stellar Asset Contract whose admin is the contract. The balance is zero before and after, so there
@@ -52,14 +52,15 @@ Instaward #2.
 | Property tests (proptest) | 7 invariants, pass |
 | Mutation check (10 planted bugs) | 10/10 caught, after adding 3 boundary cases the first run showed were missing |
 | Spike and ceremony on Stellar testnet | pass, 28 Nov and 8 Dec 2026 (earlier Wasm builds; archived before the 16 Dec reset) |
-| The twelve refusals, local network | 12/12 refused for the expected reason, 13 Dec |
+| The twelve refusals, local network | 12/12 refused for the expected reason, 12 Dec |
 | Rehearsal of the testnet event, local network | 58/58, 13 Dec |
-| Archive of the testnet runs | 91 transactions; all 59 that the evidence cites; re-archived byte-identical, 13 Dec |
-| CI on GitHub Actions | runs on every pull request and push to `main`; it builds the pinned Wasm and checks its hash |
+| Archive of the testnet runs | 91 transactions, including all 59 cited transactions that reached a ledger (the others were refused before one); re-archived byte-identical, 13 Dec |
+| CI on GitHub Actions | runs on pushes to `main` and on pull requests into `main`; it builds the pinned Wasm and checks its hash |
 
 ## Not done before Day 1
 
 - The ceremony on testnet with the pinned Wasm, after the 16 Dec reset.
 - The relay service running, the retire page in Freighter, the event archive for the new contract, the
   proof page, stellar.toml.
-- An outside security review.
+- A security audit: named in the plan as a condition before mainnet, not done in this sprint. In week 4
+  one person outside the team reproduces three proofs from public URLs and signs a note.
