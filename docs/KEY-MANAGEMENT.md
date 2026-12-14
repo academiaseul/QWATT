@@ -48,11 +48,11 @@ lost or exposed.
 
 **What changed for good.**
 - The third signer is named, with a public key confirmed by voice, **before** any account or
-  contract that needs the key is set up. In Instaward #2 this happened on Day 1, not before the
-  sprint: on Mon 14 Dec Jay confirmed that the third signer is the holder of the Instaward #1 third
-  key (`GCA6…MBSD`), and the key is confirmed by voice that evening, at the drill check of the third
-  signer's computer ([DRILLS.md](DRILLS.md) A5). That check had not happened yet when this was
-  written.
+  contract that needs the key is set up. In Instaward #2 the signer was named on Day 1, not before
+  the sprint: on Mon 14 Dec Jay confirmed that the third signer is the holder of the Instaward #1
+  third key (`GCA6…MBSD`). The key is to be confirmed by voice that evening, at the drill check of
+  the third signer's computer ([DRILLS.md](DRILLS.md) A5), before any account with it is set up.
+  That check had not happened yet when this was written.
 - A changelog says "confirmed" only when the public key is in hand.
 - The signer has a one-page brief ([THIRD-SIGNER.md](THIRD-SIGNER.md)) and a stand-in role if the
   verifier is down.
