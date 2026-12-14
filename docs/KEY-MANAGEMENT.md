@@ -18,8 +18,8 @@ asset from the start.
 **What changed for good.**
 - No key QWATT runs on (governance, relay, anchoring, deployer, issuers) is created or kept in a
   browser. Each is created with stellar-cli on the machine that uses it, and the site never asks for,
-  stores or shows a secret key. A flow's responsible party may keep their own key in Freighter: see
-  [Freighter](#freighter) below.
+  stores or shows a secret key. A site's responsible party (a flow's, or the relay's site's) may keep
+  their own key in Freighter: see [Freighter](#freighter) below.
 - Every key has a paper backup. On Fri 6 Nov all three holders restored their key from paper and
   signed one throwaway transaction
   ([`b5726893…`](https://stellar.expert/explorer/testnet/tx/b572689383e4a410ee400192e4f8c540704d4295f1d7e0c72f57f6197ef93c5e)),
@@ -108,9 +108,9 @@ Freighter is the person's own wallet extension, not a qwatt.org page. The rule o
 the keys QWATT runs on (governance, relay, anchoring, deployer, issuers): they are made with stellar-cli
 and never kept in a browser. It also covers every qwatt.org page: no qwatt.org page creates, asks for
 or stores a key. The retire page (`constancia.html`) only asks Freighter to sign one prepared
-transaction, and never sees the key. A flow's responsible party may keep their own key in Freighter,
-or sign with stellar-cli instead (`stellar tx sign`, then paste the signed transaction into the page).
-A key kept in Freighter is backed up by its owner, with Freighter's own recovery words. QWATT never
+transaction, and never sees the key. A site's responsible party (a flow's, or the relay's site's) may
+keep their own key in Freighter, or sign with stellar-cli instead (`stellar tx sign`, then paste the
+signed transaction into the page). A key kept in Freighter is backed up by its owner, with Freighter's own recovery words. QWATT never
 asks for them.
 
 ## Still open
