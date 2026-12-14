@@ -1132,10 +1132,11 @@ test('fund-submit checks the funding envelope before the treasury key signs: ano
   eq(index.links.funding, `https://stellar.expert/explorer/testnet/tx/${signed.hash().toString('hex')}`, 'stellar.expert link');
 });
 
-test('setup-account.js CLI: an unknown subcommand or a submit without its file exits 2; fund-submit refuses a forged funding envelope before stellar-cli runs (exit 1); config writes the public config with each signer by role', async () => {
+test('setup-account.js CLI: an unknown subcommand or a submit without its file exits 2; fund-submit --format v1 refuses a forged funding envelope before stellar-cli runs (exit 1); config writes the public config with each signer by role, format v2 unless --format v1', async () => {
   const unknown = runCli('setup-account.js', ['frobnicate'], cliEnv());
   eq(unknown.status, 2, 'unknown subcommand: exit status');
   assert(/usage/.test(unknown.stderr), `prints the usage: ${unknown.stderr.trim()}`);
+  assert(/--format v2 is the default/.test(unknown.stderr), `the usage says v2 is the default: ${unknown.stderr.trim()}`);
   eq(runCli('setup-account.js', ['submit', '--evidence', os.tmpdir()], cliEnv()).status, 2, 'submit without a file: exit status');
   /* against the real treasury key of the defaults (public key only): the forged envelope pays 1,000,000 QWATT */
   const t = { ...treasuryWorld(), treasury: SETUP.DEFAULTS.treasury, o: { ...SETUP.DEFAULTS } };
@@ -1143,19 +1144,262 @@ test('setup-account.js CLI: an unknown subcommand or a submit without its file e
   const file = path.join(dir, 'funding.xdr');
   fs.writeFileSync(file, Buffer.concat([Buffer.from([0xff, 0xfe]), Buffer.from(`${await forgedFunding(t, [qwattPay(t, '1000000')])}\r\n`, 'utf16le')]));   // as PowerShell 5.1 writes it
   const { calls } = freshLog();
-  const r = runCli('setup-account.js', ['fund-submit', file, '--account', t.account, '--sign-with-key', 'qwatt-treasury', '--stellar-bin', FIXTURE, '--evidence', path.join(dir, 'ev'), '--horizon', 'https://127.0.0.1:9'], cliEnv());
+  const r = runCli('setup-account.js', ['fund-submit', file, '--account', t.account, '--format', 'v1', '--sign-with-key', 'qwatt-treasury', '--stellar-bin', FIXTURE, '--evidence', path.join(dir, 'ev'), '--horizon', 'https://127.0.0.1:9'], cliEnv());
   eq(r.status, 1, `fund-submit with a forged envelope: exit status (${r.stderr.trim()})`);
-  assert(/refusing/.test(r.stderr), `says why: ${r.stderr.trim()}`);
+  assert(/refusing to sign or submit/.test(r.stderr) && !/needs no funding/.test(r.stderr), `says why: ${r.stderr.trim()}`);
   eq(calls().length, 0, 'stellar-cli never ran');
   assert(!fs.existsSync(path.join(dir, 'ev')), 'no evidence written for a refused envelope');
   const K = newKeys();
+  const keys = ['--account', K.account.publicKey(), '--proposer', K.proposer.publicKey(), '--verifier', K.verifier.publicKey(), '--third', K.third.publicKey()];
   const out = path.join(dir, 'anchor.json');
-  const c = runCli('setup-account.js', ['config', '--account', K.account.publicKey(), '--proposer', K.proposer.publicKey(), '--verifier', K.verifier.publicKey(), '--third', K.third.publicKey(), '--out', out], cliEnv());
+  const c = runCli('setup-account.js', ['config', ...keys, '--out', out], cliEnv());
   eq(c.status, 0, `config: exit status (${c.stderr.trim()})`);
   const cfg = JSON.parse(fs.readFileSync(out, 'utf8'));
   eq(JSON.stringify(cfg.signers), JSON.stringify({ proposer: K.proposer.publicKey(), verifier: K.verifier.publicKey(), third: K.third.publicKey() }), 'signers by role');
   eq(cfg.anchor_account, K.account.publicKey(), 'anchor_account');
+  eq(cfg.anchor_format, 'v2', 'format v2 by default');
+  for (const k of ['asset_code', 'asset_issuer', 'payment_destination', 'payment_amount']) assert(!(k in cfg), `no ${k} in a v2 config`);
   assert(!/S[A-Z2-7]{55}/.test(fs.readFileSync(out, 'utf8')), 'public values only');
+  const out1 = path.join(dir, 'anchor-v1.json');
+  const c1 = runCli('setup-account.js', ['config', ...keys, '--format', 'v1', '--out', out1], cliEnv());
+  eq(c1.status, 0, `config --format v1: exit status (${c1.stderr.trim()})`);
+  const o1 = setupOpts(K, K.account.publicKey());
+  eq(fs.readFileSync(out1, 'utf8'), JSON.stringify(SETUP.configFor(o1, o1.account), null, 2) + '\n', '--format v1 writes the v1 config the functions write without a format');
+  eq(JSON.parse(fs.readFileSync(out1, 'utf8')).anchor_format, undefined, 'a v1 config carries no anchor_format, as before');
+});
+
+/* ── format v2 (D1): anchors with no marker payment, so the account needs no trustline and no funding ──
+ * The command line's default since the 16 Dec 2026 testnet reset, which removes the 24 Aug QWATT and its
+ * treasury. The functions read o.anchor_format as anchor/tx.js reads a config: a missing one is v1. */
+
+const asV2 = (o) => ({ ...o, anchor_format: 'v2' });
+/** anchor.json for these keys, written to a temp file (public values only). */
+function writeConfig(json) {
+  const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'qwatt-setup-cfg-')), 'anchor.json');
+  fs.writeFileSync(file, JSON.stringify(json, null, 2) + '\n');
+  return file;
+}
+
+test('setup format v2: build makes only the four setOptions operations (three signers of weight 1, master weight 0, thresholds 2/2/3), no changeTrust; submit accepts that shape only, and the account lands with no trustline', async () => {
+  const { fake, master, o: o1 } = freshAccount();
+  const o = asV2(o1);
+  const { calls } = freshLog();
+  const tx = await SETUP.buildSetupTx(fake, o);
+  eq(tx.signatures.length, 0, 'unsigned');
+  eq(tx.source, o.account, 'source is the funded account');
+  eq(tx.operations.map((op) => op.type).join(','), 'setOptions,setOptions,setOptions,setOptions', 'four operations, no changeTrust');
+  ['proposer', 'verifier', 'third'].forEach((role, i) => {
+    const s = tx.operations[i].signer;
+    eq(`${s.ed25519PublicKey}:${s.weight}`, `${o[role]}:1`, `${role} signer of weight 1`);
+  });
+  const last = tx.operations[3];
+  eq(JSON.stringify([last.masterWeight, last.lowThreshold, last.medThreshold, last.highThreshold]), JSON.stringify([0, 2, 2, 3]), 'master weight 0 and thresholds 2/2/3');
+  eq(tx.memo.value.toString(), 'QWATT anchoring 2-of-3', 'memo');
+  const tb = { min: Number(tx.timeBounds.minTime), max: Number(tx.timeBounds.maxTime) };
+  assert(tb.max > 0 && tb.max - tb.min <= 3600, `expires, within one hour: ${JSON.stringify(tx.timeBounds)}`);
+  /* the same transaction built by hand without the trustline matches; each format refuses the other's shape and says which flag would match */
+  eq(SETUP.matchSetup((await handSetup(fake, o, (ops) => ops.slice(1))).toEnvelope().toXDR('base64'), o).match, true, 'control: v2 built by hand matches');
+  const v1Shape = (await handSetup(fake, o)).toEnvelope().toXDR('base64');
+  const m1 = SETUP.matchSetup(v1Shape, o);
+  eq(m1.match, false, 'the v1 shape (trustline first) does not match format v2');
+  assert(/format v1 setup transaction/.test(m1.detail) && /--format v2/.test(m1.detail), `the detail names the formats: ${m1.detail}`);
+  const m2 = SETUP.matchSetup(tx.toEnvelope().toXDR('base64'), o1);
+  eq(m2.match, false, 'the v2 shape does not match format v1');
+  assert(/format v2 setup transaction/.test(m2.detail), `the detail names it: ${m2.detail}`);
+  const v2Shape = (await handSetup(fake, o, (ops) => [...ops.slice(1), S.Operation.manageData({ name: 'extra', value: 'x' })])).toEnvelope().toXDR('base64');
+  eq(SETUP.matchSetup(v2Shape, o).match, false, 'v2 with an extra operation: no match');
+  let msg = '';
+  try { await SETUP.submitSetup(fake, v1Shape, o, { signer: fakeSigner('qwatt-anchor-setup') }); } catch (e) { msg = e.message; }
+  assert(/refusing to submit/.test(msg), `submit refuses the v1 shape under format v2: ${msg}`);
+  eq(calls().length, 0, 'stellar-cli never ran for it');
+  eq(fake.submissions, 0, 'nothing submitted');
+  /* the genuine v2 setup lands */
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'qwatt-setup-ev-'));
+  const r = await SETUP.submitSetup(fake, tx, o, { signer: fakeSigner('qwatt-anchor-setup'), evidenceDir: dir });
+  assert(r.ok === true, `submitted: ${JSON.stringify(r)}`);
+  const acct = await fake.loadAccount(o.account);
+  eq(JSON.stringify(acct.balances.map((b) => b.asset_type)), JSON.stringify(['native']), 'no trustline: XLM only');
+  eq(JSON.stringify(acct.thresholds), JSON.stringify({ low_threshold: 2, med_threshold: 2, high_threshold: 3 }), 'thresholds 2/2/3');
+  eq(acct.signers.find((s) => s.key === o.account).weight, 0, 'master weight 0');
+  const codes = await codesOf(fake, await txFor(fake, o.account, [S.Operation.bumpSequence({ bumpTo: INT64_MAX })], master));
+  eq(JSON.stringify(codes), JSON.stringify({ transaction: 'tx_bad_auth' }), 'the setup key alone can send nothing');
+  const v = await SETUP.verifyAccount(fake, o, o.account);
+  assert(v.ok, `--verify (v2) passes with no trustline and no balance: ${JSON.stringify(v.checks.filter((c) => !c.ok))}`);
+});
+
+test('setup format v2: anchor.json says anchor_format v2 and has no asset or payment fields; it passes tx.checkConfig, builds a two-operation anchor, and passes the preflight\'s config checks and its account checks', async () => {
+  const K = newKeys(), G = K.account.publicKey();
+  const roles = { proposer: K.proposer.publicKey(), verifier: K.verifier.publicKey(), third: K.third.publicKey() };
+  const cfg = SETUP.configFor(asV2(setupOpts(K, G)), G);
+  eq(JSON.stringify(Object.keys(cfg)), JSON.stringify(['network_passphrase', 'horizon_url', 'anchor_account', 'anchor_format', 'base_fee', 'signers']), 'the fields of a v2 config');
+  eq(cfg.anchor_format, 'v2', 'anchor_format');
+  eq(cfg.base_fee, T.OD6_FEE, 'the OD-6 fee');
+  eq(JSON.stringify(cfg.signers), JSON.stringify(roles), 'signers by role');
+  T.checkConfig(cfg);                                                                   // throws if a field it needs is missing
+  eq(T.formatOf(cfg), 'v2', 'tx.js reads it as v2');
+  const anchor = T.buildAnchorTx({ seq: 0, sha256: 'a'.repeat(64), cumulative_mwh: 7 }, { ...cfg, network_passphrase: S.Networks.TESTNET }, T.proposalParams('4294967296'));
+  eq(anchor.operations.map((op) => op.type).join(','), 'manageData,manageData', 'a v2 anchor: two manageData operations, no payment');
+  /* the preflight on that file; its Horizon is unreachable here, so only the config group is judged */
+  const P = require('../ops/preflight');
+  const r = await P.preflight({ config: writeConfig({ ...cfg, horizon_url: 'https://127.0.0.1:9' }) });
+  const conf = r.checks.filter((c) => c.group === 'config');
+  assert(conf.length === 3 && conf.every((c) => c.ok === true), `every config check passes: ${JSON.stringify(conf)}`);
+  assert(conf.some((c) => /format v2: no marker payment/.test(c.name)), `the config check names format v2: ${JSON.stringify(conf.map((c) => c.name))}`);
+  /* its account checks: the options exactly as ops/preflight.js merges them, on an account at 2/2/3 with no trustline */
+  const fake = new FakeHorizon({ account: G, signers: [roles.proposer, roles.verifier, roles.third], clock });
+  const v = await SETUP.verifyAccount(fake, { ...SETUP.DEFAULTS, ...cfg, treasury: cfg.payment_destination, ...roles }, cfg.anchor_account);
+  assert(v.ok, `the preflight's account checks pass for a v2 config: ${JSON.stringify(v.checks.filter((c) => !c.ok))}`);
+  assert(!v.checks.some((c) => /trustline|balance/.test(c.name)), 'no trustline or balance check');
+  /* a v1 config is today's: every field, and the same account fails its trustline and balance */
+  const c1 = SETUP.configFor(setupOpts(K, G), G);
+  eq(JSON.stringify(c1), JSON.stringify({ network_passphrase: 'TESTNET', horizon_url: SETUP.DEFAULTS.horizon_url, anchor_account: G, asset_code: 'QWATT', asset_issuer: SETUP.DEFAULTS.asset_issuer,
+    payment_destination: SETUP.DEFAULTS.treasury, payment_amount: '0.0000001', base_fee: 1000, signers: roles }), 'the v1 config, field for field');
+  const w = await SETUP.verifyAccount(fake, { ...SETUP.DEFAULTS, ...c1, treasury: c1.payment_destination, ...roles }, G);
+  eq(JSON.stringify(w.checks.filter((c) => !c.ok).map((c) => c.name)), JSON.stringify(['QWATT trustline', 'QWATT balance covers payments']), 'v1: the same account fails only on the trustline and balance');
+});
+
+test('fund-xdr and fund-submit refuse a format v2 account, which needs no funding: the functions before Horizon or stellar-cli is used, the CLI with exit 2 by default, by --format v2 or by a v2 --config; --format v1 and a v1 config keep the funding path', async () => {
+  const t = treasuryWorld();
+  const { calls } = freshLog();
+  const o2 = asV2(t.o);
+  let msg = '';
+  try { await SETUP.fundingXdr(t.fake, o2, t.account); } catch (e) { msg = e.message; }
+  assert(/needs no funding/.test(msg), `fundingXdr refuses v2: ${msg}`);
+  const genuine = await SETUP.fundingXdr(t.fake, t.o, t.account);                        // v1 (no format): still built
+  assert(SETUP.matchFunding(genuine, t.o, t.account).match, 'v1: fund-xdr\'s own envelope still matches');
+  const m = SETUP.matchFunding(genuine, o2, t.account);
+  eq(m.match, false, 'v2: no funding envelope matches');
+  assert(/needs no funding/.test(m.detail), `says why: ${m.detail}`);
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'qwatt-fund-v2-'));
+  msg = '';
+  try { await SETUP.submitFunding(t.fake, genuine, o2, t.account, { signer: fakeSigner('qwatt-treasury'), evidenceDir: path.join(dir, 'lib-ev') }); } catch (e) { msg = e.message; }
+  assert(/refusing to sign or submit/.test(msg) && /needs no funding/.test(msg), `submitFunding refuses v2: ${msg}`);
+  eq(calls().length, 0, 'stellar-cli never ran');
+  eq(t.fake.submissions, 0, 'nothing submitted');
+  assert(!fs.existsSync(path.join(dir, 'lib-ev')), 'no evidence written');
+  /* the CLI */
+  const K = newKeys(), G = t.account;
+  const v2File = writeConfig(SETUP.configFor(asV2(setupOpts(K, G)), G));
+  const v1File = writeConfig(SETUP.configFor(setupOpts(K, G), G));
+  const file = path.join(dir, 'funding.xdr');
+  fs.writeFileSync(file, genuine + '\n');
+  const fundXdr = ['fund-xdr', '--account', G, '--out', path.join(dir, 'out.xdr')];
+  const fundSubmit = ['fund-submit', file, '--account', G, '--sign-with-key', 'qwatt-treasury', '--stellar-bin', FIXTURE, '--evidence', path.join(dir, 'ev')];
+  const cases = {
+    'fund-xdr with no --format (v2 is the default)': fundXdr,
+    'fund-xdr --format v2': [...fundXdr, '--format', 'v2'],
+    'fund-xdr --config <a v2 anchor.json>': [...fundXdr, '--config', v2File],
+    'fund-submit with no --format': fundSubmit,
+    'fund-submit --format v2': [...fundSubmit, '--format', 'v2'],
+    'fund-submit --config <a v2 anchor.json>': [...fundSubmit, '--config', v2File],
+  };
+  for (const [what, args] of Object.entries(cases)) {
+    const r = runCli('setup-account.js', [...args, '--horizon', 'https://127.0.0.1:9'], cliEnv());
+    eq(r.status, 2, `${what}: exit status (${r.stderr.trim()})`);
+    assert(/needs no funding/.test(r.stderr) && /--format v1/.test(r.stderr), `${what}: says v2 needs no funding and how to fund a v1 account: ${r.stderr.trim()}`);
+  }
+  eq(calls().length, 0, 'stellar-cli never ran');
+  assert(!fs.existsSync(path.join(dir, 'ev')) && !fs.existsSync(path.join(dir, 'out.xdr')), 'nothing written');
+  /* a v1 config or --format v1 passes the format check and goes on to Horizon (unreachable here: exit 1, not the refusal) */
+  for (const [what, args] of [['fund-xdr --config <a v1 anchor.json>', [...fundXdr, '--config', v1File]], ['fund-xdr --format v1', [...fundXdr, '--format', 'v1']]]) {
+    const r = runCli('setup-account.js', [...args, '--horizon', 'https://127.0.0.1:9'], cliEnv());
+    eq(r.status, 1, `${what}: exit status (${r.stderr.trim()})`);
+    assert(/setup failed/.test(r.stderr) && !/needs no funding/.test(r.stderr), `${what}: past the format check: ${r.stderr.trim()}`);
+  }
+  const other = runCli('setup-account.js', ['fund-xdr', '--account', S.Keypair.random().publicKey(), '--config', v1File, '--horizon', 'https://127.0.0.1:9'], cliEnv());
+  eq(other.status, 2, `a config of another account: exit status (${other.stderr.trim()})`);
+  assert(/config of anchoring account/.test(other.stderr), `says so: ${other.stderr.trim()}`);
+});
+
+test('--verify judges by the format: --format, else --config anchor.json, else v2; a v2 account with no trustline or balance passes, the same account judged as v1 fails only on its trustline and balance; option mistakes exit 2 before Horizon', async () => {
+  const K = newKeys(), G = K.account.publicKey();
+  const fake = new FakeHorizon({ account: G, signers: [K.proposer.publicKey(), K.verifier.publicKey(), K.third.publicKey()], clock });   // 2/2/3, master 0, XLM only
+  const roles = ['--proposer', K.proposer.publicKey(), '--verifier', K.verifier.publicKey(), '--third', K.third.publicKey()];
+  const v2File = writeConfig(SETUP.configFor(asV2(setupOpts(K, G)), G));
+  const v1File = writeConfig(SETUP.configFor(setupOpts(K, G), G));                     // no anchor_format: v1, as tx.js reads it
+  const failing = (v) => JSON.stringify(v.checks.filter((c) => !c.ok).map((c) => c.name));
+  /* what the CLI runs: its options from the command line, then the report it prints */
+  const verify = (extra) => SETUP.verifyReport(fake, SETUP.optionsFromArgs(['--verify', G, ...roles, ...extra]), G);
+  for (const [what, extra] of [['no --format (v2 is the default)', []], ['--format v2', ['--format', 'v2']], ['--config <a v2 anchor.json>', ['--config', v2File]], ['--format v2 and a v2 --config', ['--format', 'v2', '--config', v2File]]]) {
+    const v = await verify(extra);
+    eq(v.format, 'v2', `${what}: judged as v2`);
+    assert(v.ok, `${what}: passes: ${failing(v)}`);
+    assert(!v.checks.some((c) => /trustline|balance/.test(c.name)), `${what}: no trustline or balance check`);
+    assert(/^format v2/.test(v.lines[0]), `${what}: the report names the format: ${v.lines[0]}`);
+    eq(v.lines[v.lines.length - 1], 'anchoring account OK', `${what}: verdict line`);
+  }
+  for (const [what, extra] of [['--format v1', ['--format', 'v1']], ['--config <a v1 anchor.json>', ['--config', v1File]]]) {
+    const v = await verify(extra);
+    eq(v.format, 'v1', `${what}: judged as v1`);
+    eq(failing(v), JSON.stringify(['QWATT trustline', 'QWATT balance covers payments']), `${what}: only the trustline and balance fail`);
+    eq(v.lines[v.lines.length - 1], 'anchoring account NOT ready', `${what}: verdict line`);
+  }
+  fake.thresholds.low = 1;                                                                // the account checks still apply in v2
+  eq(failing(await verify([])), JSON.stringify(['thresholds 2/2/3']), 'v2: an account at 1/2/3 fails on its thresholds');
+  fake.thresholds.low = 2;
+  const otherFile = writeConfig({ ...SETUP.configFor(asV2(setupOpts(K, G)), G), anchor_account: S.Keypair.random().publicKey() });
+  const badFile = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'qwatt-setup-cfg-')), 'anchor.json');
+  fs.writeFileSync(badFile, '{ "anchor_format": ');
+  const v3File = writeConfig({ ...SETUP.configFor(asV2(setupOpts(K, G)), G), anchor_format: 'v3' });
+  const mistakes = [
+    ['--format v3', ['--format', 'v3'], /--format must be v1 or v2/],
+    ['--format with no value', ['--format'], /--format must be v1 or v2/],
+    ['--format v1 with a v2 config', ['--format', 'v1', '--config', v2File], /--format v1, but .* says format v2/],
+    ['--format v2 with a config that has no anchor_format', ['--format', 'v2', '--config', v1File], /says format v1 \(it has no anchor_format, so v1\)/],
+    ['a config of another account', ['--config', otherFile], /config of anchoring account/],
+    ['a config that is not JSON', ['--config', badFile], /--config .*anchor\.json/],
+    ['a config with anchor_format v3', ['--config', v3File], /anchor_format must be "v1" or "v2"/],
+  ];
+  for (const [what, extra, re] of mistakes) {
+    let threw = null;
+    try { SETUP.optionsFromArgs(['--verify', G, ...roles, ...extra]); } catch (e) { threw = e; }
+    assert(threw instanceof SETUP.UsageError && re.test(threw.message), `${what}: refused as a usage error: ${threw && threw.message}`);
+    const r = runCli('setup-account.js', ['--verify', G, ...roles, ...extra, '--horizon', 'https://127.0.0.1:9'], cliEnv());
+    eq(r.status, 2, `${what}: CLI exit status (${r.stderr.trim().split('\n')[0]})`);
+    assert(re.test(r.stderr) && /usage/.test(r.stderr), `${what}: the CLI says why: ${r.stderr.trim().split('\n')[0]}`);
+  }
+});
+
+test('setup format v1 is unchanged: --format v1 builds, byte for byte, the five-operation transaction (trustline first) the functions build without a format; after the setup, the real account\'s next step is the funding for v1 and the preflight for v2', async () => {
+  const { fake, o } = freshAccount();
+  const now = Math.floor(Date.now() / 1000);
+  const keys = ['--account', o.account, '--proposer', o.proposer, '--verifier', o.verifier, '--third', o.third];
+  const viaFlag = SETUP.optionsFromArgs(['build', ...keys, '--format', 'v1']);
+  eq(viaFlag.anchor_format, 'v1', '--format v1');
+  eq(SETUP.optionsFromArgs(['build', ...keys]).anchor_format, 'v2', 'no --format: v2');
+  eq(SETUP.DEFAULT_FORMAT, 'v2', 'the command line\'s default');
+  eq(T.formatOf(o), 'v1', 'the functions without a format: v1, as tx.js');
+  const a = await SETUP.buildSetupTx(fake, o, now), b = await SETUP.buildSetupTx(fake, viaFlag, now);
+  eq(b.toEnvelope().toXDR('base64'), a.toEnvelope().toXDR('base64'), 'the same envelope');
+  eq(b.operations.map((op) => op.type).join(','), 'changeTrust,setOptions,setOptions,setOptions,setOptions', 'five operations, the trustline first');
+  eq(JSON.stringify(SETUP.configFor(viaFlag, o.account)), JSON.stringify(SETUP.configFor(o, o.account)), 'the same anchor.json');
+  eq(SETUP.matchSetup(a.toEnvelope().toXDR('base64'), viaFlag).match, true, 'submit --format v1 accepts it');
+  const landed = { ok: true, hash: 'cd'.repeat(32), ledger: 9 };
+  const out = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'qwatt-setup-out-')), 'anchor.json');
+  const v1 = SETUP.afterSetup(viaFlag, landed, { out }).lines.join('\n');
+  assert(v1.includes(`setup-account.js fund-xdr --account ${o.account} --format v1 --out funding.xdr`), `v1: the funding step, with --format v1: ${v1}`);
+  const v2 = SETUP.afterSetup(asV2(o), landed, { out });
+  const v2text = v2.lines.join('\n');
+  assert(!/fund-xdr/.test(v2text) && /needs no funding/.test(v2text), `v2: no funding step: ${v2text}`);
+  assert(v2text.includes(`node ops/preflight.js --config ${path.resolve(out)}`), `v2: the next check is the preflight on the config: ${v2text}`);
+  eq(v2.config.json.anchor_format, 'v2', 'v2: the config written is v2');
+  const drill = SETUP.afterSetup(asV2(o), landed, {}).lines.join('\n');
+  assert(!/fund-xdr|config written|preflight/.test(drill), `a drill (no --out), v2: no config, no funding, no check line: ${drill}`);
+  const instructions = SETUP.fundingInstructions(o.account).join('\n');
+  assert(instructions.includes(`fund-submit funding.xdr --account ${o.account} --format v1 --sign-with-key qwatt-treasury`), `the treasury holder's command names --format v1: ${instructions}`);
+});
+
+test('the runbook\'s funding commands name format v1 (the CLI refuses them otherwise), and its Instaward #2 section sets up a v2 account with no funding and checks it with the preflight', async () => {
+  const rb = fs.readFileSync(path.join(__dirname, '..', 'docs', 'RUNBOOK.md'), 'utf8');
+  const funding = rb.match(/setup-account\.js fund-(xdr|submit)[^`\n]*/g) || [];
+  assert(funding.length >= 2, `the runbook names fund-xdr and fund-submit: ${JSON.stringify(funding)}`);
+  for (const c of funding) assert(/--format v1\b|--config /.test(c), `a funding command without --format v1 or --config, which the CLI refuses as format v2: ${c}`);
+  const at = rb.search(/^## Instaward #2: anchoring account v2$/m);
+  assert(at >= 0, 'section "Instaward #2: anchoring account v2"');
+  const end = rb.indexOf('\n## ', at + 1);
+  const sec = rb.slice(at, end < 0 ? undefined : end);
+  for (const s of ['--format v2', 'ops/preflight.js --config anchor.json', 'QWATT_RUN_DAYS', 'QWATT_ANCHOR_ACCOUNT', 'by voice']) assert(sec.includes(s), `the section says ${s}`);
+  assert(/\*\*No funding\.\*\*/.test(sec) && !/setup-account\.js fund-/.test(sec), 'no funding step in it');
 });
 
 test('preflight takes the three signer keys from anchor.json\'s signers when no flags are given', async () => {
