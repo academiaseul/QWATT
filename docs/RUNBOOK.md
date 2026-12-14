@@ -83,9 +83,15 @@ this page where a form differs.
    (low 2, medium 2, high 3; `anchor/thresholds.js`): no single key can send any transaction for the
    account (the network answers `tx_bad_auth`), anchoring needs 2 of the 3 keys, and changing
    signers or thresholds needs all 3.
-5. **Jay funds it from the treasury, with stellar-cli on his own computer:**
-   `node anchor/setup-account.js fund-xdr --account $G_A --out funding.xdr`, then
-   `node anchor/setup-account.js fund-submit funding.xdr --account $G_A --sign-with-key qwatt-treasury --evidence evidence/account/$G_A`.
+   **Format v2 is the default** (`--format v2`, decision D1): anchors carry no marker payment, so the
+   setup adds no trustline, and `anchor.json` says `"anchor_format": "v2"` with no asset or payment
+   fields. Format v1 is Instaward #1's: the setup also adds the QWATT trustline, and the account needs
+   step 5. For v1, pass `--format v1` to `build`, `submit` and every later command. `submit` refuses an
+   envelope built in the other format.
+5. **Format v1 only: Jay funds it from the treasury, with stellar-cli on his own computer.** A v2
+   account needs no funding: skip this step (`fund-xdr` and `fund-submit` refuse a v2 account).
+   `node anchor/setup-account.js fund-xdr --account $G_A --format v1 --out funding.xdr`, then
+   `node anchor/setup-account.js fund-submit funding.xdr --account $G_A --format v1 --sign-with-key qwatt-treasury --evidence evidence/account/$G_A`.
    `fund-submit` rebuilds the payment from public values and refuses any other envelope (another
    amount, destination or asset, an extra operation, no expiry) before stellar-cli signs, and prints
    the transaction it is about to sign. Never sign a funding envelope any other way.
@@ -93,10 +99,13 @@ this page where a form differs.
    `stellar keys add qwatt-treasury` prompt, never in argv, a chat or a browser (decision D-1; to
    confirm with stellar-cli 28.1.0, founder step 0).
 6. **Verify and copy the config:**
-   `node anchor/setup-account.js --verify $G_A --proposer G… --verifier G… --third G… --evidence evidence/account/$G_A`;
-   every check must pass, `thresholds 2/2/3` included. Copy `anchor.json` (public values only, each
-   signer by role) to `/etc/qwatt/anchor.json` on **both** hosts. Each service checks at start that
-   its stellar-cli identity is the key `anchor.json` names for its role. On each host,
+   `node anchor/setup-account.js --verify $G_A --proposer G… --verifier G… --third G… --config anchor.json --evidence evidence/account/$G_A`;
+   every check must pass, `thresholds 2/2/3` included. `--verify` judges by the format: `--format`, or
+   the `anchor_format` of `--config` (a config without one is v1), else v2. A v2 account has no
+   trustline or balance check; a v1 account must also hold its QWATT trustline and balance. Copy
+   `anchor.json` (public values only, each signer by role) to `/etc/qwatt/anchor.json` on **both**
+   hosts. Each service checks at start that its stellar-cli identity is the key `anchor.json` names
+   for its role. On each host,
    `sudo -u qwatt -H node /opt/qwatt/anchor/keys.js check --sign-with-key qwatt-proposer --account $G_A --config /etc/qwatt/anchor.json`
    (verifier host: `qwatt-verifier`) must report a signer of weight 1.
 7. **The two evidence repositories** (freeze v3, V3-7; the repositories and their rulesets by
@@ -500,6 +509,50 @@ The feed is off-chain and complete, so a reset loses no evidence.
    order, automatically.
 4. Record the reset and the re-anchoring in the write-up; the old transaction links die with the
    old testnet.
+
+## Instaward #2: anchoring account v2
+
+The testnet reset of Wed 16 Dec 2026 removes every testnet account: the run, rehearsal and drill
+accounts, and the 24 Aug QWATT's issuer and treasury. The keys survive. Instaward #2 anchors in
+format v2 (D1): no marker payment, so the new account needs no asset, no trustline and no funding.
+
+1. **Only after the reset.** An account created before it is lost with it.
+2. **The three public keys** from setup step 2: proposer `G_P`, verifier `G_V` and the third
+   signer's `G_T`. On a call, the third signer reads `stellar keys address qwatt-third` aloud, and
+   both founders confirm its first and last four characters by voice against the `G_T` they will
+   type. If it does not match, stop.
+3. **Create the account** (setup step 4, format v2):
+   ```bash
+   stellar keys generate qwatt-anchor-setup --network testnet --fund
+   G_A=$(stellar keys address qwatt-anchor-setup)
+   node anchor/setup-account.js build --account $G_A --proposer G_P --verifier G_V --third G_T --format v2 --out setup.xdr
+   node anchor/setup-account.js submit setup.xdr --account $G_A --proposer G_P --verifier G_V --third G_T --format v2 \
+        --sign-with-key qwatt-anchor-setup --evidence evidence/account/$G_A --out anchor.json
+   stellar keys rm qwatt-anchor-setup
+   ```
+   The setup transaction has four operations: three signers of weight 1, then master weight 0 and
+   thresholds 2/2/3. No trustline. `anchor.json` says `"anchor_format": "v2"` and has no asset or
+   payment fields. Do not commit `evidence/account/<G_A>/` on its own: the site check R-ABCD
+   (`ops/site-evidence.test.js`) accepts that directory only with tests A–D (`abcd.json`) and the
+   account named in `assets/status.json`.
+4. **No funding.** Skip setup step 5; `fund-xdr` and `fund-submit` refuse a v2 account.
+5. **Check with the preflight:** `node ops/preflight.js --config anchor.json` must print `READY`. It
+   checks the config and the account against the signers `anchor.json` names; in v2 there is no
+   trustline or balance check. Then copy `anchor.json` to `/etc/qwatt/anchor.json` on both hosts and
+   run `keys.js check` on each (setup step 6).
+6. **A new run name and a fresh feed.** A published run name is never reused (setup step 7): not
+   `run`, not `drill-2026-12-15`, not a rehearsal's. Set it in `publish.env`, `verifier-log.env` and
+   every URL. Start from an empty `/var/lib/qwatt/feed` and an empty `/var/lib/qwatt/verifier`.
+7. **`QWATT_RUN_DAYS` for the sprint** in `live.env` (setup step 9): the run's length in whole days,
+   so that it ends by Day 30 (Tue 12 Jan 2027). The `7` in `ops/deploy/env.example` is the
+   Instaward #1 run's.
+8. **The outside check's repository variables only then** (*The check from outside both hosts*):
+   set `QWATT_ANCHOR_ACCOUNT`, `QWATT_FEED_URL` and `QWATT_VERIFIER_LOG_URL` once the new account
+   exists and `<run>/faults.json` is public, not before. Set earlier, they make the check report a
+   problem on every run (an account Horizon does not know, or no `faults.json`).
+
+Tested offline only (`node anchor/tests-abcd.test.js`: a fake Horizon and a fake stellar-cli). The v2
+setup has not run on testnet yet.
 
 ## Closing the run (Day 30)
 
