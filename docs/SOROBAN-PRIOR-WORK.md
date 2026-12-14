@@ -1,13 +1,16 @@
 # Soroban issuance prototype (prior work)
 
-*Status: Stellar testnet only. Not on mainnet, not audited. Updated 14 Dec 2026, Day 1 of Instaward #2.*
+*Status: Stellar testnet only. Not on mainnet, not audited. Updated Sun 13 Dec 2026, the eve of Day 1 of Instaward #2.*
 
 ## What it is
 
 A prototype of the issuance contract for Instaward #2, written in Rust with soroban-sdk 29.0.1, and
-the scripts around it. It was built between 12 Nov and 13 Dec 2026, before Day 1 of Instaward #2
-(14 Dec), and **not funded by any Instaward**. We disclose it here as prior work. Work from Day 1 on
+the scripts around it. It was built between 13 Nov and 13 Dec 2026, before Day 1 of Instaward #2
+(Mon 14 Dec), and **not funded by any Instaward**. We disclose it here as prior work. Work from Day 1 on
 is sprint work and is reported as such.
+
+Dates here are Chile time (UTC−3). Git records commit times in UTC, so commits made on the evening of
+13 Dec in Chile show 14 Dec in the repository; they are prior work.
 
 The code is in `academiaseul/qwatt-soroban`, under the MIT license. It is made public at the start of
 Instaward #2.
@@ -16,18 +19,20 @@ Instaward #2.
 
 | When | What |
 |---|---|
-| 12–13 Nov | The contract, an independent JavaScript model, 62 conformance cases, 1,000 random sequences, property tests, mutation check, local-network spike, CI |
+| 13 Nov | The contract, an independent JavaScript model, 62 conformance cases, 1,000 random sequences, property tests, mutation check, local-network spike, CI |
 | 23–28 Nov | Setup ceremony scripts (unsigned XDR, each holder signs on their own machine); spike and ceremony on Stellar testnet, 28 Nov |
 | 2–8 Dec | Statements v1 (canonical JSON, salted row commitments, Merkle root); draft Token Policy |
 | 8 Dec | Relay as one account with two keys (2-of-2); spike and ceremony on testnet again, 8 Dec |
 | 11 Dec | Retire flow and record check; flows A/B/C runner (offline); public statement checker; toolchain pinned (Wasm `1138c965…`) |
-| 13 Dec | The twelve refusals runner (12/12 on the local network); `operate.mjs` for what follows the ceremony; rehearsal of the testnet event with stellar-cli (local) |
+| 12–13 Dec | The twelve refusals runner (12/12 on the local network); `operate.mjs` for what follows the ceremony; rehearsal of the testnet event with stellar-cli (local) |
+| 13 Dec, evening | Flows B and C added to the rehearsal (58/58); archive of the 28 Nov and 8 Dec testnet runs before the 16 Dec reset, with an offline checker; the Token Policy text for the founders' signature; README and status for the public repository |
 
 ## What it does
 
 - **Two-key accrual.** `accrue` records verified energy for a site only when the relay account authorizes
-  it; that account has exactly two signers (the proposer's and the verifier's keys) and needs both. It
-  takes the exact next sequence number and a total that never goes down.
+  it. The setup ceremony gives that account exactly two signers, the proposer's and the verifier's keys,
+  and requires both (check C5, run again after any relay rotation). Each accrual takes the exact next
+  sequence number and a total that never goes down.
 - **Retire in one call.** `retire` mints and burns the same amount in one transaction, through a
   Stellar Asset Contract whose admin is the contract. The balance is zero before and after, so there
   is never a token to transfer or trade.
@@ -35,7 +40,7 @@ Instaward #2.
   contract can mint.
 - **2-of-3 governance** for registering sites, pausing, freezing and rotating the relay.
 - **No double counting.** Each site's retirements cover contiguous ranges that cannot overlap, and
-  every statement commitment is used once.
+  every statement hash is used once per deployment.
 - **No upgrade path**, on purpose: an upgrade key could mint.
 
 ## How it was tested before Day 1 (all performed)
@@ -45,11 +50,12 @@ Instaward #2.
 | Conformance cases (replay, overlap, overflow, unauthorized, frozen, …) | 62 cases, 214 steps: JS model, Rust native and compiled Wasm give byte-identical transcripts |
 | Random sequences, model vs contract | 1,000 sequences, 30,000 steps, identical |
 | Property tests (proptest) | 7 invariants, pass |
-| Mutation check (10 planted bugs) | 10/10 caught |
+| Mutation check (10 planted bugs) | 10/10 caught, after adding 3 boundary cases the first run showed were missing |
 | Spike and ceremony on Stellar testnet | pass, 28 Nov and 8 Dec 2026 (earlier Wasm builds; archived before the 16 Dec reset) |
 | The twelve refusals, local network | 12/12 refused for the expected reason, 13 Dec |
-| Rehearsal of the testnet event, local network | pass, 13 Dec |
-| CI on GitHub Actions | runs on every push |
+| Rehearsal of the testnet event, local network | 58/58, 13 Dec |
+| Archive of the testnet runs | 91 transactions; all 59 that the evidence cites; re-archived byte-identical, 13 Dec |
+| CI on GitHub Actions | runs on every pull request and push to `main`; it builds the pinned Wasm and checks its hash |
 
 ## Not done before Day 1
 
