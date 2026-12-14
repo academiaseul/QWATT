@@ -39,6 +39,8 @@ Rules:
 - The watchdog gets the drill account.
 - K4 waits for the exact expiry time.
 - The close stops the proposer before the archives are made.
+- K3 restarts `qwatt-live` just after a batch closes (12:01), so the batches stay on the hour.
+- The stand-in resume waits for the third signer's `anchored`.
 
 ## A. The evening before (Mon 14 Dec)
 
@@ -79,8 +81,8 @@ Fix any FAIL. `check.sh` also lists the units that are running: with A2 done, no
   - **watch.env**: both drill URLs, and the webhook unchanged. The drill account is set at the end of A6.
 
   The keys in live.env are written into `faults.json` the first time `qwatt-live` starts and can never change afterwards. Correcting live.env then does not help: `qwatt-live` exits with an error and restarts every 10 seconds.
-  - Caught before `qwatt-publish` starts (B checks for this): stop `qwatt-live`, move `/var/lib/qwatt/feed` aside, recreate it, fix live.env and start again. The run name is still unused.
-  - Caught after `qwatt-publish` has pushed: the run name is taken. Stop all units, move the feed aside, and switch all five files to the spare `drill-2026-12-15b` (`QWATT_RUN` in publish.env and verifier-log.env, the URLs in live.env, verifier.env and watch.env).
+  - Caught before `qwatt-publish` starts (B checks for this): stop `qwatt-live`, move `/var/lib/qwatt/feed` aside, recreate it with `install -d -o qwatt -g qwatt -m 750`, fix live.env and start again. The run name is still unused. If this is finished after 08:58, also set `QWATT_RUN_START=2026-12-15T13:00:00Z` and add one hour to every time in B.
+  - Caught after `qwatt-publish` has pushed: the run name is taken. Stop all units. On each host, move `feed`, `verifier` and `ops` under `/var/lib/qwatt` aside (and `refused.json` on the proposer host) and recreate the folders with `install -d -o qwatt -g qwatt -m 750`. Switch all five files to the spare `drill-2026-12-15b` (`QWATT_RUN` in publish.env and verifier-log.env, the URLs in live.env, verifier.env and watch.env), set `QWATT_RUN_START` to the next whole hour, and set `F`, `L` and `D` again in every shell with the new name.
 - Re-run `check.sh` (AT-17: no placeholders left).
 
 **A5. The third signer, on their own computer** (Diego with them on a call):
@@ -159,15 +161,21 @@ T0 is `run_start` in `drill-2026-12-15/faults.json`: **09:00 Chile, 12:00 UTC**,
 
 **Why a whole hour:** samples files cover whole UTC hours and go public only once their hour has ended, while a batch's raw rows go public with the batch. With batches on the hour, both go out together. With a start at 09:05, the public feed would hold raw rows from files not yet published, `live/audit.js` would fail, and stopping the publisher early would make that permanent.
 
-**If `qwatt-live` cannot be started before 09:00:** do not start it late. Change live.env to `QWATT_RUN_START=2026-12-15T13:00:00Z` and add one hour to every time below. A late start leaves a gap at the beginning of batch 0.
+**If `qwatt-live` cannot be started before 09:00:** do not start it late. Change live.env to `QWATT_RUN_START=2026-12-15T13:00:00Z` and add one hour to every time below. A late start would begin batch 0 with a gap and put every batch off the hour.
 
 **In every shell** (each host, Jay's and Diego's computers, the third signer's), from the root of the QWATT checkout:
 ```bash
 F=https://raw.githubusercontent.com/academiaseul/qwatt-evidence/main/drill-2026-12-15
 L=https://raw.githubusercontent.com/academiaseul/qwatt-verifier-log/main/drill-2026-12-15
 D=evidence/drills/2026-12-15
-G_A=$(node -p 'require("/etc/qwatt/anchor.json").anchor_account')    # on a host
-G_A=$(node -p 'require("./anchor.json").anchor_account')             # anywhere else
+```
+Then, on a host:
+```bash
+G_A=$(node -p 'require("/etc/qwatt/anchor.json").anchor_account')
+```
+Anywhere else (with the `anchor.json` from A6 in the checkout):
+```bash
+G_A=$(node -p 'require("./anchor.json").anchor_account')
 ```
 `echo $G_A` must print the drill account. A new terminal starts empty: set these again.
 
@@ -186,23 +194,30 @@ G_A=$(node -p 'require("./anchor.json").anchor_account')             # anywhere 
 | **K7** forged batch | Jay | ~10:07 | `sudo -u qwatt mkdir -p /home/qwatt/drill`, then `sudo -u qwatt -H node /opt/qwatt/anchor/tests-abcd.js d --config /etc/qwatt/anchor.json --feed $F --out /home/qwatt/drill/K7-D.json` | Step D refused with `verifier.hash_mismatch`, nothing submitted. The file's overall verdict reads INCOMPLETE because only D runs: that is expected. The batch is altered in memory only, so no line reaches the public log (noted). |
 | **1 Stand-in**, stop | Jay | ~10:10 | `sudo systemctl stop qwatt-verifier` only. `qwatt-watch` keeps running. | Verifier inactive and not restarted (a clean stop). VERIFIER_SILENT reaches the phone about 15 minutes later: note the time. |
 | **K1** | Diego | ~10:15 | `sudo systemctl kill -s SIGKILL qwatt-proposer`, then `systemctl show qwatt-proposer -p NRestarts -p ActiveState` | Active again about 10 s later, `NRestarts` +1. |
-| **K3** | Diego | ~10:25 | `sudo systemctl kill -s SIGKILL qwatt-live`; once it is back, `sudo systemctl kill -s SIGKILL qwatt-publish`. Then `sudo ls /var/lib/qwatt/evidence-repo/.git/index.lock` | live back in about 10 s, publish in about 30 s. A new commit under `$F` within about 3 minutes, and no sample later than the present. If `index.lock` is left and `pgrep -u qwatt git` shows nothing, run `sudo -u qwatt rm` on it and record a finding. |
 | **1 Stand-in**, sign | third signer (founders on the call) | ~11:02 | Once `pending/qwatt-chispa-01-000001.xdr` shows under `drill-2026-12-15/` on github.com: `node anchor/verifier.js --stand-in --feed $F --config anchor.json --sign-with-key qwatt-third --state ./stand-in-state-2026-12-15` (a new folder). On a `wait` result, run it again a minute later. | Exit 0, `anchored`. Reconcile: batch 1 signed by proposer + third, role stand-in, still RECONCILED. The third signer sends the two printed lines and `stand-in-state-2026-12-15/decisions.jsonl` (public data). Take a screenshot of the page. |
-| **1 Stand-in**, resume | Jay | ~11:10 | `sudo systemctl start qwatt-verifier`, wait 30 seconds, then `curl -s localhost:8090/status.json` | The verifier signs nothing for batch 1. The watchdog sends "resolved" for VERIFIER_SILENT. (Before its first tick, status.json can show no result: wait and ask again.) |
+| **1 Stand-in**, resume | Jay | ~11:10 | **Only after the third signer's run printed `anchored`** (otherwise the verifier signs batch 1 and the stand-in test is lost): `sudo systemctl start qwatt-verifier`, wait 30 seconds, then `curl -s localhost:8090/status.json` | The verifier signs nothing for batch 1. The watchdog sends "resolved" for VERIFIER_SILENT. (Before its first tick, status.json can show no result: wait and ask again.) |
 | **K2** | Jay | ~11:15 | `sudo systemctl kill -s SIGKILL qwatt-verifier` | Back about 10 s later. It resumes from the chain and the feed, with no double signature. |
 | Interim archive | Diego (and Claude, from outside both hosts) | ~11:25 | `node ops/archive-run.js --account $G_A --out $D/archive-interim` | Batches 0 and 1 are archived, in case the reset comes early. |
-| K1–K3 result | Jay | T0+185 (~12:05) | Reconcile after batch 2 | Batch 2 anchored once, by proposer + verifier. RECONCILED. K1, K2, K3: PASS. Note batch 2's anchor time on Horizon. |
-| **K4 + K8**, start | Jay | ~12:07 | `sudo systemctl stop qwatt-verifier` (watch keeps running). In QWATT → Settings → Secrets and variables → Actions → Variables, set `QWATT_ANCHOR_ACCOUNT=$G_A`, `QWATT_FEED_URL=$F`, `QWATT_VERIFIER_LOG_URL=$L`. Actions → outside-check → Run workflow. | That run is green, with `"run_live":true`. |
+| **K3** | Diego | **12:01–12:03**, once `sudo ls /var/lib/qwatt/feed/batches/` lists `qwatt-chispa-01-000002.json`. If it is past 12:03, wait for 13:01–13:03; never in the middle of an hour | `sudo systemctl kill -s SIGKILL qwatt-live`; once it is back, `sudo systemctl kill -s SIGKILL qwatt-publish`. Then `sudo ls /var/lib/qwatt/evidence-repo/.git/index.lock` | live back in about 10 s, publish in about 30 s. A new commit under `$F` within about 3 minutes, and no sample later than the present. Batches stay on the hour (see the note under the table). If `index.lock` is left and `pgrep -u qwatt git` shows nothing, run `sudo -u qwatt rm` on it and record a finding. |
+| K1–K3 result | Jay | ~12:10, after K3 | Reconcile after batch 2 | Batch 2 anchored once, by proposer + verifier. RECONCILED. K1, K2, K3: PASS. Note batch 2's anchor time on Horizon. |
+| **K4 + K8**, start | Jay | ~12:12, once batch 2 is anchored | `sudo systemctl stop qwatt-verifier` (watch keeps running). In QWATT → Settings → Secrets and variables → Actions → Variables, set `QWATT_ANCHOR_ACCOUNT=$G_A`, `QWATT_FEED_URL=$F`, `QWATT_VERIFIER_LOG_URL=$L`. Actions → outside-check → Run workflow. | That run is green, with `"run_live":true`. |
 | K4/K8, proposer down | Diego | ~13:02 | Once `pending/qwatt-chispa-01-000003.xdr` is public: `sudo systemctl stop qwatt-proposer` | Inactive, not restarted. The batch 3 proposal stays unsigned. |
-| K4, expiry time | Jay | right after | On the verifier host: `curl -s $F/pending/qwatt-chispa-01-000003.xdr \| node -e 'const S=require("/opt/qwatt/anchor/node_modules/@stellar/stellar-sdk");let x="";process.stdin.on("data",d=>x+=d).on("end",()=>console.log(new Date(1000*Number(new S.Transaction(x.trim(),S.Networks.TESTNET).timeBounds.maxTime)).toISOString()))'` | A UTC time about 55 minutes after batch 3 closed (about 16:56 UTC, 13:56 Chile). Write it down: K4 starts only after it. |
-| **K8** | Jay | at least 91 min after batch 2's anchor time (~13:35) | Actions → outside-check → Run workflow. Save the run URL and its log. Then delete the variable `QWATT_ANCHOR_ACCOUNT`. | The run is red with **NO_ANCHOR**. The log does **not** say "an alert was not sent", and the phone receives the alert: note the time. The watchdog's own NO_ANCHOR also arrives. |
+| K4, expiry time | Jay | right after | On the verifier host, run the **expiry command** under this table. | A UTC time about 55 minutes after batch 3's proposal was built (about 16:56 UTC, 13:56 Chile). Write it down: K4 starts only after it. |
+| **K8** | Jay | at least 91 min after batch 2's anchor time (~13:40) | Actions → outside-check → Run workflow. Save the run URL and its log. Then delete the variable `QWATT_ANCHOR_ACCOUNT`. | The run is red with **NO_ANCHOR**. The log does **not** say "an alert was not sent", and the phone receives the alert: note the time. The watchdog's own NO_ANCHOR also arrives. |
 | **K4** | Jay, then Diego | after the expiry time written down (~14:00) | Jay: `sudo systemctl start qwatt-verifier`, wait 30 seconds, `curl -s localhost:8090/status.json`. Only when it reads "proposal expired; awaiting a fresh one", Diego: `sudo systemctl start qwatt-proposer` | No refusal. A fresh proposal follows. Batches 3 and 4 each anchor once, in order (check ~14:10). RECONCILED. |
 | **K5** | Jay | ~14:20 | `mkdir -p ~/drill`. If `/var/log/journal` is missing: `journalctl -u 'qwatt-*' --utc -o short-iso-precise > ~/drill/journal-preK5.txt`. In PowerShell: `wsl --shutdown`. **Do not open Ubuntu.** After 7 minutes, open it: `uptime -s`, `systemctl is-active qwatt-verifier qwatt-verifier-log qwatt-watch`, and `sudo ls /var/lib/qwatt/verifier-log-repo/.git/index.lock` | Ubuntu started by itself (`uptime -s` before you opened it, within about 5 minutes of the shutdown). All three units active, no double signature. If `index.lock` is left and `pgrep -u qwatt git` shows nothing, run `sudo -u qwatt rm` on it and record a finding (as in K3). |
-| **K6** | Diego | from 3 min before batch 5 closes to 9 min after (~14:57–15:09) | `sudo systemd-run --on-active=12min /usr/sbin/iptables -D OUTPUT -m owner --uid-owner qwatt -j REJECT`, then `sudo iptables -I OUTPUT -m owner --uid-owner qwatt -j REJECT` (and the same with `ip6tables` if IPv6) | No commit under `$F` and no transaction from the account while it is cut. After the automatic undo, batch 5 is published and anchored once, in order (~15:12). RECONCILED. |
+| **K6** | Diego | from 3 min before batch 5 closes to 9 min after (~14:57–15:09) | `sudo systemd-run --on-active=12min /usr/sbin/iptables -D OUTPUT -m owner --uid-owner qwatt -j REJECT`, then `sudo iptables -I OUTPUT -m owner --uid-owner qwatt -j REJECT` (and the same with `ip6tables` if IPv6) | No commit under `$F` and no transaction from the account while it is cut. After the automatic undo, batch 5 is published and anchored once, in order (~15:12). RECONCILED. The watchdog may send FEED_STALE at about 15:10 and then "resolved": expected (the feed stops moving during the cut). |
 
-**GitHub's own schedule is still on.** `outside-check.yml` still runs every 15 minutes by itself (only the outside dispatcher stopped). While the three variables are set (~12:07 until the deletion at K8), scheduled runs can fire too: from about 12:22 they may page VERIFIER_SILENT, VERIFIER_HOST_SILENT or PROPOSER_HOST_SILENT, and from about 13:33 NO_ANCHOR, possibly before the manual run. That is expected. In the CHECKLIST, record every run in that window (its ID, scheduled or manual, its codes) and which run sent the first NO_ANCHOR.
+**Expiry command** (K4, on the verifier host; paste it as one line):
+```bash
+curl -s $F/pending/qwatt-chispa-01-000003.xdr | node -e 'const S=require("/opt/qwatt/anchor/node_modules/@stellar/stellar-sdk");let x="";process.stdin.on("data",d=>x+=d).on("end",()=>console.log(new Date(1000*Number(new S.Transaction(x.trim(),S.Networks.TESTNET).timeBounds.maxTime)).toISOString()))'
+```
+
+**GitHub's own schedule is still on.** `outside-check.yml` still runs every 15 minutes by itself (only the outside dispatcher stopped). While the three variables are set (~12:07 until the deletion at K8), scheduled runs can fire too: from about 12:27 they may page VERIFIER_SILENT, VERIFIER_HOST_SILENT or PROPOSER_HOST_SILENT, and from 90 minutes after batch 2's anchor (about 13:38) NO_ANCHOR, possibly before the manual run. That is expected. In the CHECKLIST, record every run in that window (its ID, scheduled or manual, its codes) and which run sent the first NO_ANCHOR.
 
 `SIGKILL` is the crash case: the unit is restarted after `RestartSec` (10 s for live, proposer and verifier; 30 s for publish, verifier-log and watch). A plain `systemctl stop` (SIGTERM) is a clean stop and is **not** restarted (V3-13a). K4 and K8 rely on that.
+
+**Restart `qwatt-live` only in the first 3 minutes after a batch closes** (hh:01–hh:03). A restart closes the open batch at once, with the intervals it has, and every later batch then closes 60 minutes after the restart instead of on the hour. That is why K3 is at 12:01. If `qwatt-live` restarts at any other time (a crash, a reboot), record the time: every later "batch closes" time shifts, and the public feed fails `live/audit.js` check 4 for part of each hour.
 
 **If the day runs late, in this order of priority:**
 1. baseline;
@@ -214,17 +229,17 @@ G_A=$(node -p 'require("./anchor.json").anchor_account')             # anywhere 
 
 ## C. Close (~15:15, finished by 18:00)
 
-1. **Stop anchoring first.** Once batch 5 is anchored (K6), Diego: `sudo systemctl stop qwatt-live qwatt-proposer` (a clean stop, not restarted). `qwatt-publish` keeps running, and so does everything on the verifier host. From here the account's history no longer changes.
+1. **Stop anchoring first.** Once batch 5 is anchored (K6) and `sudo ls /var/lib/qwatt/feed/anchored/` lists `qwatt-chispa-01-000005.json`, Diego: `sudo systemctl disable --now qwatt-live qwatt-proposer`. Disabled, not only stopped: after a reboot they would start again, close batch 6 and anchor it, and the account would change after the archives are made. `qwatt-publish` keeps running, and so does everything on the verifier host. Batch 6 stays open: its first few intervals are public in the ledger, with no batch file. Note it in the CHECKLIST.
 2. Final reconcile, plain and `--json`, and a PDF or screenshot of the reconcile page.
 3. `node ops/archive-run.js --account $G_A --out $D/archive-a`, and a second run into `$D/archive-b` by the other founder (or by Claude, from outside both hosts). The two manifests' `transactions_jsonl_sha256` match. If they do not, compare their `transactions` counts and run both again.
 4. **Wait for the last samples file.** The samples file for 18:00–19:00 UTC goes public only after 19:00 UTC (16:00 Chile). Once `samples/manifest.jsonl` under `$F` lists a file ending `2026-12-15T19:00:00.000Z` (about 16:05):
-   - Diego: `sudo systemctl disable --now qwatt-live qwatt-proposer qwatt-publish`.
+   - Diego: `sudo systemctl disable --now qwatt-publish`.
    - Jay: `sudo systemctl disable --now qwatt-verifier qwatt-verifier-log qwatt-watch`.
 
-   Leave nothing enabled: the run would otherwise go on past the reset, and its state would mix with the Instaward #2 ceremony's. The watchdog may send NO_ANCHOR shortly before it is stopped (90 minutes after batch 5's anchor): that is expected.
+   Leave nothing enabled: the run would otherwise go on past the reset, and its state would mix with the Instaward #2 ceremony's. If the watchdog is still running at about 16:10, it may send FEED_STALE: that is expected.
 5. Fresh clones of both public repositories, made after step 4:
    - `node ops/evidence-audit.js <clone> --kind evidence`, and `--kind verifier-log` on the other: "public history intact". Record the head commits.
-   - `node live/audit.js <evidence clone>/drill-2026-12-15 --json`: no problems.
+   - `node live/audit.js <evidence clone>/drill-2026-12-15 --json`: no problems. **Run it before 17:10 Chile** and keep the output. Later, anyone running it gets "nothing judged since … over the 2-hour limit (OD-8)", and from 16 Dec 09:00 Chile "the run stopped early": expected for a one-day run stopped after six hours. Note this in the CHECKLIST.
 6. Journals of every unit with `--utc -o short-iso-precise`.
 7. Move the drill state aside as root, `mv` to `*.drill-2026-12-15`, and recreate the folders with `install -d -o qwatt -g qwatt -m 750`. The proposer host also moves `/var/lib/qwatt/refused.json` to `refused.drill-2026-12-15.json`: the next run reuses the same batch ids.
 8. Check that the repository variable `QWATT_ANCHOR_ACCOUNT` is deleted. After the reset, both GDSE…4MDC and the drill account return 404 and would page the phone on every scheduled run. Set the variables again only for the Instaward #2 account.
@@ -256,10 +271,11 @@ The Week 1 post links this folder, not stellar.expert: the account is gone after
 | 1 Stand-in | | | |
 | K1 | | | |
 | K2 | | | |
-| K3 | | | index.lock left? |
+| K3 | | | at 12:01–12:03; index.lock left? |
 | K4 | | | inside K8's window; expiry time read: |
 | K5 | | | verifier-log index.lock left? |
 | K6 | | | cut scoped to user qwatt |
 | K7 | | | test D, in memory |
 | K8 | | | manual run; list every run in the window (ID, scheduled or manual, codes) and which sent the first NO_ANCHOR |
 | Archive (two matching copies) | | | |
+| Close | | | batch 6 left open (lines public, no batch file); audit run before 17:10 |
