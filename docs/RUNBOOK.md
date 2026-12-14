@@ -442,7 +442,9 @@ and `/var/lib/qwatt/verifier`):
 7. *this state directory judged … not the run …*: the verifier's `status.json` names the feed of
    another run (the state directory was reused, or `QWATT_FEED_URL` and `QWATT_RUN` disagree).
    Each run has its own state directory: fix `verifier.env` / `verifier-log.env` so they name the
-   same run, or give the new run an empty `/var/lib/qwatt/verifier`.
+   same run, or give the new run an empty `/var/lib/qwatt/verifier` (Instaward #2: not once the
+   event archive or a relay unit has started; fix the env files, or stop and ask both founders, see
+   *Instaward #2: anchoring account v2*, step 6).
 
 ## A host rebuilt from scratch
 
