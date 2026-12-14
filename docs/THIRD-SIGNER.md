@@ -10,6 +10,11 @@ history: its steps still say how the key is made, backed up and used, but its da
 
 ## Instaward #2
 
+**Who (14 Dec 2026).** The third signer for Instaward #2 is the holder of the Instaward #1 third key,
+`GCA6…MBSD`. A founder confirmed this on Mon 14 Dec. The key itself is confirmed by voice on the evening
+of Mon 14 Dec, at the drill check of the third signer's computer (`docs/DRILLS.md`, A5). That check
+had not happened yet when this was written.
+
 ### What your key does
 
 Your key is one of three signers on two testnet accounts. It is the same key, `qwatt-third`, on
@@ -34,13 +39,15 @@ both. No single key, yours included, can send a transaction for either account.
 |---|---|
 | Tue 15 Dec | Stand-in drill, about 45 minutes of your time, between about 10:45 and 11:45 Chile time, on a throwaway rehearsal account on testnet, never on an account a run depends on (`docs/DRILLS.md`). The evening before, a short check of your computer with a founder on a call (A5 there). |
 | Wed 16 Dec | Stellar testnet reset: every testnet account is deleted, the Instaward #1 accounts included. A key is not an account, so your key stays. |
-| After the reset: Thu 17 Dec planned, Fri 18 Dec fallback | The ceremony. Your public key goes into the governance account at its first step, and into the new anchoring account. Nothing in the ceremony needs your signature. |
+| After the reset | The founders set up the new anchoring account with `anchor/setup-account.js` (`docs/RUNBOOK.md`, *Instaward #2: anchoring account v2*). The ceremony does not create it. Your public key goes into it as one of its three signers. The setup needs no signature from you. |
+| Thu 17 Dec planned, Fri 18 Dec fallback | The ceremony. Your public key goes into the governance account at its first step. Nothing in the ceremony needs your signature. |
 | Through Tue 12 Jan 2027 (Day 30) | Instaward #2 runs to its end. Stay reachable. |
 
 ### What we ask
 
-1. **Confirm your public key by voice before the ceremony.** `stellar keys address qwatt-third`
-   prints it. Read its first and last four characters to both founders on a call. If you still
+1. **Confirm your public key by voice** on Mon 14 Dec evening, at the drill check (A5), before any
+   account with your key is set up. `stellar keys address qwatt-third` prints it. Read its first
+   and last four characters to both founders on a call. If you still
    hold the Instaward #1 key, it is `GCA6IH2O4N3UOCLTEBEFQ6DA4Y4367G6SWRUTE47Y7VGBHIV64BAMBSD`
    (`GCA6…MBSD`). If you do not, make a new one (steps 2 to 4 below) and send only the new public
    key. It then replaces `GCA6…MBSD` everywhere, before either account exists.
@@ -66,11 +73,13 @@ data.
 > Stellar testnet. En la cuenta de gobierno del contrato qwatt-issuance (2 de 3, umbrales 2/2/3)
 > firmas con un fundador solo si hace falta: registrar un sitio, congelar, pausar o cambiar el
 > relé; cambiar firmantes requiere las tres claves. En la nueva cuenta de anclaje (formato v2,
-> 2 de 3) eres el suplente si el verificador está caído. Simulacro del suplente: martes 15 dic.
+> 2 de 3) eres el suplente si el verificador está caído; los fundadores la crean después del
+> reinicio, con `anchor/setup-account.js`, no en la ceremonia. Simulacro del suplente: martes 15 dic.
 > Ceremonia: después del reinicio de testnet del 16 dic (17 dic previsto, 18 dic de respaldo).
-> Te pedimos: confirmar tu clave pública por voz antes de la ceremonia, guardar un respaldo en papel
-> ya probado, estar disponible hasta el martes 12 ene 2027 (día 30) y nunca enviar tu clave secreta
-> ni tus palabras de respaldo a nadie. Solo testnet, sin fondos reales.
+> Te pedimos: confirmar tu clave pública por voz el lunes 14 dic en la noche (revisión A5 del
+> simulacro), guardar un respaldo en papel ya probado, estar disponible hasta el martes 12 ene 2027
+> (día 30) y nunca enviar tu clave secreta ni tus palabras de respaldo a nadie. Solo testnet, sin
+> fondos reales.
 
 ## Instaward #1 (19 Oct – 17 Nov 2026), kept as history
 
