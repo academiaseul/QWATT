@@ -64,7 +64,9 @@ ceremony starts. A key is not an account: the 16 Dec reset does not touch it. On
 ### Steps on each host (after the ceremony)
 
 Before the units start, governance registers the relay's site as class simulated (qwatt-soroban `docs/OPERATIONS.md`,
-step 0). Until then `--once` (step 3) prints one line, then exits 0:
+step 0). Until then `--once` (step 3) prints its start line on stderr (`relay proposer: G… for G… → C…`, or
+`relay verifier: …`), then this one JSON line on stdout, and exits 0. The JSON line is tested offline in S20; the
+real run against the testnet RPC is not:
 
 ```
 {"at":"…","action":"blocked","reason":"relay.site_missing","n":null,"tx_hash":null,"detail":"site <label> is not registered in the contract"}
