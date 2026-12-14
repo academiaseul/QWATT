@@ -37,6 +37,10 @@ pages that read a contract now judge it against this file, through `assets/qwatt
    - a step manifest missing, out of order or for another network;
    - a transaction that Horizon testnet does not show as successful.
 
+   The check output must come from a `ceremony.mjs` that reports C4b and C4c: qwatt-soroban 4cbb4cc or later. On
+   14 Dec that commit is on its `refusals` branch, not on `main`; it must reach `main` before the ceremony. An older
+   check output is refused as `--check: not PASS: C4b-live, C4c-live, C4b-sim, C4c-sim`.
+
    It computes the two asset contracts from each asset's code and origin account.
 3. Open a PR with `evidence/testnet/contract.json`. Merging it is the production change.
 4. When the event archive runs and the v3 config is published (Diego), run step 2 again with
@@ -57,7 +61,8 @@ pages that read a contract now judge it against this file, through `assets/qwatt
   - The engine itself is covered by `ops/reconcile-v3.test.js`.
 - **14 Dec 2026: C4b and C4c added.** `node ops/contract-record.test.js`: 10/10. The record now needs the eleven checks
   `ceremony.mjs check` reports, in its order, and the test compares the list with `ceremony.mjs` itself when
-  qwatt-soroban is checked out beside QWATT (a stand-in RPC that only names its network; no chain). A build missing
+  qwatt-soroban is checked out beside QWATT (a stand-in RPC that only names its network; no chain). It compares with
+  whatever branch is checked out there: on 14 Dec, `refusals`. A build missing
   or failing C4b or C4c for either issuer is refused. The Chromium check above was not run again.
 - **NOT TESTED:**
   - the real testnet RPC and Horizon (not reachable from the build container);
