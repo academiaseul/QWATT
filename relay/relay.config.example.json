@@ -7,8 +7,8 @@
   "relay": {
     "contract_id": "C… qwatt-issuance, deployed at the 16–17 Dec ceremony",
     "relay_account": "G… the 2-of-2 relay account",
-    "site": "the site id registered by governance",
-    "level": 2,
+    "site": "the site label (the relay hashes it into the site id), registered by governance as class simulated (QWA0SIM) in v1: all input is A0",
+    "level": 0,
     "max_fee": 100000,
     "signers": { "proposer": "G… relay proposer key", "verifier": "G… relay verifier key" }
   }
