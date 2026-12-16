@@ -1,6 +1,6 @@
 # The published QWATT contract (`evidence/testnet/contract.json`)
 
-One file on qwatt.org says which contract is QWATT's on Stellar testnet. Until the setup ceremony (16–17 Dec 2026)
+One file on qwatt.org says which contract is QWATT's on Stellar testnet. Until the setup ceremony (Thu 17 Dec 2026, or Fri 18 Dec)
 its status is `pending`. After the ceremony, `ops/contract-record.js` writes it from the ceremony's own public inputs.
 Merging that change is the only edit the site needs.
 

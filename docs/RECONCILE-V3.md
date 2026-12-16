@@ -2,7 +2,7 @@
 
 Status (13 Dec 2026): **merged and deployed** to qwatt.org with PR #84 (`145dc77`); tested offline only, with the
 synthetic sets. Site-rule decision D-R5 approved by both founders on 13 Dec (Diego in his PR review, Jay in chat).
-The run config for the real deployment is published after the ceremony (16–17 Dec).
+The run config for the real deployment is published after the ceremony (Thu 17 Dec, or Fri 18 Dec).
 
 ## What it does
 `reconcile.html` gets a new section, «El contrato, contra los anclajes». In the browser it reads only public
@@ -154,7 +154,7 @@ refuses any other network.
   - the live `site()` counters: reading them needs the RPC (D-R2/D-R3, on branch `statements-browser`);
   - the governance account's 2-of-3.
 
-## After the ceremony (16–17 Dec)
+## After the ceremony (Thu 17 Dec, or Fri 18 Dec)
 1. Publish the run's v3 config: contract id, the two assets, relay keys, each site with its level and its
    anchor keys or (flow sites) `simulated.batches`, and the archive URL under `qwatt-verifier-log/<run>/events/`.
    The flow sites' batch files go beside it, in `qwatt-verifier-log/<run>/batches/`, before each accrual is sent.

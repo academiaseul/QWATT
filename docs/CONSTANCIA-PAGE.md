@@ -3,7 +3,7 @@
 Status (13 Dec 2026): **merged and deployed** to qwatt.org with PR #85 (`38ffcda`): `constancia.html` (record a
 statement) and `comprobar.html` (check one). Decisions D-R1 to D-R4 and D-R6 below were approved by both founders
 (Jay 11 and 13 Dec, Diego in his review of PR #85 on 13 Dec). **Not yet tried against the real testnet**: the
-contract is deployed at the ceremony (16–17 Dec). Its address goes into `evidence/testnet/contract.json`, and both
+contract is deployed at the ceremony (Thu 17 Dec, or Fri 18 Dec). Its address goes into `evidence/testnet/contract.json`, and both
 pages accept only that contract (`docs/CONTRACT-RECORD.md`, added 13 Dec).
 
 **Anchored batches** were merged and deployed with PR #86 (`dd11186`, 13 Dec).
@@ -59,7 +59,7 @@ D-R3: `https://soroban-testnet.stellar.org` added to the CSP `connect-src`, the 
   not in the repository): happy path to "record matches", wrong account selected, no wallet, signed by
   another key (refused before sending), tampered statement (sign button stays off); no horizontal scroll at 390 px.
 - **Not tested:** a real Freighter signature and a real `sendTransaction` on testnet. The testnet RPC is
-  not reachable from the build container; this needs a run on a founder's PC before the 16 Dec ceremony.
+  not reachable from the build container; this needs a run on a founder's PC before the ceremony (Thu 17 Dec, or Fri 18 Dec).
 
 ## What the SOW asks
 - **Retire page (Week 2, Jay):** the site's responsible party signs `retire()` in Freighter. No page ever
