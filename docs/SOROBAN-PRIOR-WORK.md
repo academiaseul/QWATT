@@ -25,7 +25,7 @@ Instaward #2.
 | 8 Dec | Relay as one account with two keys (2-of-2); spike and ceremony on testnet again, 8 Dec |
 | 11 Dec | Retire flow and record check; flows A/B/C runner (offline); public statement checker; toolchain pinned (Wasm `1138c965…`) |
 | 12–13 Dec | The twelve refusals runner (12/12 on the local network); `operate.mjs` for what follows the ceremony; rehearsal of the testnet event with stellar-cli (local) |
-| 13 Dec, evening | Flows B and C added to the rehearsal (58/58); archive of the 28 Nov and 8 Dec testnet runs before the 16 Dec reset, with an offline checker; the Token Policy text for the founders' signature; README and status for the public repository |
+| 13 Dec, evening | Flows B and C added to the rehearsal (58/58); archive of the 28 Nov and 8 Dec testnet runs, with an offline checker; the Token Policy text for the founders' signature; README and status for the public repository |
 
 ## What it does
 
@@ -51,7 +51,7 @@ Instaward #2.
 | Random sequences, model vs contract | 1,000 sequences, 30,000 steps, identical |
 | Property tests (proptest) | 7 invariants, pass |
 | Mutation check (10 planted bugs) | 10/10 caught, after adding 3 boundary cases the first run showed were missing |
-| Spike and ceremony on Stellar testnet | pass, 28 Nov and 8 Dec 2026 (earlier Wasm builds; archived before the 16 Dec reset) |
+| Spike and ceremony on Stellar testnet | pass, 28 Nov and 8 Dec 2026 (earlier Wasm builds; archived 13 Dec) |
 | The twelve refusals, local network | 12/12 refused for the expected reason, 12 Dec |
 | Rehearsal of the testnet event, local network | 58/58, 13 Dec |
 | Archive of the testnet runs | 91 transactions, including all 59 cited transactions that reached a ledger (the others were refused before one); re-archived byte-identical, 13 Dec |
@@ -72,11 +72,11 @@ Chile time, the time each pull request was merged.
 | 12 Dec, night | #86 | Proof page: a statement matched to the anchored batches behind its range |
 
 None of these has run against a deployment of the contract on testnet: the real one does not exist
-until the ceremony after the 16 Dec reset. Running them on it is sprint work.
+until the ceremony (Thu 17 Dec planned, Fri 18 Dec fallback). Running them on it is sprint work.
 
 ## Not done before Day 1
 
-- The ceremony on testnet with the pinned Wasm, after the 16 Dec reset.
+- The ceremony on testnet with the pinned Wasm (Thu 17 Dec planned, Fri 18 Dec fallback).
 - The anchoring account in format v2 for the new run: the setup script still writes a format v1 account.
 - Everything above run on the real deployment: the relay live, the event archive running from the
   ceremony, a retirement signed in Freighter on the retire page, a statement matched on the proof page,
