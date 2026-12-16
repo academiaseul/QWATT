@@ -68,31 +68,36 @@ was removed again. The backup exists and restores the right key. No key was type
 ## Instaward #2 key register
 
 *Instaward #2 (Mon 14 Dec 2026 – Tue 12 Jan 2027). Stellar testnet only.* Only public keys go in this
-table. A key is not an account: the testnet reset of Wed 16 Dec deletes the accounts, not the keys.
-Keys are made on Mon 14 Dec evening, or on Tue 15 Dec after the drill closes ([DRILLS.md](DRILLS.md)
-section C): the drill takes Tue 15 Dec from about 08:30 to 16:30, and nothing merges to `main` during it.
-The ceremony follows the reset: Thu 17 Dec planned, Fri 18 Dec fallback. Each holder adds their public
-key, once confirmed by voice, and the date their paper backup restored the same key. Backup dates go
-into this table after the drill closes.
+table. There is no testnet reset in December: Stellar took the 16 Dec reset off its calendar on 24 Nov.
+The ceremony is on Thu 17 Dec only if, before it, the texts are corrected, approval A-2 and the Token
+Policy are signed by both founders, the keys are backed up, and `scripts/rehearse-local.sh` passes on
+the final commit. Otherwise it is on Fri 18 Dec. So the keys are made on Wed 16 or Thu 17 Dec, before
+the ceremony. The stand-in drill follows the ceremony: Fri 18 Dec, or Mon 21 Dec if the ceremony moves
+([DRILLS.md](DRILLS.md)). Nothing merges to `main` during the drill. Each holder adds their public key,
+once confirmed by voice, and the date their paper backup restored the same key. The deployer, issuer
+and flow keys and the relay's site key are new keys, each separate from the governance, relay and
+anchoring keys.
 
 | Key | Holder | Where it lives | Public key | Paper backup tested |
 |---|---|---|---|---|
-| Governance 1 of 3 | Jay | own computer, stellar-cli identity | to make: Mon 14 evening, or Tue 15 after the drill | to do |
-| Governance 2 of 3 | Diego | own computer, stellar-cli identity | to make: Mon 14 evening, or Tue 15 after the drill | to do |
-| Governance 3 of 3 | the third signer (off-team): the holder of the Instaward #1 third key, confirmed by Jay on Mon 14 Dec | own computer, stellar-cli identity `qwatt-third`: the same key as the anchoring third | `GCA6IH2O4N3UOCLTEBEFQ6DA4Y4367G6SWRUTE47Y7VGBHIV64BAMBSD` (Instaward #1 third), confirmed by voice at the drill check on Mon 14 Dec evening ([DRILLS.md](DRILLS.md) A5): not done yet when this was written | Fri 6 Nov 2026 (backup drill, `b5726893…`). A new key: to do |
-| Relay proposer | Diego | proposer host, stellar-cli identity `qwatt-relay-proposer` of user `qwatt` | to make: Mon 14 evening, or Tue 15 after the drill | to do |
-| Relay verifier | Jay | verifier host (Jay's PC), stellar-cli identity `qwatt-relay-verifier` of user `qwatt` | to make: Mon 14 evening, or Tue 15 after the drill | to do |
-| Anchoring proposer | Diego | proposer host, stellar-cli identity `qwatt-proposer` of user `qwatt` | `GDGTDIZGF5PY5UZHWLLRIF7O3VYR5ZSYBKG5GZOBNOCL7PC44IRQQT5T` | Fri 6 Nov 2026 (backup drill, `b5726893…`) |
+| Governance 1 of 3 | Jay | own computer, stellar-cli identity | to make: Wed 16 or Thu 17, before the ceremony | to do |
+| Governance 2 of 3 | Diego | own computer, stellar-cli identity | to make: Wed 16 or Thu 17, before the ceremony | to do |
+| Governance 3 of 3 | the third signer (off-team): the holder of the Instaward #1 third key, confirmed by Jay on Mon 14 Dec | own computer, stellar-cli identity `qwatt-third`: the same key as the anchoring third | `GCA6IH2O4N3UOCLTEBEFQ6DA4Y4367G6SWRUTE47Y7VGBHIV64BAMBSD` (Instaward #1 third), to confirm by voice on a call before the ceremony (planned for the drill check of Mon 14 Dec evening, which moved with the drill) | Fri 6 Nov 2026 (backup drill, `b5726893…`). A new key: to do |
+| Relay proposer | Diego | proposer host, stellar-cli identity `qwatt-relay-proposer` of user `qwatt` | to make: Wed 16 or Thu 17, before the ceremony | to do |
+| Relay verifier | Jay | verifier host (Jay's PC), stellar-cli identity `qwatt-relay-verifier` of user `qwatt` | to make: Wed 16 or Thu 17, before the ceremony | to do |
+| Anchoring proposer (old, retired for Instaward #2) | Diego | proposer host, stellar-cli identity `qwatt-proposer` of user `qwatt` | `GDGTDIZGF5PY5UZHWLLRIF7O3VYR5ZSYBKG5GZOBNOCL7PC44IRQQT5T`. Its recovery words were exposed in a screenshot on 7 Dec (confirmed by Diego). Used only for the throwaway drill account ([DRILLS.md](DRILLS.md)); never put into the Instaward #2 anchoring account | Fri 6 Nov 2026 (backup drill, `b5726893…`) |
+| Anchoring proposer (new) | Diego | proposer host, a stellar-cli identity of user `qwatt` (the proposer unit signs with the name `qwatt-proposer`, so the new key takes that name before the Instaward #2 proposer starts) | to make, before the new anchoring account is set up; Diego reads it aloud to Jay first ([RUNBOOK.md](RUNBOOK.md), *Instaward #2: anchoring account v2*) | to do |
 | Anchoring verifier | Jay | verifier host (Jay's PC), stellar-cli identity `qwatt-verifier` of user `qwatt` | `GAJCK4PA3CFEZNQD3TLVWWSMHIXGIBV33SIYWZM6CUTMLH7LQKKSYI3U` | Fri 6 Nov 2026 (backup drill, `b5726893…`) |
 | Anchoring third | the third signer, as governance 3 of 3 | own computer, `qwatt-third`: the same key as governance 3 of 3 | `GCA6…MBSD`, as governance 3 of 3 | as governance 3 of 3 |
-| Deployer | to name | own computer, stellar-cli identity | to make: Mon 14 evening, or Tue 15 after the drill | to do (needed until ceremony step 6 deploys the contract) |
-| QWATT issuer | to name | own computer, stellar-cli identity | to make: Mon 14 evening, or Tue 15 after the drill | to do (needed until ceremony step 9 locks it) |
-| QWA0SIM issuer | to name | own computer, stellar-cli identity | to make: Mon 14 evening, or Tue 15 after the drill | to do (needed until ceremony step 10 locks it) |
-| Flow A responsible party (shared roof) | to name | own computer: Freighter, or a stellar-cli identity | to make: Mon 14 evening, or Tue 15 after the drill | to do, by its owner |
-| Flow B responsible party (billing check) | to name | own computer: Freighter, or a stellar-cli identity | to make: Mon 14 evening, or Tue 15 after the drill | to do, by its owner |
-| Flow C responsible party (self-generation) | to name | own computer: Freighter, or a stellar-cli identity | to make: Mon 14 evening, or Tue 15 after the drill | to do, by its owner |
-| The relay's site responsible party | Jay (decided Mon 14 Dec), with a key of its own: not his governance, relay or anchoring key | own computer: Freighter, or a stellar-cli identity | to make: Mon 14 evening, or Tue 15 after the drill; read aloud to Diego before the ceremony | to do |
+| Deployer | Diego | own computer, stellar-cli identity | to make: Wed 16 or Thu 17, before the ceremony | to do (needed until ceremony step 6 deploys the contract) |
+| QWATT issuer | Jay | own computer, stellar-cli identity | to make: Wed 16 or Thu 17, before the ceremony | to do (needed until ceremony step 9 locks it) |
+| QWA0SIM issuer | Diego | own computer, stellar-cli identity | to make: Wed 16 or Thu 17, before the ceremony | to do (needed until ceremony step 10 locks it) |
+| Flow A responsible party (shared roof) | Jay | own computer: Freighter, or a stellar-cli identity | to make: Wed 16 or Thu 17, before the ceremony | to do, by its owner |
+| Flow B responsible party (billing check) | Diego | own computer: Freighter, or a stellar-cli identity | to make: Wed 16 or Thu 17, before the ceremony | to do, by its owner |
+| Flow C responsible party (self-generation) | Jay | own computer: Freighter, or a stellar-cli identity | to make: Wed 16 or Thu 17, before the ceremony | to do, by its owner |
+| The relay's site responsible party | Jay (decided Mon 14 Dec), with a key of its own: not his governance, relay or anchoring key | own computer: Freighter, or a stellar-cli identity | to make: Wed 16 or Thu 17, before the ceremony; read aloud to Diego first | to do |
 
+- The holders of the deployer, issuer and flow keys were proposed by Diego and agreed by both founders.
 - The two issuers are locked at the ceremony (master weight 0, no signers). After that their keys can
   sign nothing, so their backups matter only until then.
 - Governance registers the relay's site with a responsible party too, so that key is in the table. It is the only
@@ -116,5 +121,6 @@ asks for them.
 
 ## Still open
 
-The stand-in drill and the kill tests did not run before the Instaward #1 start. They are planned for
-Tue 15 Dec 2026, on a throwaway rehearsal account on testnet ([DRILLS.md](DRILLS.md)).
+The stand-in drill and the kill tests did not run before the Instaward #1 start. They did not run on
+Tue 15 Dec 2026 either. They are now planned for Fri 18 Dec 2026 (fallback Mon 21 Dec), on a
+throwaway rehearsal account on testnet ([DRILLS.md](DRILLS.md)).
