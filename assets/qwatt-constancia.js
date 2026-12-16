@@ -1,7 +1,7 @@
 /* GENERATED FILE — do not edit by hand. Generator: protocol/build-constancia.js
  * Statements v1 and the SDK-free Soroban reader for constancia.html, embedded byte for byte.
  * Sources (SHA-256 of the file bytes, LF line endings as stored in git):
- *   protocol/statements.js    dbef28bed8e40c7658d5fd08a899a062c45f60d3cf973db758e523089416d62b
+ *   protocol/statements.js    f7151aef22a0dbb9c5be43adcd78e6045d568baa6be57b9c34d9fca15423c4b5
  *   protocol/soroban-lite.js  9656950a7407266fe517d2dbceab5b63f3c79663277f1ba49808e73f3fba1627
  *   protocol/browser-shim.js  0acd8489b626ccee234bdd432b1d101c2e8f6d76e87dc4f361f024d015c7f9ec  (the shim)
  * CI: node protocol/build-constancia.js --check
@@ -258,8 +258,8 @@
  * QWATT — statements v1, the documents a retirement points to (browser and Node)
  * ---------------------------------------------------------------------------
  * The same rules as qwatt-soroban statements/statements.mjs and statements/retire.mjs,
- * written for the browser build (protocol/build-browser.js embeds this file byte for
- * byte into assets/qwatt-protocol.js as api.statements). It only checks and hashes:
+ * written for the browser build (protocol/build-constancia.js embeds this file byte for
+ * byte into assets/qwatt-constancia.js). It only checks and hashes:
  * building a statement from private rows stays off the site.
  * protocol/conformance/statements-v1.json pins every hash to the qwatt-soroban output
  * and protocol/statements.test.js holds this file to it.
@@ -269,15 +269,25 @@
  *   Merkle node     sha256("QWATT/merkle/v1\0" ‖ left ‖ right); an unpaired node moves up unchanged
  *   commitment      sha256("QWATT/issuance/v1/retire\0" ‖ site_id ‖ class u32 BE ‖ start_wh u128 BE ‖
  *                          end_wh u128 BE ‖ statement_hash), as qwatt-issuance retire() returns it
+ *   disclaimer      bilingual, by data class: measured energy (live) or simulated energy (simulated);
+ *                   checkStatement refuses the other class's text
  * Never a price, an amount of money, a currency or a market field (Token Policy rule 3).
  */
 const crypto = require('crypto');
 
 const SCHEMA = 'qwatt.statement/v1';
 const TYPES = ['allocation', 'billing_check', 'self_generation'];
-const DISCLAIMER = {
-  es: 'Registro de energía medida en Stellar testnet. No es un certificado, un crédito ni un atributo ambiental, y no tiene precio.',
-  en: 'A record of measured energy on Stellar testnet. It is not a certificate, a credit or an environmental attribute, and it has no price.'
+/* The disclaimer depends on data_class (amended 14 Dec 2026, before any real use of v1): a statement about
+   simulated data must not read as measured energy. checkStatement refuses the other class's text. */
+const DISCLAIMERS = {
+  simulated: {
+    es: 'Registro de energía simulada en Stellar testnet; no es generación real. No es un certificado, un crédito ni un atributo ambiental, y no tiene precio.',
+    en: 'A record of simulated energy on Stellar testnet, not real generation. It is not a certificate, a credit or an environmental attribute, and it has no price.'
+  },
+  live: {
+    es: 'Registro de energía medida en Stellar testnet. No es un certificado, un crédito ni un atributo ambiental, y no tiene precio.',
+    en: 'A record of measured energy on Stellar testnet. It is not a certificate, a credit or an environmental attribute, and it has no price.'
+  }
 };
 const CLASS = { simulated: 0, live: 1 };
 const TAG = { statement: 'QWATT/statement/v1\u0000', row: 'QWATT/row/v1\u0000', merkle: 'QWATT/merkle/v1\u0000', retire: 'QWATT/issuance/v1/retire\u0000' };
@@ -361,7 +371,12 @@ function checkStatement(s) {
   if (Object.keys(rows).sort().join(',') !== 'count,root' || !Number.isSafeInteger(rows.count) || rows.count < 1 || !HEX32.test(rows.root)) throw new Error('rows: { count >= 1, root: 32 bytes hex }');
   if (s.type === 'self_generation' && rows.count !== 1) throw new Error('self_generation has exactly one row');
   const d = s.disclaimer || {};
-  if (Object.keys(d).length !== 2 || d.es !== DISCLAIMER.es || d.en !== DISCLAIMER.en) throw new Error('disclaimer must be the bilingual statements v1 disclaimer, unchanged');
+  const isText = (t) => Object.keys(d).length === 2 && d.es === t.es && d.en === t.en;
+  if (!isText(DISCLAIMERS[s.data_class])) {
+    const other = Object.keys(DISCLAIMERS).filter((c) => isText(DISCLAIMERS[c]))[0];
+    if (other) throw new Error('disclaimer: the ' + other + ' text on a ' + s.data_class + ' statement (the disclaimer must match data_class)');
+    throw new Error('disclaimer must be the bilingual statements v1 disclaimer, unchanged');
+  }
   if (s.note != null && (typeof s.note !== 'string' || s.note.length > 280)) throw new Error('note: a string of at most 280 characters');
   forbidKeys(s, 'statement');
   return s;
@@ -408,7 +423,7 @@ function checkRecord(s, record) {
   return { ok: reasons.length === 0, reasons: reasons };
 }
 
-module.exports = { SCHEMA, TYPES, DISCLAIMER, CLASS, canonical, statementHash, rowCommitment, verifyRow, checkStatement, retireCommitment, retireArgs, checkRecord };
+module.exports = { SCHEMA, TYPES, DISCLAIMERS, CLASS, canonical, statementHash, rowCommitment, verifyRow, checkStatement, retireCommitment, retireArgs, checkRecord };
   });
   var M1 = load(function (module, exports, require, Buffer) {
 /* ──── protocol/soroban-lite.js (verbatim) ──── */
@@ -673,7 +688,7 @@ module.exports = { strkeyDecode, strkeyEncode, scBytes, scU128, decodeScVal, vie
   var api = {
     prepare: M0.retireArgs, check: M0.checkStatement, recordOk: M0.checkRecord, statementHash: M0.statementHash, verifyRow: M0.verifyRow,
     inspect: M1.inspectRetire, signedOk: M1.checkSigned, viewTx: M1.viewTx, scBytes: M1.scBytes, decodeScVal: M1.decodeScVal, txHash: M1.txHash,
-    sources: [{"path":"protocol/statements.js","sha256":"dbef28bed8e40c7658d5fd08a899a062c45f60d3cf973db758e523089416d62b"},{"path":"protocol/soroban-lite.js","sha256":"9656950a7407266fe517d2dbceab5b63f3c79663277f1ba49808e73f3fba1627"}]
+    sources: [{"path":"protocol/statements.js","sha256":"f7151aef22a0dbb9c5be43adcd78e6045d568baa6be57b9c34d9fca15423c4b5"},{"path":"protocol/soroban-lite.js","sha256":"9656950a7407266fe517d2dbceab5b63f3c79663277f1ba49808e73f3fba1627"}]
   };
   if (typeof module === 'object' && module.exports) module.exports = api; else root.QWATT_CONSTANCIA = api;
 }(typeof self !== 'undefined' ? self : this));

@@ -12,7 +12,7 @@ const path = require('path');
 const crypto = require('crypto');
 const S = require('@stellar/stellar-sdk');
 const A = require('./accrual');
-const { RelayProposer, RelayVerifier, KEEP_MARGIN_S } = require('./services');
+const { RelayProposer, RelayVerifier, KEEP_MARGIN_S, runLoop } = require('./services');
 const SG = require('./signer');
 const { makeHorizonHistory } = require('./history');
 
@@ -59,13 +59,13 @@ function fakeHorizon(records) {
   return { records, calls, history: makeHorizonHistory('https://horizon.test', K.anchor.publicKey(), { fetchJson, pageLimit: 2 }) };
 }
 
-/** Fake RPC: the relay account (2-of-2) and qwatt-issuance's accrue rule (seq replay, digest chain, class). */
-function fakeRpc({ siteClass = 1, registered = true, resourceFee = 6000 } = {}) {
+/** Fake RPC: the relay account (2-of-2) and qwatt-issuance's accrue rule (seq replay, digest chain, level against class). */
+function fakeRpc({ siteClass = 1, registered = true, resourceFee = 6000, cfg = CFG } = {}) {
   const st = {
     seq: 5000n, resourceFee, txs: new Map(), sent: [], ledger: 100, sendError: false,
     site: registered ? { class: siteClass, frozen: false, next_seq: 0n, cumulative_mwh: 0n, accrual_digest: Buffer.alloc(32) } : null,
   };
-  const siteId = A.contractSiteId(CFG.relay.site);
+  const siteId = A.contractSiteId(cfg.relay.site);
   const siteVal = () => (st.site == null ? S.xdr.ScVal.scvVoid() : S.nativeToScVal({
     class: st.site.class, frozen: st.site.frozen, next_seq: st.site.next_seq, cumulative_mwh: st.site.cumulative_mwh, accrual_digest: st.site.accrual_digest,
   }, { type: { class: ['symbol', 'u32'], frozen: ['symbol'], next_seq: ['symbol', 'u64'], cumulative_mwh: ['symbol', 'u128'], accrual_digest: ['symbol'] } }));
@@ -98,7 +98,8 @@ function fakeRpc({ siteClass = 1, registered = true, resourceFee = 6000 } = {}) 
       st.seq += 1n; st.ledger += 1;
       const a = fld(call(tx), 'args').map((v) => S.scValToNative(v));
       const [sid, n, cum, bh, level] = a;
-      let ok = st.site && Buffer.from(sid).equals(siteId) && BigInt(n) === st.site.next_seq && BigInt(cum) >= st.site.cumulative_mwh && Number(level) === CFG.relay.level;
+      let ok = st.site && Buffer.from(sid).equals(siteId) && BigInt(n) === st.site.next_seq && BigInt(cum) >= st.site.cumulative_mwh && Number(level) === cfg.relay.level
+        && Number(level) <= 2 && (Number(level) === 0) === (st.site.class === 0);   // the contract: A0 only on a simulated site, A1/A2 only on a live one
       if (ok) {
         st.site.accrual_digest = A.accrualDigest(st.site.accrual_digest, siteId, BigInt(n), BigInt(cum), Number(level), Buffer.from(bh));
         st.site.next_seq += 1n; st.site.cumulative_mwh = BigInt(cum);
@@ -122,11 +123,12 @@ const ANCHORS = [anchorRecord(0, 1000), anchorRecord(1, 2500), anchorRecord(3, 2
 function world(o = {}) {
   const feedDir = tmp(), stateDir = tmp();
   const h = fakeHorizon(o.records || ANCHORS.slice());
-  const rpc = fakeRpc(o);
+  const cfg = o.cfg || CFG;
+  const rpc = fakeRpc({ ...o, cfg });
   let now = T0;
   const clock = () => now;
-  const proposer = new RelayProposer({ cfg: CFG, rpc, history: h.history, signer: o.proposerSigner || SG.keypairSigner(K.proposer), feedDir, now: clock });
-  const verifier = new RelayVerifier({ cfg: CFG, rpc, history: h.history, signer: o.verifierSigner || SG.keypairSigner(K.verifier), reader: o.reader || dirReader(feedDir), stateDir, now: clock, sleep: async () => {}, pollTries: 3 });
+  const proposer = new RelayProposer({ cfg, rpc, history: h.history, signer: o.proposerSigner || SG.keypairSigner(K.proposer), feedDir, now: clock });
+  const verifier = new RelayVerifier({ cfg, rpc, history: h.history, signer: o.verifierSigner || SG.keypairSigner(K.verifier), reader: o.reader || dirReader(feedDir), stateDir, now: clock, sleep: async () => {}, pollTries: 3 });
   const decisions = () => (fs.existsSync(verifier.decisionsFile) ? fs.readFileSync(verifier.decisionsFile, 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l)) : []);
   return { feedDir, stateDir, h, rpc, proposer, verifier, decisions, advance: (s) => { now += s; }, pending: (n) => path.join(feedDir, 'relay', 'pending', `${n}.xdr`) };
 }
@@ -329,6 +331,34 @@ test('S18 relay config: TESTNET by name is expanded; the public network is refus
   assert(/testnet only/.test((() => { try { loadRelayConfig(f); } catch (e) { return e.message; } return ''; })()), 'public refused');
   fs.writeFileSync(f, JSON.stringify({ ...base, rpc_url: '' }));
   assert(/rpc_url/.test((() => { try { loadRelayConfig(f); } catch (e) { return e.message; } return ''; })()), 'rpc_url required');
+});
+
+test('S19 v1 (relay.config.example.json): level 0 on the site registered as simulated accrues all four anchors in order; on a live site it is blocked', async () => {
+  const v1 = { ...CFG, relay: { ...CFG.relay, level: 0 } };
+  const w = world({ cfg: v1, siteClass: 0 });
+  for (let i = 0; i < 4; i++) { eq((await w.proposer.tick()).action, 'proposed', 'propose ' + i); eq((await w.verifier.tick()).action, 'landed', 'land ' + i); }
+  eq(w.rpc.st.site.next_seq, 4n, 'four accruals'); eq(w.rpc.st.site.cumulative_mwh, 9100n, 'total');
+  eq((await w.proposer.tick()).action, 'up_to_date', 'the level 0 digest replays');
+  eq(w.decisions().filter((d) => d.action === 'signed').map((d) => d.batch_seq).join(','), '0,1,3,4', 'in anchor order');
+  const live = world({ cfg: v1, siteClass: 1 });
+  eq((await live.proposer.tick()).plan.reason, 'relay.level_mismatch', 'proposer');
+  eq((await live.verifier.tick()).plan.reason, 'relay.level_mismatch', 'verifier');
+  eq(live.rpc.st.sent.length, 0, 'nothing sent');
+});
+
+test('S20 --once prints the plan\'s reason: an unregistered site logs relay.site_missing, a live site relay.level_mismatch; a tick\'s own reason is kept', async () => {
+  const once = async (service) => { const lines = []; await runLoop(service, { once: true, log: (l) => lines.push(l) }); eq(lines.length, 1, 'one line'); return JSON.parse(lines[0]); };
+  const missing = await once(world({ registered: false }).proposer);
+  eq(missing.action, 'blocked', 'action'); eq(missing.reason, 'relay.site_missing', 'reason'); eq(missing.n, null, 'n');
+  eq(missing.detail, 'site cl-test-site is not registered in the contract', 'detail');
+  eq(missing.tx_hash, null, 'tx_hash');
+  eq(Object.keys(missing).join(','), 'at,action,reason,n,tx_hash,detail', 'the fields of a line');
+  const v1 = { ...CFG, relay: { ...CFG.relay, level: 0 } };
+  const live = await once(world({ cfg: v1, siteClass: 1 }).verifier);
+  eq(live.action, 'blocked', 'verifier action'); eq(live.reason, 'relay.level_mismatch', 'verifier reason'); assert(/level 0 does not fit/.test(live.detail), live.detail);
+  eq((await once(world().verifier)).reason, 'relay.no_pending', 'a waiting tick keeps its own reason');
+  const fee = await once(world({ resourceFee: 200000 }).proposer);
+  eq(fee.reason, 'relay.fee_too_high', 'a blocked fee keeps its own reason'); assert(/above max_fee/.test(fee.detail), fee.detail);
 });
 
 (async () => {

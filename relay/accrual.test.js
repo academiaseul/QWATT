@@ -183,6 +183,22 @@ test('planNext: site not registered, frozen, or level against its class → bloc
   eq(A.planNext({ anchors, site: sim, cfg }).reason, 'relay.level_mismatch', 'level 2 on a simulated site');
 });
 
+test('v1, as relay.config.example.json: level 0 (A0) plans on a site of class simulated (QWA0SIM) and is blocked on a live one', () => {
+  const ex = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, 'relay.config.example.json'), 'utf8'));
+  eq(ex.relay.level, 0, 'the example level');
+  assert(/class simulated \(QWA0SIM\)/.test(ex.relay.site), `the example says the site is class simulated (QWA0SIM): ${ex.relay.site}`);
+  const v1 = { ...cfg, relay: { ...cfg.relay, level: ex.relay.level } };
+  const anchors = A.anchorsFromHistory(history, v1);
+  const sim = (n) => ({ ...siteAfter(n, { level: 0 }), class: 0 });
+  const first = A.planNext({ anchors, site: sim(0), cfg: v1 });
+  eq(first.status, 'next', 'level 0 on a simulated site'); eq(first.n, 0n, 'accrual seq 0');
+  const third = A.planNext({ anchors, site: sim(2), cfg: v1 });
+  eq(third.status, 'next', 'the digest replays at level 0'); eq(third.n, 2n, 'accrual seq'); eq(third.anchor.seq, 3, 'batch seq');
+  eq(A.planNext({ anchors, site: sim(4), cfg: v1 }).status, 'up_to_date', 'all accrued');
+  eq(A.planNext({ anchors, site: siteAfter(0), cfg: v1 }).reason, 'relay.level_mismatch', 'level 0 on a live site');
+  eq(A.planNext({ anchors, site: sim(2), cfg }).reason, 'relay.level_mismatch', 'level 2 on the simulated site');
+});
+
 /* ---------- the pending accrual: built by the proposer, judged by the verifier ---------- */
 
 function pendingAccrual({ n = 2n, anchor = null, source = relayKp.publicKey(), fee = '150000', minTime = NOW - 300, maxTime = NOW + 3300,

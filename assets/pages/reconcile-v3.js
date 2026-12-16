@@ -13,7 +13,9 @@
   'use strict';
   var d = root.document;
   if (!d) return;
-  var R3 = root.QWATT_RECONCILE3;
+  var R3 = root.QWATT_RECONCILE3, CT = root.QWATT_CONTRACT;
+  /* the published QWATT contract (evidence/testnet/contract.json): which run is QWATT's, and its config */
+  var pub = CT ? CT.load() : Promise.resolve({ state: 'unreadable', record: null, problems: ['assets/qwatt-contract.js did not load'] });
   var $ = function (id) { return d.getElementById(id); };
 
   var DEMO = { reconciled: '/evidence/demo/reconcile-v3/reconciled/config.json', broken: '/evidence/demo/reconcile-v3/broken/config.json' };
@@ -22,7 +24,7 @@
 
   var W = { RECONCILED: { es: 'CONCILIADO', en: 'RECONCILED' }, PENDING: { es: 'PENDIENTE', en: 'PENDING' }, BROKEN: { es: 'ROTO', en: 'BROKEN' } };
   var V = {
-    RECONCILED: { es: 'El registro del contrato cuadra con los anclajes: cada acumulación es un lote anclado con dos firmas, cada constancia cierra un tramo ya acumulado y ninguna unidad queda fuera de una constancia.', en: "The contract's record matches the anchors: every accrual is a batch anchored with two signatures, every statement closes a range already accrued, and no unit is left outside a statement." },
+    RECONCILED: { es: 'El registro del contrato cuadra con sus lotes: cada acumulación es un lote anclado con dos firmas (o, en un sitio simulado, un archivo de lote publicado), cada constancia cierra un tramo ya acumulado y ninguna unidad queda fuera de una constancia.', en: "The contract's record matches its batches: every accrual is a batch anchored with two signatures (or, on a simulated site, a published batch file), every statement closes a range already accrued, and no unit is left outside a statement." },
     PENDING: { es: 'Nada se contradice, pero falta algo por llegar: anclajes que el relé aún no acumula, o un archivo de eventos atrasado. Es normal mientras la corrida avanza.', en: 'Nothing contradicts anything, but something has not arrived yet: anchors the relay has not accrued, or an event archive that is behind. Normal while the run goes on.' },
     BROKEN: { es: 'Algo no cuadra. Cada línea rota dice qué encontró y dónde.', en: 'Something does not match. Each broken line says what it found and where.' }
   };
@@ -32,7 +34,8 @@
     contracts: { t: { es: 'Contratos', en: 'Contracts' }, d: { es: 'Los dos contratos de activo salen de su código y su cuenta de origen en esta red, y el archivo cubre el contrato QWATT y los dos.', en: 'Both asset contracts follow from their code and origin account on this network, and the archive covers the QWATT contract and both of them.' } },
     events: { t: { es: 'Eventos', en: 'Events' }, d: { es: 'Cada evento archivado se decodifica aquí (XDR) y es uno de los que estos contratos deben escribir.', en: 'Every archived event is decoded here (XDR) and is one these contracts are meant to write.' } },
     accruals: { t: { es: 'Acumulaciones', en: 'Accruals' }, d: { es: 'Por sitio: n.º 0, 1, 2… sin huecos, el resumen encadenado recalculado y Wh = piso(mWh / 1000).', en: 'Per site: numbers 0, 1, 2… with no hole, the chained digest recomputed, and Wh = floor(mWh / 1000).' } },
-    anchors: { t: { es: 'Anclajes', en: 'Anchors' }, d: { es: 'La acumulación n lleva la huella y el total del anclaje n, firmado por proponente + verificador (o proponente + tercer firmante, el suplente).', en: 'Accrual n carries the hash and total of anchor n, signed by proposer + verifier (or proposer + third signer, the stand-in).' } },
+    anchors: { t: { es: 'Anclajes', en: 'Anchors' }, d: { es: 'En un sitio con anclajes: la acumulación n lleva la huella y el total del anclaje n, firmado por proponente + verificador (o proponente + tercer firmante, el suplente).', en: 'On a site with anchors: accrual n carries the hash and total of anchor n, signed by proposer + verifier (or proposer + third signer, the stand-in).' } },
+    simulated: { t: { es: 'Lotes simulados', en: 'Simulated batches' }, d: { es: 'En un sitio simulado (nivel A0, sin anclajes): el archivo de cada lote está publicado, su SHA-256 es la huella de la acumulación, y dice datos simulados y el mismo sitio, número y total.', en: 'On a simulated site (level A0, no anchors): each batch file is published, its SHA-256 is the accrual\'s hash, and it says simulated data and the same site, number and total.' } },
     ranges: { t: { es: 'Tramos de las constancias', en: 'Statement ranges' }, d: { es: 'Desde 0 Wh, sin huecos ni solapes, nunca más allá de lo acumulado antes; cada constancia una sola vez, con su compromiso recalculado.', en: 'From 0 Wh, with no hole and no overlap, never past what was accrued before; each statement once, its commitment recomputed.' } },
     pairs: { t: { es: 'Unidades de cada constancia', en: "Each statement's units" }, d: { es: 'La transacción de cada constancia crea las unidades de su tramo y las destruye en la misma llamada, en el activo de su clase. Ningún otro evento de activo.', en: "Each statement's transaction creates its range's units and destroys them in the same call, on its class's asset. No other asset event." } },
     zero: { t: { es: 'Ninguna unidad fuera de una constancia', en: 'No unit outside a statement' }, d: { es: 'Horizon: nadie tiene unidades de los dos activos (cuentas, pools ni contratos), y en el archivo lo creado y lo destruido suman cero.', en: 'Horizon: nobody holds units of either asset (accounts, pools or contracts), and in the archive what was created and destroyed nets to zero.' } },
@@ -56,10 +59,17 @@
     failed: { es: 'No se pudo conciliar: {m}', en: 'Could not reconcile: {m}' },
     noUrl: { es: 'Escribe la URL de una configuración v3.', en: 'Enter the URL of a v3 configuration.' },
     noEngine: { es: 'El código de conciliación no cargó; recarga la página.', en: 'The reconciliation code did not load; reload the page.' },
+    pubRun: { es: 'Corrida de Instaward #2 en Stellar testnet: el contrato publicado de QWATT {c}, desplegado en la ceremonia del {d}.', en: 'The Instaward #2 run on Stellar testnet: the published QWATT contract {c}, deployed at the ceremony of {d}.' },
+    pubGo: { es: 'Conciliar la corrida publicada', en: 'Reconcile the published run' },
+    pubWait: { es: 'Contrato publicado {c}, desplegado el {d}. Su configuración v3 se publica cuando el archivo de eventos esté en marcha.', en: 'Published contract {c}, deployed on {d}. Its v3 configuration is published once the event archive is running.' },
+    isPub: { es: 'Es el contrato publicado de QWATT.', en: 'It is the published QWATT contract.' },
+    notPub: { es: 'No es el contrato publicado de QWATT ({p}): esta corrida describe otro despliegue y no prueba nada sobre QWATT.', en: 'It is not the published QWATT contract ({p}): this run describes another deployment and proves nothing about QWATT.' },
+    noPub: { es: 'El contrato de QWATT aún no está publicado (ceremonia en testnet, 16–17 dic): esta corrida no es la de QWATT.', en: 'The QWATT contract is not published yet (testnet ceremony, 16–17 Dec): this run is not QWATT\'s.' },
+    pubUnread: { es: 'No pudimos leer el contrato publicado: no sabemos si esta corrida es la de QWATT.', en: 'Could not read the published contract: we cannot tell whether this run is QWATT\'s.' },
     ok: { es: 'sin observaciones', en: 'nothing found' }
   };
   var WHAT = { archive: { es: 'el archivo de eventos', en: 'the event archive' }, snapshot: { es: 'las respuestas de ejemplo', en: 'the example answers' },
-    horizon: { es: 'Horizon', en: 'Horizon' }, anchors: { es: 'los anclajes', en: 'the anchors' } };
+    horizon: { es: 'Horizon', en: 'Horizon' }, anchors: { es: 'los anclajes', en: 'the anchors' }, batches: { es: 'los archivos de lotes simulados', en: 'the simulated batch files' } };
 
   /* == helpers (both languages into a node, as a data-l pair) == */
 
@@ -91,11 +101,17 @@
   function render(rep, how) {
     var box = $('v3Verdict');
     box.textContent = '';
-    box.className = 'q-verdict ' + (rep.verdict === 'RECONCILED' ? 'v-ok' : rep.verdict === 'PENDING' ? 'v-pending' : 'v-broken');
+    /* a run that is not on the published QWATT contract (and not one of the examples) proves nothing about QWATT:
+       it says so first, and its verdict word is not shown as a QWATT verdict (no green, no red) */
+    var jj = rep.demo || !rep.pub ? null : CT ? CT.judge(rep.pub, rep.contract) : 'unreadable';
+    var foreign = jj !== null && jj !== 'ok';
+    box.className = 'q-verdict ' + (foreign ? 'v-foreign' : rep.verdict === 'RECONCILED' ? 'v-ok' : rep.verdict === 'PENDING' ? 'v-pending' : 'v-broken');
     box.appendChild(el('p', 'v-word', W[rep.verdict]));
     var body = el('div', 'v-body');
+    if (foreign) body.appendChild(el('p', 'v-other', jj === 'pending' ? T.noPub : jj === 'unreadable' ? T.pubUnread : T.notPub, { p: rep.pub.record ? rep.pub.record.contract : '' }));
     body.appendChild(el('p', null, V[rep.verdict]));
     if (rep.demo) body.appendChild(el('p', 'v-intro', T.demo));
+    else if (jj === 'ok') body.appendChild(el('p', 'v-intro', T.isPub));
     if (how === 'tamper') body.appendChild(el('p', 'v-intro', T.tampered));
     body.appendChild(el('p', 'v-intro', T.read, { t: when(rep.read_at), src: rep.demo ? T.srcDemo : (rep.commit ? 'commit ' + rep.commit.slice(0, 7) : '—') }));
     box.appendChild(body);
@@ -181,6 +197,7 @@
         onProgress: function (w) { var k = String(w).split(' ')[0]; say(T.loading, { what: WHAT[k] || w }); }
       });
       $('v3Progress').textContent = '';
+      rep.pub = await pub;
       render(rep, how);
     } catch (e) {
       say(T.failed, { m: e && e.message ? e.message : String(e) });
@@ -203,6 +220,21 @@
       run(u, 'url');
     });
     $('v3In').addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); $('v3Go').click(); } });
+    pub.then(showPublished);
+  }
+
+  /** After the ceremony, the note above the examples names the published contract and runs its config. */
+  function showPublished(info) {
+    var box = $('v3Run');
+    if (!box || !info || info.state !== 'live') return;
+    var r = info.record, url = CT.configUrl(info);
+    put(box, url ? T.pubRun : T.pubWait, { c: r.contract, d: r.deployed });
+    if (!url) return;
+    var b = el('button', 'q-btn', T.pubGo);
+    b.type = 'button'; b.setAttribute('data-v3', 'published');
+    b.addEventListener('click', function () { run(url, 'published'); });
+    box.appendChild(d.createTextNode(' '));
+    box.appendChild(b);
   }
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', start); else start();
 }(typeof self !== 'undefined' ? self : this));

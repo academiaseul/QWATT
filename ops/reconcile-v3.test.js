@@ -16,6 +16,7 @@ const R3 = require('../assets/qwatt-reconcile3.js');
 const NAMES = require('../assets/qwatt-reconcile3-names.js');
 const F = require('./test-fixtures/reconcile-v3.js');
 const EV = require('../archive/events.js');
+const { EventArchiver } = require('../archive/archiver.js');
 const ACC = require('../relay/accrual.js');
 
 let passed = 0, failed = 0;
@@ -205,16 +206,30 @@ test('a create and destroy pair on the wrong asset, or of the wrong size, is BRO
   eq(rep.verdict, 'BROKEN', 'wrong size'); eq(notOk(rep), 'pairs:broken zero:broken', 'pairs and zero');
 });
 
+test('the fixture writes archive.json exactly as the archiver does', () => {
+  const files = filesOf(), dir = fs.mkdtempSync(path.join(os.tmpdir(), 'r3-'));
+  new EventArchiver({ dir, header: JSON.parse(files['events/archive.json']), rpc: async () => { throw new Error('no RPC here'); } }).init();
+  eq(fs.readFileSync(path.join(dir, 'archive.json'), 'utf8'), files['events/archive.json'], 'archive.json');
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
 test('the browser archive check agrees with archive/events.js on the same directories', async () => {
-  const cases = [filesOf(), filesOf({ defects: ['archive-gap'] }), (() => { const f = filesOf(); f['events/segments/1000-1719.jsonl'] += 'x\n'; return f; })()];
+  const header = (f, fn) => { f['events/archive.json'] = fn(JSON.parse(f['events/archive.json'])); return f; };
+  const cases = [filesOf(), filesOf({ defects: ['archive-gap'] }), (() => { const f = filesOf(); f['events/segments/1000-1719.jsonl'] += 'x\n'; return f; })(),
+    header(filesOf(), (h) => JSON.stringify(h) + '\n'),                                               // compact: the same header
+    header(filesOf(), (h) => JSON.stringify({ network_passphrase: h.network_passphrase, ...h }, null, 2) + '\n'),   // keys in another order
+    header(filesOf(), (h) => JSON.stringify({ ...h, extra: 1 }, null, 2) + '\n')];
+  const verdicts = [];
   for (const files of cases) {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'r3-'));
     for (const [rel, text] of Object.entries(files)) if (rel.startsWith('events/')) { fs.mkdirSync(path.dirname(path.join(dir, rel)), { recursive: true }); fs.writeFileSync(path.join(dir, rel), text); }
     const node = EV.checkArchive(path.join(dir, 'events'));
     const web = await R3.verifyArchive({ header: files['events/archive.json'], manifest: files['events/manifest.jsonl'], segment: async (rel) => files['events/' + rel] == null ? null : files['events/' + rel] });
     eq(web.ok, node.ok, 'ok'); eq(web.gaps.length, node.gaps.length, 'gaps'); eq(web.problems.length, node.problems.length, 'problem count');
+    verdicts.push(web.ok);
     fs.rmSync(dir, { recursive: true, force: true });
   }
+  eq(verdicts.join(), 'true,true,false,true,false,false', 'indented or compact is the same header; another key order or an extra key is not (a declared gap is a gap, not a fault, in both)');
 });
 
 test('the config is checked before anything is read', async () => {
@@ -293,6 +308,96 @@ test('proof: not archived yet is pending; a range past what was accrued is broke
   const p2 = R3.proveStatement(await run(proofFiles(short)), want());
   eq(p2.state, 'broken', 'past accrued'); eq(codes(p2), 'uncovered lines', 'codes'); eq(p2.lines.join(), 'ranges', 'the ranges line is broken too');
   eq(p2.covered_wh, 400000n, 'accrual 3 would cover the rest, but it was archived after the statement, so it cannot back it');
+});
+
+/* == simulated sites: no anchors, a published batch file per accrual == */
+const simFiles = (o) => F.asFiles(F.scenario({ simulated: true, ...(o || {}) }));
+const batchRels = (files) => Object.keys(files).filter((k) => k.startsWith('batches/'));
+const simNotes = (rep) => rep.checks.find((c) => c.id === 'simulated').notes.join(' | ');
+
+test('a simulated site (level 0, no anchors) reconciles from its published batch files', async () => {
+  const files = simFiles(), rep = await run(files);
+  eq(rep.verdict, 'RECONCILED', 'verdict (' + notOk(rep) + ')'); eq(notOk(rep), '', 'every line ok');
+  eq(rep.checks.length, 12, 'twelve lines'); eq(rep.checks[6].id, 'simulated', 'the simulated line follows the anchors line');
+  const s = rep.sites[0];
+  eq(s.simulated, true, 'simulated site'); eq(s.anchors, 0, 'no anchors read'); eq(s.waiting, 0, 'nothing waiting'); eq(s.accruals.length, 6, 'accruals');
+  assert(s.accruals.every((x) => x.sim_ok && x.batch_url === 'mem://x/batches/' + x.batch_hash + '.json'), 'every accrual has its file, at its hash');
+  eq(batchRels(files).length, 6, 'six files'); eq(s.accrued_wh, 7777n, 'accrued'); eq(s.closed_wh, 6000n, 'in statements');
+  eq(JSON.parse(files['horizon.json']).anchors && Object.keys(JSON.parse(files['horizon.json']).anchors).length, 0, 'the snapshot holds no anchors');
+});
+
+test('a simulated batch file that is missing, changed, or says another site, seq, total, class or format is BROKEN on that line alone', async () => {
+  const cases = [
+    ['missing', (f) => { delete f[batchRels(f)[2]]; }, null, /accrual 2: batch file [0-9a-f]{12}….json is not published/],
+    ['one byte changed', (f) => { const k = batchRels(f)[1]; f[k] = f[k].replace('"seq":1', '"seq": 1'); }, null, /accrual 1: [0-9a-f]{12}….json hashes to/],
+    ['another total', null, (i, d) => (i === 2 ? { ...d, cumulative_mwh: '3999998' } : d), /accrual 2: .*says total "3999998" mWh, the accrual says 3999999/],
+    ['a number for the total', null, (i, d) => (i === 0 ? { ...d, cumulative_mwh: 1234567 } : d), /accrual 0: .*says total 1234567 mWh/],
+    ['another seq', null, (i, d) => (i === 3 ? { ...d, seq: 4 } : d), /accrual 3: .*says seq 4, the accrual is seq 3/],
+    ['another site', null, (i, d) => (i === 0 ? { ...d, site: 'another-site' } : d), /accrual 0: .*is for site "another-site"/],
+    ['another site id', null, (i, d) => (i === 0 ? { ...d, site_id: sha('x') } : d), /accrual 0: .*is for site/],
+    ['measured data', null, (i, d) => (i === 5 ? { ...d, data_class: 'measured' } : d), /accrual 5: .*data_class "measured", not "simulated"/],
+    ['another format', null, (i, d) => (i === 4 ? { ...d, format: 'qwatt-batch/v9' } : d), /accrual 4: .*is not qwatt-simulated-batch\/v1/],
+    ['no site', null, (i, d) => { if (i !== 1) return d; const { site, ...rest } = d; return rest; }, /accrual 1: .*names no site/],
+  ];
+  for (const [what, edit, batchEdit, re] of cases) {
+    const files = simFiles(batchEdit ? { batchEdit } : {});
+    if (edit) edit(files);
+    const rep = await run(files);
+    eq(rep.verdict, 'BROKEN', what); eq(notOk(rep), 'simulated:broken', what + ': only the simulated line');
+    assert(re.test(simNotes(rep)), what + ': ' + simNotes(rep));
+  }
+  const fine = [
+    ['the site by its id', (i, d) => { const { site, ...rest } = d; return { ...rest, site_id: rep0.sites[0].id }; }],
+    ['seq as a decimal string', (i, d) => ({ ...d, seq: String(d.seq) })],
+    ['more fields', (i, d) => ({ ...d, period: '2026-12-16' })],
+  ];
+  const rep0 = await run(simFiles());
+  for (const [what, batchEdit] of fine) { const rep = await run(simFiles({ batchEdit })); eq(rep.verdict, 'RECONCILED', what + ' (' + simNotes(rep) + ')'); }
+});
+
+test('a site is backed by anchors or, at level 0 only, by simulated batch files, never both or neither', async () => {
+  const base = JSON.parse(simFiles()['config.json']), an = JSON.parse(filesOf()['config.json']).sites[0].anchors, id = base.sites[0].id;
+  const bad = [
+    [[{ id, level: 1, simulated: { batches: 'batches/' } }], /level must be 0/],
+    [[{ id, level: 0, simulated: { batches: 'batches/' }, anchors: an }], /both anchors and simulated/],
+    [[{ id, level: 0, simulated: {} }], /simulated needs batches/],
+    [[{ id, level: 2 }], /anchors needs account/],
+    [[{ id, level: 0, simulated: { batches: 'batches/' } }, { id, level: 0, anchors: an }], /repeats site/],
+  ];
+  for (const [sites, re] of bad) {
+    const files = simFiles(); files['config.json'] = JSON.stringify({ ...base, sites });
+    let msg = ''; try { await run(files); } catch (e) { msg = e.message; }
+    assert(re.test(msg), `${JSON.stringify(sites).slice(0, 80)} → ${msg || 'no error'}`);
+  }
+  eq(R3.checkConfig({ ...base, sites: [{ id, level: 0, anchors: an }] }).length, 0, 'a level-0 site with anchors (relay-anchored simulated input) is still fine');
+});
+
+test('a simulated site next to an anchored one: each is checked its own way', async () => {
+  const files = simFiles(), c = JSON.parse(files['config.json']);
+  c.sites.push({ id: sha('a second, anchored site'), level: 1, anchors: JSON.parse(filesOf()['config.json']).sites[0].anchors });
+  files['config.json'] = JSON.stringify(c);
+  const snap = JSON.parse(files['horizon.json']); snap.anchors = JSON.parse(filesOf()['horizon.json']).anchors; files['horizon.json'] = JSON.stringify(snap);
+  const rep = await run(files);
+  eq(rep.sites.length, 2, 'two sites'); eq(rep.sites[0].simulated, true, 'first simulated'); eq(rep.sites[1].simulated, false, 'second anchored');
+  eq(rep.sites[1].accruals.length, 0, 'the anchored site has no accrual'); eq(rep.sites[1].waiting, 6, 'its six anchors wait');
+  eq(notOk(rep), 'anchors:pending', 'the simulated site is fine; the anchored one waits for its accruals');
+});
+
+test('proof on a simulated site: the range comes from published simulated batch files; a missing or different file names the batch', async () => {
+  const rep = await run(proofFiles({ simulated: true }));
+  eq(rep.verdict, 'RECONCILED', 'verdict (' + notOk(rep) + ')');
+  const p = R3.proveStatement(rep, want());
+  eq(p.state, 'ok', 'state (' + codes(p) + ')'); eq(p.simulated, true, 'simulated');
+  eq(p.batches.map((b) => b.seq).join(','), '0,1,2', 'covering accruals'); eq(p.covered_wh, 412000n, 'covered');
+  assert(p.batches.every((b) => b.sim_ok && /\/batches\/[0-9a-f]{64}\.json$/.test(b.batch_url) && !b.anchor_tx), 'files, no anchors');
+  const files = proofFiles({ simulated: true });
+  delete files['batches/' + p.batches[1].batch_hash + '.json'];
+  const p1 = R3.proveStatement(await run(files), want());
+  eq(p1.state, 'broken', 'missing'); eq(codes(p1), 'no-file:1 lines', 'missing codes'); eq(p1.lines.join(), 'simulated', 'line');
+  const p2 = R3.proveStatement(await run(proofFiles({ simulated: true, batchEdit: (i, d) => (i === 2 ? { ...d, cumulative_mwh: '1' } : d) })), want());
+  eq(codes(p2), 'file-differs:2 lines', 'different file');
+  const p3 = R3.proveStatement(await run(proofFiles()), want());
+  eq(p3.simulated, false, 'the anchored proof set is not simulated'); eq(p3.state, 'ok', 'and still proves');
 });
 
 (async () => {

@@ -63,6 +63,34 @@ for (const [label, S] of [['node', require('./statements.js')], ['browser shim',
     ];
     for (const [f, re] of cases) { const s = base(); f(s); throws(() => S.checkStatement(s), re); }
   });
+  t('the disclaimer goes by data class: the two texts equal qwatt-soroban, each vector carries its own', () => {
+    eq(Object.keys(V.disclaimers).sort(), ['live', 'simulated'], 'classes in the vectors');
+    eq(S.DISCLAIMERS, V.disclaimers, 'texts');
+    const seen = {};
+    for (const [k, v] of Object.entries(V.statements)) { eq(v.statement.disclaimer, V.disclaimers[v.statement.data_class], k); seen[v.statement.data_class] = true; }
+    eq(Object.keys(seen).sort(), ['live', 'simulated'], 'the vectors hold both classes');
+  });
+  t('checkStatement refuses the other class\'s disclaimer, both ways, with its own message', () => {
+    const sim = () => JSON.parse(JSON.stringify(V.statements.allocation.statement));
+    const live = () => JSON.parse(JSON.stringify(V.statements.live_self_generation.statement));
+    const msg = (s) => { try { S.checkStatement(s); return 'accepted'; } catch (e) { return e.message; } };
+    const a = sim(); a.disclaimer = Object.assign({}, V.disclaimers.live);
+    eq(msg(a), 'disclaimer: the live text on a simulated statement (the disclaimer must match data_class)', 'live text, simulated class');
+    const b = live(); b.disclaimer = Object.assign({}, V.disclaimers.simulated);
+    eq(msg(b), 'disclaimer: the simulated text on a live statement (the disclaimer must match data_class)', 'simulated text, live class');
+    const c = sim(); c.data_class = 'live';
+    eq(msg(c), 'disclaimer: the simulated text on a live statement (the disclaimer must match data_class)', 'class changed, text kept');
+    const old = 'disclaimer must be the bilingual statements v1 disclaimer, unchanged';
+    const m = sim(); m.disclaimer = { es: V.disclaimers.live.es, en: V.disclaimers.simulated.en };
+    eq(msg(m), old, 'es of one class, en of the other');
+    const x = live(); x.disclaimer = Object.assign({ note: 'x' }, V.disclaimers.live);
+    eq(msg(x), old, 'a third key');
+    const p = sim(); p.data_class = 'toString';
+    eq(msg(p), 'data_class must be simulated or live', 'an inherited property is not a class');
+    eq(S.retireArgs(live()).class, 1, 'the live vector passes with class 1');
+    const r = V.statements.allocation.retire, rec = { site_id: r.site_id, class: r.class, start_wh: String(r.start_wh), end_wh: String(r.end_wh), commitment: r.commitment, ledger: 1 };
+    eq(S.checkRecord(a, rec), { ok: false, reasons: ['statement: disclaimer: the live text on a simulated statement (the disclaimer must match data_class)'] }, 'checkRecord');
+  });
   t('checkRecord: the record passes; each mismatch is named; an edited statement does not find it', () => {
     const v = V.statements.allocation, r = v.retire;
     const rec = { site_id: r.site_id, class: r.class, start_wh: String(r.start_wh), end_wh: String(r.end_wh), commitment: r.commitment, ledger: 1 };

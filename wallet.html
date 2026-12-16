@@ -113,7 +113,7 @@
         <div class="q-head"><h3 id="hA4"><span data-l="es">Cuenta de anclaje 2 de 3</span><span data-l="en">2-of-3 anchoring account</span></h3><span class="q-chip" data-st="planificado"><span data-l="es">PLANIFICADO</span><span data-l="en">PLANNED</span></span></div>
         <p class="q-acct-role">En preparación (semana 2). Tendrá tres firmantes: el proponente, el verificador independiente y un firmante externo al equipo (confirmado). Ninguna clave sola podrá enviar una transacción; anclar exigirá 2 de las 3 claves, y cambiar firmantes o umbrales, las 3.</p>
         <div data-slot><p class="q-tile-v q-plan"><span data-l="es">en preparación (semana 2)</span><span data-l="en">in preparation (week 2)</span></p></div>
-        <p class="q-note">La lista de comprobación es la misma que corre <code>node anchor/setup-account.js --verify</code>, en solo lectura. Cuando la cuenta exista, cada punto se marcará en verde o en rojo, leído en vivo.</p>
+        <p class="q-note">La lista sigue las comprobaciones de <code>node anchor/setup-account.js --verify</code> en formato v1 (Instaward #1), en solo lectura y sin montos. En formato v2, el predeterminado desde el 14 dic, <code>--verify</code> no comprueba la línea de confianza QWATT ni nada del pago marcador: v2 no lo usa. En una cuenta v2, la línea de confianza QWATT no aplica y saldrá en rojo. Cuando la cuenta exista, cada punto se marcará en verde o en rojo, leído en vivo.</p>
       </article>
     </div>
   </div>

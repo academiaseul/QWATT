@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>QWATT · registrar una constancia en Stellar testnet</title>
-<meta name="description" content="Comprueba una constancia de energía medida y la transacción preparada para el contrato de QWATT, fírmala con Freighter y confirma el registro en Stellar testnet. La página nunca pide una clave secreta.">
+<meta name="description" content="Comprueba una constancia de energía simulada (v1) y la transacción preparada para el contrato de QWATT, fírmala con Freighter y confirma el registro en Stellar testnet. La página nunca pide una clave secreta.">
 <link rel="canonical" href="https://qwatt.org/constancia.html">
 <meta name="theme-color" content="#faf8f2">
 <meta name="color-scheme" content="dark light">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://qwatt.org/constancia.html">
 <meta property="og:title" content="QWATT · registrar una constancia en Stellar testnet">
-<meta property="og:description" content="Comprueba una constancia de energía medida y la transacción preparada para el contrato de QWATT, fírmala con Freighter y confirma el registro en Stellar testnet. La página nunca pide una clave secreta.">
+<meta property="og:description" content="Comprueba una constancia de energía simulada (v1) y la transacción preparada para el contrato de QWATT, fírmala con Freighter y confirma el registro en Stellar testnet. La página nunca pide una clave secreta.">
 <meta property="og:locale" content="es_CL">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:image" content="https://qwatt.org/og-sprint.png">
@@ -21,7 +21,7 @@
 <meta property="og:image:alt" content="QWATT, sprint Instawards Chile 2026: lecturas solares verificables por cualquiera, con entrada simulada. Verificador de código abierto en Stellar testnet.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="QWATT · registrar una constancia en Stellar testnet">
-<meta name="twitter:description" content="Comprueba una constancia de energía medida y la transacción preparada para el contrato de QWATT, fírmala con Freighter y confirma el registro en Stellar testnet. La página nunca pide una clave secreta.">
+<meta name="twitter:description" content="Comprueba una constancia de energía simulada (v1) y la transacción preparada para el contrato de QWATT, fírmala con Freighter y confirma el registro en Stellar testnet. La página nunca pide una clave secreta.">
 <meta name="twitter:image" content="https://qwatt.org/og-sprint.png">
 <meta name="twitter:image:alt" content="QWATT, sprint Instawards Chile 2026: lecturas solares verificables por cualquiera, con entrada simulada. Verificador de código abierto en Stellar testnet.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='21' fill='none' stroke='%232e3d54' stroke-width='7' stroke-dasharray='5.5 22 104.4'/%3E%3Cpath d='M3 -17L-8 3L-2 3L-4 17L8 -3L2 -3Z' fill='%23c96f3f' transform='translate(46 46) rotate(-45) scale(.92)'/%3E%3C/svg%3E">
@@ -35,6 +35,7 @@
 <script defer src="/_vercel/insights/script.js"></script>
 <script defer src="/assets/qwatt-status.js"></script>
 <script defer src="/assets/qwatt-constancia.js"></script>
+<script defer src="/assets/qwatt-contract.js"></script>
 <script defer src="/assets/pages/constancia.js"></script>
 </head>
 <body data-page="constancia" data-status="testnet" data-parts="testnet">
@@ -60,7 +61,7 @@
     <p class="q-eyebrow"><span data-l="es">Constancias · solo Stellar testnet · datos simulados</span><span data-l="en">Statements · Stellar testnet only · simulated data</span></p>
     <h1 id="h1"><span data-l="es">Registrar una <b>constancia</b></span><span data-l="en">Record a <b>statement</b></span></h1>
     <p class="q-status" role="note"><span class="q-part"><span class="q-chip" data-st="testnet"><span data-l="es">TESTNET</span><span data-l="en">TESTNET</span></span><span><span data-l="es">Funciona en Stellar testnet con datos simulados. Esta página no guarda ni pide claves: Freighter firma, y la página envía solo lo que tú firmaste.</span><span data-l="en">Works on Stellar testnet with simulated data. This page neither keeps nor asks for keys: Freighter signs, and the page sends only what you signed.</span></span></span></p>
-    <p class="q-lead"><span data-l="es">Una constancia dice a quién corresponde un rango de energía medida. Aquí la persona responsable del sitio la registra en el contrato de QWATT, una sola vez, y cualquiera puede comprobarla después. La página nunca pide una clave secreta: firma Freighter.</span><span data-l="en">A statement says who a range of measured energy belongs to. Here the site's responsible party records it in the QWATT contract, once, and anyone can check it afterwards. The page never asks for a secret key: Freighter signs.</span></p>
+    <p class="q-lead"><span data-l="es">Una constancia dice a quién corresponde un rango de la energía de un sitio. En v1 esa energía es simulada: no es generación real. Aquí la persona responsable del sitio registra la constancia en el contrato de QWATT, una sola vez, y cualquiera puede comprobarla después. La página nunca pide una clave secreta: firma Freighter.</span><span data-l="en">A statement says who a range of a site's energy belongs to. In v1 that energy is simulated: it is not real generation. Here the site's responsible party records the statement in the QWATT contract, once, and anyone can check it afterwards. The page never asks for a secret key: Freighter signs.</span></p>
   </div>
 </section>
 
@@ -116,7 +117,7 @@
   <div class="q-wrap">
     <h2 id="h-4"><span data-l="es">Qué demuestra y qué no</span><span data-l="en">What it shows and what it does not</span></h2>
     <ul>
-      <li><span data-l="es">Demuestra que este rango de energía medida quedó asociado a esta constancia, una sola vez: el contrato rechaza otra constancia sobre el mismo rango.</span><span data-l="en">It shows that this range of measured energy is tied to this statement, once: the contract refuses another statement over the same range.</span></li>
+      <li><span data-l="es">Demuestra que este rango de energía quedó asociado a esta constancia, una sola vez: el contrato rechaza otra constancia sobre el mismo rango. No demuestra que la energía se haya medido: en v1 es simulada.</span><span data-l="en">It shows that this range of energy is tied to this statement, once: the contract refuses another statement over the same range. It does not show that the energy was measured: in v1 it is simulated.</span></li>
       <li><span data-l="es">Las filas privadas (por ejemplo, la parte de cada departamento) no se publican: cada dueño comprueba la suya con su archivo privado.</span><span data-l="en">Private rows (for example, each apartment's share) are not published: each owner checks theirs with their private file.</span></li>
       <li><span data-l="es">No es un certificado, un crédito ni un atributo ambiental, y no tiene precio. Los datos de estas constancias son simulados.</span><span data-l="en">It is not a certificate, a credit or an environmental attribute, and it has no price. The data in these statements is simulated.</span></li>
       <li><span data-l="es">La página nunca crea, lee ni guarda una clave: la firma ocurre en Freighter o en tu computador.</span><span data-l="en">The page never creates, reads or stores a key: signing happens in Freighter or on your computer.</span></li>

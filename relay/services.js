@@ -198,9 +198,14 @@ class RelayVerifier {
   }
 }
 
-/** CLI loop shared by both services: --once for one tick; otherwise every --interval seconds. Exit 2 = config/key problem. */
+/**
+ * CLI loop shared by both services: --once for one tick; otherwise every --interval seconds. Exit 2 = config/key problem.
+ * One JSON line per tick. A result blocked by the plan (relay.site_missing, relay.site_frozen, relay.level_mismatch,
+ * relay.diverged) carries its reason and detail in r.plan, so the line takes them from there.
+ */
 async function runLoop(service, { once, intervalS, log = console.log }) {
-  const line = (r) => log(JSON.stringify({ at: new Date().toISOString(), action: r.action, reason: r.reason || null, n: r.plan ? r.plan.n : null, tx_hash: r.tx_hash || null, detail: r.detail || null }));
+  const p = (r) => r.plan || {};
+  const line = (r) => log(JSON.stringify({ at: new Date().toISOString(), action: r.action, reason: r.reason || p(r).reason || null, n: r.plan ? r.plan.n : null, tx_hash: r.tx_hash || null, detail: r.detail || p(r).detail || null }));
   if (once) { const r = await service.tick(); line(r); return r; }
   for (;;) { line(await service.tick()); await sleepMs(intervalS * 1000); }
 }

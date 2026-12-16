@@ -9,28 +9,36 @@
  *      The page checks that the signed transaction is the same one, signed by the responsible account,
  *      and sends it to the testnet RPC. It never creates, reads or stores a key.
  *   3. Anyone reads the contract's record for the statement and compares it with the statement.
+ * Only the published QWATT contract is accepted (QWATT_CONTRACT, evidence/testnet/contract.json): a transaction
+ * to any other contract fails step 1, so the visitor is never asked to sign for a look-alike.
  * Approved exceptions to the site rules: docs/CONSTANCIA-PAGE.md (D-R1 to D-R4).
  */
 (function (root) {
   'use strict';
-  var d = root.document, S = root.QWATT_SITE, C = root.QWATT_CONSTANCIA;
+  var d = root.document, S = root.QWATT_SITE, C = root.QWATT_CONSTANCIA, CT = root.QWATT_CONTRACT;
   if (!d || !S || !C) return;
   var pair = S.pair, esc = S.esc;
   var RPC = 'https://soroban-testnet.stellar.org';
   var PASSPHRASE = 'Test SDF Network ; September 2015';
   var EXPLORER = 'https://stellar.expert/explorer/testnet';
   function $(id) { return d.getElementById(id); }
+  var pub = null;   // Promise of the published contract: { state: live | pending | unreadable, record, problems }
+  function published() { if (!pub) pub = CT ? CT.load() : Promise.resolve({ state: 'unreadable', record: null, problems: ['assets/qwatt-contract.js did not load'] }); return pub; }
 
   /* ───────────── words (every es: has its en: on the same line) ───────────── */
   var T = {
     vOk: { es: '✓ TODO COINCIDE: SE PUEDE FIRMAR', en: '✓ EVERYTHING MATCHES: READY TO SIGN' },
     vBad: { es: '✗ NO FIRMES ESTA TRANSACCIÓN', en: '✗ DO NOT SIGN THIS TRANSACTION' },
     json: { es: 'El archivo de la constancia es JSON válido', en: 'The statement file is valid JSON' },
-    format: { es: 'La constancia sigue el formato v1 (campos, rango, aviso bilingüe, ningún campo prohibido)', en: 'The statement follows format v1 (fields, range, bilingual notice, no forbidden field)' },
+    format: { es: 'La constancia sigue el formato v1 (campos, rango, el aviso bilingüe de su clase de datos, ningún campo prohibido)', en: 'The statement follows format v1 (fields, range, the bilingual notice of its data class, no forbidden field)' },
     hash: { es: 'Huella de la constancia recalculada en tu navegador', en: 'Statement fingerprint recomputed in your browser' },
     same: { es: 'La huella coincide con la que declara el archivo', en: 'The fingerprint matches the one the file declares' },
     resp: { es: 'El archivo nombra la cuenta responsable del sitio', en: 'The file names the site\'s responsible account' },
     contract: { es: 'Contrato válido (C…)', en: 'Valid contract (C…)' },
+    cOk: { es: 'Es el contrato publicado de QWATT', en: 'It is the published QWATT contract' },
+    cOther: { es: 'No es el contrato publicado de QWATT ({p}): no firmes una transacción para otro contrato', en: 'It is not the published QWATT contract ({p}): do not sign a transaction for another contract' },
+    cPending: { es: 'El contrato de QWATT aún no está publicado: se despliega en la ceremonia en testnet (16–17 dic)', en: 'The QWATT contract is not published yet: it is deployed at the testnet ceremony (16–17 Dec)' },
+    cUnread: { es: 'No pudimos leer el contrato publicado ({u}): {m}', en: 'Could not read the published contract ({u}): {m}' },
     tx: { es: 'La transacción hace exactamente esta llamada, desde la cuenta responsable, y nada más', en: 'The transaction makes exactly this call, from the responsible account, and nothing else' },
     range: { es: 'Rango: {a} a {b} Wh ({n} Wh) · datos {c}', en: 'Range: {a} to {b} Wh ({n} Wh) · {c} data' },
     txid: { es: 'Transacción {h}', en: 'Transaction {h}' },
@@ -74,6 +82,11 @@
 
   /* ───────────── step 1: check ───────────── */
   function check() {
+    st = null;
+    $('qcSign').disabled = true; $('qcSendSigned').disabled = true; $('qcRecord').disabled = true;
+    return published().then(checkWith);
+  }
+  function checkWith(info) {
     var out = [], ok = true, file;
     st = null;
     $('qcSign').disabled = true; $('qcSendSigned').disabled = true; $('qcRecord').disabled = true;
@@ -86,11 +99,17 @@
     var declared = file.statement_hash || file.hash;
     if (declared != null) { var same = declared === args.statement_hash; ok = ok && same; out.push(row(same, T.same, null, same ? '' : String(declared))); }
     out.push(row(true, T.range, { a: wh(args.start_wh), b: wh(args.end_wh), n: wh(args.end_wh - args.start_wh), c: function (lg) { return (args['class'] === 1 ? T.live : T.sim)[lg]; } }));
-    var resp = file.responsible || '', contract = ($('qcContract').value || file.contract || '').trim();
+    var resp = file.responsible || '', contract = ($('qcContract').value || file.contract || (info.state === 'live' ? info.record.contract : '') || '').trim();
     var respOk = /^G[A-Z2-7]{55}$/.test(resp); ok = ok && respOk;
     out.push(row(respOk, T.resp, null, resp || '—'));
     var cOk = /^C[A-Z2-7]{55}$/.test(contract); ok = ok && cOk;
     out.push(row(cOk, T.contract, null, contract || '—'));
+    var j = CT ? CT.judge(info, contract) : 'unreadable';
+    if (j === 'ok') out.push(row(true, T.cOk));
+    else if (j === 'other') out.push(row(false, T.cOther, { p: info.record.contract }));
+    else if (j === 'pending') out.push(row(false, T.cPending));
+    else if (j === 'unreadable') out.push(row(false, T.cUnread, { u: CT ? CT.PATH : 'assets/qwatt-contract.js', m: info.problems.join('; ') }));
+    ok = ok && j === 'ok';
     var unsigned = $('qcTx').value.replace(/\s+/g, '');
     var ins = C.inspect(unsigned, { contract: contract, responsible: resp, passphrase: PASSPHRASE, args: args });
     ok = ok && ins.ok;

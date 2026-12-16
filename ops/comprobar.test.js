@@ -4,7 +4,8 @@
  * same bundle the page uses (assets/qwatt-constancia.js).
  *   - evidence/demo/comprobar/ holds the "allocation" statement and the apt-1 row from
  *     protocol/conformance/statements-v1.json, unchanged
- *   - the fingerprint, the row path to the published root, and the record comparison
+ *   - the fingerprint, the disclaimer of the statement's data class, the row path to the published root,
+ *     and the record comparison
  * Run: node ops/comprobar.test.js
  */
 const fs = require('fs');
@@ -33,6 +34,13 @@ t('the fingerprint recomputed in the browser bundle equals the vector', () => { 
 t('one changed character changes the fingerprint', () => {
   const s = JSON.parse(JSON.stringify(file.statement)); s.range.end_wh += 1;
   if (C.prepare(s).statement_hash === vec.hash) throw new Error('same fingerprint after a change');
+});
+t('the example carries the simulated disclaimer; the bundle refuses the live text on it', () => {
+  eq(file.statement.data_class, 'simulated', 'data class');
+  eq(file.statement.disclaimer, V.disclaimers.simulated, 'disclaimer');
+  const s = JSON.parse(JSON.stringify(file.statement)); s.disclaimer = Object.assign({}, V.disclaimers.live);
+  let m = 'accepted'; try { C.prepare(s); } catch (e) { m = e.message; }
+  eq(m, 'disclaimer: the live text on a simulated statement (the disclaimer must match data_class)', 'refusal');
 });
 t('every vector row reaches the published root', () => {
   V.allocation_rows.forEach((r, i) => { if (!C.verifyRow(r.row, r.salt, r.proof, vec.statement.rows.root)) throw new Error('row ' + i); });

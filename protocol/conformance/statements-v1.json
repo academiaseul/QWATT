@@ -1,5 +1,15 @@
 {
   "about": "statements v1 vectors from qwatt-soroban statements/ (statements.mjs, retire.mjs). Regenerate there with node statements/export-conformance.mjs.",
+  "disclaimers": {
+    "simulated": {
+      "es": "Registro de energía simulada en Stellar testnet; no es generación real. No es un certificado, un crédito ni un atributo ambiental, y no tiene precio.",
+      "en": "A record of simulated energy on Stellar testnet, not real generation. It is not a certificate, a credit or an environmental attribute, and it has no price."
+    },
+    "live": {
+      "es": "Registro de energía medida en Stellar testnet. No es un certificado, un crédito ni un atributo ambiental, y no tiene precio.",
+      "en": "A record of measured energy on Stellar testnet. It is not a certificate, a credit or an environmental attribute, and it has no price."
+    }
+  },
   "statements": {
     "allocation": {
       "statement": {
@@ -17,18 +27,18 @@
           "root": "7d1557b51b2b0f69ddca51967a43740360aa8e8e3a66baea988688539c381c7a"
         },
         "disclaimer": {
-          "es": "Registro de energía medida en Stellar testnet. No es un certificado, un crédito ni un atributo ambiental, y no tiene precio.",
-          "en": "A record of measured energy on Stellar testnet. It is not a certificate, a credit or an environmental attribute, and it has no price."
+          "es": "Registro de energía simulada en Stellar testnet; no es generación real. No es un certificado, un crédito ni un atributo ambiental, y no tiene precio.",
+          "en": "A record of simulated energy on Stellar testnet, not real generation. It is not a certificate, a credit or an environmental attribute, and it has no price."
         }
       },
-      "hash": "f633c1f873d0cc9b91c36823d866c127a9ce13cd8f1ebe703859e2079ae57b9c",
+      "hash": "19b7941a16064c0ec54442f96874fa677f22348384643b15e422f47727ed5d45",
       "retire": {
         "site_id": "a0496e71c294cfadb1a5c5f5ac95aa3fb36c96c19b560b706de30f7ced35d2e7",
         "class": 0,
         "start_wh": 0,
         "end_wh": 412000,
-        "statement_hash": "f633c1f873d0cc9b91c36823d866c127a9ce13cd8f1ebe703859e2079ae57b9c",
-        "commitment": "7ef446ac44017ea9c53e6983b8cb18e4504680f005e8757e3be12935a4046de7"
+        "statement_hash": "19b7941a16064c0ec54442f96874fa677f22348384643b15e422f47727ed5d45",
+        "commitment": "18db05036dccf4b998e574ee62249d8d1833e5b91edd10fb7569dc3550bba999"
       }
     },
     "billing_check": {
@@ -47,18 +57,18 @@
           "root": "a8708e0a29d33418c260f3524748aa6cb0cdc1fef0938e9a217ae97895b27006"
         },
         "disclaimer": {
-          "es": "Registro de energía medida en Stellar testnet. No es un certificado, un crédito ni un atributo ambiental, y no tiene precio.",
-          "en": "A record of measured energy on Stellar testnet. It is not a certificate, a credit or an environmental attribute, and it has no price."
+          "es": "Registro de energía simulada en Stellar testnet; no es generación real. No es un certificado, un crédito ni un atributo ambiental, y no tiene precio.",
+          "en": "A record of simulated energy on Stellar testnet, not real generation. It is not a certificate, a credit or an environmental attribute, and it has no price."
         }
       },
-      "hash": "7f1d52683c3a6d32f45c33fedc8a02fde3df03871beb685aca049935e12e8ce3",
+      "hash": "f70b0fe426d287e60d8518f6ed7f42febb2ca17bab621e18b3040f7b90335e69",
       "retire": {
         "site_id": "a0496e71c294cfadb1a5c5f5ac95aa3fb36c96c19b560b706de30f7ced35d2e7",
         "class": 0,
         "start_wh": 412000,
         "end_wh": 500000,
-        "statement_hash": "7f1d52683c3a6d32f45c33fedc8a02fde3df03871beb685aca049935e12e8ce3",
-        "commitment": "289a9678ca6445ce0fe92b6500c2c4651648e2676851afed41b8652ebda45ca6"
+        "statement_hash": "f70b0fe426d287e60d8518f6ed7f42febb2ca17bab621e18b3040f7b90335e69",
+        "commitment": "8d60819b5217eb95ac346714c38935e9359db543381d8b0d718507be8ce69590"
       }
     },
     "self_generation": {
@@ -77,18 +87,48 @@
           "root": "fdc982b2029ab590e37c03daa020a1f1b91463af426a11dcd7c88b54113bc68e"
         },
         "disclaimer": {
-          "es": "Registro de energía medida en Stellar testnet. No es un certificado, un crédito ni un atributo ambiental, y no tiene precio.",
-          "en": "A record of measured energy on Stellar testnet. It is not a certificate, a credit or an environmental attribute, and it has no price."
+          "es": "Registro de energía simulada en Stellar testnet; no es generación real. No es un certificado, un crédito ni un atributo ambiental, y no tiene precio.",
+          "en": "A record of simulated energy on Stellar testnet, not real generation. It is not a certificate, a credit or an environmental attribute, and it has no price."
         }
       },
-      "hash": "fafac582e459b81f2b0255ecfed7c5b2cc063e8e3676cb1352140c743b6c7334",
+      "hash": "1baf9d667c66149eafc4ce88e07b3c261362d81112cfd070ac43ebe519e4e37e",
       "retire": {
         "site_id": "a0496e71c294cfadb1a5c5f5ac95aa3fb36c96c19b560b706de30f7ced35d2e7",
         "class": 0,
         "start_wh": 500000,
         "end_wh": 505000,
-        "statement_hash": "fafac582e459b81f2b0255ecfed7c5b2cc063e8e3676cb1352140c743b6c7334",
-        "commitment": "02a87f6d36a9f1385418748ea9455d5a8bab8af48dec040f6f96b511a13350e6"
+        "statement_hash": "1baf9d667c66149eafc4ce88e07b3c261362d81112cfd070ac43ebe519e4e37e",
+        "commitment": "fab813f577ae66ab7c44fd29d4e88b447be441fd06029a6151645b9b5683f0f6"
+      }
+    },
+    "live_self_generation": {
+      "statement": {
+        "schema": "qwatt.statement/v1",
+        "type": "self_generation",
+        "site_id": "e2384b65e98587898ab2f4e55593c2447356d60c071dddd841b80e2283087db3",
+        "data_class": "live",
+        "range": {
+          "start_wh": 0,
+          "end_wh": 5000
+        },
+        "issued": "2026-12-23",
+        "rows": {
+          "count": 1,
+          "root": "9dd6077d7609eb8ad9af056560b16a31a09f43ee10f3e339246f9b4fff20d085"
+        },
+        "disclaimer": {
+          "es": "Registro de energía medida en Stellar testnet. No es un certificado, un crédito ni un atributo ambiental, y no tiene precio.",
+          "en": "A record of measured energy on Stellar testnet. It is not a certificate, a credit or an environmental attribute, and it has no price."
+        }
+      },
+      "hash": "427c639ab30e94d33352c5b9b5e5c9dba8d9fd9687431742854a26d166013017",
+      "retire": {
+        "site_id": "e2384b65e98587898ab2f4e55593c2447356d60c071dddd841b80e2283087db3",
+        "class": 1,
+        "start_wh": 0,
+        "end_wh": 5000,
+        "statement_hash": "427c639ab30e94d33352c5b9b5e5c9dba8d9fd9687431742854a26d166013017",
+        "commitment": "015f33ccc605307c1941389c4599449f196cd9294d9fd862a73ece9c384197e0"
       }
     }
   },
