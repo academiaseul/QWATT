@@ -5,16 +5,17 @@ operators"). They were then planned for the week of 7–11 Dec, and they did not
 Instaward #2 statement of work says they ran on 7 Dec. That is wrong; the Week 1 post corrects it with
 the date they actually run.
 
-**Session: Fri 18 Dec 2026** (fallback **Mon 21 Dec**). It was set for Tue 15 Dec, to finish before a
+**Session: Fri 18 Dec 2026.** It does not move: the third signer has confirmed Fri 18 Dec. It was set for Tue 15 Dec, to finish before a
 Stellar testnet reset on 16 Dec. It did not run on 15 Dec. There is no reset in December: Stellar took
 the 16 Dec reset off its calendar on 24 Nov (stellar-docs #3197), and its page says no resets remain in
 2026. Testnet keeps running (ledger 6,279,572 at 11:45 UTC on 16 Dec). So the drill no longer has to
-fit before a date. It runs the day after the Instaward #2 ceremony: Fri 18 Dec if the ceremony is on
-Thu 17 Dec, Mon 21 Dec if the ceremony moves to Fri 18 Dec.
+fit before a date.
 
-If it moves to Mon 21 Dec, every date below moves with it: the run name becomes `drill-2026-12-21`
-(spare `drill-2026-12-21b`), `QWATT_RUN_START` becomes `2026-12-21T11:00:00Z`, and the evidence folder
-becomes `evidence/drills/2026-12-21/`. The times of day stay the same.
+**If the Instaward #2 ceremony is not ready on Thu 17 Dec** (agreed 16 Dec): the drill still runs on
+Fri 18 Dec, as below. The ceremony then runs the same Friday after the drill has closed, from 17:00
+Chile, and the relay and the event archive start right after it or on Sat 19 Dec. Deliverable 1 is
+then done before Sun 20 Dec. The ceremony uses the holders' own machines, not the two hosts; the relay
+and the event archive use the hosts, so they start only after the drill's close (section C).
 
 It runs on the real
 hosts, on a **throwaway rehearsal account on Stellar testnet**, never on an account a public run depends
@@ -25,7 +26,7 @@ on. Nothing here touches the Instaward #1 run account `GDSE…4MDC` or its feed.
 | Who | Diego (proposer host), Jay (verifier host), the third signer (their own computer, about 45 minutes) |
 | When | A full working day, about **07:30–15:30 Chile time** (UTC−3). The run starts at exactly **08:00 Chile (11:00 UTC)**, a whole hour (see B). Batches close once an hour, so each "the next batch anchors once" check waits up to an hour. A step not done by 17:00 is recorded as NOT DONE. Every time is one hour earlier than first planned (agreed 16 Dec), so the third signer's step falls at about 10:00 Chile. |
 | Code | The commit `855a7bd00e4b63b63916e7fdf2f49802dc7ab7c5` (what `main` was on 14 Dec) on both hosts **and** on the third signer's computer. Use this commit, not whatever `main` is on the day: `main` may move before the session. No merge to `main` during the session. |
-| Run name | `drill-2026-12-18` (spare: `drill-2026-12-18b`). Both were unused on 16 Dec (404 in both public repositories), and so were `drill-2026-12-21` and `drill-2026-12-21b`. Check again the evening before. A published run name is taken for good. |
+| Run name | `drill-2026-12-18` (spare: `drill-2026-12-18b`). Both were unused on 16 Dec (404 in both public repositories). Check again the evening before. A published run name is taken for good. |
 | Account | A fresh 2/2/3 rehearsal account in **anchor format v2**: no marker payment, so no QWATT balance and no treasury key. Format v2 has never anchored on testnet before; batch 0 of this drill is its first anchor. |
 | Keys | proposer `GDGTDIZGF5PY5UZHWLLRIF7O3VYR5ZSYBKG5GZOBNOCL7PC44IRQQT5T`, verifier `GAJCK4PA3CFEZNQD3TLVWWSMHIXGIBV33SIYWZM6CUTMLH7LQKKSYI3U`, third `GCA6IH2O4N3UOCLTEBEFQ6DA4Y4367G6SWRUTE47Y7VGBHIV64BAMBSD` (the Instaward #1 third key; if the third signer no longer holds it, they make a new one and that public key replaces it everywhere below **before** the account is created). The recovery words of the proposer key `GDGT…QT5T` were exposed in a screenshot on 7 Dec. It is fine for this throwaway account, but it is not used for Instaward #2: Diego makes a new anchoring proposer key for that ([KEY-MANAGEMENT.md](KEY-MANAGEMENT.md)). |
 | Evidence | Everything under `evidence/drills/2026-12-18/`: public values only (see section D). |

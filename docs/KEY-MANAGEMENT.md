@@ -72,8 +72,8 @@ table. There is no testnet reset in December: Stellar took the 16 Dec reset off 
 The ceremony is on Thu 17 Dec only if, before it, the texts are corrected, approval A-2 and the Token
 Policy are signed by both founders, the keys are backed up, and `scripts/rehearse-local.sh` passes on
 the final commit. Otherwise it is on Fri 18 Dec. So the keys are made on Wed 16 or Thu 17 Dec, before
-the ceremony. The stand-in drill follows the ceremony: Fri 18 Dec, or Mon 21 Dec if the ceremony moves
-([DRILLS.md](DRILLS.md)). Nothing merges to `main` during the drill. Each holder adds their public key,
+the ceremony. The stand-in drill is on Fri 18 Dec in both cases; if the ceremony moves, it runs that Friday
+after the drill, from 17:00 Chile ([DRILLS.md](DRILLS.md)). Nothing merges to `main` during the drill. Each holder adds their public key,
 once confirmed by voice, and the date their paper backup restored the same key. The deployer, issuer
 and flow keys and the relay's site key are new keys, each separate from the governance, relay and
 anchoring keys.
@@ -122,5 +122,5 @@ asks for them.
 ## Still open
 
 The stand-in drill and the kill tests did not run before the Instaward #1 start. They did not run on
-Tue 15 Dec 2026 either. They are now planned for Fri 18 Dec 2026 (fallback Mon 21 Dec), on a
+Tue 15 Dec 2026 either. They are now planned for Fri 18 Dec 2026, on a
 throwaway rehearsal account on testnet ([DRILLS.md](DRILLS.md)).

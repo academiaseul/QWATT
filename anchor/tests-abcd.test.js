@@ -1169,8 +1169,7 @@ test('setup-account.js CLI: an unknown subcommand or a submit without its file e
 });
 
 /* ── format v2 (D1): anchors with no marker payment, so the account needs no trustline and no funding ──
- * The command line's default since the 16 Dec 2026 testnet reset, which removes the 24 Aug QWATT and its
- * treasury. The functions read o.anchor_format as anchor/tx.js reads a config: a missing one is v1. */
+ * The command line's default, for Instaward #2, which never uses the 24 Aug QWATT and its treasury. The functions read o.anchor_format as anchor/tx.js reads a config: a missing one is v1. */
 
 const asV2 = (o) => ({ ...o, anchor_format: 'v2' });
 /** anchor.json for these keys, written to a temp file (public values only). */

@@ -38,8 +38,8 @@ both. No single key, yours included, can send a transaction for either account.
 | When | What |
 |---|---|
 | Any time now | The founders set up the new anchoring account with `anchor/setup-account.js` (`docs/RUNBOOK.md`, *Instaward #2: anchoring account v2*). The ceremony does not create it. Your public key goes into it as one of its three signers. Before they set it up, you read your public key once more to both founders on a short call (step 2 there). The setup needs no signature from you. |
-| Thu 17 Dec planned, Fri 18 Dec fallback | The ceremony. Your public key goes into the governance account at its first step. Nothing in the ceremony needs your signature. |
-| Fri 18 Dec (Mon 21 Dec if the ceremony moves to Fri 18 Dec) | Stand-in drill, about 45 minutes of your time, between about 09:45 and 10:45 Chile time (your step is at about 10:00; the run starts at 08:00), on a throwaway rehearsal account on testnet, never on an account a run depends on (`docs/DRILLS.md`). The evening before, a short check of your computer with a founder on a call (A5 there). |
+| Thu 17 Dec planned; fallback Fri 18 Dec from 17:00 Chile, after the drill | The ceremony. Your public key goes into the governance account at its first step. Nothing in the ceremony needs your signature. |
+| Fri 18 Dec (it does not move) | Stand-in drill, about 45 minutes of your time, between about 09:45 and 10:45 Chile time (your step is at about 10:00; the run starts at 08:00), on a throwaway rehearsal account on testnet, never on an account a run depends on (`docs/DRILLS.md`). The evening before, a short check of your computer with a founder on a call (A5 there). |
 | Through Tue 12 Jan 2027 (Day 30) | Instaward #2 runs to its end. Stay reachable. |
 
 There is no Stellar testnet reset in December. Stellar took the 16 Dec reset off its calendar on 24 Nov,
@@ -77,8 +77,8 @@ data.
 > relé; cambiar firmantes requiere las tres claves. En la nueva cuenta de anclaje (formato v2,
 > 2 de 3) eres el suplente si el verificador está caído; los fundadores la crean con
 > `anchor/setup-account.js`, no en la ceremonia. No hay reinicio de testnet en diciembre.
-> Ceremonia: jueves 17 dic previsto, viernes 18 dic de respaldo. Simulacro del suplente: el día
-> después de la ceremonia (viernes 18 dic, o lunes 21 dic).
+> Ceremonia: jueves 17 dic previsto; si no está lista, el viernes 18 dic desde las 17:00, después del
+> simulacro. Simulacro del suplente: viernes 18 dic, tu paso a las ~10:00 (no se mueve).
 > Te pedimos: confirmar tu clave pública por voz antes de la ceremonia, y de nuevo a los dos
 > fundadores, por llamada, antes de que creen la cuenta de anclaje,
 > guardar un respaldo en papel ya probado, estar disponible hasta el martes 12 ene 2027
