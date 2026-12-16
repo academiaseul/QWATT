@@ -514,19 +514,28 @@ The feed is off-chain and complete, so a reset loses no evidence.
 
 ## Instaward #2: anchoring account v2
 
-The testnet reset of Wed 16 Dec 2026 removes every testnet account: the run, rehearsal and drill
-accounts, and the 24 Aug QWATT's issuer and treasury. The keys survive. Instaward #2 anchors in
-format v2 (D1): no marker payment, so the new account needs no asset, no trustline and no funding.
+There is no testnet reset in December 2026. Stellar took the 16 Dec reset off its calendar on 24 Nov
+(stellar-docs #3197), and its page says no resets remain in 2026. The Instaward #1 accounts still
+exist. Instaward #2 anchors on a new account in format v2 (D1): no marker payment, so the new account
+needs no asset, no trustline and no funding.
 
-The order: the reset; this account and the run's name and fresh state (steps 1 to 6); then the event
+The order: this account and the run's name and fresh state (steps 1 to 6); then the event
 archive and the relay, which start after the ceremony, the same day (`ops/deploy/instaward-2/README.md`).
 They write inside this run's folders, so the run's name and folders come first.
 
-1. **Only after the reset.** An account created before it is lost with it.
-2. **The three public keys** from setup step 2: proposer `G_P`, verifier `G_V` and the third
-   signer's `G_T`. On a call, the third signer reads `stellar keys address qwatt-third` aloud, and
-   both founders confirm its first and last four characters by voice against the `G_T` they will
-   type. If it does not match, stop.
+1. **Any time now, with Diego's new proposer key.** There is no reset to wait for. The proposer
+   key `GDGT…QT5T` does **not** go into this account: its recovery words were exposed in a
+   screenshot on 7 Dec. It is used only for the throwaway drill account (`docs/DRILLS.md`). Before
+   this setup, Diego makes a new anchoring proposer key on the proposer host, as a stellar-cli
+   identity of user `qwatt`, and tests its paper backup (`docs/KEY-MANAGEMENT.md`). The proposer
+   unit signs with the identity named `qwatt-proposer`, which holds `GDGT…QT5T` until the drill
+   closes. The new key must be under that name before the Instaward #2 proposer starts; step 5's
+   `keys.js check` confirms it.
+2. **The three public keys** from setup step 2: proposer `G_P` (Diego's new key), verifier `G_V`
+   and the third signer's `G_T`. On a call, Diego reads the new `G_P` aloud to Jay, and Jay confirms
+   it against the `G_P` he will type. The third signer reads `stellar keys address qwatt-third`
+   aloud, and both founders confirm its first and last four characters by voice against the `G_T`
+   they will type. If either does not match, stop.
 3. **Create the account** (setup step 4, format v2):
    ```bash
    stellar keys generate qwatt-anchor-setup --network testnet --fund
@@ -545,9 +554,10 @@ They write inside this run's folders, so the run's name and folders come first.
 5. **Check with the preflight:** `node ops/preflight.js --config anchor.json` must print `READY`. It
    checks the config and the account against the signers `anchor.json` names; in v2 there is no
    trustline or balance check. Then copy `anchor.json` to `/etc/qwatt/anchor.json` on both hosts and
-   run `keys.js check` on each (setup step 6).
+   run `keys.js check` on each (setup step 6). Do this only after the drill has closed: the drill
+   puts its own account in `/etc/qwatt/anchor.json` (`docs/DRILLS.md`, A6).
 6. **A new run name and fresh state, before the event archive starts.** A published run name is
-   never reused (setup step 7): not `run`, not `drill-2026-12-15`, not a rehearsal's. Set it in
+   never reused (setup step 7): not `run`, not a drill's (`drill-2026-12-18`, `drill-2026-12-18b`), not a rehearsal's. Set it in
    `publish.env`, `verifier-log.env` and every URL before any Instaward #2 unit starts. The event
    archive writes `/var/lib/qwatt/verifier/events/`, and the relay writes `/var/lib/qwatt/verifier/relay/`
    and `/var/lib/qwatt/feed/relay/pending/`. All three are published under this run's name, with its
