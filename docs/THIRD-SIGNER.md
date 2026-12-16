@@ -39,7 +39,7 @@ both. No single key, yours included, can send a transaction for either account.
 |---|---|
 | Any time now | The founders set up the new anchoring account with `anchor/setup-account.js` (`docs/RUNBOOK.md`, *Instaward #2: anchoring account v2*). The ceremony does not create it. Your public key goes into it as one of its three signers. Before they set it up, you read your public key once more to both founders on a short call (step 2 there). The setup needs no signature from you. |
 | Thu 17 Dec planned, Fri 18 Dec fallback | The ceremony. Your public key goes into the governance account at its first step. Nothing in the ceremony needs your signature. |
-| Fri 18 Dec (Mon 21 Dec if the ceremony moves to Fri 18 Dec) | Stand-in drill, about 45 minutes of your time, between about 10:45 and 11:45 Chile time, on a throwaway rehearsal account on testnet, never on an account a run depends on (`docs/DRILLS.md`). The evening before, a short check of your computer with a founder on a call (A5 there). |
+| Fri 18 Dec (Mon 21 Dec if the ceremony moves to Fri 18 Dec) | Stand-in drill, about 45 minutes of your time, between about 09:45 and 10:45 Chile time (your step is at about 10:00; the run starts at 08:00), on a throwaway rehearsal account on testnet, never on an account a run depends on (`docs/DRILLS.md`). The evening before, a short check of your computer with a founder on a call (A5 there). |
 | Through Tue 12 Jan 2027 (Day 30) | Instaward #2 runs to its end. Stay reachable. |
 
 There is no Stellar testnet reset in December. Stellar took the 16 Dec reset off its calendar on 24 Nov,

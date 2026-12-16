@@ -520,7 +520,10 @@ exist. Instaward #2 anchors on a new account in format v2 (D1): no marker paymen
 needs no asset, no trustline and no funding.
 
 The order: this account and the run's name and fresh state (steps 1 to 6); then the event
-archive and the relay, which start after the ceremony, the same day (`ops/deploy/instaward-2/README.md`).
+archive and the relay, which start when the drill has closed (`docs/DRILLS.md`; Fri 18 Dec, or Mon 21 Dec), not
+on the ceremony day: the drill runs the day after the ceremony on the same hosts and moves the feed and the verifier
+state aside. They start within 7 days of the ceremony's first transaction, because the testnet RPC keeps events about
+7 days and the archive's first run fetches every event since that ledger (`ops/deploy/instaward-2/README.md`).
 They write inside this run's folders, so the run's name and folders come first.
 
 1. **Any time now, with Diego's new proposer key.** There is no reset to wait for. The proposer

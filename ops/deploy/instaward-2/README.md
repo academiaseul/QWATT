@@ -5,7 +5,10 @@ Not part of the base host install (`ops/deploy/host/install.sh`): they need `/et
 created at the testnet ceremony (Thu 17 Dec 2026 planned, Fri 18 Dec fallback). There is no testnet reset in December:
 Stellar took the 16 Dec reset off its calendar on 24 Nov. The two relay keys come first, before the ceremony: on Wed 16
 or Thu 17 Dec (below). The units
-are installed by hand on each host after the ceremony, with Jay and Diego present. **Nothing here has run on testnet
+are installed by hand on each host when the stand-in drill has closed (Fri 18 Dec, or Mon 21 Dec), with Jay and Diego
+present, and always within 7 days of the ceremony's first transaction. Not on the ceremony day: the drill runs the day
+after the ceremony on these same hosts and moves `/var/lib/qwatt/feed` and `/var/lib/qwatt/verifier` aside at its close
+(`docs/DRILLS.md`, section C). **Nothing here has run on testnet
 yet.**
 
 | Unit | Host | Reads | Writes |
@@ -14,7 +17,7 @@ yet.**
 | `qwatt-relay-verifier.service` | verifier host (Jay's PC) | Horizon, RPC `site()`, the **public** feed URL only | `/var/lib/qwatt/verifier/relay/` → published as `qwatt-verifier-log/<run>/relay/` |
 | `qwatt-event-archive.service` | verifier host (Jay's PC) | RPC `getEvents` / `getLedgers` (public data, no key) | `/var/lib/qwatt/verifier/events/` → published as `qwatt-verifier-log/<run>/events/` |
 
-## Event archive (after the ceremony, the same day: the RPC keeps events about 7 days)
+## Event archive (when the drill has closed, within 7 days of the ceremony: the RPC keeps events about 7 days)
 
 Before step 2, the Instaward #2 run name is set and `/var/lib/qwatt/verifier` holds nothing from an earlier run
 (`docs/RUNBOOK.md`, *Instaward #2: anchoring account v2*, step 6). The archive writes into that folder, and
@@ -22,7 +25,9 @@ Before step 2, the Instaward #2 run name is set and `/var/lib/qwatt/verifier` ho
 
 1. Write `/etc/qwatt/event-archive.json` from `archive/event-archive.example.json`: the three contract ids, and
    `genesis_ledger` = the ledger of the first ceremony transaction of qwatt-issuance (windows of 720 ledgers count from it).
-2. `sudo -u qwatt node archive/event-archive.js --config /etc/qwatt/event-archive.json --dir /var/lib/qwatt/verifier/events --once`
+2. `sudo -u qwatt node archive/event-archive.js --config /etc/qwatt/event-archive.json --dir /var/lib/qwatt/verifier/events --once`.
+   This first run fetches every event since `genesis_ledger`. If the RPC no longer serves that ledger, it stops with
+   `archive.retention_lost` and archives nothing: that is why it must run within 7 days of the ceremony.
 3. `sudo cp ops/deploy/instaward-2/qwatt-event-archive.service /etc/systemd/system/ && sudo systemctl daemon-reload && sudo systemctl enable --now qwatt-event-archive`
 4. Anyone, any time: `node archive/event-archive.js --check <a copy of qwatt-verifier-log/<run>/events>` prints CONTINUOUS (0 gaps).
 
@@ -36,7 +41,7 @@ at level 0 (A0): all input is A0. `relay/accrual.js` blocks a level that does no
 
 The ceremony runs on Thu 17 Dec only if the keys are made and their backups tested before it; otherwise it moves to
 Fri 18 Dec. The stand-in drill runs on these same hosts the day after the ceremony (Fri 18 Dec, or Mon 21 Dec), about
-08:30–16:30 Chile time, with no merge to `main` during it (`docs/DRILLS.md`). Make no key on a host while the drill
+07:30–15:30 Chile time, with no merge to `main` during it (`docs/DRILLS.md`). Make no key on a host while the drill
 runs.
 
 Ceremony step 2 (`relay-setup`, qwatt-soroban `docs/CEREMONY.md`) makes the two relay keys the relay account's only
@@ -64,7 +69,7 @@ ceremony starts. On each host:
    into `ceremony.json`. Write the date of the backup test in `docs/KEY-MANAGEMENT.md` (Instaward #2 key register),
    but not while the drill runs: nothing merges to `main` during it.
 
-### Steps on each host (after the ceremony)
+### Steps on each host (when the drill has closed)
 
 Before the units start, governance registers the relay's site as class simulated, with the label `relay-simulated`
 and Jay's site key as its responsible party (qwatt-soroban `docs/OPERATIONS.md`, step 0; `docs/KEY-MANAGEMENT.md`). Until then `--once` (step 3) prints its start line on stderr (`relay proposer: G… for G… → C…`, or
