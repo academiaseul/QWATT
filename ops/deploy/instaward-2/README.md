@@ -2,8 +2,9 @@
 
 Not part of the base host install (`ops/deploy/host/install.sh`): they need `/etc/qwatt/relay.json` and
 `/etc/qwatt/event-archive.json`, which name the qwatt-issuance contract, the asset contracts and the relay account, all
-created at the testnet ceremony, after the 16 Dec 2026 testnet reset (17 Dec planned, 18 Dec fallback). The two relay
-keys come first, before the ceremony: on Mon 14 Dec evening, or on Tue 15 Dec after the drill closes (below). The units
+created at the testnet ceremony (Thu 17 Dec 2026 planned, Fri 18 Dec fallback). There is no testnet reset in December:
+Stellar took the 16 Dec reset off its calendar on 24 Nov. The two relay keys come first, before the ceremony: on Wed 16
+or Thu 17 Dec (below). The units
 are installed by hand on each host after the ceremony, with Jay and Diego present. **Nothing here has run on testnet
 yet.**
 
@@ -31,14 +32,16 @@ The relay accrues one site. In v1 governance registers it as class **simulated**
 at level 0 (A0): all input is A0. `relay/accrual.js` blocks a level that does not fit the site's class
 (`relay.level_mismatch`), and the contract refuses it too. So `relay.json` says `"level": 0`.
 
-### Keys: Mon 14 Dec evening, or Tue 15 Dec after the drill closes (DRILLS.md section C)
+### Keys: Wed 16 or Thu 17 Dec, before the ceremony
 
-Tue 15 Dec is the stand-in drill on these same hosts, about 08:30–16:30 Chile time, with no merge to `main` during it
-(`docs/DRILLS.md`). Make no key on a host while the drill runs.
+The ceremony runs on Thu 17 Dec only if the keys are made and their backups tested before it; otherwise it moves to
+Fri 18 Dec. The stand-in drill runs on these same hosts the day after the ceremony (Fri 18 Dec, or Mon 21 Dec), about
+08:30–16:30 Chile time, with no merge to `main` during it (`docs/DRILLS.md`). Make no key on a host while the drill
+runs.
 
 Ceremony step 2 (`relay-setup`, qwatt-soroban `docs/CEREMONY.md`) makes the two relay keys the relay account's only
 signers. So both public keys must be in `ceremony.json` (`relay_signers`: proposer first, then verifier) before the
-ceremony starts. A key is not an account: the 16 Dec reset does not touch it. On each host:
+ceremony starts. On each host:
 
 1. Generate the relay key **on that host**, as user `qwatt`:
    `sudo -u qwatt -H stellar keys generate qwatt-relay-proposer` (proposer host) or
@@ -58,8 +61,8 @@ ceremony starts. A key is not an account: the 16 Dec reset does not touch it. On
 4. Check the identity: `sudo -u qwatt -H node /opt/qwatt/anchor/keys.js check --sign-with-key qwatt-relay-proposer --expect G…`
    (or `qwatt-relay-verifier`) prints `OK`. It signs one throwaway transaction offline and sends nothing.
 5. Read the G… aloud to the other founder on a call; both check the first and last four characters. Then it goes
-   into `ceremony.json`. Write the date of the backup test in `docs/KEY-MANAGEMENT.md` (Instaward #2 key register)
-   after the drill closes: nothing merges to `main` during it.
+   into `ceremony.json`. Write the date of the backup test in `docs/KEY-MANAGEMENT.md` (Instaward #2 key register),
+   but not while the drill runs: nothing merges to `main` during it.
 
 ### Steps on each host (after the ceremony)
 
