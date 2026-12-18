@@ -2,12 +2,12 @@
 
 Not part of the base host install (`ops/deploy/host/install.sh`): they need `/etc/qwatt/relay.json` and
 `/etc/qwatt/event-archive.json`, which name the qwatt-issuance contract, the asset contracts and the relay account, all
-created at the testnet ceremony (Thu 17 Dec 2026 planned; fallback Fri 18 Dec from 17:00 Chile, after the drill). There is no testnet reset in December:
+created at the testnet ceremony (Sat 19 or Sun 20 Dec 2026: it was not ready on Thu 17 Dec, and the drill on Fri 18 Dec closed at 21:33 UTC). There is no testnet reset in December:
 Stellar took the 16 Dec reset off its calendar on 24 Nov. The two relay keys come first, before the ceremony: on Wed 16
 or Thu 17 Dec (below). The units
 are installed by hand on each host when both the stand-in drill (Fri 18 Dec) and the ceremony are done, with Jay and Diego
-present, and always within 7 days of the ceremony's first transaction: on Fri 18 Dec after the drill if the ceremony
-was on Thu 17 Dec, or right after a Friday ceremony (from 17:00) or on Sat 19 Dec. Never before the drill's close: the
+present, and always within 7 days of the ceremony's first transaction: right after the ceremony (Sat 19 or Sun 20 Dec).
+Never before the drill's close: the
 drill runs on these same hosts and moves `/var/lib/qwatt/feed` and `/var/lib/qwatt/verifier` aside at its close
 (`docs/DRILLS.md`, section C). **Nothing here has run on testnet
 yet.**

@@ -12,9 +12,9 @@ the 16 Dec reset off its calendar on 24 Nov (stellar-docs #3197), and its page s
 fit before a date.
 
 **If the Instaward #2 ceremony is not ready on Thu 17 Dec** (agreed 16 Dec): the drill still runs on
-Fri 18 Dec, as below. The ceremony then runs the same Friday after the drill has closed, from 17:00
-Chile, and the relay and the event archive start right after it or on Sat 19 Dec. Deliverable 1 is
-then done before Sun 20 Dec. The ceremony uses the holders' own machines, not the two hosts; the relay
+Fri 18 Dec, as below. The ceremony then runs after the drill has closed. In fact the drill closed at
+21:33 UTC (18:33 Chile), too late that day, so the ceremony is on Sat 19 or Sun 20 Dec, and the relay
+and the event archive start right after it. Deliverable 1 is due Sun 20 Dec. The ceremony uses the holders' own machines, not the two hosts; the relay
 and the event archive use the hosts, so they start only after the drill's close (section C).
 
 It runs on the real

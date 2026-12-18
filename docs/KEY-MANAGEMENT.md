@@ -72,8 +72,8 @@ table. There is no testnet reset in December: Stellar took the 16 Dec reset off 
 The ceremony is on Thu 17 Dec only if, before it, the texts are corrected, approval A-2 and the Token
 Policy are signed by both founders, the keys are backed up, and `scripts/rehearse-local.sh` passes on
 the final commit. Otherwise it is on Fri 18 Dec. So the keys are made on Wed 16 or Thu 17 Dec, before
-the ceremony. The stand-in drill is on Fri 18 Dec in both cases; if the ceremony moves, it runs that Friday
-after the drill, from 17:00 Chile ([DRILLS.md](DRILLS.md)). Nothing merges to `main` during the drill. Each holder adds their public key,
+the ceremony. The stand-in drill ran on Fri 18 Dec and closed at 21:33 UTC, too late for the ceremony that
+day, so the ceremony is on Sat 19 or Sun 20 Dec ([DRILLS.md](DRILLS.md)). Nothing merges to `main` during the drill. Each holder adds their public key,
 once confirmed by voice, and the date their paper backup restored the same key. The deployer, issuer
 and flow keys and the relay's site key are new keys, each separate from the governance, relay and
 anchoring keys.
