@@ -37,7 +37,7 @@
     contract: { es: 'Contrato válido (C…)', en: 'Valid contract (C…)' },
     cOk: { es: 'Es el contrato publicado de QWATT', en: 'It is the published QWATT contract' },
     cOther: { es: 'No es el contrato publicado de QWATT ({p}): no firmes una transacción para otro contrato', en: 'It is not the published QWATT contract ({p}): do not sign a transaction for another contract' },
-    cPending: { es: 'El contrato de QWATT aún no está publicado: se despliega en la ceremonia en testnet (16–17 dic)', en: 'The QWATT contract is not published yet: it is deployed at the testnet ceremony (16–17 Dec)' },
+    cPending: { es: 'El contrato de QWATT aún no está publicado: se despliega en la ceremonia en testnet (19 o 20 dic)', en: 'The QWATT contract is not published yet: it is deployed at the testnet ceremony (19 or 20 Dec)' },
     cUnread: { es: 'No pudimos leer el contrato publicado ({u}): {m}', en: 'Could not read the published contract ({u}): {m}' },
     tx: { es: 'La transacción hace exactamente esta llamada, desde la cuenta responsable, y nada más', en: 'The transaction makes exactly this call, from the responsible account, and nothing else' },
     range: { es: 'Rango: {a} a {b} Wh ({n} Wh) · datos {c}', en: 'Range: {a} to {b} Wh ({n} Wh) · {c} data' },
