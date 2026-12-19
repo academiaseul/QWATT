@@ -176,7 +176,7 @@
     if (seen.w) drawWaves(t);
     run();
   }
-  function run() { if (!raf && !paused && !d.hidden && ((seen.h && !glOn) || seen.w || seen.d)) raf = root.requestAnimationFrame(frame); }
+  function run() { if (!raf && !paused && !d.hidden && ((seen.h && !glOn) || seen.w || (seen.d && hp > 0.69))) raf = root.requestAnimationFrame(frame); }
   function stop() { if (raf) root.cancelAnimationFrame(raf); raf = 0; }
 
   function setPaused(v) {
@@ -203,7 +203,7 @@
         All of it follows the visitor's own scrolling. With prefers-reduced-motion only the rail is built. == */
   var html = d.documentElement, qd = d.getElementById('qd');
   var CH = [['top', { es: 'Inicio', en: 'Start' }], ['espectro', { es: 'Espectro', en: 'Spectrum' }], ['protocolo', { es: 'Protocolo', en: 'Protocol' }], ['prueba', { es: 'Prueba', en: 'Proof' }], ['siguiente', { es: 'Lo que sigue', en: 'What is next' }]];
-  var rail = d.createElement('nav'), bar = d.createElement('div'), secs = [], links = [];
+  var rail = d.createElement('nav'), prog = d.createElement('div'), secs = [], links = [];
   rail.className = 'qd-rail'; rail.setAttribute('aria-label', 'Capítulos'); rail.setAttribute('data-aria-en', 'Chapters');
   CH.forEach(function (c) {
     var el = d.getElementById(c[0]); if (!el) return;
@@ -211,15 +211,15 @@
     a.innerHTML = '<span class="qd-rail-t">' + S.pair(c[1]) + '</span><i aria-hidden="true"></i>';
     rail.appendChild(a); secs.push(el); links.push(a);
   });
-  bar.className = 'qd-bar'; bar.setAttribute('aria-hidden', 'true');
-  d.body.appendChild(bar); d.body.appendChild(rail);
+  prog.className = 'qd-bar'; prog.setAttribute('aria-hidden', 'true');
+  d.body.appendChild(prog); d.body.appendChild(rail);
 
   var flow = qd.querySelector('.qd-flow'), steps = flow ? flow.querySelectorAll('li') : [], proto = d.getElementById('protocolo');
   var heroIn = qd.querySelector('.qd-hero-in'), sky = qd.querySelector('.qd-sky img'), heroBox = d.getElementById('top'), heroFoot = qd.querySelector('.qd-hero-foot'), tick = 0;
   function onScroll() {
     tick = 0;
     var vh = root.innerHeight, y = root.pageYOffset || html.scrollTop, max = M.max(1, html.scrollHeight - vh), i, r, cur = 0;
-    bar.style.transform = 'scaleX(' + M.min(1, y / max) + ')';
+    prog.style.transform = 'scaleX(' + M.min(1, y / max) + ')';
     for (i = 0; i < secs.length; i++) if (secs[i].getBoundingClientRect().top <= vh * 0.45) cur = i;
     for (i = 0; i < links.length; i++) { if (i === cur) links[i].setAttribute('aria-current', 'true'); else links[i].removeAttribute('aria-current'); }
     rail.classList.toggle('is-light', secs[cur] === proto);
@@ -227,7 +227,7 @@
     if (deep) { seen.d = qd.getBoundingClientRect().bottom > 0; deep.classList.toggle('is-on', seen.d); deep.classList.toggle('is-dim', secs[cur] === proto); if (paused && !reduced) drawDeep(last); else run(); }
     if (reduced) return;
     if (heroBox) {
-      hp = M.min(1, M.max(0, y / M.max(1, heroBox.offsetHeight)));
+      hp = M.min(1, M.max(0, y / M.max(1, heroBox.offsetHeight))); run();
       r = ease(0.03, 0.18, hp);
       heroIn.style.transform = 'translate3d(0,' + (-r * 50) + 'px,0)'; heroIn.style.opacity = String(1 - r);
       if (heroFoot) heroFoot.style.opacity = String(1 - ease(0.02, 0.12, hp));

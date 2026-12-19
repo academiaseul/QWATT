@@ -13,9 +13,9 @@
  * its 2nd, 3rd and 5th harmonics, drawn additively. Noise comes from a small texture, not from arithmetic that
  * needs high precision.
  *
- * Fallback: the canvas stays invisible until a first frame has been drawn and checked. If WebGL is missing, a
- * shader does not compile, the context is lost or even the smallest size is too slow, the photo and the 2D field of
- * quantum-dawn.js stay in place. With prefers-reduced-motion nothing is created at all (the photo stays) until the
+ * Fallback: the canvas stays invisible until a first frame has been drawn and checked. If WebGL is missing, the
+ * GPU has no high-precision numbers for pixels, a shader does not compile, the context is lost or even the smallest
+ * size is too slow, the photo and the 2D field of quantum-dawn.js stay in place and the context is handed back. With prefers-reduced-motion nothing is created at all (the photo stays) until the
  * visitor presses the motion button.
  *
  * Motion: quantum-dawn.js owns the pause button; without its window.QWATT_QD this file does nothing. It reads
@@ -23,12 +23,13 @@
  * not drawn underneath. Drawing also stops while the hero is off screen or the tab is hidden; the film's clock
  * only advances while frames are drawn, so it never jumps.
  *
- * Performance: the canvas is drawn below screen resolution (pixel ratio capped at 1.5, or 1.25 on small screens,
- * times 0.8) and never above about 1.5 million pixels (0.5 million on small screens); CSS enlarges it. Frame time
- * is measured while running, every frame counted: two slow measurements in a row (over 40 ms a frame, so a screen
- * held at 30 frames a second is left alone) step the size and the shader's detail down, a long fast stretch steps
- * back up (at most twice), and if the smallest size is still far too slow the film gives the hero back to the
- * photo. Nothing is stored and nothing is sent.
+ * Performance: the canvas is drawn below screen resolution (pixel ratio capped at 1.5 times 0.8) and never above
+ * about 1.5 million pixels; CSS enlarges it. On small screens the canvas covers only the top of the hero, where the
+ * film plays, so its 0.33 million pixels are sharp there (pixel ratio up to 2). Frame time is measured while
+ * running, every frame counted: two slow measurements in a row (over 40 ms a frame, so a screen held at 30 frames a
+ * second is left alone) step the size and the shader's detail down, a long fast stretch steps back up (at most
+ * twice between long steady stretches), and if the smallest size still gives under 15 frames a second the film
+ * gives the hero back to the photo. Nothing is stored and nothing is sent.
  *
  * Test hook (for the automated checks only, the page itself never calls it): window.QWATT_QDGL = { seek(seconds),
  * running(), info() }. seek() draws that second of the film and holds it there; it changes nothing else (not the
@@ -44,12 +45,12 @@
 
   var LOOP = 20, ZF = 3.2, KP = 5;             /* ZF: how far away the Sun end of the waves is; KP: pulses per unit of depth */
   var gl = null, bg = null, rb = null, quad = null, strip = null, on = false, dead = false, raf = 0, T = 0, prev = 0, held = false, seen = true;
-  var small = false, W = 0, H = 0, unit = 1, cx = 0, cy = 0, kpx = 1, band = 0.13, NR = 7, NS = 160, meshKey = '';
-  var LEVELS = [[1, 2], [0.8, 1], [0.64, 1], [0.5, 0], [0.4, 0]], level = 0, acc = 0, cnt = 0, skip = 8, slow = 0, fast = 0, ups = 0, ms = 0;
+  var small = false, W = 0, H = 0, unit = 1, cx = 0, cy = 0, kpx = 1, band = 0.13, frac = 1, NR = 7, NS = 160, meshKey = '';
+  var LEVELS = [[1, 2], [0.8, 1], [0.64, 1], [0.5, 0], [0.4, 0]], level = 0, acc = 0, cnt = 0, skip = 8, slow = 0, fast = 0, ups = 0, calm = 0, ms = 0;
   var NUC = new Float32Array(18);
 
-  var HEAD = '#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\n';
-  var MASK = 'float mk=uM.z+(1.-uM.z)*smoothstep(uM.x,uM.y,mix(gl_FragCoord.x/uV.y,gl_FragCoord.y/uV.z,uE.w));';
+  var HEAD = 'precision highp float;\n';         /* build() refuses a GPU without it: the photo is the better picture there */
+  var MASK = 'float ax=step(.001,uE.w),co=mix(gl_FragCoord.x/uV.y,gl_FragCoord.y/uV.z,ax),m2=mix(1.,smoothstep(0.,max(uE.w,.001),co),ax),mk=(uM.z+(1.-uM.z)*smoothstep(uM.x,uM.y,co))*m2;';
   var VS = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
   var FS = HEAD + [
     'precision mediump sampler2D;',
@@ -62,7 +63,7 @@
     'uniform vec4 uG;',          /* zoom detail: first octave, its fraction; inside the Sun 0..1; warmth 0..1 */
     'uniform vec4 uR;',          /* ray weight, light front, ray direction x, y */
     'uniform vec4 uM;',          /* calm side: start, end, floor; overall level */
-    'uniform vec4 uE;',          /* nucleus size, shock radius, swirl, mask axis (0: across, 1: up) */
+    'uniform vec4 uE;',          /* nucleus size, shock radius, swirl; w: 0 on wide screens (the mask runs across), on small ones the height of the fade at the foot of the canvas (the mask runs up) */
     'uniform vec3 uK[6];',       /* nuclei: x, y, strength */
     'const vec3 GOLD=vec3(1.,.78,.42);const vec3 ORAN=vec3(1.,.46,.14);const vec3 VIOL=vec3(.50,.32,1.);',
     /* value noise from a 64x64 texture: one fetch gives four independent channels */
@@ -132,11 +133,12 @@
     'void main(){',
     '  vec2 f=gl_FragCoord.xy;',
     '  ' + MASK,
-    '  if(mk<.004){gl_FragColor=vec4(0.,0.,0.,1.);return;}',       /* the calm side costs nothing */
+    '  if(mk<.004){gl_FragColor=vec4(vec3(.063,.035,.11)*(1.-m2),1.);return;}',       /* the calm side costs nothing */
     '  vec2 p=(f-uC)/uV.x,pz=p/uB.w;float pxu=1./(uV.x*uB.w),d=length(p);',
     '  vec3 c=vec3(.026,.017,.05);',
     '  if(uB.z>.003)c+=vec3(.85,.8,1.)*stars(pz)*uB.z;',
-    '  if(uB.y>.003){vec4 s=sun(pz,pxu,d*d);c=mix(c,s.rgb,uB.y*s.a)+s.rgb*(1.-s.a)*uB.y;}',
+    /* the Sun comes and goes through the noise, eaten away in patches, not dimmed like a lamp */
+    '  if(uB.y>.003){float w=uB.y;if(w<.99)w=smoothstep(0.,1.,w*1.9-nz(pz*9.).g*.6-nz(pz*21.).r*.3);if(w>.003){vec4 s=sun(pz,pxu,d*d);c=mix(c,s.rgb,w*s.a)+s.rgb*(1.-s.a)*w;}}',
     /* the ray of light that leaves the Sun, before it opens into the sheets */
     '  if(uR.x>.003){vec2 q=pz-uS.xy;float u=dot(q,uR.zw),v=dot(q,vec2(-uR.w,uR.z));',
     '    if(u>0.)c+=GOLD*exp(-v*v/(.00025+.006*u*u))*exp(-u*1.7)*.7*smoothstep(uR.y,uR.y-.3,u)*smoothstep(0.,.06,u)*uR.x;}',
@@ -148,8 +150,9 @@
     '  c=1.-exp(-c*mk*uM.w*1.25);',
     /* the fusion burst: a white-hot core in a gold glow, a shock shell and long rays. It is laid over the finished
        picture with its own tone curve so the gold stays gold instead of bleaching to cream. */
-    '  if(uB.x>.003&&d<1.7){float fl=uB.x;vec2 dir=p/(d+1e-5);',
-    '    float ry=nz(dir*4.+uA.x*.12).r*nz(dir*10.-uA.x*.16+4.).g;ry=pow(ry*2.4,1.6);',
+    '  if(uB.x>.003&&d<1.7){float fl=uB.x,rq=1.-smoothstep(5.3,6.3,uA.x);',
+    '    vec2 dir=p/(d+1e-5)+(nz(p*2.6+uA.x*.1).ba-.5)*.5*smoothstep(0.,.6,d);',     /* the rays bend with the plasma and are gone by 6.3 s */
+    '    float ry=nz(dir*4.+uA.x*.12).r*nz(dir*10.-uA.x*.16+4.).g;ry=pow(ry*2.4,1.6)*rq;',
     '    float fine=nz(dir*23.+7.).b;',
     '    float sh=d-uE.y,ring=exp(-sh*sh*60.)*step(0.,uE.y);',
     '    float Ig=fl*(1.3/(1.+d*d*16.)+ry*(.35+.65*fine)*exp(-d*1.5)*3.4+ring*(.25+ry*2.+fine*.3)*1.2)*smoothstep(1.7,1.1,d);',
@@ -157,7 +160,7 @@
     '    vec3 b=mix(vec3(1.,.5,.12),vec3(1.,.74,.3),clamp(Ig*.55,0.,1.))*(1.-exp(-Ig*1.4));',
     '    b=mix(b,vec3(1.,.96,.84),1.-exp(-Iw));',
     '    c=1.-(1.-c)*(1.-b*mk*uM.w);}',
-    '  c+=(texture2D(uN,f/64.).a-.5)/170.;',
+    '  c=mix(vec3(.063,.035,.11),c,m2)+(texture2D(uN,f/64.).a-.5)/170.;',       /* the foot of a small screen's canvas meets the page's own dark */
     '  gl_FragColor=vec4(c,1.);',
     '}'
   ].join('\n');
@@ -174,7 +177,7 @@
     'uniform vec4 uW;',          /* time, opening 0..1, lock 0..1, plane of the lanes */
     'uniform vec4 uP;',          /* pulse phase, pulses per unit of depth, middle lane, lane spacing */
     'uniform float uZ;',         /* how wide the sheets are on this screen */
-    'varying vec4 vA;varying vec3 vB;',
+    'varying vec4 vA,vB;',
     'void main(){',
     '  float u=a.x,id=a.z,iz=mix(' + (1 / ZF).toFixed(4) + ',1.,u),s=' + ZF.toFixed(1) + '-1./iz,L=uW.z,un=1.-L,t=uW.x;',
     '  float h1=fract(id*.618+.13),h2=fract(id*.371+.47);',
@@ -186,8 +189,8 @@
     '  float lat=mix((h1-.5)*.07*op,(id-uP.z)*uP.w*smoothstep(0.,.3,u),L);',
     '  float th=mix(mod(id*2.4,3.1416)+.6*sin(s*1.3-t*.3+id),uW.w,L),cs=cos(th),sn=sin(th);',
     /* unlocked, the strip spans from the axis to the wave (a field sheet); locked, it is a narrow lane */
-    '  vec2 P=mix(uS.xy,uS.zw,u)+(vec2(cs,sn)*(lat+a.y*.0095*L)+vec2(-sn,cs)*hh*amp*mix(.5+.5*a.y,1.,L))*iz*uZ;',
-    '  vA=vec4(u,a.y,id,s);vB=vec3(mix(ph/12.566+h1,s*uP.y-uP.x,L),op,mix(kk/12.566,uP.y,L));',
+    '  vec2 P=mix(uS.xy,uS.zw,u)+(vec2(cs,sn)*(lat+a.y*.012*L)+vec2(-sn,cs)*hh*amp*mix(.5+.5*a.y,1.,L))*iz*uZ;',
+    '  vA=vec4(u,a.y,id,s);vB=vec4(mix(ph/12.566+h1,s*uP.y-uP.x,L),op,mix(kk/12.566,uP.y,L),mix(abs(hh)*amp,.024,L)*iz*uZ*uV.w*uV.x);',
     '  gl_Position=vec4((uC+P*uV.w*uV.x)/uV.yz*2.-1.,0.,1.);',
     '}'
   ].join('\n');
@@ -196,15 +199,18 @@
     'uniform vec4 uE;',          /* only w is used: the mask axis, as in the background */
     'uniform vec4 uF;',          /* light front, its bright head, weight, pulse weight */
     'uniform vec4 uX;',          /* gate lines, lock; z and w are not used */
-    'varying vec4 vA;varying vec3 vB;',
+    'uniform vec2 uC;uniform vec3 uQ;',          /* the focus; the Sun: x, y, radius */
+    'varying vec4 vA,vB;',
     'void main(){',
     '  ' + MASK,
     '  float u=vA.x,v=vA.y,id=floor(vA.z+.5),L=uX.y,e=1.-v*v,g=.5+.5*v;',
     '  float hatch=.55+.45*cos(vA.w*64.+id*2.);',                  /* fine lines across the sheet, like field vectors */
-    '  float ed=(g-.92)/.04,sheet=pow(g,1.5)*(.24+.36*hatch)*smoothstep(1.,.9,g)+exp(-ed*ed)*.85;',
-    '  float vis=smoothstep(uF.x,uF.x-.12,u)*smoothstep(0.,.05,u)*smoothstep(1.,.66,u);',
+    /* the bright edge of a sheet is never thinner than a pixel and a half of the buffer, so it does not break into dashes */
+    '  float ew=clamp(1.5/max(vB.w,.5),.04,.45),ed=(g-1.+2.*ew)/ew,sheet=pow(g,1.5)*(.24+.36*hatch)*smoothstep(1.,1.-2.5*ew,g)+exp(-ed*ed)*.85*sqrt(.04/ew);',
+    /* the light comes out from behind the Sun's limb: nothing is drawn across its face */
+    '  float vis=smoothstep(uF.x,uF.x-.12,u)*smoothstep(0.,.05,u)*smoothstep(1.,.66,u)*smoothstep(.92,1.45,length((gl_FragCoord.xy-uC)/(uV.x*uV.w)-uQ.xy)/uQ.z);',
     '  float head=exp(-pow((u-uF.x+.05)/.05,2.))*uF.y;',
-    '  float I=mix(sheet,e*(.16+.3*e),L)*mix(.5,1.,vB.y);',
+    '  float I=mix(sheet,e*(.07+.15*e),L)*mix(.5,1.,vB.y);',
     '  float vb=mix(v-.84,v,L),du=(fract(vB.x)-.5)/vB.z,r2=du*du/mix(.0011,.0004,L)+vb*vb*mix(30.,1.6,L);',
     '  float bead=(exp(-r2)*1.5+exp(-r2*.14)*.3)*uF.w*smoothstep(.08,.34,u)+exp(-du*du/.00002)*e*uX.x*.7;',
     '  float ty=mod(id,2.);',
@@ -222,7 +228,7 @@
   /* where things sit, in units from the focus: the Sun once the camera has drawn back (sx, sy), the near end of the
      waves (nx, ny), the Sun's radius when revealed (R), how much it shrinks as it recedes (far), the width of the sheets (k) */
   function geo() {
-    return small ? { sx: 0.13, sy: 0.02, nx: -0.8, ny: -0.08, R: 0.16, far: 0.5, k: 0.95 } : { sx: -0.04, sy: 0.3, nx: 0.33, ny: -0.38, R: 0.3, far: 0.36, k: 1.5 };
+    return small ? { sx: 0.1, sy: 0.02, nx: -0.83, ny: -0.08, R: 0.14, far: 0.55, k: 0.95 } : { sx: -0.04, sy: 0.3, nx: 0.33, ny: -0.38, R: 0.3, far: 0.36, k: 1.5 };
   }
   /* the same projection as the wave vertex shader, for a point on a locked lane: depth s, lane offset lat */
   function proj(g, s, lat) {
@@ -234,7 +240,7 @@
     if (GRID && GKEY === key) return GRID;
     var out = [], used = {}, i, j, k, best, bd, q, bx, by, dd, id;
     for (i = 0; i < 6; i++) {
-      bx = BASE[i][0] * M.cos(BASE[i][1]) * (small ? 0.75 : 1); by = BASE[i][0] * M.sin(BASE[i][1]) * (small ? 0.5 : 1); bd = 1e9; best = [0, 0, ''];
+      bx = BASE[i][0] * M.cos(BASE[i][1]) * (small ? 0.75 : 1); by = BASE[i][0] * M.sin(BASE[i][1]) * (small ? 0.36 : 1); bd = 1e9; best = [0, 0, ''];
       for (j = 0; j < 12; j++) for (k = 0; k < NR; k++) {
         id = j + '_' + k; if (used[id]) continue;
         q = proj(g, (j + 0.5 + PH_END % 1) / KP, (k - (NR - 1) / 2) * LANE);
@@ -250,7 +256,7 @@
   function film(t) {
     var tt = t > 10 ? t - 20 : t, g = geo(), i, a, b, c, m, x, y, r, G, lz, n;
     /* plasma, and the vortex that winds it up as the nuclei gather */
-    var pW = ss(-1.25, -0.1, tt) * (1 - ss(5.05, 5.45, tt));
+    var pW = ss(-1.6, -0.1, tt) * (1 - ss(5, 5.4, tt));
     var pZ = tt < 0 ? 1 + 1.3 * (1 - ss(-1.7, 0, tt)) : (1 - 0.03 * tt) * (1 + 5 * M.pow(ss(4.8, 5.5, tt), 2));
     var sw = tt < 2.4 ? 0 : M.pow(ss(2.4, 5.05, tt), 1.4);
     /* fusion burst */
@@ -258,12 +264,12 @@
     /* sun and camera: the radius falls evenly in the logarithm, which is what makes the pull-back one zoom */
     a = ss(5.4, 9.6, t); b = ss(10.2, 15.6, t);
     var R = M.exp(M.log(12) + (M.log(g.R) - M.log(12)) * a + M.log(g.far) * b);
-    var sW = ss(5.45, 5.9, t) * (1 - ss(18.2, 18.8, t));
+    var sW = ss(5.15, 5.6, t) * (1 - ss(17.8, 19.3, t));
     var Z = 1 + 2.6 * M.pow(ss(18.3, 20, t), 2);
     var flare = M.exp(-M.pow((t - 8.9) / 0.6, 2)) + 0.6 * M.exp(-M.pow((t - 12.6) / 0.8, 2));
-    var stars = ss(7.6, 9.5, t) * (1 - ss(18.2, 18.8, t));
+    var stars = ss(7.6, 9.5, t) * (1 - ss(18.1, 19, t));
     lz = M.log(R) / M.LN2 + 3.4; n = M.ceil(lz);
-    var ins = ss(M.log(0.5), M.log(2.4), M.log(R)), warm = ss(5.6, 7.3, t);
+    var ins = ss(M.log(0.5), M.log(2.4), M.log(R)), warm = ss(4.6, 6, t);        /* the cells are already gold when the burst uncovers them */
     /* light and waves */
     var sx = g.sx * b, sy = g.sy * b, ex = g.nx - sx, ey = g.ny - sy, el = M.sqrt(ex * ex + ey * ey);
     var rW = ss(10.3, 11, t) * (1 - ss(18.5, 19.6, t));
@@ -280,14 +286,14 @@
     for (i = 0; i < 6; i++) {
       r = BASE[i][0] * (1 - c); a = BASE[i][1] + 4.2 * c + 0.05 * tt;
       x = r * M.cos(a) + 0.014 * (1 - c) * M.sin(tt * 1.7 + i * 2.1); y = r * M.sin(a) + 0.014 * (1 - c) * M.cos(tt * 1.3 + i * 1.3);
-      if (small) { x *= 0.75; y *= 0.5; }
+      if (small) { x *= 0.75; y *= 0.36; }
       if (tt < 0) { x = G[i][0] * Z + (x - G[i][0] * Z) * m; y = G[i][1] * Z + (y - G[i][1] * Z) * m; }
       NUC[i * 3] = x; NUC[i * 3 + 1] = y; NUC[i * 3 + 2] = nI * (1 + 0.9 * c);
     }
     return {
       A: [t, pW, pZ, tt], B: [fl, sW, stars, Z], S: [sx, sy, R, flare], G: [n, n - lz, ins, warm],
-      R: [rW * (1 - 0.6 * ss(13, 15, t)), front * el, ex / el, ey / el],
-      E: [(tt < 0 ? 0.012 + 0.012 * m : 0.024) * (small ? 1.15 : 1), (tt - 5.1) * 0.8, sw, small ? 1 : 0],
+      R: [rW * (1 - 0.6 * ss(13, 15, t)) * (1 - L), front * el, ex / el, ey / el],
+      E: [(tt < 0 ? 0.012 + 0.012 * m : 0.024) * (small ? 1.15 : 1), (tt - 5.1) * 0.8, sw, small ? 0.2 / frac : 0],
       rw: rW, RS: [sx, sy, g.nx, g.ny], RW: [t, dev, L, M.atan2(ex, -ey)], RP: [ph, KP, (NR - 1) / 2, LANE],
       RF: [front, 1 - ss(12.1, 12.8, t), rW, pu], RX: [gate, L, 0, 0]
     };
@@ -309,11 +315,14 @@
     return o;
   }
   function build() {
-    var opts = { alpha: false, antialias: false, depth: false, stencil: false, preserveDrawingBuffer: false, powerPreference: 'default' };
+    /* antialiasing only on small screens, where the canvas is small and the sheets are a few pixels wide */
+    var pf, opts = { alpha: false, antialias: root.innerWidth <= 800, depth: false, stencil: false, preserveDrawingBuffer: false, powerPreference: 'default' };
     try { gl = cv.getContext('webgl', opts) || cv.getContext('experimental-webgl', opts); } catch (e) { gl = null; }
     if (!gl || gl.isContextLost()) return false;
+    pf = gl.getShaderPrecisionFormat && gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER, gl.HIGH_FLOAT);
+    if (!pf || !pf.precision) return false;
     bg = program(VS, FS, 'uN uC uV uA uB uS uG uR uM uE uK');
-    rb = bg && program(RV, RF, 'uC uV uS uW uP uZ uM uE uF uX');
+    rb = bg && program(RV, RF, 'uC uV uS uW uP uZ uM uE uF uX uQ');
     if (!bg || !rb) return false;
     quad = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, quad);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
@@ -339,27 +348,31 @@
   }
   function size() {
     if (!gl) return;
-    var r = cv.getBoundingClientRect(), w = M.max(1, r.width), h = M.max(1, r.height), dpr = root.devicePixelRatio || 1, box, fy = 0.5;
-    small = root.innerWidth < 800;
-    /* the pixel budget: the capped pixel ratio times 0.8, and never more than about 1.5 MP (0.5 MP on small screens) */
-    kpx = M.min(M.min(dpr, small ? 1.25 : 1.5) * 0.8, M.sqrt((small ? 5e5 : 1.5e6) / (w * h))) * LEVELS[level][0];
+    var dpr = root.devicePixelRatio || 1, box = hero.querySelector('.qd-hero-in'), kid = box && box.firstElementChild, hh = hero.offsetHeight, r, w, h, v;
+    small = root.innerWidth <= 800;            /* the same width at which the stylesheet changes */
+    /* Small screens: the film plays in the band above the headline (band: its height as a share of the hero) and
+       fades out behind the text, so the canvas only covers that band and the 30% of the hero below it (frac), and
+       all its pixels go there. The band is read from the layout (offsetTop), which the scroll effect does not move. */
+    frac = 1;
+    if (small) { band = kid && hh ? M.min(0.3, M.max(0.08, (box.offsetTop + kid.offsetTop) / hh)) : 0.13; frac = band + 0.3; }
+    v = small ? (frac * 100).toFixed(1) + '%' : '';
+    if (cv.style.height !== v) cv.style.height = v;
+    hero.style.setProperty('--qdb', (band * 100).toFixed(1) + '%');     /* the stylesheet's veil lets go of the band, wherever it ends */
+    r = cv.getBoundingClientRect(); w = M.max(1, r.width); h = M.max(1, r.height);
+    /* the pixel budget: the capped pixel ratio times 0.8, and never more than about 1.5 MP (0.33 MP on small screens) */
+    kpx = M.min(M.min(dpr, small ? 2.5 : 1.5) * 0.8, M.sqrt((small ? 3.3e5 : 1.5e6) / (w * h))) * LEVELS[level][0];
     W = M.max(2, M.round(w * kpx)); H = M.max(2, M.round(h * kpx));
     if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
     gl.viewport(0, 0, W, H);
     NR = small ? 5 : 7; NS = small ? 96 : 160; mesh();
-    /* the focus. Wide screens: centre-right, and the left third is masked dark for the headline. Small screens: the
-       film plays in the band above the headline (band: its height as a share of the hero), dimmer behind the text. */
-    if (small) {
-      box = hero.querySelector('.qd-hero-in'); box = box && box.firstElementChild;
-      band = box ? M.min(0.3, M.max(0.08, (box.getBoundingClientRect().top - r.top) / h)) : 0.13;
-      fy = band * 0.52;
-    }
+    /* the focus. Wide screens: centre-right, and the left third is masked dark for the headline. Small screens: in the
+       upper half of the band, to the right, clear of the line of text that closes the band. */
     unit = (small ? w : M.min(h, w * 0.7)) * kpx;
-    cx = W * (small ? 0.77 : 0.715); cy = H * (1 - fy);
+    cx = W * (small ? 0.8 : 0.715); cy = H * (small ? 1 - band * 0.45 / frac : 0.5);
   }
   function draw() {
     if (!gl || !bg || gl.isContextLost()) return;
-    var f = film(T), mk = small ? [1 - band - 0.05, 1 - band + 0.06, 0.38, 1] : [0.34, 0.72, 0, 1], i, n = (NS + 1) * 2;
+    var f = film(T), mk = small ? [1 - (band - 0.015) / frac, 1 - (band - 0.07) / frac, 0.24, 1] : [0.34, 0.72, 0, 1], i, n = (NS + 1) * 2;
     gl.disable(gl.BLEND);
     gl.useProgram(bg.p);
     gl.bindBuffer(gl.ARRAY_BUFFER, quad); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
@@ -376,7 +389,7 @@
     gl.uniform2f(rb.uC, cx, cy);
     gl.uniform4f(rb.uV, unit, W, H, f.B[3]);
     gl.uniform4fv(rb.uS, f.RS); gl.uniform4fv(rb.uW, f.RW); gl.uniform4fv(rb.uP, f.RP); gl.uniform4fv(rb.uM, mk);
-    gl.uniform4fv(rb.uE, f.E); gl.uniform1f(rb.uZ, geo().k); gl.uniform4fv(rb.uF, f.RF); gl.uniform4fv(rb.uX, f.RX);
+    gl.uniform4fv(rb.uE, f.E); gl.uniform1f(rb.uZ, geo().k); gl.uniform4fv(rb.uF, f.RF); gl.uniform4fv(rb.uX, f.RX); gl.uniform3f(rb.uQ, f.S[0], f.S[1], f.S[2]);
     for (i = 0; i < NR; i++) gl.drawArrays(gl.TRIANGLE_STRIP, i * n, n);
   }
 
@@ -393,7 +406,7 @@
   function giveUp() {                        /* for good: back to the photo, and the context is handed back */
     var x;
     dead = true; stop(); tell(false);
-    try { x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); } catch (e) { x = null; }
+    try { x = gl && gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); } catch (e) { x = null; }
   }
   function frame(now) {
     raf = 0;
@@ -404,11 +417,12 @@
       if (cnt >= 30) {
         ms = acc / cnt; acc = 0; cnt = 0;
         if (ms > 40) {
-          fast = 0; slow++;
+          fast = calm = 0; slow++;
           if (level < LEVELS.length - 1) { if (slow > 1) { slow = 0; level++; skip = 4; size(); } }
-          else if (ms > 140 && slow > 2) { giveUp(); return; }
+          else if (ms > 66 && slow > 2) { giveUp(); return; }
         } else {
           slow = 0;
+          if (++calm >= 120) calm = ups = 0;                 /* a long steady stretch: stepping up is allowed again */
           if (ms < 20 && level > 0 && ups < 2) { if (++fast >= 20) { fast = 0; ups++; level--; skip = 4; size(); } } else fast = 0;
         }
       }
@@ -426,11 +440,11 @@
     if (dead || on) return;
     var ok = false;
     try { ok = build(); } catch (e) { ok = false; }
-    if (!ok) { if (!gl || !gl.isContextLost()) dead = true; return; }
+    if (!ok) { if (!gl || !gl.isContextLost()) giveUp(); return; }
     size();
-    try { draw(); } catch (e2) { dead = true; return; }
+    try { draw(); } catch (e2) { giveUp(); return; }
     if (gl.isContextLost()) return;
-    if (gl.getError() !== gl.NO_ERROR) { dead = true; return; }
+    if (gl.getError() !== gl.NO_ERROR) { giveUp(); return; }
     tell(true); sync();
   }
 
@@ -439,8 +453,11 @@
   d.addEventListener('qd:motion', function () { held = false; if (!on && !QD.paused) start(); else sync(); });
   d.addEventListener('visibilitychange', sync);
   if (root.IntersectionObserver) new root.IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting; sync(); }).observe(hero);
-  var rt = 0;
-  root.addEventListener('resize', function () { root.clearTimeout(rt); rt = root.setTimeout(function () { if (!on) return; size(); if (!raf) draw(); }, 140); });
+  /* measure again whenever the window or the hero's text changes size (a turn of the phone, another language, a late font) */
+  var rt = 0, ro, box0 = hero.querySelector('.qd-hero-in');
+  function again() { root.clearTimeout(rt); rt = root.setTimeout(function () { if (!on) return; size(); if (!raf) draw(); }, 140); }
+  root.addEventListener('resize', again);
+  if (root.ResizeObserver) { ro = new root.ResizeObserver(again); ro.observe(hero); if (box0) ro.observe(box0); }
 
   root.QWATT_QDGL = {
     seek: function (s) {
