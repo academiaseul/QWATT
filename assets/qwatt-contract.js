@@ -1,7 +1,7 @@
 /**
  * QWATT · the published QWATT contract on Stellar testnet (evidence/testnet/contract.json).
  *
- * One file says which contract is QWATT's: before the setup ceremony (16–17 Dec 2026) its status is "pending";
+ * One file says which contract is QWATT's: before the setup ceremony (19 or 20 Dec 2026) its status is "pending";
  * after it, ops/contract-record.js writes it from the ceremony's own config and its check (C1–C5, with C4b and C4c
  * for both assets). The pages that read a contract (comprobar.html, constancia.html, reconcile.html) judge every
  * contract they are given against this file: a statement, a record or a reconciliation run on any other contract

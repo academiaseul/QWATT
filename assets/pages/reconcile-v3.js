@@ -64,7 +64,7 @@
     pubWait: { es: 'Contrato publicado {c}, desplegado el {d}. Su configuración v3 se publica cuando el archivo de eventos esté en marcha.', en: 'Published contract {c}, deployed on {d}. Its v3 configuration is published once the event archive is running.' },
     isPub: { es: 'Es el contrato publicado de QWATT.', en: 'It is the published QWATT contract.' },
     notPub: { es: 'No es el contrato publicado de QWATT ({p}): esta corrida describe otro despliegue y no prueba nada sobre QWATT.', en: 'It is not the published QWATT contract ({p}): this run describes another deployment and proves nothing about QWATT.' },
-    noPub: { es: 'El contrato de QWATT aún no está publicado (ceremonia en testnet, 16–17 dic): esta corrida no es la de QWATT.', en: 'The QWATT contract is not published yet (testnet ceremony, 16–17 Dec): this run is not QWATT\'s.' },
+    noPub: { es: 'El contrato de QWATT aún no está publicado (ceremonia en testnet, 19 o 20 dic): esta corrida no es la de QWATT.', en: 'The QWATT contract is not published yet (testnet ceremony, 19 or 20 Dec): this run is not QWATT\'s.' },
     pubUnread: { es: 'No pudimos leer el contrato publicado: no sabemos si esta corrida es la de QWATT.', en: 'Could not read the published contract: we cannot tell whether this run is QWATT\'s.' },
     ok: { es: 'sin observaciones', en: 'nothing found' }
   };

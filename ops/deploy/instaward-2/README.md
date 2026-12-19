@@ -2,12 +2,13 @@
 
 Not part of the base host install (`ops/deploy/host/install.sh`): they need `/etc/qwatt/relay.json` and
 `/etc/qwatt/event-archive.json`, which name the qwatt-issuance contract, the asset contracts and the relay account, all
-created at the testnet ceremony (Thu 17 Dec 2026 planned, Fri 18 Dec fallback). There is no testnet reset in December:
+created at the testnet ceremony (Sat 19 or Sun 20 Dec 2026: it was not ready on Thu 17 Dec, and the drill on Fri 18 Dec closed at 21:33 UTC). There is no testnet reset in December:
 Stellar took the 16 Dec reset off its calendar on 24 Nov. The two relay keys come first, before the ceremony: on Wed 16
 or Thu 17 Dec (below). The units
-are installed by hand on each host when the stand-in drill has closed (Fri 18 Dec, or Mon 21 Dec), with Jay and Diego
-present, and always within 7 days of the ceremony's first transaction. Not on the ceremony day: the drill runs the day
-after the ceremony on these same hosts and moves `/var/lib/qwatt/feed` and `/var/lib/qwatt/verifier` aside at its close
+are installed by hand on each host when both the stand-in drill (Fri 18 Dec) and the ceremony are done, with Jay and Diego
+present, and always within 7 days of the ceremony's first transaction: right after the ceremony (Sat 19 or Sun 20 Dec).
+Never before the drill's close: the
+drill runs on these same hosts and moves `/var/lib/qwatt/feed` and `/var/lib/qwatt/verifier` aside at its close
 (`docs/DRILLS.md`, section C). **Nothing here has run on testnet
 yet.**
 
@@ -40,7 +41,7 @@ at level 0 (A0): all input is A0. `relay/accrual.js` blocks a level that does no
 ### Keys: Wed 16 or Thu 17 Dec, before the ceremony
 
 The ceremony runs on Thu 17 Dec only if the keys are made and their backups tested before it; otherwise it moves to
-Fri 18 Dec. The stand-in drill runs on these same hosts the day after the ceremony (Fri 18 Dec, or Mon 21 Dec), about
+Fri 18 Dec. The stand-in drill runs on these same hosts on Fri 18 Dec (it does not move), about
 07:30–15:30 Chile time, with no merge to `main` during it (`docs/DRILLS.md`). Make no key on a host while the drill
 runs.
 

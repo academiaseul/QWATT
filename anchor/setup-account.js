@@ -27,8 +27,8 @@
  *
  * Formats (--format, the anchor_format of anchor/tx.js). The command line defaults to v2:
  * anchors in format v2 carry no marker payment (engineering agreement D1), so the account
- * needs no asset, no trustline and no funding. That is the only format that works after the
- * testnet reset of 16 Dec 2026, which removes the 24 Aug QWATT's issuer and its treasury.
+ * needs no asset, no trustline and no funding. It is the format of Instaward #2, which never uses the
+ * 24 Aug QWATT (there was no testnet reset on 16 Dec 2026: Stellar cancelled it, and that asset still exists).
  * Format v1 is Instaward #1's: the QWATT trustline in the setup, then the 1-QWATT funding
  * (step 5) for the marker payments; `--format v1` keeps it exactly. The functions below read
  * o.anchor_format as anchor/tx.js does: a missing one is v1.
@@ -71,7 +71,7 @@ const DEFAULTS = {
   horizon_url: 'https://horizon-testnet.stellar.org',
   friendbot_url: 'https://friendbot.stellar.org',
   network_passphrase: S.Networks.TESTNET,
-  /* the marker asset, its treasury and the amounts: format v1 only (gone after the 16 Dec 2026 testnet reset) */
+  /* the marker asset, its treasury and the amounts: format v1 only (Instaward #1 only) */
   asset_code: 'QWATT',
   asset_issuer: 'GC5FJHNEEULWCFXNPHUJ4VU27ROEVKY33VCNN3DJLVD53VNZ7RXXO3SX',   // QWATT of 24 Aug 2026 (freeze v3 §9, DV-10)
   treasury: 'GCR3JGVRQ37BG6GV22PT4IDSXBDVMLBBE36ZJTT7PBOB3HXXY6KZSWGN',       // its treasury (DV-10)
@@ -414,7 +414,7 @@ const USAGE = [
   '  --format v2 is the default. Format v2 anchors pay no marker (D1): the setup adds no trustline, the account',
   '  needs no funding, anchor.json has no asset or payment fields, and --verify checks no trustline or balance.',
   '  Format v1 (Instaward #1: QWATT trustline, 1-QWATT funding, marker payments) needs the 24 Aug QWATT and its',
-  '  treasury, which do not survive the testnet reset of 16 Dec 2026; --format v1 keeps it unchanged.',
+  '  treasury; Instaward #2 does not use them. --format v1 keeps it unchanged.',
   '  --config anchor.json takes the format from that config instead (a config without anchor_format is v1).',
   '  (each also takes --horizon URL; default: the testnet Horizon)',
 ].join('\n');
