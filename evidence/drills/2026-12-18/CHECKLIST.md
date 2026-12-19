@@ -11,10 +11,10 @@ both hosts. Simulated input (A0) on Stellar testnet only.
 |---|---|---|---|
 | T0 | PASS | 14:00:00 | `replaying 2026-12-18_140000.csv`; `faults.json` run_start 14:00Z, no faults, signers = `anchor.json`, commit `855a7bd` |
 | 0 Baseline | PASS | 15:01:50 | batch 0 (`QW#0`, tx `3cd8d366…`) signed by proposer + verifier; preflight READY on both hosts; RECONCILED |
-| K7 | PASS | ~15:25 | test D in memory: refused `verifier.hash_mismatch`, `submitted: false` (overall INCOMPLETE, as expected: only D runs) |
+| K7 | PASS | ~15:25 (same screenshot) | test D in memory: refused `verifier.hash_mismatch`, `submitted: false` (overall INCOMPLETE, as expected: only D runs) |
 | 1 Stand-in | PASS | stop 15:26; sign 16:20:35; resume 16:26:58 | verifier stopped; batch 1 (`QW#1`, tx `9345748add17498d1d6b60a01d6aa6f92ec5e58feb4a9b9f18b5b34ad6dc8539`, ledger 6317436) signed by proposer + third signer as stand-in; the restarted verifier signed nothing for batch 1 (signed 1 → 1); RECONCILED, 1 stand-in |
 | K1 | PASS | 15:21:06 → 15:21:16 | SIGKILL `qwatt-proposer`, back in 10 s, NRestarts 1. `systemctl kill` printed "Failed to send signal SIGKILL to auxiliary processes: Invalid argument"; the main process was killed (status=9/KILL) |
-| K2 | PASS | ~16:28 | SIGKILL `qwatt-verifier`, back, `ActiveState=active`, NRestarts 1, no double signature |
+| K2 | PASS | ~16:28 (screenshot sent 16:29:22) | SIGKILL `qwatt-verifier`, back, `ActiveState=active`, NRestarts 1 (`verifier/K7-K2-terminal.png`, Jay's terminal). No double signature: every batch anchored once in the final reconcile (7/7) |
 | K3 | PASS | live 17:01:13 (and again 17:01:23 by mistake) → 17:01:34; publish 17:01:42 → 17:02:12 | NRestarts 2 for live; no `index.lock` left; new commit 17:04:12; batches stayed on the hour. Batch 2 (`QW#2`, tx `d99bd14d…`) anchored once at 17:02:00. The double kill left no samples for 17:00:00–17:01:30, so interval 17:00–17:05 was rejected (`plausibility.energy_power`), as designed |
 | K8 | PASS | 18:32:36 | the first NO_ANCHOR came from the **scheduled** run [50361569549](https://github.com/academiaseul/QWATT/actions/runs/50361569549) (red: NO_ANCHOR, VERIFIER_SILENT, VERIFIER_HOST_SILENT; the log does not say "an alert was not sent"). The manual run was not repeated: batch 3 was anchored at 18:41 |
 | K4 (1st try) | NOT DONE | verifier started 18:41:09 | started before the expiry of batch 3's proposal (18:55:22): the verifier signed the still-valid proposal; batch 3 (`QW#3`, tx `460650630ee17e2b…`) anchored once at 18:41:15, refused 0. Operator error; evidence sound |
@@ -39,6 +39,8 @@ both hosts. Simulated input (A0) on Stellar testnet only.
 - `archive-b/`: Claude's archive of the drill account.
 - `live-audit.json`, `evidence-audit.txt`: the audits on fresh clones.
 - `outside-check/`: the logs of the two runs above.
+- `verifier/K7-K2-terminal.png`: Jay's terminal on the verifier host: test D output, the stop/start of the
+  verifier for the stand-in, `status.json` at resume, then K2 (`systemctl kill -s SIGKILL`, `NRestarts=1`).
 
 **To add before merge:** archive-interim and archive-a (Diego); reconcile outputs at baseline, after the
 stand-in and at close; `systemctl show` before and after each kill; K7-D.json and the verifier journal (Jay);
