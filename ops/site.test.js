@@ -79,7 +79,7 @@ const STORAGE_REMOVE_ONLY = ['qwatt.issuerSecret', 'qwatt.distSecret'];
 
 /* Pages whose whole body is Spanish + English (FD-8). The others show the EN body note. */
 const FULL_BILINGUAL = {
-  'index.html': null, '404.html': null, 'terminos.html': null,
+  'index.html': null, 'sprint.html': null, '404.html': null, 'terminos.html': null,
   'como-funciona.html': null, 'pruebas.html': null, 'hoja-de-ruta.html': null, 'instaward-2.html': null,
   'verificacion.html': ['top', 'derivar'],       // hero and §A only
   'reconcile.html': null,                        // V3-9.3: every word in both languages, like verificacion.html §A
@@ -1318,7 +1318,7 @@ function ruleA11y(file, text, tree) {
 
 const KB = 1024;
 const BUDGET = {
-  'index.html': 140, 'whitepaper.html': 140, 'terminos.html': 110, 'verificacion.html': 110, 'hoja-de-ruta.html': 110, '404.html': 20,
+  'index.html': 140, 'sprint.html': 140, 'whitepaper.html': 140, 'terminos.html': 110, 'verificacion.html': 110, 'hoja-de-ruta.html': 110, '404.html': 20,
   'assets/site.css': 45, 'assets/site.js': 30, 'assets/qwatt-live.js': 30, 'assets/live-widgets.js': 45, 'assets/qwatt-status.js': 20,
   'assets/qwatt-feed.js': 15, 'assets/qwatt-verify-steps.js': 30, 'assets/qwatt-envelope.js': 8, 'assets/qwatt-tests.js': 20,
   'assets/qwatt-protocol.js': 100, 'assets/status.json': 60,
@@ -1356,10 +1356,10 @@ function ruleWeight(table) {
     for (const r of refs) total += TEXTS[r] != null ? Buffer.byteLength(TEXTS[r]) : fs.statSync(path.join(ROOT, r)).size;
     /* index.html: 310 KB since D-GA1 (docs/ANALYTICS.md) added the consent file and its styles (about 9.6 KB) to a page
        that was already at 299 KB. Google's own script is not counted: it loads from Google, and only after consent.
-       340 KB since the Quantum Dawn home page (19 Dec 2026): its hero, spectrum, protocol, proof and closing sections in
-       both languages and their own style and script (assets/pages/quantum-dawn.css and .js) add about 24 KB. Its images
-       are not counted here: the hero loads a 22 KB image on small screens and a 59 KB one on larger screens. */
-    const cap = p === 'verificacion.html' ? 400 : p === 'index.html' ? 340 : 300;
+       Since 19 Dec 2026 the home page is the Quantum Dawn page alone (about 245 KB with its style and script; its images
+       are not counted: 22 KB on small screens, 59 KB on larger ones), and the sections it had before are sprint.html,
+       which takes the 320 KB those sections needed. */
+    const cap = p === 'verificacion.html' ? 400 : p === 'sprint.html' ? 320 : p === 'index.html' ? 260 : 300;
     table.push({ page: p, html: Buffer.byteLength(TEXTS[p]), total, cap: cap * KB });
     if (total > cap * KB) fail(p, 0, 'R-WEIGHT', 'page-total', `${total} bytes with its scripts and styles`, `page total budget ${cap} KB`);
   }

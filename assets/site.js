@@ -23,7 +23,10 @@
     { group: { es: 'Sprint', en: 'Sprint' }, items: [
       { id: 'index', href: '/', file: 'index.html', status: 'mixto', parts: ['testnet', 'prototipo', 'planificado'], dot: 'none',
         es: 'Inicio', en: 'Home',
-        sub: [['#espectro', 'Espectro', 'Energy spectrum'], ['#protocolo', 'Protocolo', 'Protocol'], ['#prueba', 'Prueba', 'Proof'], ['#sprint', 'Sprint', 'Sprint'], ['#semana1', 'Semana 1', 'Week 1'], ['#semana2', 'Semana 2', 'Week 2'], ['#vivo', 'En vivo', 'Live'],
+        sub: [['#espectro', 'Espectro', 'Energy spectrum'], ['#protocolo', 'Protocolo', 'Protocol'], ['#prueba', 'Prueba', 'Proof']] },
+      { id: 'sprint', href: '/sprint.html', file: 'sprint.html', status: 'mixto', parts: ['testnet', 'prototipo', 'planificado'], dot: 'none',
+        es: 'El primer sprint', en: 'The first sprint',
+        sub: [['#sprint', 'Sprint', 'Sprint'], ['#semana1', 'Semana 1', 'Week 1'], ['#semana2', 'Semana 2', 'Week 2'], ['#vivo', 'En vivo', 'Live'],
           ['#como', 'Cómo funciona', 'How it works'], ['#ideas', 'Todas las ideas', 'All ideas'], ['#enlaces', 'Enlaces', 'Links']] },
       { id: 'hoja-de-ruta', href: '/hoja-de-ruta.html', file: 'hoja-de-ruta.html', status: 'mixto', parts: ['testnet', 'prototipo', 'planificado'], dot: 'none',
         es: 'Hoja de ruta', en: 'Roadmap' },

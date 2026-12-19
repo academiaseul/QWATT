@@ -24,7 +24,7 @@
     ['#C6A15B', { es: 'Oro metálico', en: 'Metallic gold' }, { es: 'Registros que perduran.', en: 'Records that last.' }]
   ];
   var reduced = root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var paused = !!reduced, sel = 0, raf = 0, last = 0, seen = { h: true, w: false };
+  var paused = !!reduced, sel = 0, raf = 0, last = 0, seen = { h: true, w: false, d: true };
   var hx = hero.getContext('2d'), wx = waves.getContext('2d'), hw, hh, ww, wh, small, P = [];
 
   /* == swatches: real buttons, one pressed at a time == */
@@ -62,7 +62,8 @@
       P = [];
       for (var i = 0; i < n; i++) P.push({ x: M.random(), y: M.random(), r: M.random() * 1.5 + 0.2, s: M.random() * 0.000025 + 0.000008, a: M.random() * 0.5 + 0.15 });
     }
-    drawHero(last); drawWaves(last);
+    fitDeep();
+    drawHero(last); drawWaves(last); drawDeep(last);
   }
 
   /* == the spectrum, star-field style: rows of points riding one wave and its 3rd and 5th harmonics.
@@ -124,14 +125,44 @@
     hx.globalAlpha = 1;
   }
 
+  /* == the deep wave: rows of points on one wave and its 3rd and 5th harmonics, seen in perspective. Scrolling moves
+        the camera forward, so rows grow, pass by and new ones rise from the distance; time adds a slow drift.
+        Violet far away, gold up close. Decorative. == */
+  var deep = d.getElementById('qdDeep'), dx2 = deep && deep.getContext('2d'), dw = 0, dh = 0, cam = 0;
+  function fitDeep() { if (!deep) return; var a = fit(deep, dx2); dw = a[0]; dh = a[1]; }
+  function drawDeep(t) {
+    if (!dw) return;
+    var rows = small ? 20 : 30, D = 26, f = dh * 0.9, hz = dh * 0.36, k, z, u, x, a, y, al, sz, near, col, gap, sx, zr;
+    var y0 = root.pageYOffset || 0, zc = y0 * 0.0045 + t * 0.00018;
+    cam += (zc - cam) * (paused ? 1 : 0.12);
+    dx2.clearRect(0, 0, dw, dh);
+    for (k = 0; k < rows; k++) {
+      z = ((k * D / rows - cam) % D + D) % D + 0.5;
+      u = f / z; near = 1 - z / D;                       /* u: pixels per world unit at this depth */
+      al = M.min(1, (D - z) / 6) * M.min(1, (z - 0.5) / 1.5) * (0.14 + 0.46 * near * near);
+      if (al <= 0.01) continue;
+      col = near > 0.8 ? '245,213,157' : near > 0.5 ? '196,163,255' : '132,96,240';
+      dx2.fillStyle = 'rgb(' + col + ')'; dx2.globalAlpha = al;
+      sz = M.max(0.8, M.min(3.6, u / 70)); gap = M.max(small ? 6 : 5, M.min(15, u / 22)); zr = cam + z;
+      for (sx = (k % 3) * gap / 3; sx <= dw; sx += gap) {
+        x = (sx - dw * 0.5) / u;
+        a = x * 0.55 + zr * 0.5 - t * 0.00035;
+        y = (M.sin(a) + 0.42 * M.sin(3 * a + zr * 0.3) / 1.5 + 0.26 * M.sin(5 * a - zr * 0.2) / 2) * 0.55 + 1.5;
+        dx2.fillRect(sx - sz / 2, hz + y * u - sz / 2, sz, sz);
+      }
+    }
+    dx2.globalAlpha = 1;
+  }
+
   /* == one loop for both canvases; it runs only while one of them is on screen, the tab is visible and motion is on == */
   function frame(t) {
     raf = 0; last = t;
     if (seen.h) drawHero(t);
+    if (seen.d) drawDeep(t);
     if (seen.w) drawWaves(t);
     run();
   }
-  function run() { if (!raf && !paused && !d.hidden && (seen.h || seen.w)) raf = root.requestAnimationFrame(frame); }
+  function run() { if (!raf && !paused && !d.hidden && (seen.h || seen.w || seen.d)) raf = root.requestAnimationFrame(frame); }
   function stop() { if (raf) root.cancelAnimationFrame(raf); raf = 0; }
 
   function setPaused(v) {
@@ -150,8 +181,76 @@
   } else seen.w = true;
   d.addEventListener('visibilitychange', function () { if (d.hidden) stop(); else run(); });
 
+  /* == scroll design: progress line, chapter rail, reveals, hero depth, the pinned protocol scene, count-up.
+        All of it follows the visitor's own scrolling. With prefers-reduced-motion only the rail is built. == */
+  var html = d.documentElement, qd = d.getElementById('qd');
+  var CH = [['top', { es: 'Inicio', en: 'Start' }], ['espectro', { es: 'Espectro', en: 'Spectrum' }], ['protocolo', { es: 'Protocolo', en: 'Protocol' }], ['prueba', { es: 'Prueba', en: 'Proof' }], ['siguiente', { es: 'Lo que sigue', en: 'What is next' }]];
+  var rail = d.createElement('nav'), bar = d.createElement('div'), secs = [], links = [];
+  rail.className = 'qd-rail'; rail.setAttribute('aria-label', 'Capítulos'); rail.setAttribute('data-aria-en', 'Chapters');
+  CH.forEach(function (c) {
+    var el = d.getElementById(c[0]); if (!el) return;
+    var a = d.createElement('a'); a.href = '#' + c[0];
+    a.innerHTML = '<span class="qd-rail-t">' + S.pair(c[1]) + '</span><i aria-hidden="true"></i>';
+    rail.appendChild(a); secs.push(el); links.push(a);
+  });
+  bar.className = 'qd-bar'; bar.setAttribute('aria-hidden', 'true');
+  d.body.appendChild(bar); d.body.appendChild(rail);
+
+  var flow = qd.querySelector('.qd-flow'), steps = flow ? flow.querySelectorAll('li') : [], proto = d.getElementById('protocolo');
+  var heroIn = qd.querySelector('.qd-hero-in'), sky = qd.querySelector('.qd-sky img'), heroBox = d.getElementById('top'), tick = 0;
+  function onScroll() {
+    tick = 0;
+    var vh = root.innerHeight, y = root.pageYOffset || html.scrollTop, max = M.max(1, html.scrollHeight - vh), i, r, cur = 0;
+    bar.style.transform = 'scaleX(' + M.min(1, y / max) + ')';
+    for (i = 0; i < secs.length; i++) if (secs[i].getBoundingClientRect().top <= vh * 0.45) cur = i;
+    for (i = 0; i < links.length; i++) { if (i === cur) links[i].setAttribute('aria-current', 'true'); else links[i].removeAttribute('aria-current'); }
+    rail.classList.toggle('is-light', secs[cur] === proto);
+    rail.classList.toggle('is-off', qd.getBoundingClientRect().bottom < vh * 0.5);
+    if (deep) { seen.d = qd.getBoundingClientRect().bottom > 0; deep.classList.toggle('is-on', seen.d); deep.classList.toggle('is-dim', secs[cur] === proto); if (paused && !reduced) drawDeep(last); else run(); }
+    if (reduced) return;
+    if (heroBox && y < heroBox.offsetHeight && !paused) {
+      r = y / heroBox.offsetHeight;
+      heroIn.style.transform = 'translate3d(0,' + (-y * 0.18) + 'px,0)'; heroIn.style.opacity = String(M.max(0, 1 - r * 1.25));
+      if (sky) sky.style.transform = 'scale(' + (1 + r * 0.08) + ') translate3d(0,' + (y * 0.06) + 'px,0)';
+    }
+    if (proto && steps.length) {
+      r = proto.getBoundingClientRect();
+      var pinned = r.height > vh * 1.5, p = pinned ? M.min(1, M.max(0, -r.top / (r.height - vh))) : 1, on = pinned ? M.min(steps.length, 1 + M.floor(p * steps.length * 0.999)) : steps.length;
+      flow.style.setProperty('--p', pinned ? String(M.min(1, on / steps.length)) : '1');
+      for (i = 0; i < steps.length; i++) steps[i].classList.toggle('is-on', i < on);
+    }
+  }
+  function queue() { if (!tick) tick = root.requestAnimationFrame(onScroll); }
+  root.addEventListener('scroll', queue, { passive: true });
+
+  function countUp(el) {
+    var node = el.firstChild, end = node && +node.nodeValue, t0 = 0;
+    if (!end || end < 3) return;
+    (function step(t) {
+      if (!t0) t0 = t;
+      var k = M.min(1, (t - t0) / 1100); node.nodeValue = String(M.round(end * (1 - M.pow(1 - k, 3))));
+      if (k < 1) root.requestAnimationFrame(step);
+    })(0);
+  }
+  if (!reduced && root.IntersectionObserver) {
+    html.classList.add('qd-fx');
+    var groups = qd.querySelectorAll('.qd-intro, .qd-flow, .qd-metrics, .qd-closing'), singles = qd.querySelectorAll('.qd-visual, .qd-foot, .qd-more, .qd-src, .qd-card, .qd-live');
+    var ro = new root.IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('is-in'); ro.unobserve(e.target);
+        if (e.target.classList.contains('qd-big')) countUp(e.target);
+      });
+    }, { rootMargin: '0px 0px -12% 0px' });
+    var mark = function (el, i) { el.classList.add('qd-rv'); el.style.setProperty('--i', String(i)); ro.observe(el); };
+    for (var g = 0; g < groups.length; g++) for (var c2 = 0; c2 < groups[g].children.length; c2++) mark(groups[g].children[c2], c2);
+    for (g = 0; g < singles.length; g++) mark(singles[g], 0);
+    var bigs = qd.querySelectorAll('.qd-big'); for (g = 0; g < bigs.length; g++) ro.observe(bigs[g]);
+  }
+  onScroll();
+
   var rt = 0;
-  root.addEventListener('resize', function () { root.clearTimeout(rt); rt = root.setTimeout(size, 120); });
+  root.addEventListener('resize', function () { root.clearTimeout(rt); rt = root.setTimeout(function () { size(); onScroll(); }, 120); });
   size();
   setPaused(paused);
 })(typeof window !== 'undefined' ? window : this);
