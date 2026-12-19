@@ -198,7 +198,7 @@
 
   /* == browser == */
 
-  var QM = '<svg class="qm" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="21" fill="none" stroke="var(--qlogo-ink)" stroke-width="7" stroke-dasharray="5.5 22 104.4"/><path d="M3 -17L-8 3L-2 3L-4 17L8 -3L2 -3Z" fill="var(--qlogo-bolt)" transform="translate(46 46) rotate(-45) scale(.92)"/></svg>';
+  var QM = '<svg class="qm" viewBox="-2 0 212 105" aria-hidden="true"><path d="M8 12C25.5 12 38.5 92 56 92S86.5 12 104 12S134.5 92 152 92S182.5 12 200 12" fill="none" stroke="var(--qlogo-ink)" stroke-width="17" stroke-linecap="round"/></svg>';
 
   function store(key, val) {
     try { if (val === undefined) { if (key === 'qwatt.theme') return root.localStorage.getItem('qwatt.theme'); if (key === 'qwatt.drawer') return root.localStorage.getItem('qwatt.drawer'); return root.localStorage.getItem('wc-lang'); }
@@ -293,7 +293,7 @@
       var i = b.querySelector('.q-theme-i'); if (i) i.textContent = th === 'light' ? '☾' : '☀';
     }
     var m = d.querySelector('meta[name="theme-color"]');
-    if (m) m.setAttribute('content', th === 'light' ? '#faf8f2' : '#16100a');
+    if (m) m.setAttribute('content', th === 'light' ? '#ffffff' : '#0b0814');
   }
   function toggleTheme() {
     var html = doc().documentElement;
