@@ -10,7 +10,9 @@ NETWORK_PASSPHRASE = "Test SDF Network ; September 2015"
 # domain and accounts in both directions.
 ACCOUNTS = [
   "GDN6IWJT4ES7CI6BEGXWLAXFM6737XAAEQSV5PNSYNDHOGH7PI7BLT46",
-  "GCLS6EE5UNXFNK44SQGD4F3TYYFE7QCJX2QEXQ5E4TOQSAQBZUXTSOKW"
+  "GCLS6EE5UNXFNK44SQGD4F3TYYFE7QCJX2QEXQ5E4TOQSAQBZUXTSOKW",
+  "GDHZXFE3W3HZZCEAUIGTVRTVVRRT3GAFC4623VFZW22PSBOREVSTI3GA",
+  "GDWNPCSYNB7IO5VDGBAOCSPN63VXI7J4XSBKCACHMI2JDTROIYOZCOB7"
 ]
 
 [DOCUMENTATION]
@@ -40,4 +42,35 @@ desc = "Stellar testnet asset that the QWATT verification prototype uses only as
 conditions = "Stellar testnet only. Holding QWATT gives no right to energy or to anything else, and QWATT is not redeemable."
 
 # SEP-1 meaning of "anchored": backed by, or redeemable for, an off-chain asset. QWATT is not.
+is_asset_anchored = false
+
+# Added 19 December 2026 (testnet setup of the Soroban prototype). Both accounts below are
+# locked: master weight 0, home domain qwatt.org, no flags.
+
+[[CURRENCIES]]
+code = "QWATT"
+issuer = "GDHZXFE3W3HZZCEAUIGTVRTVVRRT3GAFC4623VFZW22PSBOREVSTI3GA"
+name = "QWATT (Soroban prototype)"
+display_decimals = 7
+image = "https://qwatt.org/logo.png"
+status = "test"
+
+desc = "Stellar testnet asset used only by the QWATT Soroban prototype contract CDF2DG5BZPX2PNSJNVCAW7DZPFR6NV6WM5BKDUSY5Q5COGZBDIPDFTCF in test flows. It is separate from the earlier QWATT marker asset listed above. QWATT is not electricity, not an investment, not a security or financial instrument, not a renewable energy certificate (REC) and not a carbon credit. It has no price and is not for sale."
+
+conditions = "Stellar testnet only. Holding QWATT gives no right to energy or to anything else, and QWATT is not redeemable."
+
+is_asset_anchored = false
+
+[[CURRENCIES]]
+code = "QWA0SIM"
+issuer = "GDWNPCSYNB7IO5VDGBAOCSPN63VXI7J4XSBKCACHMI2JDTROIYOZCOB7"
+name = "QWATT simulated site"
+display_decimals = 7
+image = "https://qwatt.org/logo.png"
+status = "test"
+
+desc = "Stellar testnet asset used only by the QWATT Soroban prototype for a simulated site with simulated input. It does not represent physical energy or any real meter. QWA0SIM is not electricity, not an investment, not a security or financial instrument, not a renewable energy certificate (REC) and not a carbon credit. It has no price and is not for sale."
+
+conditions = "Stellar testnet only. Simulated data. Holding QWA0SIM gives no right to energy or to anything else, and QWA0SIM is not redeemable."
+
 is_asset_anchored = false
