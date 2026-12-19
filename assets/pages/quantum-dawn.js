@@ -197,6 +197,34 @@
     });
     io.observe(hero); io.observe(waves);
   } else seen.w = true;
+  /* Protocol scene, drawn by scroll alone: a day's curve, hourly samples, two signature rings, then one
+     block per hour that fills once. An illustration, not measured data. */
+  var tr, tx;
+  function trace(p) {
+    if (!tx) return;
+    var W = tr.clientWidth, H = tr.clientHeight, k = M.min(2, root.devicePixelRatio || 1), n = 24, i, u, x, y, s;
+    if (!W || !H) return;
+    if (tr.width !== M.round(W * k)) { tr.width = M.round(W * k); tr.height = M.round(H * k); }
+    tx.setTransform(k, 0, 0, k, 0, 0); tx.clearRect(0, 0, W, H);
+    var x0 = W * 0.44, x1 = W - 84, yB = flow.offsetTop - 34, A = M.max(60, yB - H * 0.16), q = p * 4;
+    var Y = function (u) { var b = M.pow(M.sin(M.PI * u), 1.6); return yB - 26 - A * 0.78 * b * (1 + 0.07 * M.sin(u * 31)) - (1 - ease(0, 0.8, q)) * 9 * M.sin(u * 40 + q * 9) * b; };
+    var g = tx.createLinearGradient(x0, 0, x1, 0); g.addColorStop(0, '#6a45e0'); g.addColorStop(1, '#b8842f');
+    tx.lineWidth = 1.5; tx.strokeStyle = g; tx.beginPath();
+    for (i = 0, s = ease(0, 0.55, q) * 120; i <= s; i++) { u = i / 120; x = x0 + (x1 - x0) * u; if (i) tx.lineTo(x, Y(u)); else tx.moveTo(x, Y(u)); }
+    tx.stroke();
+    for (i = 0; i < n; i++) {
+      u = (i + 0.5) / n; x = x0 + (x1 - x0) * u; y = Y(u);
+      s = ease(0.3 + u * 0.6, 0.4 + u * 0.6, q); if (!s) continue;
+      tx.globalAlpha = s * 0.3; tx.strokeStyle = '#3b2a63'; tx.lineWidth = 1; tx.beginPath(); tx.moveTo(x, y); tx.lineTo(x, y + (yB - y) * s); tx.stroke();
+      tx.globalAlpha = s; tx.fillStyle = '#5b3fd0'; tx.beginPath(); tx.arc(x, y, 2.6, 0, 6.3); tx.fill();
+      s = ease(1 + u * 0.6, 1.2 + u * 0.6, q);
+      if (s) { tx.globalAlpha = s; tx.strokeStyle = '#5b3fd0'; tx.beginPath(); tx.arc(x, y, 6, 0, 6.3); tx.stroke(); tx.strokeStyle = '#b8842f'; tx.beginPath(); tx.arc(x, y, 9.5, 0, 6.3 * ease(1.3 + u * 0.6, 1.7 + u * 0.6, q)); tx.stroke(); }
+      s = ease(2 + u * 0.6, 2.2 + u * 0.6, q);
+      if (s) { tx.globalAlpha = s; tx.strokeStyle = '#3b2a63'; tx.strokeRect(x - 5, yB - 5, 10, 10); s = ease(3 + u * 0.6, 3.15 + u * 0.6, q); if (s) { tx.globalAlpha = s; tx.fillStyle = '#b8842f'; tx.fillRect(x - 3, yB - 3, 6, 6); } }
+    }
+    tx.globalAlpha = 1;
+  }
+
   d.addEventListener('visibilitychange', function () { if (d.hidden) stop(); else run(); });
 
   /* == scroll design: progress line, chapter rail, reveals, hero depth, the pinned protocol scene, count-up.
@@ -214,6 +242,7 @@
   prog.className = 'qd-bar'; prog.setAttribute('aria-hidden', 'true');
   d.body.appendChild(prog); d.body.appendChild(rail);
 
+  tr = qd.querySelector('.qd-trace'); tx = tr && tr.getContext && tr.getContext('2d');
   var flow = qd.querySelector('.qd-flow'), steps = flow ? flow.querySelectorAll('li') : [], proto = d.getElementById('protocolo');
   var heroIn = qd.querySelector('.qd-hero-in'), sky = qd.querySelector('.qd-sky img'), heroBox = d.getElementById('top'), heroFoot = qd.querySelector('.qd-hero-foot'), tick = 0;
   function onScroll() {
@@ -238,6 +267,7 @@
       var pinned = r.height > vh * 1.5, p = pinned ? M.min(1, M.max(0, -r.top / (r.height - vh))) : 1, on = pinned ? M.min(steps.length, 1 + M.floor(p * steps.length * 0.999)) : steps.length;
       flow.style.setProperty('--p', pinned ? String(M.min(1, on / steps.length)) : '1');
       for (i = 0; i < steps.length; i++) steps[i].classList.toggle('is-on', i < on);
+      if (pinned) trace(p);
     }
   }
   function queue() { if (!tick) tick = root.requestAnimationFrame(onScroll); }
