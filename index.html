@@ -67,6 +67,7 @@
 
 <div class="qd" id="qd">
 <canvas id="qdDeep" class="qd-deep" aria-hidden="true"></canvas>
+<div class="qd-stage">
 <section class="qd-hero" id="top" aria-labelledby="h1">
   <picture class="qd-sky" aria-hidden="true">
     <source media="(max-width: 800px)" srcset="/assets/img/quantum-dawn-960.webp">
@@ -77,11 +78,11 @@
   <div class="qd-hero-in">
     <p class="qd-kicker"><span class="qd-dot" aria-hidden="true"></span><span data-l="es">CONSTRUYENDO EN STELLAR TESTNET</span><span data-l="en">BUILDING ON STELLAR TESTNET</span></p>
     <h1 id="h1"><span data-l="es">Energía en<br><em>movimiento.</em></span><span data-l="en">Energy in<br><em>motion.</em></span></h1>
-    <p class="qd-lead"><span data-l="es">La energía se mueve por todo. Construimos un verificador de código abierto para que cada lectura de un medidor solar sea comprobable por cualquiera, y para que cada watt-hora se cuente una sola vez.</span><span data-l="en">Energy moves through everything. We’re building an open-source verifier so that every solar meter reading can be checked by anyone, and every watt-hour is counted only once.</span></p>
+    <p class="qd-lead"><span data-l="es">Cada lectura solar, comprobable por cualquiera.<br>Cada watt-hora, contado una sola vez.</span><span data-l="en">Every solar reading, checkable by anyone.<br>Every watt-hour, counted once.</span></p>
     <p class="q-status" role="note">
-      <span class="q-part"><span class="q-chip" data-st="testnet"><span data-l="es">TESTNET</span><span data-l="en">TESTNET</span></span><span><span data-l="es">los datos en vivo de esta página se leen ahora desde Horizon testnet</span><span data-l="en">the live data on this page is read now from Horizon testnet</span></span></span>
-      <span class="q-part"><span class="q-chip" data-st="prototipo"><span data-l="es">PROTOTIPO</span><span data-l="en">PROTOTYPE</span></span><span><span data-l="es">toda la entrada es simulada</span><span data-l="en">all input is simulated</span></span></span>
-      <span class="q-part"><span class="q-chip" data-st="planificado"><span data-l="es">PLANIFICADO</span><span data-l="en">PLANNED</span></span><span><span data-l="es">el control de “una sola vez” se construye en el Instaward #2</span><span data-l="en">the “only once” control is being built in Instaward #2</span></span></span>
+      <span class="q-part"><span class="q-chip" data-st="testnet"><span data-l="es">TESTNET</span><span data-l="en">TESTNET</span></span><span><span data-l="es">datos en vivo desde Horizon</span><span data-l="en">live data from Horizon</span></span></span>
+      <span class="q-part"><span class="q-chip" data-st="prototipo"><span data-l="es">PROTOTIPO</span><span data-l="en">PROTOTYPE</span></span><span><span data-l="es">entrada simulada</span><span data-l="en">simulated input</span></span></span>
+      <span class="q-part"><span class="q-chip" data-st="planificado"><span data-l="es">PLANIFICADO</span><span data-l="en">PLANNED</span></span><span><span data-l="es">“una sola vez”: en construcción</span><span data-l="en">“only once”: being built</span></span></span>
     </p>
     <div class="qd-actions">
       <a class="qd-btn is-gold" href="/verificacion.html"><span data-l="es">Compruébalo tú</span><span data-l="en">Check it yourself</span></a>
@@ -95,11 +96,13 @@
   </div>
 </section>
 
+</div>
+
 <section class="qd-sec qd-spectrum" id="espectro" aria-labelledby="hSpectrum">
   <div class="qd-intro">
     <p class="qd-kicker"><span data-l="es">EL ESPECTRO DE LA ENERGÍA</span><span data-l="en">THE ENERGY SPECTRUM</span></p>
     <h2 id="hSpectrum"><span data-l="es">Una energía.<br><em>Infinitas posibilidades.</em></span><span data-l="en">One energy.<br><em>Infinite possibilities.</em></span></h2>
-    <p><span data-l="es">De la luz del sol a los electrones y a la evidencia digital: un flujo continuo une el mundo físico con el digital.</span><span data-l="en">From sunlight to electrons to digital evidence. A continuous flow connects the physical and digital worlds.</span></p>
+    <p><span data-l="es">Luz. Electrones. Evidencia.</span><span data-l="en">Sunlight. Electrons. Evidence.</span></p>
   </div>
   <div class="qd-visual">
     <canvas id="qdWaves" aria-hidden="true"></canvas>
@@ -111,7 +114,7 @@
     </div>
     <div class="qd-swatches" id="qdSwatches" role="group" aria-label="Elige un color del espectro" data-aria-en="Choose a spectrum colour"></div>
   </div>
-  <p class="qd-foot"><span><span data-l="es">ESPECTRO DE ENERGÍA QWATT</span><span data-l="en">QWATT ENERGY SPECTRUM</span></span><span><span data-l="es">Visualización interactiva de marca: no son datos de energía medidos</span><span data-l="en">Interactive brand visualisation: not measured energy data</span></span></p>
+  <p class="qd-foot"><span><span data-l="es">ESPECTRO DE ENERGÍA QWATT</span><span data-l="en">QWATT ENERGY SPECTRUM</span></span><span><span data-l="es">Visualización de marca, no datos medidos</span><span data-l="en">Brand visual, not measured data</span></span></p>
 </section>
 
 <section class="qd-sec qd-protocol" id="protocolo" aria-labelledby="hProtocol">
@@ -119,15 +122,15 @@
   <div class="qd-intro">
     <p class="qd-kicker"><span data-l="es">EL PROTOCOLO</span><span data-l="en">THE PROTOCOL</span></p>
     <h2 id="hProtocol"><span data-l="es">De la energía<br>a la <em>evidencia.</em></span><span data-l="en">From energy<br>to <em>evidence.</em></span></h2>
-    <p><span data-l="es">QWATT diseña infraestructura abierta para verificar energía. Cada constancia debe poder comprobarse de forma independiente, y cada watt-hora debe contarse una sola vez.</span><span data-l="en">QWATT is designing open infrastructure for energy verification. Every record should be independently verifiable, and every watt-hour should be counted only once.</span></p>
+    <p><span data-l="es">Infraestructura abierta para verificar energía.</span><span data-l="en">Open infrastructure to verify energy.</span></p>
   </div>
   <ol class="qd-flow">
-    <li><span class="qd-icon is-sun" aria-hidden="true"></span><h3><span data-l="es">Medir</span><span data-l="en">Measure</span></h3><p><span data-l="es">Lecturas de medidor en lotes por hora. Hoy la entrada es simulada.</span><span data-l="en">Meter readings in hourly batches. Today the input is simulated.</span></p></li>
-    <li><span class="qd-icon" aria-hidden="true">✓</span><h3><span data-l="es">Verificar</span><span data-l="en">Verify</span></h3><p><span data-l="es">Dos firmas independientes por lote, de una cuenta 2 de 3.</span><span data-l="en">Two independent signatures per batch, from a 2-of-3 account.</span></p></li>
-    <li><span class="qd-icon" aria-hidden="true">≋</span><h3><span data-l="es">Registrar</span><span data-l="en">Record</span></h3><p><span data-l="es">Cada lote verificado queda anclado en Stellar testnet.</span><span data-l="en">Each verified batch is anchored on Stellar testnet.</span></p></li>
-    <li><span class="qd-icon" aria-hidden="true">1</span><h3><span data-l="es">Una sola vez</span><span data-l="en">Only once</span></h3><p><span data-l="es">Controles de contrato para que la misma energía no se cuente dos veces.</span><span data-l="en">Contract controls so the same energy is never counted twice.</span></p><span class="q-chip" data-st="planificado"><span data-l="es">EN DESARROLLO</span><span data-l="en">IN DEVELOPMENT</span></span></li>
+    <li><span class="qd-icon is-sun" aria-hidden="true"></span><h3><span data-l="es">Medir</span><span data-l="en">Measure</span></h3><p><span data-l="es">Lecturas por hora. Hoy, simuladas.</span><span data-l="en">Hourly readings. Simulated today.</span></p></li>
+    <li><span class="qd-icon" aria-hidden="true">✓</span><h3><span data-l="es">Verificar</span><span data-l="en">Verify</span></h3><p><span data-l="es">Dos firmas independientes.</span><span data-l="en">Two independent signatures.</span></p></li>
+    <li><span class="qd-icon" aria-hidden="true">≋</span><h3><span data-l="es">Registrar</span><span data-l="en">Record</span></h3><p><span data-l="es">Anclado en Stellar testnet.</span><span data-l="en">Anchored on Stellar testnet.</span></p></li>
+    <li><span class="qd-icon" aria-hidden="true">1</span><h3><span data-l="es">Una sola vez</span><span data-l="en">Only once</span></h3><p><span data-l="es">Ninguna energía contada dos veces.</span><span data-l="en">No energy counted twice.</span></p><span class="q-chip" data-st="planificado"><span data-l="es">EN DESARROLLO</span><span data-l="en">IN DEVELOPMENT</span></span></li>
   </ol>
-  <p class="qd-more"><a href="/como-funciona.html"><span data-l="es">Cómo funciona, paso a paso →</span><span data-l="en">How it works, step by step →</span></a></p>
+  <p class="qd-more"><a href="/como-funciona.html"><span data-l="es">Cómo funciona →</span><span data-l="en">How it works →</span></a></p>
   </div>
 </section>
 
@@ -135,20 +138,20 @@
   <div class="qd-intro">
     <p class="qd-kicker"><span class="qd-dot" aria-hidden="true"></span><span data-l="es">INGENIERÍA ABIERTA</span><span data-l="en">OPEN ENGINEERING</span></p>
     <h2 id="hProof"><span data-l="es">Pruebas,<br><em>no promesas.</em></span><span data-l="en">Proof,<br><em>not promises.</em></span></h2>
-    <p><span data-l="es">El Instaward #1 mostró constancias por hora firmadas de forma independiente en Stellar testnet, con entrada simulada. Ahora probamos la resiliencia y construimos el control de “una sola vez”.</span><span data-l="en">Our first Instaward showed independently signed hourly records on Stellar testnet, with simulated input. Now we’re testing resilience and building the “only once” control.</span></p>
+    <p><span data-l="es">Siete días. Cada hora firmada dos veces. Todo público.</span><span data-l="en">Seven days. Every hour signed twice. All public.</span></p>
   </div>
   <div class="qd-metrics">
-    <div><p class="qd-big">168<span>/168</span></p><p><span data-l="es">Lotes por hora anclados</span><span data-l="en">Hourly batches anchored</span></p></div>
-    <div><p class="qd-big">30<span>/30</span></p><p><span data-l="es">Rechazos anunciados y reproducidos</span><span data-l="en">Announced refusals reproduced</span></p></div>
-    <div><p class="qd-big">2</p><p><span data-l="es">Firmas independientes por lote</span><span data-l="en">Independent signatures per batch</span></p></div>
+    <div><p class="qd-big">168<span>/168</span></p><p><span data-l="es">Horas ancladas</span><span data-l="en">Hours anchored</span></p></div>
+    <div><p class="qd-big">30<span>/30</span></p><p><span data-l="es">Rechazos reproducidos</span><span data-l="en">Refusals reproduced</span></p></div>
+    <div><p class="qd-big">2</p><p><span data-l="es">Firmas por lote</span><span data-l="en">Signatures per batch</span></p></div>
   </div>
-  <p class="qd-src"><span data-l="es">Instaward #1: corrida de siete días del 10 al 17 de noviembre de 2026, entrada simulada.</span><span data-l="en">Instaward #1: seven-day run, 10–17 November 2026, simulated input.</span> <a href="https://github.com/academiaseul/QWATT/blob/main/WRITEUP.md" target="_blank" rel="noopener"><span data-l="es">Informe completo ↗</span><span data-l="en">Full write-up ↗</span><span class="q-vh"><span data-l="es"> (abre en una pestaña nueva)</span><span data-l="en"> (opens in a new tab)</span></span></a></p>
+  <p class="qd-src"><span data-l="es">Instaward #1 · 10–17 nov 2026 · entrada simulada.</span><span data-l="en">Instaward #1 · 10–17 Nov 2026 · simulated input.</span> <a href="https://github.com/academiaseul/QWATT/blob/main/WRITEUP.md" target="_blank" rel="noopener"><span data-l="es">Informe completo ↗</span><span data-l="en">Full write-up ↗</span><span class="q-vh"><span data-l="es"> (abre en una pestaña nueva)</span><span data-l="en"> (opens in a new tab)</span></span></a></p>
   <div class="qd-card">
     <div>
       <p class="qd-tag"><span class="qd-dot is-green" aria-hidden="true"></span><span data-l="es">SEMANA 1 · TESTNET · 18 DIC 2026</span><span data-l="en">WEEK 1 · TESTNET · 18 DEC 2026</span></p>
-      <h3><span data-l="es">¿Qué pasa si nuestro verificador se cae?</span><span data-l="en">What happens when our verifier goes offline?</span></h3>
-      <p><span data-l="es">Ensayamos a propósito una caída del verificador, en una cuenta de ensayo desechable. Un firmante suplente firmó en su lugar y el registro siguió conciliado.</span><span data-l="en">We deliberately rehearsed a verifier outage, on a throwaway rehearsal account. A stand-in signer stepped in and the record stayed reconciled.</span></p>
-      <a class="qd-btn" href="https://stellar.expert/explorer/testnet/tx/9345748add17498d1d6b60a01d6aa6f92ec5e58feb4a9b9f18b5b34ad6dc8539" target="_blank" rel="noopener"><span data-l="es">Ver la transacción en Stellar ↗</span><span data-l="en">Inspect the Stellar transaction ↗</span><span class="q-vh"><span data-l="es"> (abre en una pestaña nueva)</span><span data-l="en"> (opens in a new tab)</span></span></a>
+      <h3><span data-l="es">¿Y si el verificador se cae?</span><span data-l="en">What if the verifier goes offline?</span></h3>
+      <p><span data-l="es">Lo ensayamos. Un suplente firmó. El registro siguió conciliado.</span><span data-l="en">We rehearsed it. A stand-in signed. The record stayed reconciled.</span></p>
+      <a class="qd-btn" href="https://stellar.expert/explorer/testnet/tx/9345748add17498d1d6b60a01d6aa6f92ec5e58feb4a9b9f18b5b34ad6dc8539" target="_blank" rel="noopener"><span data-l="es">Ver la transacción ↗</span><span data-l="en">See the transaction ↗</span><span class="q-vh"><span data-l="es"> (abre en una pestaña nueva)</span><span data-l="en"> (opens in a new tab)</span></span></a>
     </div>
     <div class="qd-term" role="img" aria-label="Simulacro de la semana 1: verificador caído, firmante suplente activo, registro conciliado" data-aria-en="Week 1 drill: verifier offline, stand-in signer active, record reconciled">
       <p class="qd-term-h" aria-hidden="true"><i></i><i></i><i></i><small><span data-l="es">SEMANA 1 / SIMULACRO</span><span data-l="en">WEEK 1 / FAILURE DRILL</span></small></p>
@@ -157,7 +160,7 @@
         <p><b>02</b><span data-l="es">Firmante suplente activo</span><span data-l="en">Stand-in signer active</span></p>
         <p><b>03</b><span data-l="es">Registro conciliado</span><span data-l="en">Record reconciled</span></p>
         <p class="qd-ok"><i></i><span data-l="es">CONCILIADO</span><span data-l="en">RECONCILED</span></p>
-        <small><span data-l="es">Resultado del simulacro · testnet</span><span data-l="en">Drill outcome · testnet</span></small>
+        <small><span data-l="es">Cuenta de ensayo · testnet</span><span data-l="en">Rehearsal account · testnet</span></small>
       </div>
     </div>
   </div>
@@ -176,11 +179,11 @@
 <section class="qd-sec qd-closing" id="siguiente" aria-labelledby="hClosing">
   <img class="qd-logo" src="/assets/img/qwatt-w.png" alt="" aria-hidden="true" width="208" height="105" loading="lazy" decoding="async">
   <h2 id="hClosing"><span data-l="es">Cada watt-hora<br>cuenta. <em>Una sola vez.</em></span><span data-l="en">Every watt-hour<br>counts. <em>Only once.</em></span></h2>
-  <p><span data-l="es">Construimos en público, un hito a la vez.</span><span data-l="en">Building in public, one milestone at a time.</span></p>
+  <p><span data-l="es">Construido en público.</span><span data-l="en">Built in public.</span></p>
   <div class="qd-actions">
-    <a class="qd-btn is-gold" href="/instaward-2.html"><span data-l="es">El plan del Instaward #2</span><span data-l="en">The Instaward #2 plan</span></a>
+    <a class="qd-btn is-gold" href="/instaward-2.html"><span data-l="es">Instaward #2</span><span data-l="en">Instaward #2</span></a>
     <a class="qd-btn" href="/hoja-de-ruta.html"><span data-l="es">Hoja de ruta</span><span data-l="en">Roadmap</span></a>
-    <a class="qd-btn" href="/sprint.html#ideas"><span data-l="es">Todas las ideas ↓</span><span data-l="en">All ideas ↓</span></a>
+    <a class="qd-btn" href="/sprint.html"><span data-l="es">El primer sprint</span><span data-l="en">The first sprint</span></a>
   </div>
 </section>
 </div>

@@ -186,3 +186,10 @@ html[data-theme="light"] .qd .q-livecard{background:#181022;color:#f8f3ff;--ink:
 .qd-fx .qd-deep.is-dim{opacity:0}
 .qd-hero-in,.qd-hero-foot,.qd-sec>*{position:relative;z-index:2}
 .qd-hero-foot{position:absolute}
+
+/* the opening scene: the hero stays in place for one extra screen of scrolling while the atom travels to the light */
+@media(min-height:600px){
+  .qd-fx .qd-stage{height:195vh;height:195svh}
+  .qd-fx .qd-stage .qd-hero{position:sticky;top:0}
+}
+.qd-fx .qd-sky img{transform-origin:74% 60%}
