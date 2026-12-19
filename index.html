@@ -46,6 +46,7 @@
 <script defer src="/assets/qwatt-gates.js"></script>
 <script defer src="/assets/pages/index.js"></script>
 <script defer src="/assets/pages/quantum-dawn.js"></script>
+<script defer src="/assets/pages/quantum-dawn-gl.js"></script>
 </head>
 <body data-page="index" data-status="mixto" data-parts="testnet prototipo planificado">
 <!-- q:header -->
@@ -67,12 +68,12 @@
 
 <div class="qd" id="qd">
 <canvas id="qdDeep" class="qd-deep" aria-hidden="true"></canvas>
-<div class="qd-stage">
 <section class="qd-hero" id="top" aria-labelledby="h1">
   <picture class="qd-sky" aria-hidden="true">
     <source media="(max-width: 800px)" srcset="/assets/img/quantum-dawn-960.webp">
     <img src="/assets/img/quantum-dawn-1672.webp" alt="" aria-hidden="true" width="1672" height="941" fetchpriority="high" decoding="async">
   </picture>
+  <canvas id="qdGl" class="qd-gl" aria-hidden="true"></canvas>
   <div class="qd-veil" aria-hidden="true"></div>
   <canvas id="qdField" class="qd-field" aria-hidden="true"></canvas>
   <div class="qd-hero-in">
@@ -89,21 +90,12 @@
       <a class="qd-btn" href="#prueba"><span data-l="es">Ver la prueba</span><span data-l="en">See the proof</span></a>
     </div>
   </div>
-  <img class="qd-mark" src="/assets/img/qwatt-w.png" alt="" aria-hidden="true" width="208" height="105" loading="lazy" decoding="async">
-  <p class="qd-beat">
-    <span class="qd-b"><span data-l="es">En el Sol, el hidrógeno se funde en helio.</span><span data-l="en">In the sun, hydrogen fuses into helium.</span></span>
-    <span class="qd-b"><span data-l="es">La luz viaja ocho minutos.</span><span data-l="en">Light travels eight minutes.</span></span>
-    <span class="qd-b"><span data-l="es">Una planta solar la recibe.</span><span data-l="en">A solar plant catches it.</span></span>
-    <span class="qd-b"><span data-l="es">Cada hora se vuelve un registro.</span><span data-l="en">Each hour becomes a record.</span></span>
-  </p>
   <div class="qd-hero-foot">
     <span class="qd-coords"><span data-l="es">ENERGÍA · DATOS · CONFIANZA</span><span data-l="en">ENERGY · DATA · TRUST</span></span>
     <a class="qd-scroll" href="#espectro"><i aria-hidden="true"></i><span data-l="es">Desliza para explorar</span><span data-l="en">Scroll to explore</span></a>
     <button type="button" class="qd-motion" id="qdMotion" aria-pressed="false"><span class="qd-m-on"><span data-l="es">Pausar movimiento</span><span data-l="en">Pause motion</span></span><span class="qd-m-off"><span data-l="es">Reanudar movimiento</span><span data-l="en">Play motion</span></span></button>
   </div>
 </section>
-
-</div>
 
 <section class="qd-sec qd-spectrum" id="espectro" aria-labelledby="hSpectrum">
   <div class="qd-intro">

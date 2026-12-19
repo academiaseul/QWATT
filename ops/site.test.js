@@ -1358,8 +1358,9 @@ function ruleWeight(table) {
        that was already at 299 KB. Google's own script is not counted: it loads from Google, and only after consent.
        Since 19 Dec 2026 the home page is the Quantum Dawn page alone (about 245 KB with its style and script; its images
        are not counted: 22 KB on small screens, 59 KB on larger ones), and the sections it had before are sprint.html,
-       which takes the 320 KB those sections needed. */
-    const cap = p === 'verificacion.html' ? 400 : p === 'sprint.html' ? 320 : p === 'index.html' ? 260 : 300;
+       which takes the 320 KB those sections needed. On 19 Dec 2026 the WebGL hero file (assets/pages/quantum-dawn-gl.js,
+       about 20 KB) was added to the home page, which takes its budget from 260 KB to 270 KB. */
+    const cap = p === 'verificacion.html' ? 400 : p === 'sprint.html' ? 320 : p === 'index.html' ? 270 : 300;
     table.push({ page: p, html: Buffer.byteLength(TEXTS[p]), total, cap: cap * KB });
     if (total > cap * KB) fail(p, 0, 'R-WEIGHT', 'page-total', `${total} bytes with its scripts and styles`, `page total budget ${cap} KB`);
   }
