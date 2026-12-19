@@ -190,9 +190,12 @@ html[data-theme="light"] .qd .q-livecard{background:#181022;color:#f8f3ff;--ink:
 .qd-fx .qd-sky img{transform-origin:74% 60%}
 
 /* the WebGL hero (quantum-dawn-gl.js): hidden until its first frame is drawn. While it runs (html.qd-glon) the photo fades
-   out and the 2D field is not shown; without WebGL the photo and the 2D field stay as the static fallback. */
+   out and the 2D field is not shown; without WebGL, and with reduced motion until play is pressed, the photo and the 2D
+   field stay as the static fallback. */
 .qd-gl{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity 1.2s ease}
 html.qd-glon .qd-gl{opacity:1}
 html.qd-glon .qd-sky img{opacity:0;animation:none;transition:opacity 1.2s ease}
 html.qd-glon .qd-field{visibility:hidden}
+/* small screens: the film plays in the band above the headline, so the veil that protects the text lets go of that band */
+@media(max-width:799.98px){html.qd-glon .qd-veil{-webkit-mask-image:linear-gradient(180deg,#0000 0%,#0000 9%,#000 26%);mask-image:linear-gradient(180deg,#0000 0%,#0000 9%,#000 26%)}}
 @media(prefers-reduced-motion:reduce){.qd-gl,html.qd-glon .qd-sky img{transition:none}}

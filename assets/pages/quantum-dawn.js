@@ -232,7 +232,6 @@
       heroIn.style.transform = 'translate3d(0,' + (-r * 50) + 'px,0)'; heroIn.style.opacity = String(1 - r);
       if (heroFoot) heroFoot.style.opacity = String(1 - ease(0.02, 0.12, hp));
       if (sky) sky.style.transform = 'scale(' + (1 + hp * 0.14) + ')';
-      if (paused && hp < 1) drawHero(last);
     }
     if (proto && steps.length) {
       r = proto.getBoundingClientRect();
