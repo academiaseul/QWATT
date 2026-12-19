@@ -23,7 +23,10 @@
     { group: { es: 'Sprint', en: 'Sprint' }, items: [
       { id: 'index', href: '/', file: 'index.html', status: 'mixto', parts: ['testnet', 'prototipo', 'planificado'], dot: 'none',
         es: 'Inicio', en: 'Home',
-        sub: [['#espectro', 'Espectro', 'Energy spectrum'], ['#protocolo', 'Protocolo', 'Protocol'], ['#prueba', 'Prueba', 'Proof'], ['#sprint', 'Sprint', 'Sprint'], ['#semana1', 'Semana 1', 'Week 1'], ['#semana2', 'Semana 2', 'Week 2'], ['#vivo', 'En vivo', 'Live'],
+        sub: [['#espectro', 'Espectro', 'Energy spectrum'], ['#protocolo', 'Protocolo', 'Protocol'], ['#prueba', 'Prueba', 'Proof']] },
+      { id: 'sprint', href: '/sprint.html', file: 'sprint.html', status: 'mixto', parts: ['testnet', 'prototipo', 'planificado'], dot: 'none',
+        es: 'El primer sprint', en: 'The first sprint',
+        sub: [['#sprint', 'Sprint', 'Sprint'], ['#semana1', 'Semana 1', 'Week 1'], ['#semana2', 'Semana 2', 'Week 2'], ['#vivo', 'En vivo', 'Live'],
           ['#como', 'Cómo funciona', 'How it works'], ['#ideas', 'Todas las ideas', 'All ideas'], ['#enlaces', 'Enlaces', 'Links']] },
       { id: 'hoja-de-ruta', href: '/hoja-de-ruta.html', file: 'hoja-de-ruta.html', status: 'mixto', parts: ['testnet', 'prototipo', 'planificado'], dot: 'none',
         es: 'Hoja de ruta', en: 'Roadmap' },
@@ -325,7 +328,6 @@
       if (ov) ov.hidden = true;
       if (!open && lastFocus && !opts.silent && lastFocus.focus) { lastFocus.focus(); lastFocus = null; }
     }
-    if (wide && !opts.silent) store('qwatt.drawer', open ? '1' : '0');
   }
   function trapFocus(e) {
     var d = doc(), dr = d.getElementById('qdrawer');
@@ -427,7 +429,7 @@
       d.addEventListener('keydown', trapFocus);
       var mq = wideMQ();
       if (mq.addEventListener) mq.addEventListener('change', function () { if (dr && dr.classList.contains('is-open')) setDrawer(true, { silent: true }); });
-      if (mq.matches && store('qwatt.drawer') === '1') setDrawer(true, { silent: true });
+      /* the menu always starts closed (19 Dec 2026): a docked menu is no longer remembered between pages */
       var th = d.getElementById('qTheme'); if (th) th.addEventListener('click', toggleTheme);
       var ls = d.querySelectorAll('.q-lang-b');
       for (var i = 0; i < ls.length; i++) ls[i].addEventListener('click', function () { applyLang(this.getAttribute('data-lang'), true); typeEyebrow(); });
