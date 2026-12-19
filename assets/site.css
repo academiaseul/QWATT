@@ -10,7 +10,11 @@
   --navy:#120c07; --top-bg:rgba(18,12,7,.92);
   --qlogo-ink:#f0e8dc; --qlogo-bolt:#d08a57;
   --sans:'Inter',-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
-  --mono:'IBM Plex Mono','SF Mono',Consolas,ui-monospace,monospace;
+  --code:'IBM Plex Mono','SF Mono',Consolas,ui-monospace,monospace;
+  /* labels, menus, chips and footers used a mono face; since the Quantum Dawn home page (19 Dec 2026) they use Inter,
+     like the banner. Code and hashes keep the mono face through --code. */
+  --mono:var(--sans);
+  --serif:'Fraunces',Georgia,'Times New Roman',serif;
   --gut:16px; --nav-h:52px; --maxw:1040px; --maxw-wide:1240px; --drawer-w:300px;
   --cut:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,0 100%);
   --cut-s:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%);
@@ -36,7 +40,7 @@ main p a:not([class]):hover,main li a:not([class]):hover,.q-link:hover{border-bo
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
 img,svg{max-width:100%}
 svg.qm{width:1.25em;height:1.25em;flex:none;vertical-align:-.28em}
-code,kbd,samp{font-family:var(--mono);font-size:.9em}
+code,kbd,samp,pre{font-family:var(--code);font-size:.9em}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 ::selection{background:color-mix(in srgb,var(--accent) 35%,transparent)}
 
@@ -291,3 +295,10 @@ html[data-theme="light"] .q-foot{background:var(--panel)}
   body{padding-top:0;margin-left:0 !important;background:#fff;color:#000}
   .q-card{clip-path:none;border:1px solid #ccc}
 }
+
+/* ── typography, as the Quantum Dawn banner (19 Dec 2026) ── */
+h1,h2{font-weight:400;letter-spacing:-.035em;line-height:1.06}
+h1 b,h2 b,h1 em,h2 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.02em}
+.q-num,.q-tile-v,.q-table td,.q-lc-big{font-variant-numeric:tabular-nums}
+.q-code{font-family:var(--code)}
+.q-hash,.q-codes,.q-log,.q-clog-list,.q-pp-acct,.q-key-line,.q-keys td,.q-rc .mono,.q-txl li b,.q-term,.q-xdr{font-family:var(--code)}
