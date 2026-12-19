@@ -123,6 +123,37 @@
       hx.beginPath(); hx.arc((p.x + t * p.s) % 1 * hw, p.y * hh, p.r, 0, M.PI * 2); hx.fill();
     }
     hx.globalAlpha = 1;
+    drawAtom(t, cx, cy, sc);
+  }
+
+  /* == the atom: the page starts as one point with three orbits. Scrolling carries it along an arc into the light;
+        there it flashes and the deep wave unfolds (hp: 0 at the top, 1 when the hero's pinned stage has passed). == */
+  var hp = reduced ? 1 : 0;
+  function ease(a, b, v) { v = M.min(1, M.max(0, (v - a) / (b - a))); return v * v * (3 - 2 * v); }
+  function drawAtom(t, cx, cy, sc) {
+    if (reduced) return;
+    var k = ease(0, 0.86, hp), al = 1 - ease(0.8, 0.9, hp), x0 = hw * (small ? 0.78 : 0.56), y0 = hh * (small ? 0.2 : 0.28), i, g, ro, an, ex, ey, c, s2;
+    var ax = x0 + (cx - x0) * k, ay = y0 + (cy - y0) * k - M.sin(k * M.PI) * hh * 0.07, R = (small ? 32 : 60) * (1 - 0.6 * k);
+    if (al > 0.01) {
+      g = hx.createRadialGradient(ax, ay, 0, ax, ay, R * 2.2);
+      g.addColorStop(0, 'rgba(255,236,196,' + 0.55 * al + ')'); g.addColorStop(0.25, 'rgba(196,163,255,' + 0.18 * al + ')'); g.addColorStop(1, 'rgba(196,163,255,0)');
+      hx.fillStyle = g; hx.beginPath(); hx.arc(ax, ay, R * 2.2, 0, M.PI * 2); hx.fill();
+      for (i = 0; i < 3; i++) {
+        ro = i * M.PI / 3 + t * 0.00012; an = t * 0.0021 * (1 + i * 0.27) + i * 2.1; c = M.cos(ro); s2 = M.sin(ro);
+        hx.strokeStyle = 'rgba(196,163,255,' + 0.5 * al + ')'; hx.lineWidth = 1;
+        hx.beginPath(); hx.ellipse(ax, ay, R, R * 0.36, ro, 0, M.PI * 2); hx.stroke();
+        ex = M.cos(an) * R; ey = M.sin(an) * R * 0.36;
+        hx.fillStyle = 'rgba(245,213,157,' + al + ')'; hx.beginPath(); hx.arc(ax + ex * c - ey * s2, ay + ex * s2 + ey * c, 2.4, 0, M.PI * 2); hx.fill();
+      }
+      hx.fillStyle = 'rgba(255,246,224,' + al + ')'; hx.beginPath(); hx.arc(ax, ay, 2.5 + 2.5 * (1 - k), 0, M.PI * 2); hx.fill();
+    }
+    if (hp > 0.8 && hp < 1) {
+      k = (hp - 0.8) / 0.2; hx.lineWidth = 1.5;
+      g = hx.createRadialGradient(cx, cy, 0, cx, cy, sc * (0.5 + k));
+      g.addColorStop(0, 'rgba(255,240,206,' + 0.6 * M.sin(k * M.PI) + ')'); g.addColorStop(1, 'rgba(245,213,157,0)');
+      hx.fillStyle = g; hx.beginPath(); hx.arc(cx, cy, sc * (0.5 + k), 0, M.PI * 2); hx.fill();
+      for (i = 0; i < 2; i++) { hx.strokeStyle = 'rgba(245,213,157,' + 0.55 * (1 - k) + ')'; hx.beginPath(); hx.arc(cx, cy, sc * (0.9 - i * 0.25) * k, 0, M.PI * 2); hx.stroke(); }
+    }
   }
 
   /* == the deep wave: rows of points on one wave and its 3rd and 5th harmonics, seen in perspective. Scrolling moves
@@ -136,10 +167,12 @@
     var y0 = root.pageYOffset || 0, zc = y0 * 0.0045 + t * 0.00018;
     cam += (zc - cam) * (paused ? 1 : 0.12);
     dx2.clearRect(0, 0, dw, dh);
+    var wa = ease(0.72, 1, hp);
+    if (wa <= 0.01) return;
     for (k = 0; k < rows; k++) {
       z = ((k * D / rows - cam) % D + D) % D + 0.5;
       u = f / z; near = 1 - z / D;                       /* u: pixels per world unit at this depth */
-      al = M.min(1, (D - z) / 6) * M.min(1, (z - 0.5) / 1.5) * (0.14 + 0.46 * near * near);
+      al = M.min(1, (D - z) / 6) * M.min(1, (z - 0.5) / 1.5) * (0.14 + 0.46 * near * near) * wa;
       if (al <= 0.01) continue;
       col = near > 0.8 ? '245,213,157' : near > 0.5 ? '196,163,255' : '132,96,240';
       dx2.fillStyle = 'rgb(' + col + ')'; dx2.globalAlpha = al;
@@ -197,7 +230,7 @@
   d.body.appendChild(bar); d.body.appendChild(rail);
 
   var flow = qd.querySelector('.qd-flow'), steps = flow ? flow.querySelectorAll('li') : [], proto = d.getElementById('protocolo');
-  var heroIn = qd.querySelector('.qd-hero-in'), sky = qd.querySelector('.qd-sky img'), heroBox = d.getElementById('top'), tick = 0;
+  var heroIn = qd.querySelector('.qd-hero-in'), sky = qd.querySelector('.qd-sky img'), heroBox = d.getElementById('top'), heroFoot = qd.querySelector('.qd-hero-foot'), tick = 0;
   function onScroll() {
     tick = 0;
     var vh = root.innerHeight, y = root.pageYOffset || html.scrollTop, max = M.max(1, html.scrollHeight - vh), i, r, cur = 0;
@@ -208,10 +241,14 @@
     rail.classList.toggle('is-off', qd.getBoundingClientRect().bottom < vh * 0.5);
     if (deep) { seen.d = qd.getBoundingClientRect().bottom > 0; deep.classList.toggle('is-on', seen.d); deep.classList.toggle('is-dim', secs[cur] === proto); if (paused && !reduced) drawDeep(last); else run(); }
     if (reduced) return;
-    if (heroBox && y < heroBox.offsetHeight && !paused) {
-      r = y / heroBox.offsetHeight;
-      heroIn.style.transform = 'translate3d(0,' + (-y * 0.18) + 'px,0)'; heroIn.style.opacity = String(M.max(0, 1 - r * 1.25));
-      if (sky) sky.style.transform = 'scale(' + (1 + r * 0.08) + ') translate3d(0,' + (y * 0.06) + 'px,0)';
+    if (heroBox) {
+      var span = heroBox.parentNode.offsetHeight - heroBox.offsetHeight;
+      hp = M.min(1, M.max(0, y / M.max(1, span > 40 ? span : heroBox.offsetHeight)));
+      r = ease(0.06, 0.34, hp);
+      heroIn.style.transform = 'translate3d(0,' + (-r * 50) + 'px,0)'; heroIn.style.opacity = String(1 - r);
+      if (heroFoot) heroFoot.style.opacity = String(1 - ease(0.05, 0.3, hp));
+      if (sky) sky.style.transform = 'scale(' + (1 + hp * 0.14) + ')';
+      if (paused && hp < 1) drawHero(last);
     }
     if (proto && steps.length) {
       r = proto.getBoundingClientRect();
