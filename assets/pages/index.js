@@ -1,5 +1,5 @@
 /**
- * QWATT home page: the energy field behind the hero (decorative), the mini
+ * QWATT home page (the Quantum Dawn hero is in quantum-dawn.js): the mini
  * "try to fool the verifier" lab (the real gate engine, simulated input, sends
  * nothing) and the filter of the "every idea" index.
  */
@@ -8,53 +8,6 @@
   var d = root.document, S = root.QWATT_SITE;
   if (!d || !S) return;
   var pair = S.pair, esc = S.esc;
-  var reduced = root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* == hero: gold dust riding an energy wave and its 3rd and 5th harmonics; the pointer stirs the dust, a click adds a 7th harmonic that dies away (decorative) == */
-  function field() {
-    var cv = d.getElementById('qWave'), H = cv && cv.parentElement;
-    if (!cv || !cv.getContext) return;
-    var X = cv.getContext('2d'), C = [1, 1, 1, 0, 0, 2], A = [0.45, 0.75, 1, 0.5, 0.85, 1], k, w, h, B, P = [], on = 1, raf, t = 0, z = 0, mx = -1e5, my = -1e5, M = Math;
-    function rnd() { return M.random(); }
-    function seed() {
-      var r = H.getBoundingClientRect(), n, e;
-      k = M.min(root.devicePixelRatio || 1, 1.5); cv.width = w = r.width * k; cv.height = h = r.height * k;
-      B = M.min(h * 0.6, 170 * k + w * 0.26);
-      for (P = [], n = M.min(16000, w * B / 28 / k / k | 0); n--;) {
-        e = rnd();
-        P.push({ j: e < 0.6 ? 1 : e < 0.85 ? 3 : 5, u: rnd(), o: (rnd() + rnd() + rnd() - 1.5) * (rnd() < 0.15 ? 4 : 1), v: 4e-5 + rnd() * 1e-4, s: (rnd() < 0.08 ? 2 : 1.1) * k, dx: 0, dy: 0 });
-      }
-    }
-    function frame() {
-      var R2 = 12000 * k * k, cs = root.getComputedStyle(H), c = [cs.getPropertyValue('--accent'), cs.getPropertyValue('--gold'), cs.getPropertyValue('--ink')], b, i, p, a, x, y, e, l, f;
-      X.clearRect(0, 0, w, h);
-      for (b = 0; b < 6; b++) {
-        X.globalAlpha = M.min(1, A[b] * (0.8 + 0.2 * M.sin(t * 2.3 + b * 1.7) + z * 0.4)); X.fillStyle = c[C[b]]; X.beginPath();
-        for (i = b; p = P[i]; i += 6) {
-          if (!reduced && (p.u += p.v) > 1) p.u--;
-          a = p.u * 5 - t * 0.3; x = p.u * w;
-          y = (0.45 + 0.28 * M.sin(a) + (p.j > 1) * 0.3 / p.j * M.sin(p.j * a + p.j) + z * 0.07 * M.sin(7 * a - t * 9) + p.o * 0.2 * (1.1 + M.sin(p.u * 9 + p.j - t * 0.3)) / p.j) * B;
-          e = x + p.dx - mx; l = y + p.dy - my; f = e * e + l * l;
-          if (f < R2) { f = (1 - f / R2) * 9 * k / (M.sqrt(f) + 1); p.dx += e * f; p.dy += l * f; }
-          X.rect(x + (p.dx *= 0.93), y + (p.dy *= 0.93), p.s, p.s);
-        }
-        X.fill();
-      }
-      X.globalAlpha = 1; t += 0.01; z *= 0.99;
-      if (!reduced && on && !d.hidden) raf = root.requestAnimationFrame(frame);
-    }
-    function go() { root.cancelAnimationFrame(raf); raf = root.requestAnimationFrame(frame); }
-    function fit() { seed(); if (reduced) frame(); }
-    seed(); frame();
-    if (root.ResizeObserver) new root.ResizeObserver(fit).observe(H); else root.addEventListener('resize', fit);
-    root.addEventListener('qwatt-theme', function () { if (reduced) frame(); });
-    if (reduced) return;
-    H.addEventListener('pointermove', function (e) { var r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; mx = x * k; my = y * k; H.style.setProperty('--mx', x + 'px'); H.style.setProperty('--my', y + 'px'); });
-    H.addEventListener('pointerleave', function () { mx = my = -1e5; });
-    H.addEventListener('pointerdown', function (e) { if (!e.target.closest('a,button,[data-widget]')) z = 1; });
-    if (root.IntersectionObserver) new root.IntersectionObserver(function (es) { on = es[0].isIntersecting; if (on) go(); }).observe(cv);
-    d.addEventListener('visibilitychange', function () { if (!d.hidden && on) go(); });
-  }
 
   /* == mini lab: three attempts against the real gate engine == */
   var PRESETS = {
@@ -148,6 +101,6 @@
     });
   }
 
-  function start() { field(); lab(); ideas(); }
+  function start() { lab(); ideas(); }
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', start); else start();
 }(typeof self !== 'undefined' ? self : this));

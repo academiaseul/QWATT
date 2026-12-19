@@ -2,7 +2,7 @@
    Reads only the two UI preferences; never anything else. */
 (function () {
   var html = document.documentElement;
-  var theme = 'light', lang = 'es';
+  var theme = 'light', lang = 'en';   /* English first since 19 Dec 2026; a visitor's saved choice still wins */
   try {
     var t = window.localStorage.getItem('qwatt.theme');
     if (t === 'light' || t === 'dark') theme = t;

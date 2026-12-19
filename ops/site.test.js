@@ -1355,8 +1355,11 @@ function ruleWeight(table) {
     let total = Buffer.byteLength(TEXTS[p]);
     for (const r of refs) total += TEXTS[r] != null ? Buffer.byteLength(TEXTS[r]) : fs.statSync(path.join(ROOT, r)).size;
     /* index.html: 310 KB since D-GA1 (docs/ANALYTICS.md) added the consent file and its styles (about 9.6 KB) to a page
-       that was already at 299 KB. Google's own script is not counted: it loads from Google, and only after consent. */
-    const cap = p === 'verificacion.html' ? 400 : p === 'index.html' ? 310 : 300;
+       that was already at 299 KB. Google's own script is not counted: it loads from Google, and only after consent.
+       340 KB since the Quantum Dawn home page (19 Dec 2026): its hero, spectrum, protocol, proof and closing sections in
+       both languages and their own style and script (assets/pages/quantum-dawn.css and .js) add about 24 KB. Its images
+       are not counted here: the hero loads a 22 KB image on small screens and a 59 KB one on larger screens. */
+    const cap = p === 'verificacion.html' ? 400 : p === 'index.html' ? 340 : 300;
     table.push({ page: p, html: Buffer.byteLength(TEXTS[p]), total, cap: cap * KB });
     if (total > cap * KB) fail(p, 0, 'R-WEIGHT', 'page-total', `${total} bytes with its scripts and styles`, `page total budget ${cap} KB`);
   }
