@@ -65,23 +65,30 @@
     drawHero(last); drawWaves(last);
   }
 
-  /* == the spectrum: 30 waves (18 on small screens), the chosen colour in front == */
+  /* == the spectrum, star-field style: rows of points riding one wave and its 3rd and 5th harmonics.
+        Each row mixes the harmonics a little differently; the chosen colour rides in front, brighter.
+        Each point twinkles on its own slow phase. Decorative, not measured data. == */
+  function hash(i) { var x = M.sin(i * 127.1) * 43758.5453; return x - M.floor(x); }
   function drawWaves(t) {
     if (!ww) return;
-    var n = small ? 18 : 30, step = small ? 6 : 4, k, idx, x, u, env, y;
+    var n = small ? 20 : 26, gap = small ? 3.5 : 6, k, idx, x, u, env, a, y, h3, h5, tw, sz, front, i, c;
     wx.clearRect(0, 0, ww, wh);
     for (k = 0; k < n; k++) {
-      idx = (k + sel + 4) % 7;
-      wx.strokeStyle = COLORS[idx][0] + (idx === sel ? '9a' : '36');
-      wx.lineWidth = idx === sel ? 1.8 : 0.8;
-      wx.beginPath();
-      for (x = 0; x <= ww; x += step) {
-        u = x / ww; env = M.sin(M.PI * u) * 0.78 + 0.22;
-        y = wh * 0.44 + M.sin(u * 9.8 + t * 0.00038 + k * 0.12) * wh * 0.22 * env + M.sin(u * 18 - t * 0.00015 + k * 0.13) * wh * 0.055 + (k - n / 2) * (small ? 4 : 3);
-        if (x) wx.lineTo(x, y); else wx.moveTo(x, y);
+      idx = (k + sel + 4) % 7; front = idx === sel;
+      h3 = 0.30 + 0.25 * M.sin(k * 0.7); h5 = 0.16 + 0.12 * M.cos(k * 0.9);
+      c = COLORS[idx][0];
+      wx.fillStyle = c;
+      for (x = (k % 2) * gap / 2, i = 0; x <= ww; x += gap, i++) {
+        u = x / ww; env = M.sin(M.PI * u) * 0.8 + 0.2;
+        a = u * 6.2 - t * 0.00035 + k * 0.11;
+        y = wh * 0.44 + (M.sin(a) + h3 * M.sin(3 * a + k * 0.2) / 1.5 + h5 * M.sin(5 * a - k * 0.3) / 2) * wh * 0.2 * env + (k - n / 2) * (small ? 4.5 : 3.4);
+        tw = 0.55 + 0.45 * M.sin(t * 0.0015 * (0.4 + hash(k * 997 + i)) + hash(i * 31 + k) * 6.28);
+        sz = (front ? 1.7 : 1.05) * (hash(k * 13 + i * 7) < 0.06 ? 1.9 : 1);
+        wx.globalAlpha = (front ? 0.9 : small ? 0.4 : 0.3) * tw * (0.35 + 0.65 * env);
+        wx.fillRect(x - sz / 2, y - sz / 2, sz, sz);
       }
-      wx.stroke();
     }
+    wx.globalAlpha = 1;
   }
 
   /* == the hero: magnetic filaments and gold and violet pulses rising from the sun, and drifting particles == */
