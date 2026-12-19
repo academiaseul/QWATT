@@ -1,6 +1,6 @@
 /**
  * QWATT home page, Quantum Dawn: the solar field behind the hero (magnetic filaments, slow pulses, drifting
- * particles) and the interactive energy spectrum. Both are decorative brand art, not measured energy data.
+ * particles), the scroll story (fusion, a ray, a solar plant, the wave) and the interactive energy spectrum. Both are decorative brand art, not measured energy data.
  *
  * Performance: each canvas draws only while it is on screen and the tab is visible; the pixel ratio is capped
  * (1.5 on small screens, 2 elsewhere); small screens draw fewer lines and particles. Accessibility: one button
@@ -97,6 +97,8 @@
     if (!hw) return;
     var cx = hw * (small ? 0.70 : 0.74), cy = hh * 0.60, sc = M.min(hw, hh), i, q, ph, f, r, p, fade;
     hx.clearRect(0, 0, hw, hh);
+    var lit = dimSky();
+    hx.globalAlpha = lit;
     fade = hx.createLinearGradient(0, 0, hw, 0);
     fade.addColorStop(0, 'rgba(155,101,240,0)'); fade.addColorStop(0.31, 'rgba(155,101,240,0)'); fade.addColorStop(0.60, 'rgba(177,123,251,.18)');
     fade.addColorStop(0.75, 'rgba(255,204,124,.39)'); fade.addColorStop(1, 'rgba(224,171,255,.08)');
@@ -117,58 +119,120 @@
       hx.strokeStyle = i % 2 ? 'rgba(244,203,132,' + (0.13 * (1 - f)) + ')' : 'rgba(179,120,255,' + (0.20 * (1 - f)) + ')';
       hx.stroke();
     }
+    hx.globalAlpha = 1;
     hx.fillStyle = 'rgb(227,204,255)';
     for (i = 0; i < P.length; i++) {
       p = P[i]; hx.globalAlpha = p.a;
       hx.beginPath(); hx.arc((p.x + t * p.s) % 1 * hw, p.y * hh, p.r, 0, M.PI * 2); hx.fill();
     }
     hx.globalAlpha = 1;
-    drawAtom(t, cx, cy, sc);
+    drawStory(t, cx, cy, sc);
   }
 
-  /* == the atom: the page starts as one point with three orbits. Scrolling carries it along an arc into the light;
-        there it flashes and the deep wave unfolds (hp: 0 at the top, 1 when the hero's pinned stage has passed). == */
+  /* == the story, told by scrolling (hp: 0 at the top, 1 when the hero's pinned stage has passed):
+        1 fusion: four hydrogen nuclei circle the sun's core and merge into helium; 2 a ray leaves the sun;
+        3 it reaches a solar plant, drawn in line art, which lights up; 4 a wave with its 3rd and 5th harmonics
+        spreads from the plant, the sky dims and the deep wave takes over. Brand art, not measured data. == */
   var hp = reduced ? 1 : 0;
   function ease(a, b, v) { v = M.min(1, M.max(0, (v - a) / (b - a))); return v * v * (3 - 2 * v); }
-  function drawAtom(t, cx, cy, sc) {
+  function dimSky() {
+    var k = reduced ? 0 : ease(0.68, 0.94, hp);
+    if (k > 0.01) { hx.fillStyle = 'rgba(11,8,20,' + 0.8 * k + ')'; hx.fillRect(0, 0, hw, hh); }
+    return 1 - k;
+  }
+  function drawStory(t, cx, cy, sc) {
     if (reduced) return;
-    var k = ease(0, 0.86, hp), al = 1 - ease(0.8, 0.9, hp), x0 = hw * (small ? 0.78 : 0.56), y0 = hh * (small ? 0.2 : 0.28), i, g, ro, an, ex, ey, c, s2;
-    var ax = x0 + (cx - x0) * k, ay = y0 + (cy - y0) * k - M.sin(k * M.PI) * hh * 0.07, R = (small ? 32 : 60) * (1 - 0.6 * k);
+    var px = hw * (small ? 0.5 : 0.27), py = hh * (small ? 0.80 : 0.78), u = small ? 0.62 : 1, i, j, k, g, a, x, y, r, al, e;
+    /* 1 fusion */
+    k = ease(0.02, 0.24, hp); al = 1 - ease(0.26, 0.4, hp); r = sc * 0.085 * (1 - k);
     if (al > 0.01) {
-      g = hx.createRadialGradient(ax, ay, 0, ax, ay, R * 2.2);
-      g.addColorStop(0, 'rgba(255,236,196,' + 0.55 * al + ')'); g.addColorStop(0.25, 'rgba(196,163,255,' + 0.18 * al + ')'); g.addColorStop(1, 'rgba(196,163,255,0)');
-      hx.fillStyle = g; hx.beginPath(); hx.arc(ax, ay, R * 2.2, 0, M.PI * 2); hx.fill();
-      for (i = 0; i < 3; i++) {
-        ro = i * M.PI / 3 + t * 0.00012; an = t * 0.0021 * (1 + i * 0.27) + i * 2.1; c = M.cos(ro); s2 = M.sin(ro);
-        hx.strokeStyle = 'rgba(196,163,255,' + 0.5 * al + ')'; hx.lineWidth = 1;
-        hx.beginPath(); hx.ellipse(ax, ay, R, R * 0.36, ro, 0, M.PI * 2); hx.stroke();
-        ex = M.cos(an) * R; ey = M.sin(an) * R * 0.36;
-        hx.fillStyle = 'rgba(245,213,157,' + al + ')'; hx.beginPath(); hx.arc(ax + ex * c - ey * s2, ay + ex * s2 + ey * c, 2.4, 0, M.PI * 2); hx.fill();
+      g = hx.createRadialGradient(cx, cy, 0, cx, cy, sc * 0.16);
+      g.addColorStop(0, 'rgba(255,250,236,' + (0.35 + 0.5 * k) * al + ')'); g.addColorStop(0.35, 'rgba(196,163,255,' + 0.2 * al + ')'); g.addColorStop(1, 'rgba(196,163,255,0)');
+      hx.fillStyle = g; hx.beginPath(); hx.arc(cx, cy, sc * 0.16, 0, M.PI * 2); hx.fill();
+      if (k < 0.98) {
+        hx.strokeStyle = 'rgba(255,255,255,' + 0.3 * al + ')'; hx.lineWidth = 1; hx.beginPath(); hx.arc(cx, cy, r, 0, M.PI * 2); hx.stroke();
+        for (i = 0; i < 4; i++) {
+          a = t * 0.0016 * (1 + k * 2.2) + i * M.PI / 2; x = cx + M.cos(a) * r; y = cy + M.sin(a) * r * 0.8;
+          hx.fillStyle = 'rgba(88,52,190,' + 0.55 * al + ')'; hx.beginPath(); hx.arc(x, y, 8 * u, 0, M.PI * 2); hx.fill();
+          hx.fillStyle = 'rgba(255,255,255,' + al + ')'; hx.beginPath(); hx.arc(x, y, 3.4 * u, 0, M.PI * 2); hx.fill();
+        }
       }
-      hx.fillStyle = 'rgba(255,246,224,' + al + ')'; hx.beginPath(); hx.arc(ax, ay, 2.5 + 2.5 * (1 - k), 0, M.PI * 2); hx.fill();
+      if (k > 0.8) {
+        e = (k - 0.8) / 0.2;
+        hx.fillStyle = 'rgba(255,255,255,' + al * e + ')'; hx.beginPath(); hx.arc(cx, cy, 6 * u * e, 0, M.PI * 2); hx.fill();
+        hx.lineWidth = 1.4;
+        for (i = 0; i < 2; i++) { j = (t * 0.0005 + i * 0.5) % 1; hx.strokeStyle = 'rgba(255,246,224,' + 0.6 * (1 - j) * al * e + ')'; hx.beginPath(); hx.arc(cx, cy, sc * 0.02 + sc * 0.13 * j, 0, M.PI * 2); hx.stroke(); }
+      }
     }
-    if (hp > 0.8 && hp < 1) {
-      k = (hp - 0.8) / 0.2; hx.lineWidth = 1.5;
-      g = hx.createRadialGradient(cx, cy, 0, cx, cy, sc * (0.5 + k));
-      g.addColorStop(0, 'rgba(255,240,206,' + 0.6 * M.sin(k * M.PI) + ')'); g.addColorStop(1, 'rgba(245,213,157,0)');
-      hx.fillStyle = g; hx.beginPath(); hx.arc(cx, cy, sc * (0.5 + k), 0, M.PI * 2); hx.fill();
-      for (i = 0; i < 2; i++) { hx.strokeStyle = 'rgba(245,213,157,' + 0.55 * (1 - k) + ')'; hx.beginPath(); hx.arc(cx, cy, sc * (0.9 - i * 0.25) * k, 0, M.PI * 2); hx.stroke(); }
+    /* 3 the plant (drawn before the ray so the ray lands on it) */
+    al = ease(0.3, 0.48, hp) * (1 - ease(0.84, 0.97, hp)); e = ease(0.54, 0.64, hp);
+    if (al > 0.01) {
+      if (e > 0.01) {
+        g = hx.createRadialGradient(px, py, 0, px, py, 190 * u);
+        g.addColorStop(0, 'rgba(245,213,157,' + 0.34 * e * al + ')'); g.addColorStop(1, 'rgba(245,213,157,0)');
+        hx.fillStyle = g; hx.beginPath(); hx.arc(px, py, 190 * u, 0, M.PI * 2); hx.fill();
+      }
+      hx.lineWidth = 1.1;
+      for (j = 0; j < 3; j++) {
+        var w = 96 * u, h = 46 * u, sk = 30 * u, bx = px - 190 * u + j * 124 * u, by = py + 24 * u;
+        hx.beginPath(); hx.moveTo(bx, by); hx.lineTo(bx + w, by); hx.lineTo(bx + w + sk, by - h); hx.lineTo(bx + sk, by - h); hx.closePath();
+        hx.fillStyle = 'rgba(' + (e > 0.5 ? '245,213,157,' : '132,96,240,') + (0.1 + 0.2 * e) * al + ')'; hx.fill();
+        hx.strokeStyle = 'rgba(' + (e > 0.5 ? '245,213,157,' : '196,163,255,') + (0.6 + 0.3 * e) * al + ')';
+        hx.stroke(); hx.beginPath();
+        for (i = 1; i < 4; i++) { hx.moveTo(bx + w * i / 4, by); hx.lineTo(bx + w * i / 4 + sk, by - h); }
+        hx.moveTo(bx + sk / 2, by - h / 2); hx.lineTo(bx + w + sk / 2, by - h / 2);
+        hx.moveTo(bx + w * 0.3, by); hx.lineTo(bx + w * 0.3, by + 14 * u); hx.moveTo(bx + w * 0.8, by); hx.lineTo(bx + w * 0.8, by + 14 * u);
+        hx.globalAlpha = 0.6; hx.stroke(); hx.globalAlpha = 1;
+      }
+    }
+    /* 2 the ray */
+    k = ease(0.26, 0.54, hp); al = 1 - ease(0.64, 0.78, hp);
+    if (k > 0.005 && al > 0.01) {
+      x = cx + (px - cx) * k; y = cy + (py - cy) * k;
+      g = hx.createLinearGradient(cx, cy, x, y);
+      g.addColorStop(0, 'rgba(255,236,196,0)'); g.addColorStop(0.25, 'rgba(255,236,196,' + 0.5 * al + ')'); g.addColorStop(1, 'rgba(255,250,236,' + al + ')');
+      hx.strokeStyle = g; hx.lineCap = 'round';
+      hx.globalAlpha = 0.22; hx.lineWidth = 9 * u; hx.beginPath(); hx.moveTo(cx, cy); hx.lineTo(x, y); hx.stroke();
+      hx.globalAlpha = 1; hx.lineWidth = 1.6; hx.beginPath(); hx.moveTo(cx, cy); hx.lineTo(x, y); hx.stroke();
+      if (k < 1) { hx.fillStyle = 'rgba(255,255,255,' + al + ')'; hx.beginPath(); hx.arc(x, y, 3.2, 0, M.PI * 2); hx.fill(); }
+      else for (i = 0; i < 3; i++) {     /* light keeps arriving: short pulses run down the ray */
+        j = (t * 0.0007 + i / 3) % 1; hx.fillStyle = 'rgba(255,255,255,' + al * (0.4 + 0.6 * j) + ')';
+        hx.beginPath(); hx.arc(cx + (px - cx) * j, cy + (py - cy) * j, 2.2, 0, M.PI * 2); hx.fill();
+      }
+    }
+    /* 4 the wave leaves the plant */
+    e = ease(0.6, 0.86, hp); al = e * (1 - 0.7 * ease(0.9, 1, hp));
+    if (al > 0.01) {
+      var reach = e * hw, amp = sc * 0.055 * e, dd, env;
+      for (j = 0; j < 3; j++) {
+        hx.fillStyle = j === 0 ? 'rgb(245,213,157)' : j === 1 ? 'rgb(196,163,255)' : 'rgb(132,96,240)';
+        for (x = (j * 2) % 5; x <= hw; x += 5) {
+          dd = M.abs(x - px); if (dd > reach) continue;
+          env = M.min(1, dd / (60 * u)) * (1 - dd / (reach + 1) * 0.5);
+          a = (x - px) * (0.011 + j * 0.002) - t * 0.0016 + j * 1.3;
+          y = py - 6 * u + (j - 1) * 26 * u * e + (M.sin(a) + 0.42 * M.sin(3 * a) / 1.5 + 0.26 * M.sin(5 * a) / 2) * amp * env;
+          hx.globalAlpha = al * (j === 0 ? 0.9 : 0.5) * (0.35 + 0.65 * env);
+          hx.fillRect(x - 1, y - 1, j === 0 ? 2.2 : 1.6, j === 0 ? 2.2 : 1.6);
+        }
+      }
+      hx.globalAlpha = 1;
     }
   }
 
   /* == the deep wave: rows of points on one wave and its 3rd and 5th harmonics, seen in perspective. Scrolling moves
         the camera forward, so rows grow, pass by and new ones rise from the distance; time adds a slow drift.
         Violet far away, gold up close. Decorative. == */
-  var deep = d.getElementById('qdDeep'), dx2 = deep && deep.getContext('2d'), dw = 0, dh = 0, cam = 0;
+  var deep = d.getElementById('qdDeep'), dx2 = deep && deep.getContext('2d'), dw = 0, dh = 0, cam = 0, deepOff = null;
   function fitDeep() { if (!deep) return; var a = fit(deep, dx2); dw = a[0]; dh = a[1]; }
   function drawDeep(t) {
     if (!dw) return;
     var rows = small ? 20 : 30, D = 26, f = dh * 0.9, hz = dh * 0.36, k, z, u, x, a, y, al, sz, near, col, gap, sx, zr;
     var y0 = root.pageYOffset || 0, zc = y0 * 0.0045 + t * 0.00018;
     cam += (zc - cam) * (paused ? 1 : 0.12);
+    var wa = ease(0.7, 0.96, hp), off = wa <= 0.01;
+    if (off !== deepOff) { deepOff = off; deep.style.visibility = off ? 'hidden' : ''; }   /* no empty full-screen layer to composite */
+    if (off) return;
     dx2.clearRect(0, 0, dw, dh);
-    var wa = ease(0.72, 1, hp);
-    if (wa <= 0.01) return;
     for (k = 0; k < rows; k++) {
       z = ((k * D / rows - cam) % D + D) % D + 0.5;
       u = f / z; near = 1 - z / D;                       /* u: pixels per world unit at this depth */
@@ -230,7 +294,7 @@
   d.body.appendChild(bar); d.body.appendChild(rail);
 
   var flow = qd.querySelector('.qd-flow'), steps = flow ? flow.querySelectorAll('li') : [], proto = d.getElementById('protocolo');
-  var heroIn = qd.querySelector('.qd-hero-in'), sky = qd.querySelector('.qd-sky img'), heroBox = d.getElementById('top'), heroFoot = qd.querySelector('.qd-hero-foot'), tick = 0;
+  var heroIn = qd.querySelector('.qd-hero-in'), sky = qd.querySelector('.qd-sky img'), heroBox = d.getElementById('top'), heroFoot = qd.querySelector('.qd-hero-foot'), wMark = qd.querySelector('.qd-mark'), beats = qd.querySelectorAll('.qd-b'), BEAT = [0.08, 0.27, 0.5, 0.68, 0.9], tick = 0;
   function onScroll() {
     tick = 0;
     var vh = root.innerHeight, y = root.pageYOffset || html.scrollTop, max = M.max(1, html.scrollHeight - vh), i, r, cur = 0;
@@ -244,9 +308,11 @@
     if (heroBox) {
       var span = heroBox.parentNode.offsetHeight - heroBox.offsetHeight;
       hp = M.min(1, M.max(0, y / M.max(1, span > 40 ? span : heroBox.offsetHeight)));
-      r = ease(0.06, 0.34, hp);
+      r = ease(0.03, 0.18, hp);
       heroIn.style.transform = 'translate3d(0,' + (-r * 50) + 'px,0)'; heroIn.style.opacity = String(1 - r);
-      if (heroFoot) heroFoot.style.opacity = String(1 - ease(0.05, 0.3, hp));
+      if (heroFoot) heroFoot.style.opacity = String(1 - ease(0.02, 0.12, hp));
+      if (wMark) wMark.style.opacity = String(ease(0.86, 0.98, hp));
+      for (i = 0; i < beats.length; i++) beats[i].classList.toggle('is-on', hp >= BEAT[i] && hp < BEAT[i + 1]);
       if (sky) sky.style.transform = 'scale(' + (1 + hp * 0.14) + ')';
       if (paused && hp < 1) drawHero(last);
     }
