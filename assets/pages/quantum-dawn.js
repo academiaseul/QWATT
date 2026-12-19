@@ -40,6 +40,7 @@
     d.getElementById('qdDesc').innerHTML = S.pair(COLORS[i][2]);
     var bs = bar.querySelectorAll('button');
     for (var j = 0; j < bs.length; j++) bs[j].setAttribute('aria-pressed', String(j === i));
+    qd.querySelector('.qd-mark').style.setProperty('--mk', COLORS[i][0]);
     if (paused) drawWaves(last);
   }
   COLORS.forEach(function (c, i) {

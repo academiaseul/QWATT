@@ -54,7 +54,7 @@
   var VS = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
   var FS = HEAD + [
     'precision mediump sampler2D;',
-    'uniform sampler2D uN;',
+    'uniform sampler2D uN,uT;uniform float uI;',          /* uT: the photograph of the Sun (NASA/SDO); uI: 1 once it has loaded */
     'uniform vec2 uC;',          /* the focus point, in buffer pixels */
     'uniform vec4 uV;',          /* pixels per unit, buffer width, buffer height, quality 0..2 */
     'uniform vec4 uA;',          /* film time, plasma weight, plasma zoom, plasma time */
@@ -99,12 +99,20 @@
     'vec4 sun(vec2 p,float pxu,float fo){',
     '  vec2 sp=p-uS.xy;float R=uS.z,r=length(sp)/R,t=uA.x;vec3 c=vec3(0.),co=vec3(0.);',
     '  float cover=smoothstep(1.,1.-3.*pxu/R-.006,r);',
+    /* the photograph, made to look alive: it is sampled twice along a slow flow and cross-faded, so the surface creeps
+       without ever tearing, and its bright regions flicker. The picture's own corona and eruption add outside the disc. */
+    '  vec3 ph=vec3(0.);vec2 q=sp/R;float e=max(abs(q.x),abs(q.y));',
+    '  if(uI>.5&&e<1.27){',
+    '    vec2 fl=(nz(q*5.+t*.03).rg-.5)*(.012+.03*smoothstep(.9,1.25,r)),u=vec2(.506+q.x*.3925,.495-q.y*.3925);float f1=fract(t*.1),f2=fract(t*.1+.5);',
+    '    ph=mix(texture2D(uT,u-fl*f1).rgb,texture2D(uT,u-fl*f2).rgb,abs(1.-2.*f1));',
+    '    float lu=dot(ph,vec3(.4,.5,.1));ph*=(1.+lu*lu*(.1+.7*nz(q*9.+t*.5).b))*smoothstep(1.27,1.1,e);}',
     '  if(r<1.){',
     '    float z=sqrt(1.-r*r);vec2 uv=sp/R/(1.+z)+vec2(t*.01,0.);',
     '    vec2 w=fbm(uv*5.+t*.04);vec2 g=fbm(uv*10.+w*1.7-t*.025);',
     '    float cells=nz(uv*44.+g*3.+t*.05).b;',
     '    float h=(.26+.8*g.x+.2*cells-.3*smoothstep(.6,.78,g.y))*(.36+.64*pow(z,.5));',
     '    c=heat(h)*1.25+ORAN*pow(1.-z,3.)*.35;',
+    '    if(uI>.5)c=ph;',
     '    if(uG.z>.003){',                /* deep inside: plasma cells with bright filaments between, violet warming to gold */
     '      vec2 zd=vec2(0.),zu=uv;',
     '      for(int i=0;i<3;i++){float fi=float(i),x=sin(1.0472*(fi+uG.y)),k=uG.x+fi;zd+=x*x*nz(zu*exp2(k)+g*1.5+vec2(k*17.3,k*9.1)+t*.04).ba;zu=mat2(.8,.6,-.6,.8)*zu;}',
@@ -127,6 +135,7 @@
     '        co+=vec3(1.,.5,.16)*arc*smoothstep(-.01,.05,yl)*(.3+.3*ray+(j==0?uS.w*1.1:0.));}',
     '    }',
     '  }',
+    '  if(uI>.5)co=co*.4+ph;',
     '  return vec4(mix(co,c,cover),cover);',
     '}',
 
@@ -321,7 +330,7 @@
     if (!gl || gl.isContextLost()) return false;
     pf = gl.getShaderPrecisionFormat && gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER, gl.HIGH_FLOAT);
     if (!pf || !pf.precision) return false;
-    bg = program(VS, FS, 'uN uC uV uA uB uS uG uR uM uE uK');
+    bg = program(VS, FS, 'uN uT uI uC uV uA uB uS uG uR uM uE uK');
     rb = bg && program(RV, RF, 'uC uV uS uW uP uZ uM uE uF uX uQ');
     if (!bg || !rb) return false;
     quad = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, quad);
@@ -335,7 +344,17 @@
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 64, 64, 0, gl.RGBA, gl.UNSIGNED_BYTE, px);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT);
-    gl.useProgram(bg.p); gl.uniform1i(bg.uN, 0);
+    gl.useProgram(bg.p); gl.uniform1i(bg.uN, 0); gl.uniform1i(bg.uT, 1); gl.uniform1f(bg.uI, 0);
+    /* the Sun's face: NASA/SDO image, loaded after the film has started; until then the drawn Sun stands in */
+    var im = new Image(), g0 = gl;
+    im.onload = function () {
+      if (gl !== g0 || gl.isContextLost()) return;
+      gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im); gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+      gl.activeTexture(gl.TEXTURE0); gl.useProgram(bg.p); gl.uniform1f(bg.uI, 1);
+    };
+    im.src = '/assets/img/sun-nasa-sdo-' + (root.innerWidth <= 800 ? 512 : 1024) + '.jpg';
     gl.disable(gl.DEPTH_TEST); gl.blendFunc(gl.ONE, gl.ONE);
     return true;
   }
