@@ -5,7 +5,7 @@ Plan: `docs/DRILLS.md` at `main`, run three hours later than written there: T0 1
 Throwaway drill account `GCPQHMFDIWQGJEGNFH4CSISUGLVUGNMQ2BV3VVPUDDBTJUOWJAJ3QM3R` (format v2, 2/2/3,
 master weight 0), set up 12:27:40Z, tx `7fca356f0dd52feeb987f8db994961f91b151d6e6722da8b8f5319d22790bb76`.
 `anchor.json` sha256 `07fba1c30e0fe5f1475721f7f1c1498f53900a48db50ad0451a3a88f465d239d`, read aloud on
-both hosts. Simulated input (A0) on Stellar testnet only.
+both hosts (A6: Jay confirmed on 19 Dec that he and Diego read it aloud to each other). Simulated input (A0) on Stellar testnet only.
 
 | Step | Result | Time (UTC) | Notes |
 |---|---|---|---|
