@@ -74,7 +74,7 @@
       </div>
       <div class="q-strip-i" data-widget="anchor-slot" data-compact>
         <h2 class="q-strip-k"><span data-l="es">Cuenta de anclaje</span><span data-l="en">Anchoring account</span></h2>
-        <div data-slot><p><span data-l="es">Cuenta de anclaje 2 de 3: en preparación (semana 2)</span><span data-l="en">2-of-3 anchoring account: in preparation (week 2)</span></p></div>
+        <div data-slot><p class="q-fallback"><span data-l="es">Este dato se lee en vivo desde Horizon testnet al abrir la página.</span><span data-l="en">This value is read live from Horizon testnet when the page opens.</span></p></div>
       </div>
       <div class="q-strip-i" data-widget="rehearsal-energy" data-rehearsal="dress">
         <h2 class="q-strip-k"><span data-l="es">Último anclaje del ensayo (8 oct)</span><span data-l="en">Latest rehearsal anchor (8 Oct)</span></h2>
@@ -94,10 +94,10 @@
       <li data-st="prototipo"><span data-l="es">filtros G0–G3</span><span data-l="en">filters G0–G3</span></li>
       <li data-st="prototipo"><span data-l="es">lote con huella SHA-256</span><span data-l="en">batch with SHA-256 fingerprint</span></li>
       <li data-st="prototipo"><span data-l="es">verificador independiente</span><span data-l="en">independent verifier</span></li>
-      <li data-st="planificado"><span data-l="es">2 de 3 firmas</span><span data-l="en">2 of 3 signatures</span></li>
+      <li data-st="testnet"><span data-l="es">2 de 3 firmas</span><span data-l="en">2 of 3 signatures</span></li>
       <li data-st="testnet"><span data-l="es">Stellar testnet</span><span data-l="en">Stellar testnet</span></li>
     </ol>
-    <p class="q-note">Los cinco primeros pasos corren en esta página, en tu navegador. El verificador independiente y la firma 2 de 3 no corren aquí: probados con entrada simulada y en el ensayo del 8 oct con cuentas desechables; la cuenta definitiva 2 de 3 está en preparación (semana 2). Un lote ya anclado de verdad está en la pestaña <a href="#tab-constancia">Constancia en testnet</a>.</p>
+    <p class="q-note">Los cinco primeros pasos corren en esta página, en tu navegador. El verificador independiente y la firma 2 de 3 no corren aquí: probados con entrada simulada y en el ensayo del 8 oct con cuentas desechables; la cuenta definitiva 2 de 3 ancló con dos firmas los 168 lotes de la corrida del 10 al 17 nov 2026, con entrada simulada. Un lote ya anclado de verdad está en la pestaña <a href="#tab-constancia">Constancia en testnet</a>.</p>
   </div>
 </section>
 
@@ -215,7 +215,7 @@
         <li><span><b>op 1</b> escribe en la cuenta la huella del lote (<code>qwatt.anchor.sha256</code>).</span></li>
         <li><span><b>op 2</b> escribe el total acumulado en milivatios-hora (<code>qwatt.cumulative_mwh</code>); un lote rechazado no suma.</span></li>
         <li><span><b>op 3</b> es el pago marcador fijo: siempre el mismo y el mínimo que admite Stellar; no representa energía. Es del activo QWATT de testnet, creado en agosto (trabajo previo), y su único uso es marcar el anclaje.</span></li>
-        <li><span>Las tres operaciones van en una sola transacción con memo <code>QW#n</code>: se ejecuta completa o no se ejecuta. En el ensayo firmaron 2 de 3 claves desechables (umbrales 1/2/3, diseño anterior); la cuenta definitiva tendrá umbrales 2/2/3.</span></li>
+        <li><span>Las tres operaciones van en una sola transacción con memo <code>QW#n</code>: se ejecuta completa o no se ejecuta. En el ensayo firmaron 2 de 3 claves desechables (umbrales 1/2/3, diseño anterior); la cuenta definitiva tiene umbrales 2/2/3.</span></li>
       </ul>
       <p class="q-p">La cuenta del ensayo es pública: <a href="https://stellar.expert/explorer/testnet/account/GB2QTJRIMRGJDBAJ2PI7PQ74ZNVVXCRDOBKAZA6ZASRYCSTNNRXMX3HU" target="_blank" rel="noopener">GB2Q…X3HU en stellar.expert<span class="q-ext" aria-hidden="true">↗</span><span class="q-vh">(abre en una pestaña nueva)</span></a>. Cuenta desechable, entrada simulada.</p>
     </div>
@@ -251,7 +251,7 @@
       <li><div class="q-acct-h"><b><span data-l="es">Ensayo acelerado</span><span data-l="en">Accelerated rehearsal</span></b><span class="q-chip" data-st="previo"><span data-l="es">TRABAJO PREVIO · 8 OCT</span><span data-l="en">PRIOR WORK · 8 OCT</span></span></div><code translate="no">GB2QTJRIMRGJDBAJ2PI7PQ74ZNVVXCRDOBKAZA6ZASRYCSTNNRXMX3HU</code><p class="q-note"><a class="q-link" href="https://stellar.expert/explorer/testnet/account/GB2QTJRIMRGJDBAJ2PI7PQ74ZNVVXCRDOBKAZA6ZASRYCSTNNRXMX3HU" target="_blank" rel="noopener"><span data-l="es">Ver en stellar.expert</span><span data-l="en">View on stellar.expert</span><span class="q-ext" aria-hidden="true">↗</span><span class="q-vh"><span data-l="es">(abre en una pestaña nueva)</span><span data-l="en">(opens in a new tab)</span></span></a></p></li>
       <li><div class="q-acct-h"><b><span data-l="es">Ensayo de punta a punta</span><span data-l="en">End-to-end rehearsal</span></b><span class="q-chip" data-st="previo"><span data-l="es">TRABAJO PREVIO · 8 OCT</span><span data-l="en">PRIOR WORK · 8 OCT</span></span></div><code translate="no">GCTBRUGQRYNGH7OMRMMQU46NAQNB2AURIWG7D66ADTQDWJC6D2N5O6FO</code><p class="q-note"><a class="q-link" href="https://stellar.expert/explorer/testnet/account/GCTBRUGQRYNGH7OMRMMQU46NAQNB2AURIWG7D66ADTQDWJC6D2N5O6FO" target="_blank" rel="noopener"><span data-l="es">Ver en stellar.expert</span><span data-l="en">View on stellar.expert</span><span class="q-ext" aria-hidden="true">↗</span><span class="q-vh"><span data-l="es">(abre en una pestaña nueva)</span><span data-l="en">(opens in a new tab)</span></span></a></p></li>
       <li><div class="q-acct-h"><b><span data-l="es">Ensayo del activo de testnet</span><span data-l="en">Testnet asset rehearsal</span></b><span class="q-chip" data-st="previo"><span data-l="es">TRABAJO PREVIO · 8 OCT</span><span data-l="en">PRIOR WORK · 8 OCT</span></span></div><code translate="no">GCBKRNIPS4IVV2X7ZWR6DBMDNNTRQ53HXNRIQIIVNORCBMTSPK52L5AB</code><p class="q-note"><a class="q-link" href="https://stellar.expert/explorer/testnet/account/GCBKRNIPS4IVV2X7ZWR6DBMDNNTRQ53HXNRIQIIVNORCBMTSPK52L5AB" target="_blank" rel="noopener"><span data-l="es">Ver en stellar.expert</span><span data-l="en">View on stellar.expert</span><span class="q-ext" aria-hidden="true">↗</span><span class="q-vh"><span data-l="es">(abre en una pestaña nueva)</span><span data-l="en">(opens in a new tab)</span></span></a></p></li>
-      <li class="is-plan" data-widget="anchor-slot"><div class="q-acct-h"><b><span data-l="es">Cuenta de anclaje 2 de 3 · umbrales 2/2/3</span><span data-l="en">2-of-3 anchoring account · thresholds 2/2/3</span></b><span class="q-chip" data-st="planificado"><span data-l="es">PLANIFICADO</span><span data-l="en">PLANNED</span></span></div><div data-slot><p class="q-tile-v q-plan"><span data-l="es">en preparación (semana 2)</span><span data-l="en">in preparation (week 2)</span></p></div><p class="q-note"><span data-l="es">Tres firmantes: el proponente, el verificador independiente y un firmante externo al equipo (confirmado).</span><span data-l="en">Three signers: the proposer, the independent verifier and a signer from outside the team (confirmed).</span></p></li>
+      <li data-widget="anchor-slot"><div class="q-acct-h"><b><span data-l="es">Cuenta de anclaje 2 de 3 · umbrales 2/2/3</span><span data-l="en">2-of-3 anchoring account · thresholds 2/2/3</span></b><span class="q-chip" data-st="testnet"><span data-l="es">TESTNET</span><span data-l="en">TESTNET</span></span></div><div data-slot><p class="q-fallback"><span data-l="es">Este dato se lee en vivo desde Horizon testnet al abrir la página.</span><span data-l="en">This value is read live from Horizon testnet when the page opens.</span></p></div><p class="q-note"><span data-l="es">Tres firmantes: el proponente, el verificador independiente y un firmante externo al equipo (confirmado).</span><span data-l="en">Three signers: the proposer, the independent verifier and a signer from outside the team (confirmed).</span></p></li>
     </ul>
     <p class="q-note">Pulse muestra la actividad de cada una de estas cuentas, leída en vivo: <a href="/red.html">Pulse · actividad</a>.</p>
   </div>
@@ -307,7 +307,7 @@
     <div class="q-head"><h2 id="hLim"><span data-l="es">Lo que esta página prueba, y lo que no</span><span data-l="en">What this page proves, and what it does not</span></h2><span class="q-chip" data-st="info"><span data-l="es">INFO</span><span data-l="en">INFO</span></span></div>
     <ul class="q-list">
       <li>Prueba que los filtros G0–G3 rechazan, con un código público, una lectura imposible, una lectura de noche o dos medidores que no concuerdan, y que un lote con huella encadenada delata cualquier cambio posterior.</li>
-      <li>No prueba que una instalación real haya producido energía: aquí no hay medidor, el sol es simulado y nada se ancla. Un piloto con medidores reales está en <a href="/piloto.html">Piloto solar</a>, planificado y fuera de este sprint.</li>
+      <li>No prueba que una instalación real haya producido energía: aquí no hay medidor, el sol es simulado y nada se ancla. Un piloto con medidores reales está en <a href="/piloto.html">Piloto solar</a>: quedó fuera del primer sprint (19 oct – 17 nov 2026) y sigue planificado.</li>
       <li>Ninguna página de qwatt.org genera, pide, guarda ni muestra claves secretas, ni firma transacciones. Grid de agosto pedía claves; esta versión ya no las pide.</li>
     </ul>
   </div>

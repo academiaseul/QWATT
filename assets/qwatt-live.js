@@ -10,8 +10,8 @@
  * Visibility: the page calls pause()/resume(); polling stops while paused.
  *
  * The anchoring account is never written here: ready() reads it from
- * assets/status.json (anchor.account), and it stays null until week 2 sets a
- * public address there. The week windows below are offline fallbacks only; ready()
+ * assets/status.json (anchor.account), and it is null while status.json names no
+ * public address. The week windows below are offline fallbacks only; ready()
  * replaces them from status.json, and ops/site.test.js fails if they disagree.
  *
  * UMD: window.QWATT_LIVE in the browser, require() in Node (ops/site-live.test.js).

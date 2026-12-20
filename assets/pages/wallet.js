@@ -5,8 +5,8 @@
  * rehearsal account) through QWATT_LIVE, and the anchoring-account slot from
  * assets/status.json. Shows signers, thresholds, home_domain, QWATT trustline
  * yes/no, last transaction and the count since 19 Oct; computes how many keys
- * each kind of transaction needs; and a local picker that applies the planned
- * 2/2/3 rules. Read-only: nothing is signed, sent or stored. No amounts, ever.
+ * each kind of transaction needs; and a local picker that applies the anchoring
+ * account's 2/2/3 rules. Read-only: nothing is signed, sent or stored. No amounts, ever.
  */
 (function (root) {
   'use strict';
@@ -40,7 +40,7 @@
     ancShort: { es: 'Cuenta de anclaje 2 de 3', en: '2-of-3 anchoring account' },
     augSmall: { es: 'umbrales {t} · {n} clave con peso', en: 'thresholds {t} · {n} key with weight' },
     rehSmall: { es: 'umbrales {t} · basta una clave para el umbral bajo', en: 'thresholds {t} · one key meets the low threshold' },
-    ancSmall: { es: 'objetivo 2/2/3 · en preparación (semana 2)', en: 'target 2/2/3 · in preparation (week 2)' },
+    ancSmall: { es: 'objetivo 2/2/3 · sin lectura en vivo', en: 'target 2/2/3 · no live reading' },
     ancLive: { es: 'umbrales leídos ahora: {t}', en: 'thresholds read now: {t}' },
     goal: { es: '○ OBJETIVO', en: '○ TARGET' },
     ok: { es: '✓ CORRECTO', en: '✓ CORRECT' },
@@ -51,8 +51,9 @@
     cThree: { es: 'exactamente tres firmantes de peso 1', en: 'exactly three signers of weight 1' },
     cRoles: { es: 'el proponente, el verificador y el firmante externo, entre los firmantes', en: 'the proposer, the verifier and the outside signer among the signers' },
     cTrust: { es: 'línea de confianza QWATT (para el pago marcador)', en: 'QWATT trustline (for the marker payment)' },
-    cRolesLater: { es: 'firmantes por rol: se comprobarán con las claves públicas del feed (semana 2)', en: 'signers by role: checked against the feed\'s public keys (week 2)' },
-    plan: { es: 'en preparación (semana 2)', en: 'in preparation (week 2)' },
+    cRolesLater: { es: 'firmantes por rol: esta página no los comprueba', en: 'signers by role: this page does not check them' },
+    plan: { es: 'sin cuenta configurada', en: 'no account configured' },
+    unread: { es: 'no se pudo leer ahora', en: 'could not be read just now' },
     keys: { es: '{n} de {m}', en: '{n} of {m}' },
     keysOne: { es: '1 clave', en: '1 key' },
     keysMany: { es: '{n} claves', en: '{n} keys' },
@@ -151,7 +152,7 @@
   function shortHTML() {
     var A = state0.accts;
     var aug = A['AUGUST.assetAccount'], mk = A['AUGUST.markerDestination'], reh = A['REHEARSAL.abcd'];
-    if (state0.error && !aug) return errHTML(state0.error) + '<p class="q-lc-anchor">' + pair(T.ancShort) + ': ' + pair(T.plan) + '</p>';
+    if (state0.error && !aug) return errHTML(state0.error) + '<p class="q-lc-anchor">' + pair(T.ancShort) + ': ' + pair(C.ANCHOR_ACCOUNT ? T.unread : T.plan) + '</p>';
     if (!aug || !reh) return loadingHTML();
     var augOne = aug.a.exists && L.canOneKeySend(aug.a) && (!mk || !mk.a.exists || L.canOneKeySend(mk.a));
     var augKeys = aug.a.exists ? aug.a.signers.filter(function (s) { return s.weight > 0; }).length : 0;
@@ -236,7 +237,7 @@
     });
   }
 
-  /* ───────────── picker: the planned 2/2/3 rules, applied locally ───────────── */
+  /* ───────────── picker: the 2/2/3 rules, applied locally ───────────── */
   var P = {
     none: { es: 'Ninguna firma: la red no acepta la transacción.', en: 'No signature: the network does not accept the transaction.' },
     send: { es: 'Enviar cualquier transacción de la cuenta (umbral bajo {t})', en: 'Send any transaction for the account (low threshold {t})' },

@@ -63,11 +63,11 @@
     <h1 id="h1"><span data-l="es">QWATT: constancias de generación solar <b>verificables de forma independiente</b></span><span data-l="en">QWATT: <b>independently verifiable</b> solar generation records</span></h1>
     <p class="q-lead"><span data-l="es">Cómo un verificador de código abierto convierte lecturas de medidores solares en constancias en Stellar testnet que cualquiera puede volver a comprobar solo con datos públicos, y en qué estado está hoy cada parte.</span><span data-l="en">How an open-source verifier turns solar meter readings into records on Stellar testnet that anyone can re-check from public data alone, and what state each part is in today.</span></p>
     <p class="q-en-note" lang="en">The body of this page is in Spanish. Headings, labels, live data and the disclaimer are translated.</p>
-    <p class="q-docmeta"><span data-l="es">v3 · octubre 2026 · red: Stellar testnet · estado: en desarrollo (sprint Instawards Chile) · Jay Kim y Diego Ostertag</span><span data-l="en">v3 · October 2026 · network: Stellar testnet · status: in development (Instawards Chile sprint) · Jay Kim and Diego Ostertag</span></p>
+    <p class="q-docmeta"><span data-l="es">v3 · octubre 2026 · estado revisado el 19 dic 2026 · red: Stellar testnet · estado: en desarrollo (el sprint Instawards Chile terminó el 17 nov 2026) · Jay Kim y Diego Ostertag</span><span data-l="en">v3 · October 2026 · status reviewed on 19 Dec 2026 · network: Stellar testnet · status: in development (the Instawards Chile sprint ended on 17 Nov 2026) · Jay Kim and Diego Ostertag</span></p>
     <p class="q-status" role="note">
-      <span class="q-part"><span class="q-chip" data-st="testnet"><span data-l="es">TESTNET</span><span data-l="en">TESTNET</span></span><span><span data-l="es">las direcciones y los ensayos se leen en vivo</span><span data-l="en">addresses and rehearsals are read live</span></span></span>
+      <span class="q-part"><span class="q-chip" data-st="testnet"><span data-l="es">TESTNET</span><span data-l="en">TESTNET</span></span><span><span data-l="es">las direcciones, la cuenta 2 de 3 y los ensayos se leen en vivo</span><span data-l="en">addresses, the 2-of-3 account and rehearsals are read live</span></span></span>
       <span class="q-part"><span class="q-chip" data-st="prototipo"><span data-l="es">PROTOTIPO</span><span data-l="en">PROTOTYPE</span></span><span><span data-l="es">verificador y filtros con entrada simulada</span><span data-l="en">verifier and filters with simulated input</span></span></span>
-      <span class="q-part"><span class="q-chip" data-st="planificado"><span data-l="es">PLANIFICADO</span><span data-l="en">PLANNED</span></span><span><span data-l="es">cuenta 2 de 3, hardware e ideas futuras</span><span data-l="en">2-of-3 account, hardware and future ideas</span></span></span>
+      <span class="q-part"><span class="q-chip" data-st="planificado"><span data-l="es">PLANIFICADO</span><span data-l="en">PLANNED</span></span><span><span data-l="es">hardware e ideas futuras</span><span data-l="en">hardware and future ideas</span></span></span>
     </p>
     <nav class="q-toc" aria-label="Contenido" data-aria-en="Contents">
       <p class="q-toc-k"><span data-l="es">Contenido</span><span data-l="en">Contents</span></p>
@@ -88,7 +88,7 @@
         <li><a href="#s14"><span class="q-toc-n">14</span><span data-l="es">Calendario del sprint</span><span data-l="en">Sprint calendar</span></a></li>
         <li><a href="#s15"><span class="q-toc-n">15</span><span data-l="es">Consideraciones regulatorias</span><span data-l="en">Regulatory considerations</span></a></li>
         <li><a href="#s16"><span class="q-toc-n">16</span><span data-l="es">Ideas futuras (planificadas)</span><span data-l="en">Future ideas (planned)</span></a></li>
-        <li><a href="#s17"><span class="q-toc-n">17</span><span data-l="es">Lo que el sprint demostrará y lo que no</span><span data-l="en">What the sprint will and will not show</span></a></li>
+        <li><a href="#s17"><span class="q-toc-n">17</span><span data-l="es">Lo que el sprint demostró y lo que no</span><span data-l="en">What the sprint showed and did not show</span></a></li>
         <li><a href="#s18"><span class="q-toc-n">18</span><span data-l="es">Cómo reproducir una verificación</span><span data-l="en">How to reproduce a verification</span></a></li>
       </ol>
     </nav>
@@ -99,12 +99,13 @@
 
 <section class="q-psec" id="s1" aria-labelledby="h-s1">
   <div class="q-head"><h2 id="h-s1"><span class="q-psec-n" aria-hidden="true">1</span><span data-l="es">Resumen</span><span data-l="en">Summary</span></h2><span class="q-chips"><span class="q-chip" data-st="testnet"><span data-l="es">TESTNET</span><span data-l="en">TESTNET</span></span><span class="q-chip" data-st="prototipo"><span data-l="es">PROTOTIPO</span><span data-l="en">PROTOTYPE</span></span><span class="q-chip" data-st="planificado"><span data-l="es">PLANIFICADO</span><span data-l="en">PLANNED</span></span></span></div>
-  <p>QWATT es un verificador de código abierto. Toma las lecturas de dos medidores de una misma instalación solar, descarta lo imposible con filtros públicos, agrupa lo aceptado en lotes encadenados por su huella SHA-256 y anclará la huella y el total de cada lote en Stellar testnet con una cuenta 2 de 3 (en preparación, semana 2; el 8 oct se ensayó en cuentas desechables). Cualquiera puede descargar lo publicado, volver a derivar cada lote con el mismo código y compararlo con lo anclado, sin pedir permiso y sin confiar en nosotros.</p>
-  <p>Estado al 24 oct 2026, al cierre de la semana 1 del sprint Instawards Chile:</p>
+  <p>QWATT es un verificador de código abierto. Toma las lecturas de dos medidores de una misma instalación solar, descarta lo imposible con filtros públicos, agrupa lo aceptado en lotes encadenados por su huella SHA-256 y ancla la huella y el total de cada lote en Stellar testnet con una cuenta 2 de 3 (creada el 6 nov 2026; del 10 al 17 nov 2026 ancló 168 de 168 lotes, cada uno con dos firmas; el 8 oct se ensayó en cuentas desechables). Cualquiera puede descargar lo publicado, volver a derivar cada lote con el mismo código y compararlo con lo anclado, sin pedir permiso y sin confiar en nosotros.</p>
+  <p>Estado al cierre del sprint Instawards Chile, el 17 nov 2026:</p>
   <ul class="q-status-list">
     <li><span class="q-chip" data-st="prototipo"><span data-l="es">PROTOTIPO</span><span data-l="en">PROTOTYPE</span></span><span>el verificador, los filtros, los lotes y la conciliación funcionan y se prueban en cada cambio, con entrada simulada.</span></li>
     <li><span class="q-chip" data-st="testnet"><span data-l="es">TESTNET · TRABAJO PREVIO · 8 OCT</span><span data-l="en">TESTNET · PRIOR WORK · 8 OCT</span></span><span>el anclaje con varias firmas se ensayó el 8 oct en cuentas desechables de Stellar testnet, y este documento lo lee en vivo (§8).</span></li>
-    <li><span class="q-chip" data-st="planificado"><span data-l="es">PLANIFICADO</span><span data-l="en">PLANNED</span></span><span>la cuenta definitiva 2 de 3 y el feed público (semana 2), la corrida contada de 7 días (10–17 nov) y, después del sprint, el hardware.</span></li>
+    <li><span class="q-chip" data-st="hecho" data-status-of="item:V3-14"><span data-l="es">HECHO · CORRIDA</span><span data-l="en">DONE · RUN</span></span><span>la cuenta definitiva 2 de 3, el feed público y la corrida contada de 7 días (10–17 nov 2026): 168 de 168 lotes anclados con dos firmas.</span></li>
+    <li><span class="q-chip" data-st="planificado"><span data-l="es">PLANIFICADO</span><span data-l="en">PLANNED</span></span><span>el hardware, después del sprint.</span></li>
   </ul>
   <p>Toda la entrada del sprint es simulada (nivel A0): lo que se demuestra es el software y los filtros, no que una instalación haya producido energía. Cada componente de este documento lleva su rótulo.</p>
 </section>
@@ -136,9 +137,9 @@
     <li><b>lote con huella SHA-256</b><small>encadenado al anterior</small></li>
     <li><b>proponente</b><small>publica y firma</small></li>
     <li><b>verificador independiente</b><small>re-deriva y cofirma</small></li>
-    <li class="is-plan"><b>cuenta de anclaje 2 de 3</b><small>umbrales 2/2/3 · en preparación (semana 2)</small></li>
+    <li><b>cuenta de anclaje 2 de 3</b><small>umbrales 2/2/3 · creada el 6 nov 2026</small></li>
     <li><b>Stellar testnet</b><small>huella y total anclados</small></li>
-    <li class="is-plan"><b>conciliación pública</b><small>cualquiera compara anclas y lotes</small></li>
+    <li><b>conciliación pública</b><small>cualquiera compara anclas y lotes</small></li>
   </ol>
   <div class="q-table-wrap">
     <table class="q-table q-ptable q-stack">
@@ -176,15 +177,16 @@
         <li>Raíz de los intervalos, huella del lote, cadena por <code>prev_hash</code> y total acumulado.</li>
         <li>Un lote rechazado no suma energía (semana 1).</li>
         <li>Antes de cofirmar, el verificador recorre la cadena hasta lo anclado y recalcula cada huella y cada total (semana 1).</li>
+        <li><code>samples_root</code>: una huella de todas las lecturas crudas de cada lote (semana 2).</li>
+        <li>El desvío de reloj registrado en todas las entradas, y sin energía estimada en un hueco de más de tres lecturas (semana 2).</li>
+        <li>Un rechazo del verificador es definitivo (semana 3).</li>
+        <li>La cuenta definitiva 2 de 3 ancló los 168 lotes de la corrida, cada uno con dos firmas (10–17 nov 2026). Las pruebas A–D pasaron el 9 nov en una cuenta de ensayo 2/2/3.</li>
       </ul>
     </div>
     <div>
       <h3><span data-l="es">Falta</span><span data-l="en">Missing</span></h3>
       <ul class="q-plist">
-        <li>La cuenta definitiva 2 de 3 y las pruebas A–D en ella (semana 2).</li>
-        <li><code>samples_root</code>: una huella de todas las lecturas crudas de cada lote (semana 2).</li>
-        <li>El desvío de reloj registrado en todas las entradas, y sin energía estimada en un hueco de más de tres lecturas (semana 2).</li>
-        <li>Un rechazo del verificador como definitivo, y una recuperación reforzada (semana 3).</li>
+        <li>De la recuperación reforzada, las pruebas de falla: no se hicieron antes de la corrida y quedaron para el Instaward #2. El 18 dic 2026 se hizo un simulacro en una cuenta de ensayo de testnet: con el verificador principal fuera de línea, firmó un suplente y el registro quedó conciliado. No se ejecutaron todos los simulacros de la lista.</li>
         <li>Medidores reales, firma en el propio medidor e identidad registrada de la instalación (después del sprint).</li>
       </ul>
     </div>
@@ -229,7 +231,7 @@
 </section>
 
 <section class="q-psec" id="s8" aria-labelledby="h-s8">
-  <div class="q-head"><h2 id="h-s8"><span class="q-psec-n" aria-hidden="true">8</span><span data-l="es">Por qué Stellar y las direcciones públicas</span><span data-l="en">Why Stellar, and the public addresses</span></h2><span class="q-chips"><span class="q-chip" data-st="testnet"><span data-l="es">TESTNET</span><span data-l="en">TESTNET</span></span><span class="q-chip" data-st="planificado"><span data-l="es">PLANIFICADO</span><span data-l="en">PLANNED</span></span></span></div>
+  <div class="q-head"><h2 id="h-s8"><span class="q-psec-n" aria-hidden="true">8</span><span data-l="es">Por qué Stellar y las direcciones públicas</span><span data-l="en">Why Stellar, and the public addresses</span></h2><span class="q-chips"><span class="q-chip" data-st="testnet"><span data-l="es">TESTNET</span><span data-l="en">TESTNET</span></span></span></div>
   <p>QWATT usa Stellar por razones de ingeniería: un ledger cada ~5 s; datos en la propia cuenta (manageData) para la huella y el total de cada anclaje; un memo QW#n que numera cada anclaje; y firmas múltiples nativas, con umbrales por tipo de operación, que dan 2 de 3 sin escribir un contrato.</p>
   <div class="q-table-wrap">
     <table class="q-table q-ptable q-addr">
@@ -244,7 +246,7 @@
         <tr><th scope="row"><span data-l="es">Ledger de creación del activo</span><span data-l="en">Asset creation ledger</span></th><td><span class="q-num" data-src="dato">4.277.175</span> · 22 ago 2026<span class="q-src" data-src="dato"><span data-l="es">Dato del repositorio · 24 oct</span><span data-l="en">Repository fact · 24 Oct</span></span></td></tr>
         <tr><th scope="row"><span data-l="es">Cuenta que creó el activo</span><span data-l="en">Account that created the asset</span></th><td><code translate="no">GDN6IWJT4ES7CI6BEGXWLAXFM6737XAAEQSV5PNSYNDHOGH7PI7BLT46</code></td></tr>
         <tr><th scope="row"><span data-l="es">Destino del pago marcador</span><span data-l="en">Marker-payment destination</span></th><td><code translate="no">GCLS6EE5UNXFNK44SQGD4F3TYYFE7QCJX2QEXQ5E4TOQSAQBZUXTSOKW</code> (configuración de ejemplo)</td></tr>
-        <tr><th scope="row"><span data-l="es">Cuenta de anclaje 2 de 3</span><span data-l="en">2-of-3 anchoring account</span></th><td>en preparación (semana 2)</td></tr>
+        <tr><th scope="row"><span data-l="es">Cuenta de anclaje 2 de 3</span><span data-l="en">2-of-3 anchoring account</span></th><td><code translate="no">GDSEQAD3B5YTX3TYA6L3U65X6IGAGET67OHQFMKNC4O5AJFVEIVL4MDC</code> · umbrales 2/2/3 · creada el 6 nov 2026</td></tr>
       </tbody>
     </table>
   </div>
@@ -258,14 +260,14 @@
       <div data-widget="account-card" data-account="AUGUST.markerDestination"><div data-slot><p class="q-fallback"><span data-l="es">Este dato se lee en vivo desde Horizon testnet al abrir la página.</span><span data-l="en">This value is read live from Horizon testnet when the page opens.</span></p></div></div>
     </article>
   </div>
-  <p class="q-note">Las dos cuentas de agosto tienen umbrales 0/0/0 y una sola clave: una sola clave las controla, por eso la cuenta de anclaje será otra.</p>
+  <p class="q-note">Las dos cuentas de agosto tienen umbrales 0/0/0 y una sola clave: una sola clave las controla, por eso la cuenta de anclaje es otra.</p>
   <div data-widget="week-tx" data-week="1" data-compact class="q-weektx"><div data-slot><p class="q-fallback"><span data-l="es">Este dato se lee en vivo desde Horizon testnet al abrir la página.</span><span data-l="en">This value is read live from Horizon testnet when the page opens.</span></p></div></div>
 
   <div class="q-two q-mt">
-    <article class="q-card q-plan-card" aria-labelledby="hW3">
-      <div class="q-head"><h3 id="hW3"><span data-l="es">Cuenta de anclaje 2 de 3 · umbrales 2/2/3</span><span data-l="en">2-of-3 anchoring account · thresholds 2/2/3</span></h3><span class="q-chip" data-st="planificado"><span data-l="es">PLANIFICADO</span><span data-l="en">PLANNED</span></span></div>
-      <p>En preparación (semana 2). Tendrá tres firmantes: el proponente, el verificador independiente y un firmante externo al equipo (confirmado). Ninguna clave sola podrá enviar una transacción; anclar exigirá 2 de las 3 claves, y cambiar firmantes o umbrales, las 3.</p>
-      <div data-widget="anchor-slot"><div data-slot><p class="q-tile-v q-plan"><span data-l="es">en preparación (semana 2)</span><span data-l="en">in preparation (week 2)</span></p><p class="q-src" data-src="plan"><span data-l="es">en preparación (semana 2)</span><span data-l="en">in preparation (week 2)</span></p></div></div>
+    <article class="q-card" aria-labelledby="hW3">
+      <div class="q-head"><h3 id="hW3"><span data-l="es">Cuenta de anclaje 2 de 3 · umbrales 2/2/3</span><span data-l="en">2-of-3 anchoring account · thresholds 2/2/3</span></h3><span class="q-chip" data-st="testnet"><span data-l="es">TESTNET</span><span data-l="en">TESTNET</span></span></div>
+      <p>Creada el 6 nov 2026 en Stellar testnet. Tiene tres firmantes: el proponente, el verificador independiente y un firmante externo al equipo. Ninguna clave sola puede enviar una transacción; anclar exige 2 de las 3 claves, y cambiar firmantes o umbrales, las 3. Del 10 al 17 nov 2026 ancló 168 de 168 lotes, cada uno con dos firmas. Entrada simulada · assurance A0 · Stellar testnet.</p>
+      <div data-widget="anchor-slot"><div data-slot><p class="q-fallback"><span data-l="es">Este dato se lee en vivo desde Horizon testnet al abrir la página.</span><span data-l="en">This value is read live from Horizon testnet when the page opens.</span></p></div></div>
     </article>
     <article class="q-card q-gold" aria-labelledby="hW4">
       <div class="q-head"><h3 id="hW4"><span data-l="es">Ensayos del 8 oct en cuentas desechables</span><span data-l="en">8 Oct rehearsals on throwaway accounts</span></h3><span class="q-chips"><span class="q-chip" data-st="testnet"><span data-l="es">TESTNET</span><span data-l="en">TESTNET</span></span><span class="q-chip" data-st="previo"><span data-l="es">TRABAJO PREVIO · 8 OCT</span><span data-l="en">PRIOR WORK · 8 OCT</span></span></span></div>
@@ -297,7 +299,7 @@
 </section>
 
 <section class="q-psec" id="s10" aria-labelledby="h-s10">
-  <div class="q-head"><h2 id="h-s10"><span class="q-psec-n" aria-hidden="true">10</span><span data-l="es">Modelo de datos</span><span data-l="en">Data model</span></h2><span class="q-chips"><span class="q-chip" data-st="prototipo"><span data-l="es">PROTOTIPO</span><span data-l="en">PROTOTYPE</span></span><span class="q-chip" data-st="planificado"><span data-l="es">SAMPLES_ROOT: PLANIFICADO</span><span data-l="en">SAMPLES_ROOT: PLANNED</span></span></span></div>
+  <div class="q-head"><h2 id="h-s10"><span class="q-psec-n" aria-hidden="true">10</span><span data-l="es">Modelo de datos</span><span data-l="en">Data model</span></h2><span class="q-chips"><span class="q-chip" data-st="prototipo"><span data-l="es">PROTOTIPO</span><span data-l="en">PROTOTYPE</span></span><span class="q-chip" data-st="hecho"><span data-l="es">SAMPLES_ROOT: HECHO · SEMANA 2</span><span data-l="en">SAMPLES_ROOT: DONE · WEEK 2</span></span></span></div>
   <div class="q-cols">
     <div>
       <h3><span data-l="es">Intervalo</span><span data-l="en">Interval</span> · <a class="q-link" href="/protocol/interval.schema.json" translate="no">interval.schema.json</a> <span translate="no">v1.1.0</span></h3>
@@ -308,7 +310,7 @@
       <h3><span data-l="es">Lote</span><span data-l="en">Batch</span> · <a class="q-link" href="/protocol/batch.schema.json" translate="no">batch.schema.json</a></h3>
       <p>Doce intervalos juzgados, con su raíz, su energía y el eslabón con el lote anterior:</p>
       <p class="q-fields" translate="no">prev_hash · intervals_root · energy_mwh · cumulative_mwh · sha256</p>
-      <p><code>samples_root</code>, la raíz de las lecturas crudas, pasa a ser obligatoria con el esquema de lote 1.1.0 (semana 2).</p>
+      <p><code>samples_root</code>, la raíz de las lecturas crudas, es obligatoria desde el esquema de lote 1.1.0 (semana 2).</p>
     </div>
   </div>
   <p>Todo es un número entero (las energías van en milivatios-hora), el JSON es canónico y la huella es SHA-256. Cada intervalo cuenta la energía del menor de los dos medidores. Las reglas están fijadas en la suite de conformidad del repositorio.</p>
@@ -319,11 +321,11 @@
 </section>
 
 <section class="q-psec" id="s11" aria-labelledby="h-s11">
-  <div class="q-head"><h2 id="h-s11"><span class="q-psec-n" aria-hidden="true">11</span><span data-l="es">Seguridad y claves</span><span data-l="en">Safety and keys</span></h2><span class="q-chips"><span class="q-chip" data-st="vigente"><span data-l="es">VIGENTE</span><span data-l="en">IN FORCE</span></span><span class="q-chip" data-st="planificado"><span data-l="es">PLANIFICADO</span><span data-l="en">PLANNED</span></span></span></div>
+  <div class="q-head"><h2 id="h-s11"><span class="q-psec-n" aria-hidden="true">11</span><span data-l="es">Seguridad y claves</span><span data-l="en">Safety and keys</span></h2><span class="q-chips"><span class="q-chip" data-st="vigente"><span data-l="es">VIGENTE</span><span data-l="en">IN FORCE</span></span><span class="q-chip" data-st="hecho"><span data-l="es">HECHO</span><span data-l="en">DONE</span></span></span></div>
   <ul class="q-plist">
     <li>Ninguna página de qwatt.org genera, pide, guarda ni usa una clave para firmar. <span class="q-chip" data-st="vigente"><span data-l="es">VIGENTE</span><span data-l="en">IN FORCE</span></span></li>
     <li>0 claves secretas de Stellar en el repositorio (<span class="q-num" data-src="dato">156</span> commits revisados el 23 oct, en todas las ramas y etiquetas públicas). <span class="q-chip" data-st="hecho"><span data-l="es">HECHO · SEMANA 1</span><span data-l="en">DONE · WEEK 1</span></span></li>
-    <li>Cada clave se crea con stellar-cli en la máquina que la usa; la del firmante externo, en su propio equipo; ninguna entra a un navegador, a un chat ni al repositorio. <span class="q-chip" data-st="planificado"><span data-l="es">PLANIFICADO · SEMANA 2</span><span data-l="en">PLANNED · WEEK 2</span></span></li>
+    <li>Cada clave se crea con stellar-cli en la máquina que la usa; la del firmante externo, en su propio equipo; ninguna entra a un navegador, a un chat ni al repositorio. <span class="q-chip" data-st="hecho" data-status-of="item:V3-8"><span data-l="es">HECHO · SEMANA 2</span><span data-l="en">DONE · WEEK 2</span></span></li>
   </ul>
   <p class="q-src" data-src="dato"><span data-l="es">Dato del repositorio · 23 oct</span><span data-l="en">Repository fact · 23 Oct</span></p>
   <div class="q-cols">
@@ -358,13 +360,13 @@
 
 <section class="q-psec" id="s13" aria-labelledby="h-s13">
   <div class="q-head"><h2 id="h-s13"><span class="q-psec-n" aria-hidden="true">13</span><span data-l="es">Piloto (planificado)</span><span data-l="en">Pilot (planned)</span></h2><span class="q-chips"><span class="q-chip" data-st="planificado"><span data-l="es">PLANIFICADO</span><span data-l="en">PLANNED</span></span><span class="q-chip" data-st="fuera"><span data-l="es">FUERA DEL SPRINT</span><span data-l="en">OUTSIDE THE SPRINT</span></span></span></div>
-  <p>El plan de hardware es una vivienda (sin ubicación pública): dos medidores, un nodo de verificación que arma los lotes y una constancia anclada por lote. No hay hardware en el alcance del sprint; toda la entrada es simulada (A0). Un piloto con medidores reales sería el paso a A1 (medido).</p>
+  <p>El plan de hardware es una vivienda (sin ubicación pública): dos medidores, un nodo de verificación que arma los lotes y una constancia anclada por lote. No hubo hardware en el alcance del sprint; toda la entrada es simulada (A0). Un piloto con medidores reales sería el paso a A1 (medido).</p>
   <p><a class="q-link" href="/piloto.html"><span data-l="es">El plan del piloto →</span><span data-l="en">The pilot plan →</span></a></p>
 </section>
 
 <section class="q-psec" id="s14" aria-labelledby="h-s14">
-  <div class="q-head"><h2 id="h-s14"><span class="q-psec-n" aria-hidden="true">14</span><span data-l="es">Calendario del sprint</span><span data-l="en">Sprint calendar</span></h2><span class="q-chips"><span class="q-chip" data-st="hecho"><span data-l="es">HECHO · SEMANA 1</span><span data-l="en">DONE · WEEK 1</span></span><span class="q-chip" data-st="planificado"><span data-l="es">PLANIFICADO</span><span data-l="en">PLANNED</span></span></span></div>
-  <p>Semana 1 hecha (19–23 oct); semana 2 del 26 al 30 oct; semana 3 del 2 al 6 nov, con la congelación del código el viernes 6 nov; corrida contada del martes 10 al martes 17 nov, hora de Chile. Después del sprint, el hardware, la firma en el medidor y la verificación en un contrato: todo planificado.</p>
+  <div class="q-head"><h2 id="h-s14"><span class="q-psec-n" aria-hidden="true">14</span><span data-l="es">Calendario del sprint</span><span data-l="en">Sprint calendar</span></h2><span class="q-chips"><span class="q-chip" data-st="hecho"><span data-l="es">HECHO</span><span data-l="en">DONE</span></span><span class="q-chip" data-st="planificado"><span data-l="es">PLANIFICADO</span><span data-l="en">PLANNED</span></span></span></div>
+  <p>El sprint terminó el 17 nov 2026: semana 1 del 19 al 23 oct; semana 2 del 26 al 30 oct; semana 3 del 2 al 6 nov; corrida contada del martes 10 al martes 17 nov, hora de Chile. La congelación del código estaba prevista para el viernes 6 nov; su etiqueta se puso el lunes 9 nov. Después del sprint: el hardware y la firma en el medidor siguen planificados; la verificación en un contrato es el tema del Instaward #2, desde el 14 dic 2026.</p>
 <!-- q:route -->
 <ol class="q-route">
 <li class="q-route-step" data-week="0"><p class="q-route-when"><span data-l="es">22 ago – 18 oct</span><span data-l="en">22 Aug – 18 Oct</span></p><h3><span data-l="es">Trabajo previo</span><span data-l="en">Prior work</span></h3><span class="q-chip" data-st="previo" data-status-of="week:0"><span data-l="es">TRABAJO PREVIO</span><span data-l="en">PRIOR WORK</span></span><p><span data-l="es">Prototipo del hackathon de agosto 2026 y el trabajo anterior al Día 1: público, rotulado y no financiado por el programa.</span><span data-l="en">The August 2026 hackathon prototype and the work before Day 1: public, labeled and not funded by the programme.</span></p></li>
@@ -380,7 +382,7 @@
 <section class="q-psec" id="s15" aria-labelledby="h-s15">
   <div class="q-head"><h2 id="h-s15"><span class="q-psec-n" aria-hidden="true">15</span><span data-l="es">Consideraciones regulatorias</span><span data-l="en">Regulatory considerations</span></h2><span class="q-chip" data-st="info"><span data-l="es">INFO</span><span data-l="en">INFO</span></span></div>
   <p>QWATT es un proyecto en desarrollo que opera solo en Stellar testnet. QWATT no es electricidad, ni una inversión, ni un valor o instrumento financiero, ni un certificado de energía renovable (REC), ni un crédito de carbono. No tiene precio y no se vende.</p>
-  <p>El sprint no incluye la red principal ni ningún uso del activo más allá del anclaje. Este documento describe software en desarrollo: no es una oferta ni una asesoría.</p>
+  <p>El sprint no incluyó la red principal ni ningún uso del activo más allá del anclaje. Este documento describe software en desarrollo: no es una oferta ni una asesoría.</p>
   <p><a class="q-link" href="/terminos.html"><span data-l="es">Términos, límites y privacidad →</span><span data-l="en">Terms, limits and privacy →</span></a></p>
 </section>
 
@@ -393,25 +395,25 @@
     <li><b>Atributo de origen en cada constancia</b> (solar, hora, instalación): no crea otro activo y no es un REC.</li>
     <li><b>Constancias como evidencia en contratos con generadores:</b> el dato de generación queda a la vista de las dos partes.</li>
     <li><b>Constancias por techo que los vecinos pueden verificar.</b></li>
-    <li><b>Firma en el propio medidor y verificación en un contrato</b> (Soroban, fuera del acuerdo v3).</li>
+    <li><b>Firma en el propio medidor y verificación en un contrato</b> (Soroban, fuera del acuerdo v3 y del primer sprint). La verificación en un contrato es el tema del Instaward #2, desde el 14 dic 2026: el 19 dic 2026 se instaló un contrato prototipo en Stellar testnet; todavía no se registró una instalación ni se corrieron flujos en él.</li>
   </ul>
 </section>
 
 <section class="q-psec" id="s17" aria-labelledby="h-s17">
-  <div class="q-head"><h2 id="h-s17"><span class="q-psec-n" aria-hidden="true">17</span><span data-l="es">Lo que el sprint demostrará y lo que no</span><span data-l="en">What the sprint will and will not show</span></h2><span class="q-chip" data-st="planificado"><span data-l="es">PLANIFICADO</span><span data-l="en">PLANNED</span></span></div>
+  <div class="q-head"><h2 id="h-s17"><span class="q-psec-n" aria-hidden="true">17</span><span data-l="es">Lo que el sprint demostró y lo que no</span><span data-l="en">What the sprint showed and did not show</span></h2><span class="q-chip" data-st="hecho" data-status-of="item:V3-14"><span data-l="es">HECHO · CORRIDA</span><span data-l="en">DONE · RUN</span></span></div>
   <div class="q-cols">
     <div>
-      <h3><span data-l="es">Si la corrida se completa, mostrará</span><span data-l="en">If the run completes, it will show</span></h3>
+      <h3><span data-l="es">La corrida se completó (10–17 nov 2026). Mostró</span><span data-l="en">The run completed (10–17 Nov 2026). It showed</span></h3>
       <ul class="q-plist">
-        <li>que el software corre 7 días sin intervención, a ritmo real, en Stellar testnet;</li>
-        <li>que cada lote se ancla con dos firmas o se rechaza con un motivo publicado;</li>
+        <li>que el software corrió 7 días, a ritmo real, en Stellar testnet;</li>
+        <li>que cada lote se ancló con dos firmas: 168 de 168;</li>
         <li>que el verificador re-deriva cada lote desde datos públicos antes de firmar;</li>
-        <li>que cada falla inyectada aparece en la bitácora pública con su motivo;</li>
+        <li>que cada rechazo esperado apareció publicado con su motivo: 30 de 30, incluidas las 8 fallas inyectadas;</li>
         <li>que cualquiera puede conciliar cada ancla con su lote.</li>
       </ul>
     </div>
     <div>
-      <h3><span data-l="es">No mostrará</span><span data-l="en">It will not show</span></h3>
+      <h3><span data-l="es">No mostró</span><span data-l="en">It did not show</span></h3>
       <ul class="q-plist">
         <li>generación física;</li>
         <li>la exactitud de un medidor;</li>
