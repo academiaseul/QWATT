@@ -76,7 +76,7 @@
       </div>
       <div id="wShort" aria-live="polite">
         <p class="q-fallback"><span data-l="es">Este dato se lee en vivo desde Horizon testnet al abrir la página.</span><span data-l="en">This value is read live from Horizon testnet when the page opens.</span></p>
-        <p class="q-lc-anchor"><span data-l="es">Cuenta de anclaje 2 de 3: en preparación (semana 2)</span><span data-l="en">2-of-3 anchoring account: in preparation (week 2)</span></p>
+        <p class="q-lc-anchor"><span data-l="es">Cuenta de anclaje 2 de 3: en Stellar testnet desde el 6 nov 2026</span><span data-l="en">2-of-3 anchoring account: on Stellar testnet since 6 Nov 2026</span></p>
       </div>
     </aside>
   </div>
@@ -86,7 +86,7 @@
   <div class="q-wrap is-wide">
     <div class="q-sec-head">
       <div class="q-head"><h2 id="hAcc"><span data-l="es">Cuatro cuentas, cuatro reglas de firma</span><span data-l="en">Four accounts, four signing rules</span></h2><span class="q-chip" data-st="testnet"><span data-l="es">TESTNET</span><span data-l="en">TESTNET</span></span></div>
-      <p>Cada cuenta de Stellar dice en público quién puede firmar por ella (sus firmantes y el peso de cada uno) y cuánto peso exige cada tipo de transacción (sus umbrales bajo, medio y alto). Aquí lo leemos ahora desde Horizon testnet, cuenta por cuenta. Las tres primeras son trabajo previo; la cuarta es la cuenta de anclaje de la semana 2.</p>
+      <p>Cada cuenta de Stellar dice en público quién puede firmar por ella (sus firmantes y el peso de cada uno) y cuánto peso exige cada tipo de transacción (sus umbrales bajo, medio y alto). Aquí lo leemos ahora desde Horizon testnet, cuenta por cuenta. Las tres primeras son trabajo previo; la cuarta es la cuenta de anclaje 2 de 3, la de la corrida de 7 días (10–17 nov 2026).</p>
     </div>
     <div class="q-live-top">
       <p class="q-note" data-paused-note hidden><span data-l="es">Pausado mientras la pestaña no está visible</span><span data-l="en">Paused while the tab is hidden</span></p>
@@ -100,7 +100,7 @@
       </article>
       <article class="q-card q-acct is-prior" data-acct="AUGUST.markerDestination" aria-labelledby="hA2">
         <div class="q-head"><h3 id="hA2"><span data-l="es">Cuenta de agosto 2026, destino del pago marcador</span><span data-l="en">August 2026 account, marker-payment destination</span></h3><span class="q-chip" data-st="previo"><span data-l="es">TRABAJO PREVIO · AGO 2026</span><span data-l="en">PRIOR WORK · AUG 2026</span></span></div>
-        <p class="q-acct-role">Es el destino del pago marcador fijo de cada anclaje en la configuración de ejemplo (<code>anchor/config.example.json</code>); el destino definitivo se fija en la semana 2. Figura en stellar.toml.</p>
+        <p class="q-acct-role">Es el destino del pago marcador fijo de cada anclaje en la configuración de ejemplo (<code>anchor/config.example.json</code>). En la corrida de 7 días (10–17 nov 2026) el pago marcador fue a otra cuenta. Figura en stellar.toml.</p>
         <div data-slot><p class="q-fallback"><span data-l="es">Este dato se lee en vivo desde Horizon testnet al abrir la página.</span><span data-l="en">This value is read live from Horizon testnet when the page opens.</span></p></div>
       </article>
       <article class="q-card q-acct is-prior" data-acct="REHEARSAL.abcd" data-explorer aria-labelledby="hA3">
@@ -110,10 +110,10 @@
         <p class="q-verdict-line" id="wRehearsalVerdict">Una sola clave puede enviar una transacción de umbral bajo (por ejemplo, subir el número de secuencia): SÍ. Por eso el 21 oct elegimos 2/2/3 para la cuenta definitiva.</p>
       </article>
       <article class="q-card q-acct is-plan" data-acct="anchor" aria-labelledby="hA4">
-        <div class="q-head"><h3 id="hA4"><span data-l="es">Cuenta de anclaje 2 de 3</span><span data-l="en">2-of-3 anchoring account</span></h3><span class="q-chip" data-st="planificado"><span data-l="es">PLANIFICADO</span><span data-l="en">PLANNED</span></span></div>
-        <p class="q-acct-role">En preparación (semana 2). Tendrá tres firmantes: el proponente, el verificador independiente y un firmante externo al equipo (confirmado). Ninguna clave sola podrá enviar una transacción; anclar exigirá 2 de las 3 claves, y cambiar firmantes o umbrales, las 3.</p>
-        <div data-slot><p class="q-tile-v q-plan"><span data-l="es">en preparación (semana 2)</span><span data-l="en">in preparation (week 2)</span></p></div>
-        <p class="q-note">La lista sigue las comprobaciones de <code>node anchor/setup-account.js --verify</code> en formato v1 (Instaward #1), en solo lectura y sin montos. En formato v2, el predeterminado desde el 14 dic, <code>--verify</code> no comprueba la línea de confianza QWATT ni nada del pago marcador: v2 no lo usa. En una cuenta v2, la línea de confianza QWATT no aplica y saldrá en rojo. Cuando la cuenta exista, cada punto se marcará en verde o en rojo, leído en vivo.</p>
+        <div class="q-head"><h3 id="hA4"><span data-l="es">Cuenta de anclaje 2 de 3</span><span data-l="en">2-of-3 anchoring account</span></h3><span class="q-chip" data-st="hecho" data-status-of="item:V3-4"><span data-l="es">HECHO · SEMANA 2</span><span data-l="en">DONE · WEEK 2</span></span></div>
+        <p class="q-acct-role">Configurada el 6 nov 2026 en Stellar testnet. Tiene tres firmantes: el proponente, el verificador independiente y un firmante externo al equipo. Ninguna clave sola puede enviar una transacción; anclar exige 2 de las 3 claves, y cambiar firmantes o umbrales, las 3. Ancló los 168 lotes de la corrida de 7 días (10–17 nov 2026), cada uno con dos firmas. Entrada simulada.</p>
+        <div data-slot><p class="q-fallback"><span data-l="es">Este dato se lee en vivo desde Horizon testnet al abrir la página.</span><span data-l="en">This value is read live from Horizon testnet when the page opens.</span></p></div>
+        <p class="q-note">La lista sigue las comprobaciones de <code>node anchor/setup-account.js --verify</code> en formato v1 (Instaward #1), en solo lectura y sin montos. En formato v2, el predeterminado desde el 14 dic, <code>--verify</code> no comprueba la línea de confianza QWATT ni nada del pago marcador: v2 no lo usa. En una cuenta v2, la línea de confianza QWATT no aplica y saldrá en rojo. Cada punto se marca en verde o en rojo, leído en vivo, salvo los firmantes por rol: esta página no los comprueba.</p>
       </article>
     </div>
   </div>
@@ -122,7 +122,7 @@
 <section class="q-sec" id="claves" aria-labelledby="hKeys">
   <div class="q-wrap is-wide">
     <div class="q-sec-head">
-      <div class="q-head"><h2 id="hKeys"><span data-l="es">¿Cuántas claves hacen falta?</span><span data-l="en">How many keys does it take?</span></h2><span class="q-chips"><span class="q-chip" data-st="testnet"><span data-l="es">TESTNET</span><span data-l="en">TESTNET</span></span><span class="q-chip" data-st="planificado"><span data-l="es">PLANIFICADO</span><span data-l="en">PLANNED</span></span></span></div>
+      <div class="q-head"><h2 id="hKeys"><span data-l="es">¿Cuántas claves hacen falta?</span><span data-l="en">How many keys does it take?</span></h2><span class="q-chips"><span class="q-chip" data-st="testnet"><span data-l="es">TESTNET</span><span data-l="en">TESTNET</span></span><span class="q-chip" data-st="hecho" data-status-of="item:V3-4"><span data-l="es">HECHO · SEMANA 2</span><span data-l="en">DONE · WEEK 2</span></span></span></div>
       <p>Calculado aquí con los umbrales y los pesos que acabamos de leer. En Stellar, toda transacción de una cuenta necesita al menos el umbral bajo, porque esa cuenta cubre la comisión y pone el número de secuencia; anclar (escribir datos en la cuenta y hacer el pago marcador) necesita el medio, y cambiar firmantes o umbrales, el alto.</p>
     </div>
     <div class="q-table-wrap">
@@ -132,7 +132,7 @@
           <th scope="col"><span data-l="es">Transacción (umbral)</span><span data-l="en">Transaction (threshold)</span></th>
           <th scope="col"><span data-l="es">Cuentas de agosto</span><span data-l="en">August accounts</span></th>
           <th scope="col"><span data-l="es">Ensayo 8 oct</span><span data-l="en">8 Oct rehearsal</span></th>
-          <th scope="col"><span data-l="es">Cuenta de anclaje (objetivo)</span><span data-l="en">Anchoring account (target)</span></th>
+          <th scope="col"><span data-l="es">Cuenta de anclaje 2 de 3</span><span data-l="en">2-of-3 anchoring account</span></th>
         </tr></thead>
         <tbody>
           <tr data-row="low"><th scope="row"><span data-l="es">Cualquier transacción, por ejemplo subir el número de secuencia (bajo)</span><span data-l="en">Any transaction, for example bumping the sequence number (low)</span></th><td data-col="aug">—</td><td data-col="reh">—</td><td data-col="plan"><span class="q-num" data-src="plan">2</span></td></tr>
@@ -141,11 +141,11 @@
         </tbody>
       </table>
     </div>
-    <p class="q-src" data-src="vivo" id="wKeysSrc"><span data-l="es">Agosto y ensayo: en vivo · Stellar testnet · al abrir la página. Cuenta de anclaje: objetivo de la semana 2 (status.json).</span><span data-l="en">August and rehearsal: live · Stellar testnet · when the page opens. Anchoring account: week-2 target (status.json).</span></p>
+    <p class="q-src" data-src="vivo" id="wKeysSrc"><span data-l="es">En vivo · Stellar testnet · al abrir la página. Si la cuenta de anclaje no se puede leer, se muestra su objetivo 2/2/3 (status.json).</span><span data-l="en">Live · Stellar testnet · when the page opens. If the anchoring account cannot be read, its 2/2/3 target is shown (status.json).</span></p>
     <p class="q-note">Con 1/2/3 una sola clave basta para una transacción de umbral bajo, como subir el número de secuencia: eso invalida todo anclaje cofirmado que esté pendiente, y llevado al máximo deja la cuenta sin poder enviar nada más. Con 2/2/3 eso ya no se puede hacer con una sola clave (acuerdo de arquitectura v3, §3 y §5).</p>
 
     <div class="q-picker q-panel" id="wPicker" aria-labelledby="hPick">
-      <div class="q-head"><h3 id="hPick"><span data-l="es">Elige quién firma, y mira qué respondería la red (calculado en tu navegador)</span><span data-l="en">Pick who signs and see what the network would answer (computed in your browser)</span></h3><span class="q-chip" data-st="planificado"><span data-l="es">PLANIFICADO · SEMANA 2</span><span data-l="en">PLANNED · WEEK 2</span></span></div>
+      <div class="q-head"><h3 id="hPick"><span data-l="es">Elige quién firma, y mira qué respondería la red (calculado en tu navegador)</span><span data-l="en">Pick who signs and see what the network would answer (computed in your browser)</span></h3><span class="q-chip" data-st="hecho" data-status-of="item:V3-4"><span data-l="es">HECHO · SEMANA 2</span><span data-l="en">DONE · WEEK 2</span></span></div>
       <p class="q-note">Las reglas de la cuenta definitiva (umbrales 2/2/3, tres firmantes de peso 1, clave maestra en peso 0), calculadas en tu navegador. No se envía nada.</p>
       <div class="q-pick-keys" role="group" aria-label="Claves que firman" data-aria-en="Keys that sign">
         <button type="button" class="q-btn q-key" data-key="p" aria-pressed="true"><span data-l="es">Proponente</span><span data-l="en">Proposer</span></button>
@@ -172,7 +172,7 @@
         <p>En agosto, esta página conectaba una billetera de navegador para abrir la línea de confianza QWATT y enviar el activo de testnet, firmando desde el navegador. No vuelve: ninguna página de qwatt.org firma, y el acuerdo de arquitectura v3 deja el activo solo como pago marcador del anclaje.</p>
       </article>
       <article class="q-card q-replaced">
-        <div class="q-head"><h3><span data-l="es">Claves creadas con stellar-cli en la máquina que las usa</span><span data-l="en">Keys created with stellar-cli on the machine that uses them</span></h3><span class="q-chip" data-st="planificado"><span data-l="es">PLANIFICADO · SEMANA 2</span><span data-l="en">PLANNED · WEEK 2</span></span></div>
+        <div class="q-head"><h3><span data-l="es">Claves creadas con stellar-cli en la máquina que las usa</span><span data-l="en">Keys created with stellar-cli on the machine that uses them</span></h3><span class="q-chip" data-st="hecho" data-status-of="item:V3-8"><span data-l="es">HECHO · SEMANA 2</span><span data-l="en">DONE · WEEK 2</span></span></div>
         <p>La clave del proponente vive solo en la máquina del proponente; la del verificador, solo en la del verificador; la del firmante externo, en su propio equipo. Ninguna entra a un navegador, a un chat ni al repositorio.</p>
         <p><a class="q-link" href="/backup.html"><span data-l="es">Custodia de claves →</span><span data-l="en">Key custody →</span></a></p>
       </article>
