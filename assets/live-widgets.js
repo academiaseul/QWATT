@@ -37,7 +37,7 @@
   var W = {
     match: { es: '✓ COINCIDE', en: '✓ MATCHES' }, nomatch: { es: '✗ NO COINCIDE', en: '✗ DOES NOT MATCH' },
     ok: { es: '✓ CORRECTO', en: '✓ CORRECT' }, fail: { es: '✗ FALLA', en: '✗ FAILS' }, goal: { es: '○ OBJETIVO', en: '○ TARGET' },
-    planned: { es: '○ EN PREPARACIÓN (SEMANA 2)', en: '○ IN PREPARATION (WEEK 2)' }
+    planned: { es: '○ PLANIFICADO', en: '○ PLANNED' }
   };
   function slot(el) { return el.querySelector('[data-slot]') || el; }
   function accountFrom(attr) {
@@ -122,7 +122,7 @@
     return w;
   }
   function anchorLine() {
-    if (!C.ANCHOR_ACCOUNT) return pair({ es: 'Cuenta de anclaje 2 de 3: en preparación (semana 2)', en: '2-of-3 anchoring account: in preparation (week 2)' });
+    if (!C.ANCHOR_ACCOUNT) return pair({ es: 'Cuenta de anclaje 2 de 3: sin cuenta configurada', en: '2-of-3 anchoring account: no account configured' });
     return pair({ es: 'Cuenta de anclaje 2 de 3: ', en: '2-of-3 anchoring account: ' }) + '<span translate="no">' + esc(S.shortKey(C.ANCHOR_ACCOUNT)) + '</span>';
   }
 
@@ -176,7 +176,7 @@
     }, function (r) {
       if (r.planned) {
         if (compact) return '<p>' + anchorLine() + '</p>' + badge('plan');
-        return '<p class="q-tile-v q-plan">' + pair({ es: 'en preparación (semana 2)', en: 'in preparation (week 2)' }) + '</p>' +
+        return '<p class="q-tile-v q-plan">' + pair({ es: 'sin cuenta configurada', en: 'no account configured' }) + '</p>' +
           '<ul class="q-checks">' +
           '<li>' + state('goal', W.goal) + pair({ es: 'umbrales 2/2/3', en: 'thresholds 2/2/3' }) + '</li>' +
           '<li>' + state('goal', W.goal) + pair({ es: 'tres firmantes de peso 1', en: 'three signers of weight 1' }) + '</li>' +

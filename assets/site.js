@@ -30,7 +30,7 @@
           ['#como', 'Cómo funciona', 'How it works'], ['#ideas', 'Todas las ideas', 'All ideas'], ['#enlaces', 'Enlaces', 'Links']] },
       { id: 'hoja-de-ruta', href: '/hoja-de-ruta.html', file: 'hoja-de-ruta.html', status: 'mixto', parts: ['testnet', 'prototipo', 'planificado'], dot: 'none',
         es: 'Hoja de ruta', en: 'Roadmap' },
-      { id: 'instaward-2', href: '/instaward-2.html', file: 'instaward-2.html', status: 'planificado', parts: ['planificado'], dot: 'planificado',
+      { id: 'instaward-2', href: '/instaward-2.html', file: 'instaward-2.html', status: 'mixto', parts: ['testnet', 'prototipo', 'planificado'], dot: 'none',
         es: 'Instaward #2', en: 'Instaward #2' },
       { id: 'release', href: 'https://github.com/academiaseul/QWATT/releases/tag/semana-1', ext: true, es: 'Semana 1 (release)', en: 'Week 1 (release)' },
       { id: 'changelog', href: 'https://github.com/academiaseul/QWATT/blob/main/CHANGELOG.es.md', hrefEn: 'https://github.com/academiaseul/QWATT/blob/main/CHANGELOG.md', ext: true, es: 'Registro de cambios', en: 'Changelog' }] },
@@ -86,7 +86,7 @@
     demo: { es: 'Entrada simulada · demo local, no envía nada', en: 'Simulated input · local demo, sends nothing' },
     publico: { es: 'Datos públicos NREL PVDAQ · no son mediciones nuestras', en: 'Public NREL PVDAQ data · not our measurements' },
     dato: { es: 'Dato del repositorio · {d}', en: 'Repository fact · {d}' },
-    plan: { es: 'en preparación (semana 2)', en: 'in preparation (week 2)' },
+    plan: { es: 'planificado', en: 'planned' },
     recalculado: { es: 'Recalculado en tu navegador con el código del repositorio · {f}', en: 'Recomputed in your browser with the repository\'s code · {f}' },
     archivo: { es: 'Leído del archivo publicado · {p}', en: 'Read from the published file · {p}' }
   };

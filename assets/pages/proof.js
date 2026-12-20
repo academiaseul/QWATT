@@ -25,7 +25,7 @@
     e2eTxt: { es: 'Seis lotes, un reinicio del proponente y del verificador, y la prueba de independencia: un lote no publicado se rechaza; una vez publicado, se ancla.', en: 'Six batches, a restart of the proposer and the verifier, and the independence test: an unpublished batch is refused; once published, it is anchored.' },
     assetTxt: { es: 'Tres anclajes con el pago marcador fijo del activo de un ensayo, en cuentas desechables.', en: 'Three anchors with the fixed marker payment of a rehearsal asset, on throwaway accounts.' },
     augustTxt: { es: 'Crearon el activo de testnet en el hackathon (trabajo previo). Una sola clave controla cada una: no son la cuenta de anclaje. Mostramos fechas y tipos, sin montos, sin memo y sin enlaces.', en: 'They created the testnet asset at the hackathon (prior work). One key controls each: they are not the anchoring account. We show dates and types, with no amounts, no memo and no links.' },
-    realLive: { es: 'Leída ahora de Horizon. La conciliación con el feed público llega con la semana 2.', en: 'Read now from Horizon. Reconciliation with the public feed arrives with week 2.' },
+    realLive: { es: 'Leída ahora de Horizon. La conciliación con el feed público de la corrida está en la página Conciliación.', en: 'Read now from Horizon. Reconciliation with the public run feed is on the Reconciliation page.' },
     prior8: { es: 'TRABAJO PREVIO · 8 OCT', en: 'PRIOR WORK · 8 OCT' },
     priorAug: { es: 'TRABAJO PREVIO · AGO 2026', en: 'PRIOR WORK · AUG 2026' },
     kAnchor: { es: 'ANCLAJE', en: 'ANCHOR' },

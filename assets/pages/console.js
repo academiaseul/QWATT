@@ -20,7 +20,7 @@
     netOff: { es: 'Stellar testnet · sin conexión con Horizon ({t}) · reintentando · QWATT no tiene precio', en: 'Stellar testnet · no connection to Horizon ({t}) · retrying · QWATT has no price' },
     invalid: { es: 'No es una dirección pública válida (revisamos su suma de control).', en: 'Not a valid public address (we check its checksum).' },
     empty: { es: 'Escribe una dirección pública G… o una huella de transacción de 64 caracteres.', en: 'Type a public G… address or a 64-character transaction hash.' },
-    realPlan: { es: 'Cuenta de anclaje real 2 de 3: en preparación (semana 2). Cuando exista, este botón la consultará y comprobará umbrales 2/2/3, tres firmantes de peso 1 y la clave maestra en peso 0.', en: 'Real 2-of-3 anchoring account: in preparation (week 2). Once it exists, this button will look it up and check thresholds 2/2/3, three signers of weight 1 and the master key at weight 0.' },
+    realPlan: { es: 'Cuenta de anclaje real 2 de 3: sin cuenta configurada. Con una cuenta configurada, este botón la consulta y comprueba umbrales 2/2/3, tres firmantes de peso 1 y la clave maestra en peso 0.', en: 'Real 2-of-3 anchoring account: no account configured. With an account configured, this button looks it up and checks thresholds 2/2/3, three signers of weight 1 and the master key at weight 0.' },
     hAcct: { es: 'Cuenta', en: 'Account' },
     hTx: { es: 'Transacción', en: 'Transaction' },
     hTxAug: { es: 'Transacción de una cuenta de agosto (trabajo previo)', en: 'Transaction of an August account (prior work)' },

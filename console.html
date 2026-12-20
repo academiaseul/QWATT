@@ -94,7 +94,7 @@
         <button type="button" class="q-btn is-small" data-preset="abcd"><span data-l="es">Ensayo 8 oct</span><span data-l="en">8 Oct rehearsal</span></button>
         <button type="button" class="q-btn is-small" data-preset="testC"><span data-l="es">Prueba C</span><span data-l="en">Test C</span></button>
         <button type="button" class="q-btn is-small" data-preset="testL"><span data-l="es">Prueba L</span><span data-l="en">Test L</span></button>
-        <button type="button" class="q-btn is-small is-plan" data-preset="real" aria-disabled="true"><span data-l="es">Cuenta de anclaje real · en preparación (semana 2)</span><span data-l="en">Real anchoring account · in preparation (week 2)</span></button>
+        <button type="button" class="q-btn is-small is-plan" data-preset="real" aria-disabled="true"><span data-l="es">Cuenta de anclaje real 2 de 3</span><span data-l="en">Real 2-of-3 anchoring account</span></button>
       </div>
     </div>
     <div class="q-cgrid">
@@ -117,7 +117,7 @@
       <p class="q-k"><span data-l="es">PASO 2</span><span data-l="en">STEP 2</span></p>
       <div class="q-head"><h2 id="hTests"><span data-l="es">Pruebas A–D del ensayo del 8 oct</span><span data-l="en">Tests A–D of the 8 Oct rehearsal</span></h2><span class="q-chip" data-st="previo"><span data-l="es">TRABAJO PREVIO · 8 OCT</span><span data-l="en">PRIOR WORK · 8 OCT</span></span></div>
       <p><span data-l="es">Cuentas desechables, umbrales 1/2/3. Entrada simulada · assurance A0 · Stellar testnet.</span><span data-l="en">Throwaway accounts, thresholds 1/2/3. Simulated input · assurance A0 · Stellar testnet.</span></p>
-      <p lang="es">A: el proponente solo, rechazada por la red (op_bad_auth con 1/2/3; con 2/2/3 la red responde tx_bad_auth, por eso se eligió 2/2/3 el 21 oct) · B: el verificador solo, rechazada · C: los dos, anclada · D: lote alterado después de la firma, rechazado por el verificador, no se ancló nada · L: tercer firmante + verificador, anclada. La semana 2 las repite en la cuenta definitiva.</p>
+      <p lang="es">A: el proponente solo, rechazada por la red (op_bad_auth con 1/2/3; con 2/2/3 la red responde tx_bad_auth, por eso se eligió 2/2/3 el 21 oct) · B: el verificador solo, rechazada · C: los dos, anclada · D: lote alterado después de la firma, rechazado por el verificador, no se ancló nada · L: tercer firmante + verificador, anclada. El lunes 9 nov se repitieron las pruebas A–D en una cuenta de ensayo con umbrales 2/2/3.</p>
     </div>
     <div class="q-tgrid">
       <article class="q-card">
@@ -136,7 +136,7 @@
     </details>
     <div class="q-next">
       <span class="q-chip" data-st="hecho" data-status-of="item:V3-4"><span data-l="es">HECHO · SEMANA 2</span><span data-l="en">DONE · WEEK 2</span></span>
-      <p><span data-l="es">Semana 2: las mismas pruebas en la cuenta definitiva 2 de 3, con umbrales 2/2/3. A y B deberán recibir tx_bad_auth: una clave sola ya no podrá enviar nada.</span><span data-l="en">Week 2: the same tests on the real 2-of-3 account, with thresholds 2/2/3. A and B must receive tx_bad_auth: one key alone will no longer be able to send anything.</span></p>
+      <p><span data-l="es">Lunes 9 nov 2026: las mismas pruebas A–D en una cuenta de ensayo con umbrales 2/2/3. A y B recibieron tx_bad_auth: una clave sola no puede enviar nada. La cuenta definitiva 2/2/3 ancló los 168 lotes de la corrida de 7 días (10–17 nov 2026), cada uno con dos firmas.</span><span data-l="en">Monday 9 Nov 2026: the same tests A–D on a rehearsal account with thresholds 2/2/3. A and B received tx_bad_auth: one key alone cannot send anything. The real 2/2/3 account anchored all 168 batches of the 7-day run (10–17 Nov 2026), each with two signatures.</span></p>
       <a class="q-link" href="/pruebas.html"><span data-l="es">La red dice que no →</span><span data-l="en">The network says no →</span></a>
     </div>
   </div>
@@ -160,14 +160,14 @@
         </ul>
       </article>
       <article class="q-card">
-        <div class="q-head"><h3><span data-l="es">El plan para las tres claves</span><span data-l="en">The plan for the three keys</span></h3><span class="q-chip" data-st="planificado"><span data-l="es">PLANIFICADO</span><span data-l="en">PLANNED</span></span></div>
-        <p lang="es">La clave del proponente vive solo en la máquina del proponente; la del verificador, solo en la del verificador; la del firmante externo al equipo (confirmado), en su propio equipo. Una copia offline por titular. Si se pierde una clave, el anclaje sigue pero los firmantes ya no se pueden cambiar.</p>
+        <div class="q-head"><h3><span data-l="es">Dónde vive cada clave</span><span data-l="en">Where each key lives</span></h3><span class="q-chip" data-st="hecho" data-status-of="item:V3-8"><span data-l="es">HECHO · SEMANA 2</span><span data-l="en">DONE · WEEK 2</span></span></div>
+        <p lang="es">La clave del proponente vive solo en la máquina del proponente; la del verificador, solo en la del verificador; la del firmante externo al equipo, en su propio equipo. Una copia offline por titular. Si se pierde una clave, el anclaje sigue pero los firmantes ya no se pueden cambiar.</p>
         <p class="q-card-go"><a class="q-link" href="/backup.html"><span data-l="es">Detalle en Custodia de claves →</span><span data-l="en">Details in Key custody →</span></a></p>
       </article>
       <article class="q-card is-prior">
         <div class="q-head"><h3><span data-l="es">De dónde viene esta consola</span><span data-l="en">Where this console comes from</span></h3><span class="q-chip" data-st="previo"><span data-l="es">TRABAJO PREVIO · AGO 2026</span><span data-l="en">PRIOR WORK · AUG 2026</span></span></div>
         <p><span data-l="es">Trabajo previo del hackathon de agosto 2026, rehecho en solo lectura · ninguna clave secreta entra al navegador.</span><span data-l="en">Prior work from the August 2026 hackathon, rebuilt read-only · no secret key enters the browser.</span></p>
-        <p lang="es">En agosto, esta consola creaba cuentas de testnet en el navegador y guardaba sus claves allí. Esa forma de trabajar no vuelve: hoy los tres pasos son de solo lectura y las claves del anclaje se crearán fuera del navegador.</p>
+        <p lang="es">En agosto, esta consola creaba cuentas de testnet en el navegador y guardaba sus claves allí. Esa forma de trabajar no vuelve: hoy los tres pasos son de solo lectura y las claves del anclaje se crean fuera del navegador.</p>
       </article>
     </div>
     <div class="q-go">

@@ -10,8 +10,8 @@
  *
  * Which feed: ?feed= and ?account= from the address (a shared link); without
  * them, the public run feed and the anchoring account that assets/status.json
- * names (feeds "corrida", anchor.account). Until both exist the page says so
- * plainly, reads nothing else and shows no result: there is no run data yet.
+ * names (feeds "corrida", anchor.account). When either is missing the page says so
+ * plainly, reads nothing else and shows no result.
  * A link whose ?horizon= is not the public testnet Horizon never runs by itself.
  * Batch ids are shown (FD-14: the live run's site_id is the neutral qwatt-chispa-01).
  *

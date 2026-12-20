@@ -25,14 +25,14 @@
     fail: { es: 'FALLA', en: 'FAILS' }, nomatch: { es: 'NO COINCIDE', en: 'DOES NOT MATCH' },
     na: { es: 'NO APLICA', en: 'DOES NOT APPLY' }, wait: { es: 'COMPROBANDO…', en: 'CHECKING…' },
     pending: { es: 'PENDIENTE DE ANCLAJE', en: 'AWAITING ANCHOR' }, offline: { es: 'SIN CONEXIÓN · HORIZON TESTNET', en: 'OFFLINE · HORIZON TESTNET' },
-    planned: { es: 'EN PREPARACIÓN (SEMANA 2)', en: 'IN PREPARATION (WEEK 2)' },
+    planned: { es: 'SIN CUENTA CONFIGURADA', en: 'NO ACCOUNT CONFIGURED' },
     asPub: { es: 'RECHAZADO CON MOTIVO, COMO SE PUBLICÓ', en: 'REFUSED WITH A REASON, AS PUBLISHED' },
     never: { es: 'NUNCA SE ANCLA', en: 'NEVER ANCHORED' }
   };
   var ICON = { ok: '✓', fail: '✗', na: '–', wait: '…', offline: '○', planned: '○' };
   var NA = {
     'schema-1.0.0': { es: 'lote de esquema 1.0.0, anterior a samples_root (semana 2)', en: 'schema 1.0.0 batch, from before samples_root (week 2)' },
-    engine: { es: 'este motor aún no calcula samples_root (semana 2)', en: 'this engine does not compute samples_root yet (week 2)' },
+    engine: { es: 'este motor no calcula samples_root', en: 'this engine does not compute samples_root' },
     'too-big': { es: 'demasiado grande para un navegador; usa node batch/verify-cli.js', en: 'too large for a browser; use node batch/verify-cli.js' },
     fd13: { es: 'el motor actual exige samples_root (esquema 1.1.0, semana 2) y este lote es de esquema 1.0.0. Las demás comprobaciones usan el mismo código.', en: 'the current engine requires samples_root (schema 1.1.0, week 2) and this batch is schema 1.0.0. Every other check uses the same code.' },
     'not-anchored': { es: 'este feed no está anclado (a propósito: no enviamos transacciones)', en: 'this feed is not anchored (on purpose: we send no transactions)' }
@@ -77,13 +77,13 @@
     noEd: { es: 'Tu navegador no puede verificar firmas Ed25519; mostramos cuántas firmas tiene ({n}). Usa un navegador actual o node anchor/reconcile-cli.js.', en: 'Your browser cannot verify Ed25519 signatures; we show how many there are ({n}). Use a current browser or node anchor/reconcile-cli.js.' },
     thr: { es: 'Umbrales de la cuenta leídos ahora: ', en: 'Account thresholds read now: ' },
     thrSig: { es: ' · firmantes de peso 1: ', en: ' · signers of weight 1: ' }, thrMaster: { es: ' · clave maestra: peso ', en: ' · master key: weight ' },
-    rehearsal: { es: 'Ensayo con umbrales 1/2/3 (diseño anterior); la cuenta definitiva tendrá 2/2/3.', en: 'Rehearsal with thresholds 1/2/3 (earlier design); the real account will use 2/2/3.' },
+    rehearsal: { es: 'Ensayo con umbrales 1/2/3 (diseño anterior); la cuenta definitiva usa 2/2/3.', en: 'Rehearsal with thresholds 1/2/3 (earlier design); the real account uses 2/2/3.' },
     pendingTxt: { es: 'Este lote aceptado aún no tiene ancla: pendiente de anclaje.', en: 'This accepted batch has no anchor yet: awaiting anchor.' },
     neverTxt: { es: 'Un lote rechazado nunca se ancla, y ninguna transacción de la cuenta lleva su huella.', en: 'A refused batch is never anchored, and no transaction of the account carries its fingerprint.' },
     neverBad: { es: 'Una transacción de la cuenta lleva la huella de este lote rechazado.', en: 'A transaction of the account carries this refused batch\'s fingerprint.' },
     offlineTxt: { es: 'Sin conexión con Horizon testnet: las comprobaciones del lote siguen funcionando; la comparación con Stellar testnet se reintenta en 30 s.', en: 'No connection to Horizon testnet: the batch checks still work; the comparison with Stellar testnet retries in 30 s.' },
     wrongNet: { es: 'La red respondió con otra frase de red; no mostramos nada.', en: 'The network answered with another passphrase; nothing is shown.' },
-    plannedTxt: { es: 'La cuenta definitiva está en preparación (semana 2).', en: 'The real account is in preparation (week 2).' },
+    plannedTxt: { es: 'Sin cuenta de anclaje configurada.', en: 'No anchoring account configured.' },
     viewTx: { es: 'Ver en stellar.expert ↗', en: 'View on stellar.expert ↗' },
     changed: { es: 'Cambiaste 1 byte · {f}: {a} → {b} · se pusieron en rojo: ', en: 'You changed 1 byte · {f}: {a} → {b} · turned red: ' },
     changedRaw: { es: ' · las lecturas crudas están fuera de la huella del lote; las ata samples_root, por eso la fila 6 sigue en verde.', en: ' · raw readings are outside the batch fingerprint; samples_root binds them, which is why row 6 stays green.' },
@@ -94,7 +94,7 @@
     forgerNewest: { es: 'Aquí no se pone nada en rojo: el lote es coherente consigo mismo, no hay un lote siguiente y nadie lo ancló. Un lote sin ancla se puede reemplazar sin que se note. Por eso cada lote aceptado se ancla en Stellar testnet.', en: 'Nothing turns red here: the batch is consistent with itself, there is no next batch and nobody anchored it. An unanchored batch can be replaced unnoticed. That is why every accepted batch is anchored on Stellar testnet.' },
     forgerNight: { es: ' Además, esta energía cae antes de que salga el sol: el filtro G2 la rechaza.', en: ' Also, this energy falls before sunrise: filter G2 refuses it.' },
     forgerWhat: { es: 'El falsificador sumó 1.000 mWh a los dos medidores del intervalo #{i} ({a} → {b}) y recalculó la energía, el total, la raíz y la huella.', en: 'The forger added 1,000 mWh to both meters of interval #{i} ({a} → {b}) and recomputed the energy, the total, the root and the fingerprint.' },
-    rawOff: { es: 'Este modo necesita un lote de esquema 1.1.0 con sus lecturas crudas (semana 2).', en: 'This mode needs a schema 1.1.0 batch with its raw readings (week 2).' },
+    rawOff: { es: 'Este modo necesita un lote de esquema 1.1.0 con sus lecturas crudas.', en: 'This mode needs a schema 1.1.0 batch with its raw readings.' },
     tabSeq: { es: 'Intervalo', en: 'Interval' }, tabStart: { es: 'Inicio (UTC)', en: 'Start (UTC)' }, tabBasis: { es: 'Base', en: 'Basis' }, tabLeaf: { es: 'Hoja', en: 'Leaf' },
     tabBatch: { es: 'Lote', en: 'Batch' }, tabStatus: { es: 'Estado', en: 'Status' }, tabEnergy: { es: 'Energía', en: 'Energy' },
     ivDecl: { es: 'Declarada en el lote: ', en: 'Declared in the batch: ' }, ivDeclBad: { es: ' · no es la suma de los intervalos', en: ' · not the sum of the intervals' },
