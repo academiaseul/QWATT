@@ -2,6 +2,8 @@
 
 **Deliverable 1 is not complete. Of the ten promised items below, four are done and shown on chain, one is done with its evidence not public (the asset rules v1, with the recorded sign-off of both founders), two are partly done and three are not done. The testnet setup of the prototype contract ran on Sat 19 Dec 2026, two days after the planned date, in ten transactions, all successful on Stellar testnet. Not done: the two-key relay and the event archive have not started, the new anchoring account is not set up, and the week video and post are not published. Partly done: the relay was not part of the Days 1 to 3 rehearsal, and the drill evidence is incomplete. No site is registered.** The relay and the event archive must start by **Sat 26 Dec 2026, 22:46 UTC** (19:46 in Chile), seven days after the first setup ledger (6339352; the contract itself was created at ledger 6339537, 23:02 UTC, so this is the cautious date), because the testnet RPC keeps events for about that long. The rules and the setup files are in a private repository, so a reader can check the transactions and accounts today, but not the rules or the contract's code. What is open is listed at the end.
 
+> **Update, Tue 22 Dec 2026 (after submission).** The event archive started on 22 Dec 2026 at 00:04 UTC on the verifier host. Its first runs copied 49 hourly windows, ledgers 6339352 to 6374631, with 0 gaps: 2 events, both from the two asset contracts during the 19 Dec setup, and none from the prototype contract. It now runs every 15 minutes. This is a local copy and is **not published yet**. The same program and settings, run from a second machine on 21 Dec, produced an identical first file (SHA-256 `5ead8c2679526e45309950442082850f78895f19f04d0e1c313c6bcf9676f602`). The two-key relay has **not** started. Everything below is the record as submitted on 20 Dec and is unchanged, except item 1 of the open list.
+
 - **Date:** Sun 20 Dec 2026 (Day 7). Chain facts were read on 20 Dec 2026 at 00:56 UTC (Sat 19 Dec, 21:56 in Chile), with public `main` at `81c6587`.
 - **Source of the promise:** [`instaward-2.html`](../instaward-2.html), section 04, "Deliverable 1 · Week 1 (14–20 Dec)"; the calendar titles it "Rules, testnet ceremony and relay live".
   - The Instaward #2 statement of work is not in either repository, and that page has no evidence list for week 1. This page checks the page's own bullets, one row each.
@@ -21,6 +23,8 @@
 > - faltan el video y la publicación de la semana; el video se graba el lunes 21 de diciembre.
 >
 > Todo es simulado y solo en Stellar testnet.
+>
+> **Actualización, martes 22 de diciembre de 2026 (después de la entrega).** El archivo de eventos partió el 22 de diciembre de 2026 a las 00:04 UTC en el equipo verificador. Sus primeras corridas copiaron 49 ventanas de una hora, ledgers 6339352 a 6374631, con 0 huecos: 2 eventos, ambos de los dos contratos de activo durante la configuración del 19 de diciembre, y ninguno del contrato prototipo. Ahora corre cada 15 minutos. Es una copia local y **todavía no es pública**. El relé de dos claves **no** ha partido.
 
 ## Promised items (plan page, section 04)
 
@@ -104,7 +108,7 @@ This is the stand-in drill and kill tests carried over from Instaward #1 ([`docs
 
 ## Open / not done
 
-1. **Relay and event archive: not started.** Deadline Sat 26 Dec 2026, 22:46 UTC. Owner: Diego Ostertag (proposer host) with Jay Kim (verifier host). The contract has emitted no events yet, so nothing is lost so far.
+1. **Relay: not started. Event archive: started 22 Dec 2026, 00:04 UTC, on the verifier host (local copy, not published yet; see the update at the top).** The deadline for the relay's first record to be archivable stays Sat 26 Dec 2026, 22:46 UTC. Owner: Diego Ostertag (proposer host) with Jay Kim (verifier host).
 2. **Site registration and flows: not done.** No site is registered (this needs 2 of 3 governance signatures) and flows A, B and C have not run on testnet. Owners: both founders. Planned for week 2.
 3. **New anchoring account (format v2): not set up.** Owner: Diego Ostertag.
 4. **Setup evidence: approved, not merged, not public.** Private PR 10 is approved by Diego Ostertag and still a draft. Owner: Jay Kim to merge. Whether and when the repository opens is a founder decision.
