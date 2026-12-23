@@ -2,6 +2,127 @@
  "format": "qwatt-contract/v1",
  "network": "testnet",
  "network_passphrase": "Test SDF Network ; September 2015",
- "status": "pending",
- "note": "The QWATT contract is deployed at the setup ceremony on Stellar testnet (16–17 Dec 2026). After it, ops/contract-record.js writes this file from the ceremony's config and its check (C1–C5, with C4b and C4c for both assets)."
+ "status": "live",
+ "contract": "CDF2DG5BZPX2PNSJNVCAW7DZPFR6NV6WM5BKDUSY5Q5COGZBDIPDFTCF",
+ "wasm_sha256": "1138c96563ea66781fe65acc0c8306ae9b95ec25e3fae703db4c7515c50b7fee",
+ "deployed": "2026-12-19",
+ "governance": {
+  "account": "GC3SVWVYOBLQ5E4RN2ZZKLQ7F3WH2NBYUU4QRPDKYVHX66PHVCBESW74",
+  "signers": [
+   "GDKNPZTZDI2F3GHQOK35QFK2W2VUI7B4TAPSPI6CAWQMNNGMPA4CMP6T",
+   "GD5EB5YWU325GMZFPPCWI5MLG5OHR5XXG75MI5EY5FHHHPZ6KUBKDSCJ",
+   "GBXFH63XSIQ6TIO3FIBVZJVIWYRD44MRHC7FJHTW5WGR4FICSVKOP3JP"
+  ]
+ },
+ "relay": {
+  "account": "GCZBCVSGQHMHXLUPWVSEPHMVSLKUB3JD5QIWWJLDFUWIZ323ZZ4F65MS",
+  "proposer": "GDDYISHYNN4A2ZOHBPQQ5E652WPGREQERHXLFAKWVUSB6ZLOA2B555DY",
+  "verifier": "GDDJXEAE4QNUMHBMKGSXZRST3TK6HV4GBKUWLJ6Y5W7DS5XQXL3NVH76"
+ },
+ "assets": [
+  {
+   "class": 1,
+   "code": "QWATT",
+   "account": "GDHZXFE3W3HZZCEAUIGTVRTVVRRT3GAFC4623VFZW22PSBOREVSTI3GA",
+   "contract": "CCDNNKEGGJDX5V3CQCYVTVO5YTRSYAMR7SMGWW6HMRH2VHUQBBH3GR5G"
+  },
+  {
+   "class": 0,
+   "code": "QWA0SIM",
+   "account": "GDWNPCSYNB7IO5VDGBAOCSPN63VXI7J4XSBKCACHMI2JDTROIYOZCOB7",
+   "contract": "CDLMNUEXZSXK62IE72KCUBGEOBMFS6ZC66K6LFNK5Q4QH7MOTOGCD4ZP"
+  }
+ ],
+ "ceremony": {
+  "checks": [
+   {
+    "id": "C1",
+    "result": "PASS"
+   },
+   {
+    "id": "C5",
+    "result": "PASS"
+   },
+   {
+    "id": "C2",
+    "result": "PASS"
+   },
+   {
+    "id": "C3-live",
+    "result": "PASS"
+   },
+   {
+    "id": "C4-live",
+    "result": "PASS"
+   },
+   {
+    "id": "C4b-live",
+    "result": "PASS"
+   },
+   {
+    "id": "C4c-live",
+    "result": "PASS"
+   },
+   {
+    "id": "C3-sim",
+    "result": "PASS"
+   },
+   {
+    "id": "C4-sim",
+    "result": "PASS"
+   },
+   {
+    "id": "C4b-sim",
+    "result": "PASS"
+   },
+   {
+    "id": "C4c-sim",
+    "result": "PASS"
+   }
+  ],
+  "transactions": [
+   {
+    "step": "gov-setup",
+    "tx_hash": "9f60cd80203f6155bf12871ca98d1bfb58fd78f8791fb65139bacff556a35f70"
+   },
+   {
+    "step": "relay-setup",
+    "tx_hash": "46af015336019033be0a140cd6233a9bb6ec7cd1d6daf50bf6281ffded9137e7"
+   },
+   {
+    "step": "sac-live",
+    "tx_hash": "4f432cd73b69ed6958ee7f7fc5a64744806eec10e5d4dc9f164a877331931a80"
+   },
+   {
+    "step": "sac-sim",
+    "tx_hash": "f05c52303114a1205fe443816ac1ed122d4fa6558077436473b9b80f52490933"
+   },
+   {
+    "step": "wasm-upload",
+    "tx_hash": "03ebf547251dea890cab4a45cf47afe6e10617b99020247fe2a7b5da9eab3ad0"
+   },
+   {
+    "step": "contract-deploy",
+    "tx_hash": "22501710627f01dd6d19656facc24d0deeed730072785c26d0857e3e4ed921de"
+   },
+   {
+    "step": "admin-live",
+    "tx_hash": "beda245e786de7c604ecfde3cbf31018f7ffcbaff070454f6f897c6d65dfc4bf"
+   },
+   {
+    "step": "admin-sim",
+    "tx_hash": "2cd271726ae76abcdbadbd4b303238debd092ac744374bbc05dfbcc76d244aec"
+   },
+   {
+    "step": "lock-live",
+    "tx_hash": "5f7582d98c6009db77868287f4bd98a33ca01f91a1f626e02a3ecf5ce30e4900"
+   },
+   {
+    "step": "lock-sim",
+    "tx_hash": "d9cdbfeffeaac27b9676e7967d7412b44608416680d309256810daa7a71ede6a"
+   }
+  ]
+ },
+ "reconcile_config": null,
+ "source": "ops/contract-record.js: the setup ceremony config, its check and its ten step manifests"
 }

@@ -1,7 +1,7 @@
 'use strict';
 /**
  * The published QWATT contract (evidence/testnet/contract.json, format qwatt-contract/v1):
- *   - the committed file is valid, served, and "pending" until the ceremony;
+ *   - the committed file is valid, served, and "live" since the ceremony of 19 Dec 2026;
  *   - ops/contract-record.js builds it from the ceremony's public inputs and refuses anything short of every check PASS
  *     (C1–C5, with C4b and C4c for both issuers, as qwatt-soroban scripts/ceremony.mjs check reports them) on the
  *     address that follows from deployer and salt (reference values from qwatt-soroban scripts/ceremony.mjs);
@@ -37,9 +37,10 @@ const manifests = (over = {}) => Object.fromEntries(CT.STEPS.map((step, i) => [S
   JSON.stringify({ step, network: 'testnet', tx_hash: crypto.createHash('sha256').update(step).digest('hex'), ...(over[step] || {}) })]));
 const live = () => REC.build({ ceremony, check: check(), steps: REC.readSteps(manifests()), deployed: '2026-12-16', reconcileConfig: '/evidence/testnet/reconcile-v3/config.json' });
 
-t('the committed file is valid and pending until the ceremony', () => {
+t('the committed file is valid and live: the contract of the 19 Dec 2026 ceremony', () => {
   const f = JSON.parse(fs.readFileSync(path.join(ROOT, CT.PATH), 'utf8'));
-  eq(CT.validate(f), [], 'problems'); eq(f.status, 'pending', 'status');
+  eq(CT.validate(f), [], 'problems'); eq(f.status, 'live', 'status');
+  eq([f.contract, f.deployed], ['CDF2DG5BZPX2PNSJNVCAW7DZPFR6NV6WM5BKDUSY5Q5COGZBDIPDFTCF', '2026-12-19'], 'contract and date');
 });
 t('the three pages that read a contract load assets/qwatt-contract.js before their own script', () => {
   for (const [page, own] of [['comprobar.html', 'comprobar.js'], ['constancia.html', 'constancia.js'], ['reconcile.html', 'reconcile-v3.js']]) {
@@ -120,12 +121,12 @@ const asyncTests = [
     eq([r.contract, r.pass], [WANT.contract, false], 'the same contract; nothing passes with no chain');
     eq(C.STEPS, CT.STEPS, 'the ten steps');
   }],
-  ['load: missing, not JSON, invalid, a failing read, pending and live', async () => {
+  ['load: missing, not JSON, invalid, a failing read, the committed file and a built one', async () => {
     eq((await CT.load(async () => null)).state, 'unreadable', 'missing');
     eq((await CT.load(async () => '{')).state, 'unreadable', 'not JSON');
     eq((await CT.load(async () => JSON.stringify({ ...live(), contract: 'C1' }))).state, 'unreadable', 'invalid');
     eq((await CT.load(async () => { throw new Error('offline'); })).problems, ['offline'], 'read error');
-    eq((await CT.load(async (u) => fs.readFileSync(path.join(ROOT, u), 'utf8'))).state, 'pending', 'the committed file');
+    eq((await CT.load(async (u) => fs.readFileSync(path.join(ROOT, u), 'utf8'))).state, 'live', 'the committed file');
     const got = await CT.load(async (u) => (u === CT.PATH ? JSON.stringify(live()) : null));
     eq([got.state, got.record.contract], ['live', WANT.contract], 'live');
   }],

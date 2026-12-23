@@ -1,8 +1,13 @@
 # The published QWATT contract (`evidence/testnet/contract.json`)
 
-One file on qwatt.org says which contract is QWATT's on Stellar testnet. Until the setup ceremony (Thu 17 Dec 2026, or Fri 18 Dec)
-its status is `pending`. After the ceremony, `ops/contract-record.js` writes it from the ceremony's own public inputs.
+One file on qwatt.org says which contract is QWATT's on Stellar testnet. Until the setup ceremony its status was
+`pending`. After the ceremony, `ops/contract-record.js` writes it from the ceremony's own public inputs.
 Merging that change is the only edit the site needs.
+
+**Status (23 Dec 2026): `live`.** The ceremony ran on Sat 19 Dec 2026 (planned for 17 or 18 Dec). The file was
+written on 23 Dec and names the contract `CDF2DG5BZPX2PNSJNVCAW7DZPFR6NV6WM5BKDUSY5Q5COGZBDIPDFTCF`. It has no
+`reconcile_config` yet: step 4 below is still to do, so `comprobar.html` step 3 runs only the page's example and
+`reconcile.html` names the contract without a published run.
 
 ## Why the pages need it
 A statement file names a contract, and a reconciliation config names one too. Anyone can deploy a contract that
@@ -68,6 +73,20 @@ pages that read a contract now judge it against this file, through `assets/qwatt
   - the real testnet RPC and Horizon (not reachable from the build container);
   - a real `ceremony-out` folder;
   - `--no-verify` left off against the real Horizon.
+- **23 Dec 2026: the real record.** `ops/contract-record.js` ran with the ceremony's config, a new
+  `ceremony.mjs check --json` output read from the testnet RPC that day (eleven PASS) and the ten step manifests,
+  with the Horizon check on: the ten transactions landed and succeeded. `node ops/contract-record.test.js`: 10/10;
+  the first test now expects the committed file to be `live` with that contract. The record's `source` line now
+  names the tool and its inputs, with no link.
+  - Chromium against a local server with the committed file and the real testnet RPC, no wallet: 16/16 (scratch
+    script, not in the repository). `constancia.html` step 1 ends in "ready to sign" for a transaction to the
+    published contract and in "do not sign" for one to another contract; `comprobar.html` step 2 reads the
+    published contract and refuses another one without reading it; `reconcile.html` names the contract. The
+    statement was the page's example (`evidence/demo/comprobar/statement.json`) with a test account that was never
+    funded as responsible, and an unsigned transaction built offline. It is not recorded on testnet, so both reads
+    answer "no record". The only calls to the RPC were `simulateTransaction`.
+  - **Still not tested:** a signature (Freighter or pasted), a `sendTransaction`, a statement that is recorded on
+    testnet, the site's own response headers (the local server sends none), and qwatt.org itself after the merge.
 
 ## Resolved
 - **Simulated flow sites and reconciliation v3** (13 Dec, same PR). The flow sites A, B and C are accrued at level

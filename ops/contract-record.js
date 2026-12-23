@@ -70,7 +70,7 @@ function build({ ceremony, check, steps, deployed, reconcileConfig }) {
     assets: [asset(c.live_asset || {}, 1), asset(c.sim_asset || {}, 0)],
     ceremony: { checks: CT.CHECKS.map((id) => ({ id, result: byId[id] })), transactions: steps },
     reconcile_config: reconcileConfig || null,
-    source: 'https://github.com/academiaseul/qwatt-soroban (docs/CEREMONY.md, scripts/ceremony.mjs)',
+    source: 'ops/contract-record.js: the setup ceremony config, its check and its ten step manifests',
   };
   const p = CT.validate(rec);
   if (p.length) throw new Error('the record would not be valid: ' + p.join('; '));

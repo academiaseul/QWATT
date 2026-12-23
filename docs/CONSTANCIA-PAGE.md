@@ -6,6 +6,11 @@ statement) and `comprobar.html` (check one). Decisions D-R1 to D-R4 and D-R6 bel
 contract is deployed at the ceremony (Thu 17 Dec, or Fri 18 Dec). Its address goes into `evidence/testnet/contract.json`, and both
 pages accept only that contract (`docs/CONTRACT-RECORD.md`, added 13 Dec).
 
+**Update (23 Dec 2026):** the ceremony ran on Sat 19 Dec and `evidence/testnet/contract.json` is `live` since
+23 Dec. Both pages now accept the published contract, and both were tried in Chromium against the real testnet RPC
+without a wallet (`docs/CONTRACT-RECORD.md`, 23 Dec). Still not tried: a signature, a `sendTransaction` and a
+statement that is recorded on testnet.
+
 **Anchored batches** were merged and deployed with PR #86 (`dd11186`, 13 Dec).
 
 **Disclaimer by data class (14 Dec, not deployed yet):** as in qwatt-soroban `statements/`, a statement carries the
