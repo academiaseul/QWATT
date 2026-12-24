@@ -1,0 +1,34 @@
+{
+  "flow": "A",
+  "site": "flow-a-shared-roof",
+  "responsible": "GBOE2UOF7U2G5BMZALC4WM7FGCCWXANWGQALY26AGM52U4MPWMVEV6T7",
+  "statement": {
+    "schema": "qwatt.statement/v1",
+    "type": "allocation",
+    "site_id": "a0496e71c294cfadb1a5c5f5ac95aa3fb36c96c19b560b706de30f7ced35d2e7",
+    "data_class": "simulated",
+    "range": {
+      "start_wh": 0,
+      "end_wh": 412000
+    },
+    "issued": "2026-12-26",
+    "rows": {
+      "count": 7,
+      "root": "f003a1cb89d0c4f4881a8c5c0eafdaab04adbfc750827c14dd0494eacfc33fc8"
+    },
+    "disclaimer": {
+      "es": "Registro de energía simulada en Stellar testnet; no es generación real. No es un certificado, un crédito ni un atributo ambiental, y no tiene precio.",
+      "en": "A record of simulated energy on Stellar testnet, not real generation. It is not a certificate, a credit or an environmental attribute, and it has no price."
+    },
+    "note": "Techo compartido: reparto entre seis departamentos y espacios comunes (datos simulados). / Shared roof: split among six apartments and common areas (simulated data)."
+  },
+  "statement_hash": "367608769a0b1e6d548b0d809273d702ffa59e08713879bb6a475d15f9843dbc",
+  "retire": {
+    "site_id": "a0496e71c294cfadb1a5c5f5ac95aa3fb36c96c19b560b706de30f7ced35d2e7",
+    "class": 0,
+    "start_wh": 0,
+    "end_wh": 412000,
+    "statement_hash": "367608769a0b1e6d548b0d809273d702ffa59e08713879bb6a475d15f9843dbc",
+    "commitment": "6375227f70fdd3c99ef62245479d88013dc08594169ac5f62ed281bab87e79d6"
+  }
+}
