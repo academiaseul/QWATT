@@ -1,0 +1,16 @@
+{
+  "flow": "C",
+  "network": "testnet",
+  "contract": "CDF2DG5BZPX2PNSJNVCAW7DZPFR6NV6WM5BKDUSY5Q5COGZBDIPDFTCF",
+  "what": "retire [0, 5000) Wh on site flow-c-self-generation for statement 7997b801b745e94cabe4b70d206257ce7d59d158b823fc7debbc2ef478f875a7",
+  "source": "GAUUMVSJEJ2OUVS2Q7JF4K2OGXU6CVDLBD5Y4T2L6YZ6FWHRKOTSUR6D",
+  "must_be_signed_by": [
+    "GAUUMVSJEJ2OUVS2Q7JF4K2OGXU6CVDLBD5Y4T2L6YZ6FWHRKOTSUR6D"
+  ],
+  "sequence": "27585625754435587",
+  "fee_stroops": 2042155,
+  "tx_hash": "aada5691c95007e90fd5ae566060ed0b03da717007976421147532c0a2ebd10e",
+  "valid_for_seconds": 3600,
+  "expected_commitment": "f2cbd1ac50f5fd55f7141d2c4077652fb8f9259e51294e0eea8e04428dc7c517",
+  "min_resource_fee_stroops": 2042055
+}

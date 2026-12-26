@@ -1,8 +1,50 @@
 # Registro de cambios · QWATT
 
-Lo que hicimos cada semana del sprint Instawards Chile, que empezó el 19 oct 2026. El trabajo anterior a ese día está en [docs/PRIOR-WORK.md](docs/PRIOR-WORK.md).
+Lo que hicimos cada semana de los sprints de Instawards Chile: el primero empezó el 19 oct 2026 y el segundo, el 14 dic 2026. El trabajo anterior a ese día está en [docs/PRIOR-WORK.md](docs/PRIOR-WORK.md).
 
 *Traducción al español. El texto oficial es [CHANGELOG.md](CHANGELOG.md), en inglés.*
+
+## Instaward #2, semana 2 (21 al 27 de diciembre de 2026)
+
+*Escrito el sábado 26 de diciembre. Toda la energía es simulada; solo Stellar testnet.*
+
+### Resumen
+Hay dos constancias registradas en Stellar testnet: la del flujo C (autogeneración, 0 a 5.000 Wh) y la del flujo A (techo compartido, 0 a 412.000 Wh). La constancia A lleva nuestra primera firma hecha en una billetera de navegador. El relé ya funciona y hay una nueva corrida de 14 días en curso. El flujo B era opcional y no se hizo. Evidencia: [docs/I2-DELIVERABLE-2-EVIDENCE.md](docs/I2-DELIVERABLE-2-EVIDENCE.md).
+
+### Agregado
+- **Constancias registradas, 26 dic:** C [`aada5691…`](https://stellar.expert/explorer/testnet/tx/aada5691c95007e90fd5ae566060ed0b03da717007976421147532c0a2ebd10e) y A [`c1d107d7…`](https://stellar.expert/explorer/testnet/tx/c1d107d7180ff404eda29c7161c03f9422e5a99590c16bc645a5d35980e21e8d). Cada una era pública antes de registrarse ([PR #105](https://github.com/academiaseul/QWATT/pull/105)); ahora también están a su lado las transacciones preparadas, sin firmar.
+- **Sitios registrados, 24 dic:** C [`b8f71103…`](https://stellar.expert/explorer/testnet/tx/b8f71103682d6a21cb7e507fec6f7e73a5d37c7c25b1d2768ae3da0001fc0242) y A [`95dfbfda…`](https://stellar.expert/explorer/testnet/tx/95dfbfda129f01b414442416c64cba30a3ac08b1b34790e0cd1f53477647b737), cada uno con dos firmas de gobierno. El sitio del relé se registró el 22 dic: [`40cb1420…`](https://stellar.expert/explorer/testnet/tx/40cb142041cc44032b2358c30c1f18bb0c09ffdbc671e016f4c60335a69ce065).
+- **Energía acumulada, 24 dic:** C [`1b9e9a73…`](https://stellar.expert/explorer/testnet/tx/1b9e9a73465472ac19d67cee28cc51cfe74d5b53ed8d8199b51cc0f251ffa37b) y A [`69fbb28e…`](https://stellar.expert/explorer/testnet/tx/69fbb28e4e0ea7c92e283f5cf205392624060391487a9455ae36b65ab6912081), desde archivos de lote publicados el día anterior ([PR #104](https://github.com/academiaseul/QWATT/pull/104)).
+- **El relé de dos claves**, en marcha desde el 24 dic: primer registro [`39f88aef…`](https://stellar.expert/explorer/testnet/tx/39f88aef4b5182435983d7eb351166b48095331db873f7b3a47efbfa4cb9c834).
+- **La corrida de 14 días `instaward2`**, del 24 dic a las 03:00 UTC al 7 ene 2027 a las 03:00 UTC. Sigue en curso. La primera falla programada (25 dic, 16:10 a 16:30 UTC) se rechazó en 4 de 4 intervalos con el motivo anunciado.
+- **El registro público del contrato** ([PR #103](https://github.com/academiaseul/QWATT/pull/103)), con el que las páginas aceptan el contrato real.
+
+### Cambiado
+- El almacenamiento de los dos contratos de activo se extendió hasta cerca del 24 mar 2027: [`c326cffe…`](https://stellar.expert/explorer/testnet/tx/c326cffe248c4eca5da4b6560ede12bfc865b37d4c24a7d55bd4efba3bf2f685) y [`354bd13d…`](https://stellar.expert/explorer/testnet/tx/354bd13dd88a4749e71f45f8f2235bb382c44bced676fb7fc3f4a2fd0f397521).
+
+### Corregido
+- **Una línea roja equivocada en la página de constancias.** Decía que el contrato devolvió otra huella, "null", junto a un registro correcto. La corrección está integrada ([PR #106](https://github.com/academiaseul/QWATT/pull/106)), pero al escribir esto aún no estaba en el sitio.
+
+### Bloqueos y lecciones
+- El computador del verificador se congeló y se reinició cerca de las 14:20 UTC del 26 dic. Los servicios volvieron solos.
+- Una transacción del relé falló el 26 dic porque su comisión era muy baja. El relé envió una nueva unos dos minutos después.
+- Los dos fundadores tienen las dos claves del relé y dos de las tres claves de gobierno.
+
+### Próximo
+Semana 3: conciliación v3 sobre este contrato, una lista pública de constancias, la comprobación de lotes en la página de prueba y doce rechazos publicados.
+
+### Enlaces
+- **Video:** (enlace por agregar)
+- **Post en X:** (enlace por agregar)
+
+## Instaward #2, semana 1 (14 al 20 de diciembre de 2026)
+
+### Resumen
+El contrato prototipo se configuró en Stellar testnet el sábado 19 de diciembre, dos días después de la fecha planificada, en diez transacciones exitosas. Los dos fundadores dieron su visto bueno a las reglas del activo v1. La Entrega 1 no estaba completa el 20 de diciembre: el relé, el archivo de eventos y la cuenta de anclaje nueva llegaron en la semana 2. Detalles y pendientes: [docs/I2-DELIVERABLE-1-EVIDENCE.md](docs/I2-DELIVERABLE-1-EVIDENCE.md).
+
+### Enlaces
+- **Video:** https://youtu.be/RBEbKk0Ed0Y
+- **Post en X:** https://x.com/ch1ngukim/status/2134833108021092591
 
 ## Semana 4 — 10 al 17 de noviembre de 2026
 

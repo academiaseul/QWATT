@@ -4,6 +4,14 @@
 
 > **Update, Tue 22 Dec 2026 (after submission).** The event archive started on 22 Dec 2026 at 00:04 UTC on the verifier host. Its first runs copied 49 hourly windows, ledgers 6339352 to 6374631, with 0 gaps: 2 events, both from the two asset contracts during the 19 Dec setup, and none from the prototype contract. It now runs every 15 minutes. This is a local copy and is **not published yet**. The same program and settings, run from a second machine on 21 Dec, produced an identical first file (SHA-256 `5ead8c2679526e45309950442082850f78895f19f04d0e1c313c6bcf9676f602`). The two-key relay has **not** started. Everything below is the record as submitted on 20 Dec and is unchanged, except item 1 of the open list.
 
+> **Update, Sat 26 Dec 2026 (after submission).** Read from Horizon testnet and the public repositories on 26 Dec.
+> - **The two-key relay is live.** Its first record landed on 24 Dec 2026 at 14:36:29 UTC, ledger 6419866 ([`39f88aef…`](https://stellar.expert/explorer/testnet/tx/39f88aef4b5182435983d7eb351166b48095331db873f7b3a47efbfa4cb9c834)), before the 26 Dec 22:46 UTC deadline. The event archive is still a local copy, not published.
+> - **The new anchoring account is set up**, in format v2 with no marker payment: [GCPZ…GVSX](https://stellar.expert/explorer/testnet/account/GCPZ3BQLASR42H3SM4SJP5RZ65HQXQHAHV33TDS6DRI2CDJVQL3YGVSX), thresholds 2/2/3, three signers, master weight 0. Its first anchor is from 24 Dec 04:00:39 UTC.
+> - **Three sites are registered**, and flows A and C ran on testnet ([`I2-DELIVERABLE-2-EVIDENCE.md`](I2-DELIVERABLE-2-EVIDENCE.md)). Flow B was not done.
+> - **Week 1 video:** https://youtu.be/RBEbKk0Ed0Y. **Post:** https://x.com/ch1ngukim/status/2134833108021092591.
+>
+> This changes items 1, 2, 3, 7 and 9 of the open list, and the video row of the table. The other items were not checked again.
+
 - **Date:** Sun 20 Dec 2026 (Day 7). Chain facts were read on 20 Dec 2026 at 00:56 UTC (Sat 19 Dec, 21:56 in Chile), with public `main` at `81c6587`.
 - **Source of the promise:** [`instaward-2.html`](../instaward-2.html), section 04, "Deliverable 1 · Week 1 (14–20 Dec)"; the calendar titles it "Rules, testnet ceremony and relay live".
   - The Instaward #2 statement of work is not in either repository, and that page has no evidence list for week 1. This page checks the page's own bullets, one row each.
@@ -25,6 +33,8 @@
 > Todo es simulado y solo en Stellar testnet.
 >
 > **Actualización, martes 22 de diciembre de 2026 (después de la entrega).** El archivo de eventos partió el 22 de diciembre de 2026 a las 00:04 UTC en el equipo verificador. Sus primeras corridas copiaron 49 ventanas de una hora, ledgers 6339352 a 6374631, con 0 huecos: 2 eventos, ambos de los dos contratos de activo durante la configuración del 19 de diciembre, y ninguno del contrato prototipo. Ahora corre cada 15 minutos. Es una copia local y **todavía no es pública**. El relé de dos claves **no** ha partido.
+>
+> **Actualización, sábado 26 de diciembre de 2026 (después de la entrega).** El relé de dos claves ya funciona: su primer registro es del 24 de diciembre a las 14:36:29 UTC, dentro del plazo. La cuenta de anclaje nueva está creada y ancla desde el 24 de diciembre. Hay tres sitios registrados, y los flujos A y C corrieron en testnet; el flujo B no se hizo. El archivo de eventos sigue siendo una copia local, no pública. Video de la semana 1: https://youtu.be/RBEbKk0Ed0Y. Publicación: https://x.com/ch1ngukim/status/2134833108021092591.
 
 ## Promised items (plan page, section 04)
 
@@ -38,7 +48,7 @@
 | A governance account needs 2 of 3 signatures | Done. Not yet used. | [GC3S…SW74](https://stellar.expert/explorer/testnet/account/GC3SVWVYOBLQ5E4RN2ZZKLQ7F3WH2NBYUU4QRPDKYVHX66PHVCBESW74): thresholds 2/2/3, three signers of weight 1, master weight 0. It has sent nothing since step 1. |
 | A new anchoring account, in format v2 with no marker payment | Not done | No record of it in either repository. `docs/RUNBOOK.md`, "Instaward #2: anchoring account v2", is the procedure. |
 | The two-key relay and the event archive start within the 7 days the RPC keeps events | Not done. Only the relay account is set up. | [GCZB…65MS](https://stellar.expert/explorer/testnet/account/GCZBCVSGQHMHXLUPWVSEPHMVSLKUB3JD5QIWWJLDFUWIZ323ZZ4F65MS): two keys, thresholds 2/2/2; it has sent nothing since step 2. Soroban RPC `getEvents` from ledger 6339352 for the contract: 0 events. |
-| Week video and public post | Not done. Recording planned for Mon 21 Dec 2026. | Video: (link to add). Post: (link to add). |
+| Week video and public post | Not done as of 20 Dec. Both published since (update of 26 Dec). | Video: https://youtu.be/RBEbKk0Ed0Y. Post: https://x.com/ch1ngukim/status/2134833108021092591. |
 | Report on the page: failure drill of 18 Dec | Partly done. Evidence in a draft PR, not merged. | [Drill transaction](https://stellar.expert/explorer/testnet/tx/9345748add17498d1d6b60a01d6aa6f92ec5e58feb4a9b9f18b5b34ad6dc8539); draft [PR #90](https://github.com/academiaseul/QWATT/pull/90). See "The 18 Dec drill". |
 
 ## Testnet setup, 19 Dec 2026
@@ -108,15 +118,15 @@ This is the stand-in drill and kill tests carried over from Instaward #1 ([`docs
 
 ## Open / not done
 
-1. **Relay: not started. Event archive: started 22 Dec 2026, 00:04 UTC, on the verifier host (local copy, not published yet; see the update at the top).** The deadline for the relay's first record to be archivable stays Sat 26 Dec 2026, 22:46 UTC. Owner: Diego Ostertag (proposer host) with Jay Kim (verifier host).
-2. **Site registration and flows: not done.** No site is registered (this needs 2 of 3 governance signatures) and flows A, B and C have not run on testnet. Owners: both founders. Planned for week 2.
-3. **New anchoring account (format v2): not set up.** Owner: Diego Ostertag.
+1. **Relay: started 24 Dec 2026, 14:36 UTC (update of 26 Dec). Event archive: started 22 Dec 2026, 00:04 UTC, on the verifier host (local copy, not published yet; see the update at the top).** The deadline for the relay's first record to be archivable stays Sat 26 Dec 2026, 22:46 UTC. Owner: Diego Ostertag (proposer host) with Jay Kim (verifier host).
+2. **Site registration and flows: done for A and C on 24 and 26 Dec 2026, flow B not done (update of 26 Dec).** As of 20 Dec: no site is registered (this needs 2 of 3 governance signatures) and flows A, B and C have not run on testnet. Owners: both founders. Planned for week 2.
+3. **New anchoring account (format v2): set up, anchoring since 24 Dec 2026 (update of 26 Dec).** Owner: Diego Ostertag.
 4. **Setup evidence: approved, not merged, not public.** Private PR 10 is approved by Diego Ostertag and still a draft. Owner: Jay Kim to merge. Whether and when the repository opens is a founder decision.
 5. **Rules document: not public and not updated** after the setup. Owners: both founders.
 6. **Drill evidence: files missing** (list above), K6 not done, PR #90 a draft. `docs/DRILLS.md` names Mon 21 Dec as a fallback date. Owners: both founders and the third signer.
-7. **Week video and public post: not done.** The video is to be recorded on Mon 21 Dec 2026 and its link added here. Video: (link to add). Post: (link to add). `docs/DRILLS.md` asks the post to correct the drill date and link the drill folder first. Owners: the founders.
+7. **Week video and public post: published (update of 26 Dec).** Video: https://youtu.be/RBEbKk0Ed0Y. Post: https://x.com/ch1ngukim/status/2134833108021092591. `docs/DRILLS.md` asks the post to correct the drill date and link the drill folder first. Owners: the founders.
 8. **Public record of the contract and keys:** `contract.json`, `stellar.toml` and the key table in `docs/KEY-MANAGEMENT.md`, as above. Owner: Jay Kim.
-9. **`CHANGELOG.md` has no entry** for the second sprint.
+9. **`CHANGELOG.md`: entries for weeks 1 and 2 of the second sprint added** (update of 26 Dec).
 10. **Relay rehearsal: not done.** The plan's Days 1 to 3 rehearsal covered the setup and the flows in CI only. The relay proposer and verifier services have never run against a deployment, locally or on testnet, and neither repository records a rehearsal run by hand by a founder. Owners: both founders, before item 1.
 11. **Rules with an open part:** rule 5 (relay and reconciliation on this deployment) and rule 17 (the voice confirmation of the third signer's key has one line of record). The twelve refusals have not run on testnet. Owners: both founders.
 12. **This page: not committed and not reviewed** by the second founder as of 20 Dec 2026.

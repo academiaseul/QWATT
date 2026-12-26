@@ -1,0 +1,16 @@
+{
+  "flow": "A",
+  "network": "testnet",
+  "contract": "CDF2DG5BZPX2PNSJNVCAW7DZPFR6NV6WM5BKDUSY5Q5COGZBDIPDFTCF",
+  "what": "retire [0, 412000) Wh on site flow-a-shared-roof for statement 367608769a0b1e6d548b0d809273d702ffa59e08713879bb6a475d15f9843dbc",
+  "source": "GBOE2UOF7U2G5BMZALC4WM7FGCCWXANWGQALY26AGM52U4MPWMVEV6T7",
+  "must_be_signed_by": [
+    "GBOE2UOF7U2G5BMZALC4WM7FGCCWXANWGQALY26AGM52U4MPWMVEV6T7"
+  ],
+  "sequence": "27585582804762625",
+  "fee_stroops": 213292,
+  "tx_hash": "c1d107d7180ff404eda29c7161c03f9422e5a99590c16bc645a5d35980e21e8d",
+  "valid_for_seconds": 3600,
+  "expected_commitment": "6375227f70fdd3c99ef62245479d88013dc08594169ac5f62ed281bab87e79d6",
+  "min_resource_fee_stroops": 213192
+}
