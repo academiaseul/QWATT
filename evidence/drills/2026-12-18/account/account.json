@@ -1,0 +1,53 @@
+{
+  "id": "GCPQHMFDIWQGJEGNFH4CSISUGLVUGNMQ2BV3VVPUDDBTJUOWJAJ3QM3R",
+  "sequence": "27121163696078849",
+  "thresholds": {
+    "low_threshold": 2,
+    "med_threshold": 2,
+    "high_threshold": 3
+  },
+  "signers": [
+    {
+      "weight": 1,
+      "key": "GAJCK4PA3CFEZNQD3TLVWWSMHIXGIBV33SIYWZM6CUTMLH7LQKKSYI3U",
+      "type": "ed25519_public_key"
+    },
+    {
+      "weight": 1,
+      "key": "GCA6IH2O4N3UOCLTEBEFQ6DA4Y4367G6SWRUTE47Y7VGBHIV64BAMBSD",
+      "type": "ed25519_public_key"
+    },
+    {
+      "weight": 1,
+      "key": "GDGTDIZGF5PY5UZHWLLRIF7O3VYR5ZSYBKG5GZOBNOCL7PC44IRQQT5T",
+      "type": "ed25519_public_key"
+    },
+    {
+      "weight": 0,
+      "key": "GCPQHMFDIWQGJEGNFH4CSISUGLVUGNMQ2BV3VVPUDDBTJUOWJAJ3QM3R",
+      "type": "ed25519_public_key"
+    }
+  ],
+  "balances": [
+    {
+      "balance": "0.0000000",
+      "limit": "922337203685.4775807",
+      "buying_liabilities": "0.0000000",
+      "selling_liabilities": "0.0000000",
+      "last_modified_ledger": 6314641,
+      "is_authorized": true,
+      "is_authorized_to_maintain_liabilities": true,
+      "asset_type": "credit_alphanum12",
+      "asset_code": "QWATT",
+      "asset_issuer": "GC5FJHNEEULWCFXNPHUJ4VU27ROEVKY33VCNN3DJLVD53VNZ7RXXO3SX"
+    },
+    {
+      "balance": "9999.9999500",
+      "buying_liabilities": "0.0000000",
+      "selling_liabilities": "0.0000000",
+      "asset_type": "native"
+    }
+  ],
+  "captured_at": "2026-12-18T12:27:40.948Z",
+  "horizon_url": "https://horizon-testnet.stellar.org"
+}

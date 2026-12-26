@@ -1,0 +1,12 @@
+{
+  "files": {
+    "account.json": "b773c73f83512cedb359b48a58a65fb63f86ec0fc0870668bad0fe6fbe476adf",
+    "setup.horizon.json": "d9d601f81a65cf21e3f4a6e87adc467eeb8e79189c71e93e96929d99dfb51782",
+    "setup.signed.xdr": "0fddeedda2f83adf29377e812373a4955e0e5eea5a4bb65bd59bfd7d14f41849",
+    "setup.unsigned.xdr": "f4080df2667eb9d41a2c6db084f002f6f8cdb595a690ee375f4213a611d026eb"
+  },
+  "links": {
+    "account": "https://stellar.expert/explorer/testnet/account/GCPQHMFDIWQGJEGNFH4CSISUGLVUGNMQ2BV3VVPUDDBTJUOWJAJ3QM3R",
+    "setup": "https://stellar.expert/explorer/testnet/tx/7fca356f0dd52feeb987f8db994961f91b151d6e6722da8b8f5319d22790bb76"
+  }
+}

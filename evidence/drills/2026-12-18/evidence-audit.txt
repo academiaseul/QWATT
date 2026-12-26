@@ -1,0 +1,5 @@
+# evidence-audit.js, fresh clones, 2026-12-18T21:36:38Z, code 855a7bd
+qwatt-evidence head a25eb3225b44c2c48484725931ca467fbf1216a9
+3429 commits · public history intact
+qwatt-verifier-log head e9a559f509e1a6b97c7fc34accf54d60f1aa96df
+9077 commits · public history intact
