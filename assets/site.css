@@ -1,30 +1,29 @@
-/* QWATT — one design system for every page.
-   Earth palette: background #0b0814, panels #151024, lines #2c2342, copper #a98bff.
-   Status colours: gold = prior work, green = done / live on testnet, copper = planned,
-   red = refused, neutral = prototype / info. Inter for text, IBM Plex Mono for labels. */
+/* QWATT design system: "Quantum Dawn" brand, "Precision" interface. One set of variables for every page.
+   Palette: Cosmic Black #09090D, Graphite #17141E, Solar Gold #D6B46A, Quantum Violet #7953C6, Warm White #F4F1EA.
+   Gold carries energy and emphasis. Violet is rare: the mark and light refractions only.
+   Green is semantic: done / live on testnet. Red: refused. Planned: gold outline. Prototype: neutral.
+   Space Grotesk for text and headings, IBM Plex Mono for labels, hashes and metadata. */
 
 :root{
-  --bg:#0b0814; --panel:#151024; --panel-2:#110c1d; --panel-3:#1b1430; --line:#2c2342; --line-2:#1f1830;
-  --ink:#f6f3fb; --ink-2:#bdb3d1; --ink-3:#9a8fb0;
-  --accent:#a98bff; --accent-ink:#0b0814; --copper:#f5c542; --gold:#e8c766; --green:#3cb87f; --red:#ef6b6b; --neutral:#bdb3d1;
-  --navy:#07050d; --top-bg:rgba(11,8,20,.92);
-  --qlogo-ink:#8b66f0;
-  --sans:'Inter',-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  --bg:#09090d; --panel:#17141e; --panel-2:#121017; --panel-3:#1e1a27; --line:#2b2733; --line-2:#1f1c26;
+  --ink:#f4f1ea; --ink-2:#bdb7aa; --ink-3:#958f84;
+  --accent:#d6b46a; --accent-ink:#09090d; --copper:#d6b46a; --gold:#b89a5c; --violet:#a48be0; --green:#4fbf8a; --red:#ef6b6b; --neutral:#bdb7aa;
+  --navy:#050507; --top-bg:rgba(9,9,13,.92);
+  --qlogo-ink:#8f6fe0;
+  --sans:'Space Grotesk',-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
   --code:'IBM Plex Mono','SF Mono',Consolas,ui-monospace,monospace;
-  /* labels, menus, chips and footers used a mono face; since the Quantum Dawn home page (19 Dec 2026) they use Inter,
-     like the banner. Code and hashes keep the mono face through --code. */
-  --mono:var(--sans);
-  --serif:'Fraunces',Georgia,'Times New Roman',serif;
+  --mono:var(--code);
+  --serif:var(--sans);
   --gut:16px; --nav-h:52px; --maxw:1040px; --maxw-wide:1240px; --drawer-w:300px;
-  --cut:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,0 100%);
-  --cut-s:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%);
+  /* the clipped corners of the August design are gone; the variables stay so old rules resolve to "no clip" */
+  --cut:none; --cut-s:none;
 }
 html[data-theme="light"]{
-  --bg:#ffffff; --panel:#f6f3fc; --panel-2:#f0ebf9; --panel-3:#ebe4f7; --line:#e3dcef; --line-2:#ece7f5;
-  --ink:#110d1a; --ink-2:#3e3651; --ink-3:#5d5470;
-  --accent:#6d3fd9; --accent-ink:#fff; --copper:#8a6200; --gold:#6e5a1f; --green:#127035; --red:#b42318; --neutral:#5d5470;
-  --navy:#110d1a; --top-bg:rgba(255,255,255,.92);
-  --qlogo-ink:#7048e8;
+  --bg:#f4f1ea; --panel:#ebe7dd; --panel-2:#e6e1d6; --panel-3:#dfd9cc; --line:#d3ccbd; --line-2:#ddd7ca;
+  --ink:#09090d; --ink-2:#3b3742; --ink-3:#5c5763;
+  --accent:#7a5c12; --accent-ink:#fff; --copper:#7a5c12; --gold:#6e5a1f; --violet:#5f3fb0; --green:#127035; --red:#b42318; --neutral:#5c5763;
+  --navy:#09090d; --top-bg:rgba(244,241,234,.92);
+  --qlogo-ink:#6a45bd;
 }
 @media(min-width:600px){:root{--gut:28px}}
 
@@ -56,12 +55,12 @@ html[data-lang="en"] [data-l="es"]{display:none !important}
 @media(max-width:600px){.q-sec{padding:52px 0}}
 .q-sec-head{max-width:66ch;margin-bottom:30px}
 .q-sec-head.is-center{text-align:center;margin-left:auto;margin-right:auto}
-.q-tag{display:block;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
-h1,h2,h3{font-weight:600;letter-spacing:-.018em;line-height:1.15}
-h1{font-size:clamp(2rem,1.3rem + 3vw,3.6rem);font-weight:300;letter-spacing:-.026em}
-h1 b{font-weight:600;color:var(--accent)}
-h2{font-size:clamp(1.45rem,1.1rem + 1.5vw,2.2rem);font-weight:300;letter-spacing:-.02em}
-h2 b{font-weight:600}
+.q-tag{display:block;font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin-bottom:14px}
+h1,h2,h3{font-weight:500;letter-spacing:-.022em;line-height:1.12}
+h1{font-size:clamp(2.1rem,1.2rem + 3.6vw,4.2rem);font-weight:400;letter-spacing:-.035em;line-height:1.02}
+h1 b{font-weight:400;color:var(--accent)}
+h2{font-size:clamp(1.5rem,1.1rem + 1.7vw,2.5rem);font-weight:400;letter-spacing:-.028em}
+h2 b{font-weight:400}
 h3{font-size:16px}
 .q-lead{font-size:17px;line-height:1.62;color:var(--ink-2);max-width:62ch;margin-top:14px}
 .q-sec-head p{color:var(--ink-2);margin-top:12px;font-size:15.5px;line-height:1.6}
@@ -84,8 +83,8 @@ h3{font-size:16px}
 .q-brand{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-weight:600;font-size:14px;letter-spacing:.24em;color:var(--ink);white-space:nowrap}
 .q-brand small{font-size:9.5px;font-weight:500;color:var(--ink-3);letter-spacing:.2em;padding-left:12px;border-left:1px solid var(--line)}
 .q-net{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--green);
-  border:1px solid color-mix(in srgb,var(--green) 40%,transparent);padding:4px 10px;border-radius:99px;white-space:nowrap}
-.q-net-dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 7px color-mix(in srgb,var(--green) 60%,transparent);display:inline-block;flex:none}
+  white-space:nowrap}
+.q-net-dot{width:7px;height:7px;background:var(--green);display:inline-block;flex:none}
 .q-top-sp{flex:1}
 .q-lang{display:inline-flex;border:1px solid var(--line);border-radius:3px;overflow:hidden}
 .q-lang-b{font-family:var(--mono);font-size:11px;letter-spacing:.06em;padding:0 10px;height:34px;min-width:40px;color:var(--ink-3)}
@@ -150,21 +149,21 @@ a.q-d-link:hover{color:var(--ink);background:linear-gradient(90deg,color-mix(in 
 @media(prefers-reduced-motion:reduce){.q-drawer,body{transition:none}}
 
 /* ── label chips ── */
-.q-chip{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:9.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;
-  padding:3px 9px;border-radius:99px;border:1px solid color-mix(in srgb,var(--c) 45%,transparent);color:var(--c);white-space:nowrap;line-height:1.5;--c:var(--neutral)}
-.q-chip::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--c);flex:none}
+.q-chip{display:inline-flex;align-items:center;gap:7px;font-family:var(--code);font-size:10.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--c);white-space:nowrap;line-height:1.5;--c:var(--neutral)}
+.q-chip::before{content:'';width:5px;height:5px;background:var(--c);flex:none}
 .q-chip[data-st="testnet"],.q-chip[data-st="hecho"],.q-chip[data-st="vigente"]{--c:var(--green)}
 .q-chip[data-st="prototipo"],.q-chip[data-st="info"],.q-chip[data-st="fuera"]{--c:var(--neutral)}
 .q-chip[data-st="planificado"],.q-chip[data-st="curso"],.q-chip[data-st="abierto"]{--c:var(--copper)}
 .q-chip[data-st="previo"]{--c:var(--gold)}
 .q-chip[data-st="rechazo"],.q-chip[data-st="descartada"]{--c:var(--red)}
-.q-chip[data-st="planificado"]::before,.q-chip[data-st="curso"]::before,.q-chip[data-st="abierto"]::before,.q-chip[data-st="info"]::before,.q-chip[data-st="fuera"]::before{background:transparent;border:1.5px solid var(--c);width:5px;height:5px}
+.q-chip[data-st="planificado"]::before,.q-chip[data-st="curso"]::before,.q-chip[data-st="abierto"]::before,.q-chip[data-st="info"]::before,.q-chip[data-st="fuera"]::before{background:transparent;border:1px solid var(--c);width:5px;height:5px}
 .q-chip[data-st="rechazo"]::before,.q-chip[data-st="descartada"]::before{content:'×';background:none;width:auto;height:auto;font-size:11px;line-height:1}
-.q-chips{display:inline-flex;flex-wrap:wrap;gap:6px}
+.q-chips{display:inline-flex;flex-wrap:wrap;gap:4px 16px}
 
 /* ── the label line under every h1 ── */
-.q-status{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;margin-top:22px;padding:12px 14px;border:1px solid var(--line);border-left:3px solid var(--copper);
-  background:color-mix(in srgb,var(--panel) 70%,transparent);font-size:13px;line-height:1.55;color:var(--ink-2);max-width:78ch}
+.q-status{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:baseline;margin-top:26px;padding:12px 0 0;border-top:1px solid var(--line);
+  font-size:13px;line-height:1.55;color:var(--ink-2);max-width:78ch}
 .q-status .q-part{display:inline-flex;gap:8px;align-items:baseline;flex-wrap:wrap}
 .q-status .q-chip{transform:translateY(-1px)}
 
@@ -184,18 +183,22 @@ a.q-d-link:hover{color:var(--ink);background:linear-gradient(90deg,color-mix(in 
 .q-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px 14px;flex-wrap:wrap}
 .q-head h2,.q-head h3{flex:1 1 16ch;min-width:0}
 
-/* ── cards (August corner cut) ── */
-.q-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
-.q-card{position:relative;background:var(--panel);padding:20px 20px 22px;clip-path:var(--cut);display:flex;flex-direction:column;gap:10px;min-width:0}
-.q-card h3{font-size:15.5px;line-height:1.3}
+/* ── ledger: what used to be a grid of cards is a numbered list of entries ── */
+.q-cards{display:block;counter-reset:qc;border-top:1px solid var(--ink-3)}
+.q-card{position:relative;padding:22px 0 26px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:10px;min-width:0;counter-increment:qc}
+.q-cards>.q-card{padding-left:clamp(52px,9vw,128px)}
+.q-cards>.q-card::before{content:counter(qc,decimal-leading-zero);position:absolute;left:0;top:16px;font-size:clamp(26px,1rem + 2.6vw,46px);font-weight:300;
+  letter-spacing:-.03em;line-height:1;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.q-card>p,.q-card>ul,.q-card>ol{max-width:74ch}
+.q-card h3{font-size:clamp(17px,1rem + .5vw,21px);font-weight:500;line-height:1.25;letter-spacing:-.015em}
 .q-card p{font-size:14px;line-height:1.6;color:var(--ink-2)}
 .q-card .q-src{margin-top:auto;padding-top:4px}
-.q-ev-list{list-style:none;display:flex;flex-wrap:wrap;gap:6px 8px;margin-top:2px}
-.q-ev{display:inline-flex;align-items:center;gap:2px;font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;color:var(--ink-2);border:1px solid var(--line);
-  padding:3px 8px;border-radius:3px;min-height:28px;transition:border-color .15s,color .15s}
+.q-ev-list{list-style:none;display:flex;flex-wrap:wrap;gap:2px 18px;margin-top:2px}
+.q-ev{display:inline-flex;align-items:center;gap:2px;font-family:var(--code);font-size:11px;letter-spacing:.03em;color:var(--ink-2);border-bottom:1px solid var(--line);
+  min-height:28px;transition:border-color .15s,color .15s}
 .q-ev:hover{border-color:var(--accent);color:var(--accent)}
-.q-ev.is-red{border-color:color-mix(in srgb,var(--red) 45%,transparent)}
-.q-ev.is-green{border-color:color-mix(in srgb,var(--green) 45%,transparent)}
+.q-ev.is-red{border-bottom-color:color-mix(in srgb,var(--red) 60%,transparent)}
+.q-ev.is-green{border-bottom-color:color-mix(in srgb,var(--green) 60%,transparent)}
 
 /* ── tiles ── */
 .q-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:0;border-top:1.4px solid var(--ink)}
@@ -207,13 +210,13 @@ a.q-d-link:hover{color:var(--ink);background:linear-gradient(90deg,color-mix(in 
 .q-tile-s{font-size:12.5px;color:var(--ink-2);margin-top:4px;line-height:1.5}
 
 /* ── panels, buttons ── */
-.q-panel{background:var(--panel);border:1px solid var(--line);padding:20px}
+.q-panel{border-top:1px solid var(--ink-3);border-bottom:1px solid var(--line);padding:20px 0}
 .q-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 .q-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;
-  border:1px solid var(--line);border-radius:3px;color:var(--ink);background:var(--panel);transition:border-color .15s,color .15s,background .15s}
+  border:1px solid var(--ink-3);border-radius:0;color:var(--ink);background:none;transition:border-color .15s,color .15s,background .15s}
 .q-btn:hover{border-color:var(--accent);color:var(--accent)}
 .q-btn.is-primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:500}
-.q-btn.is-primary:hover{background:var(--gold);border-color:var(--gold);color:var(--accent-ink)}
+.q-btn.is-primary:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .q-btn.is-small{min-height:32px;padding:4px 10px;font-size:11px}
 .q-btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 @media(max-width:520px){.q-cta .q-btn{flex:1 1 100%}}
@@ -298,7 +301,7 @@ html[data-theme="light"] .q-foot{background:var(--panel)}
 
 /* ── typography, as the Quantum Dawn banner (19 Dec 2026) ── */
 h1,h2{font-weight:400;letter-spacing:-.035em;line-height:1.06}
-h1 b,h2 b,h1 em,h2 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.02em}
+h1 b,h2 b,h1 em,h2 em{font-style:normal;font-weight:400;color:var(--accent)}
 .q-num,.q-tile-v,.q-table td,.q-lc-big{font-variant-numeric:tabular-nums}
 .q-code{font-family:var(--code)}
 .q-hash,.q-codes,.q-log,.q-clog-list,.q-pp-acct,.q-key-line,.q-keys td,.q-rc .mono,.q-txl li b,.q-term,.q-xdr{font-family:var(--code)}
