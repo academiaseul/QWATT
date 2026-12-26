@@ -159,7 +159,9 @@ refuses any other network.
    anchor keys or (flow sites) `simulated.batches`, and the archive URL under `qwatt-verifier-log/<run>/events/`.
    The flow sites' batch files are published before each accrual is sent. Changed 23 Dec 2026: they go on the
    site, at `evidence/testnet/reconcile-v3/batches/<sha256>.json` (served by qwatt.org), not in
-   `qwatt-verifier-log/<run>/batches/`. The files of flows A and C are there; no accrual has been sent yet.
+   `qwatt-verifier-log/<run>/batches/`. The files of flows A and C were published there on 23 Dec (PR #104), and
+   both accruals were sent on 24 Dec 2026 ([`I2-DELIVERABLE-2-EVIDENCE.md`](I2-DELIVERABLE-2-EVIDENCE.md)). The
+   run's v3 config is not published yet (week 3).
 2. Name it in `evidence/testnet/contract.json` (`ops/contract-record.js --reconcile-config`, `docs/CONTRACT-RECORD.md`).
    The page then offers it as the published run, and the proof page uses it.
 3. Run it once from a founder's PC and record the verdict.

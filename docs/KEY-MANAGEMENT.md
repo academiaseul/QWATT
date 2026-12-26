@@ -92,11 +92,22 @@ anchoring keys.
 | Deployer | Diego | own computer, stellar-cli identity | to make: Wed 16 or Thu 17, before the ceremony | to do (needed until ceremony step 6 deploys the contract) |
 | QWATT issuer | Jay | own computer, stellar-cli identity | to make: Wed 16 or Thu 17, before the ceremony | to do (needed until ceremony step 9 locks it) |
 | QWA0SIM issuer | Diego | own computer, stellar-cli identity | to make: Wed 16 or Thu 17, before the ceremony | to do (needed until ceremony step 10 locks it) |
-| Flow A responsible party (shared roof) | Jay | own computer: Freighter, or a stellar-cli identity | to make: Wed 16 or Thu 17, before the ceremony | to do, by its owner |
-| Flow B responsible party (billing check) | Diego | own computer: Freighter, or a stellar-cli identity | to make: Wed 16 or Thu 17, before the ceremony | to do, by its owner |
-| Flow C responsible party (self-generation) | Jay | own computer: Freighter, or a stellar-cli identity | to make: Wed 16 or Thu 17, before the ceremony | to do, by its owner |
+| Flow A responsible party (shared roof) | Jay | own computer: Freighter | `GBOE2UOF7U2G5BMZALC4WM7FGCCWXANWGQALY26AGM52U4MPWMVEV6T7`, registered on chain 24 Dec 2026 | no record yet |
+| Flow B responsible party (billing check) | Diego | own computer: Freighter, or a stellar-cli identity | none registered: flow B was optional and was not done in week 2 | no record yet |
+| Flow C responsible party (self-generation) | Jay | own computer: stellar-cli identity `qwatt-flow-c` | `GAUUMVSJEJ2OUVS2Q7JF4K2OGXU6CVDLBD5Y4T2L6YZ6FWHRKOTSUR6D`, registered on chain 24 Dec 2026 | no record yet |
 | The relay's site responsible party | Jay (decided Mon 14 Dec), with a key of its own: not his governance, relay or anchoring key | own computer: Freighter, or a stellar-cli identity | to make: Wed 16 or Thu 17, before the ceremony; read aloud to Diego first | to do |
 
+- **Updated 26 Dec 2026: the three flow rows only.** The addresses were read from the site registrations on testnet
+  ([I2-DELIVERABLE-2-EVIDENCE.md](I2-DELIVERABLE-2-EVIDENCE.md)). The other rows that say "to make" were
+  not updated; those keys exist and were used. Read from testnet and the public files on 26 Dec:
+  - Governance and relay keys, and the two origin accounts (already locked):
+    [`evidence/testnet/contract.json`](../evidence/testnet/contract.json). The third governance key there is a new one,
+    not the Instaward #1 key in the table.
+  - Deployer: `GCCST5NVIRTAD47ESB6GG3XP7JO4BQ2MHJSCUWLBMVTZONRIJYUUP2FZ`.
+  - Anchoring proposer (new): `GAUILMEQ4R2MVBOAUSLXRZ2GGDTWEFPSUWD5CAT3UFTFSCP2KETEITZT`, a signer of the new anchoring account.
+  - The relay's site responsible party: `GDCR4CGUV4SZVXMGC6T7SAQFKVQL7TJ3NWCQXMGZSWACTDYL4PS3MQQU`, named in the site's
+    registration of 22 Dec (`40cb1420…`).
+  - Whether the paper backup of each of these keys was tested is not recorded here.
 - The holders of the deployer, issuer and flow keys were proposed by Diego and agreed by both founders.
 - The two issuers are locked at the ceremony (master weight 0, no signers). After that their keys can
   sign nothing, so their backups matter only until then.

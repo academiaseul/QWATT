@@ -1,8 +1,51 @@
 # Changelog · QWATT
 
-What we did each week of the Instawards Chile sprint, which started on 19 Oct 2026. Work from before that day is in [docs/PRIOR-WORK.md](docs/PRIOR-WORK.md).
+What we did each week of the Instawards Chile sprints: the first started on 19 Oct 2026, the second on 14 Dec 2026. Work from before 19 Oct 2026 is in [docs/PRIOR-WORK.md](docs/PRIOR-WORK.md).
 
 *Versión en español: [CHANGELOG.es.md](CHANGELOG.es.md).*
+
+## Instaward #2, week 2 (21 to 27 December 2026)
+
+*Written on Sat 26 December. All energy is simulated; Stellar testnet only.*
+
+### Summary
+Two statements are recorded on Stellar testnet: flow C (self-generation, 0 to 5,000 Wh) and flow A (shared roof, 0 to 412,000 Wh). Statement A is our first statement signed in a browser wallet. The relay now runs, and a new 14-day run is in progress. Flow B was optional and was not done. Evidence: [docs/I2-DELIVERABLE-2-EVIDENCE.md](docs/I2-DELIVERABLE-2-EVIDENCE.md).
+
+### Added
+- **Statements recorded, 26 Dec:** C [`aada5691…`](https://stellar.expert/explorer/testnet/tx/aada5691c95007e90fd5ae566060ed0b03da717007976421147532c0a2ebd10e) and A [`c1d107d7…`](https://stellar.expert/explorer/testnet/tx/c1d107d7180ff404eda29c7161c03f9422e5a99590c16bc645a5d35980e21e8d). Each statement was public before it was recorded ([PR #105](https://github.com/academiaseul/QWATT/pull/105)); the unsigned prepared transactions are now beside them.
+- **Sites registered, 24 Dec:** C [`b8f71103…`](https://stellar.expert/explorer/testnet/tx/b8f71103682d6a21cb7e507fec6f7e73a5d37c7c25b1d2768ae3da0001fc0242) and A [`95dfbfda…`](https://stellar.expert/explorer/testnet/tx/95dfbfda129f01b414442416c64cba30a3ac08b1b34790e0cd1f53477647b737), each with two governance signatures. The relay's site was registered on 22 Dec: [`40cb1420…`](https://stellar.expert/explorer/testnet/tx/40cb142041cc44032b2358c30c1f18bb0c09ffdbc671e016f4c60335a69ce065).
+- **Energy accrued, 24 Dec:** C [`1b9e9a73…`](https://stellar.expert/explorer/testnet/tx/1b9e9a73465472ac19d67cee28cc51cfe74d5b53ed8d8199b51cc0f251ffa37b) and A [`69fbb28e…`](https://stellar.expert/explorer/testnet/tx/69fbb28e4e0ea7c92e283f5cf205392624060391487a9455ae36b65ab6912081), from batch files published the day before ([PR #104](https://github.com/academiaseul/QWATT/pull/104)).
+- **The two-key relay**, live since 24 Dec: first record [`39f88aef…`](https://stellar.expert/explorer/testnet/tx/39f88aef4b5182435983d7eb351166b48095331db873f7b3a47efbfa4cb9c834).
+- **The 14-day run `instaward2`**, from 24 Dec 03:00 UTC to 7 Jan 2027 03:00 UTC. It is still running. The first scheduled fault (25 Dec, 16:10 to 16:30 UTC) was refused in 4 of 4 intervals with the announced reason.
+- **The public contract record** ([PR #103](https://github.com/academiaseul/QWATT/pull/103)), so the pages accept the real contract.
+
+### Changed
+- The storage of the two asset contracts was extended to about 24 Mar 2027: [`c326cffe…`](https://stellar.expert/explorer/testnet/tx/c326cffe248c4eca5da4b6560ede12bfc865b37d4c24a7d55bd4efba3bf2f685) and [`354bd13d…`](https://stellar.expert/explorer/testnet/tx/354bd13dd88a4749e71f45f8f2235bb382c44bced676fb7fc3f4a2fd0f397521).
+
+### Fixed
+- **A wrong red line on the statement page.** It said the contract returned another fingerprint, "null", beside a correct record. The fix is merged ([PR #106](https://github.com/academiaseul/QWATT/pull/106)) and was not deployed yet when this was written.
+
+### Blockers and lessons
+- The verifier computer froze and was restarted at about 14:20 UTC on 26 Dec. The services came back by themselves.
+- One relay transaction failed on 26 Dec for too low a fee. The relay sent a new one about two minutes later.
+- The two founders hold both relay keys and two of the three governance keys.
+- Four pages of the site and three older documents had outdated text about the relay, the registered sites or browser signing. We corrected them together with this entry.
+
+### Next
+Week 3: reconciliation v3 on this contract, a public list of statements, the batch check on `comprobar.html` and twelve published refusals.
+
+### Links
+- **Video:** (link to add)
+- **Post on X:** (link to add)
+
+## Instaward #2, week 1 (14 to 20 December 2026)
+
+### Summary
+The prototype contract was set up on Stellar testnet on Sat 19 December, two days after the planned date, in ten successful transactions. Both founders signed off the asset rules v1. Deliverable 1 was not complete on 20 December: the relay, the event archive and the new anchoring account came in week 2. Details and what is still open: [docs/I2-DELIVERABLE-1-EVIDENCE.md](docs/I2-DELIVERABLE-1-EVIDENCE.md).
+
+### Links
+- **Video:** https://youtu.be/RBEbKk0Ed0Y
+- **Post on X:** https://x.com/ch1ngukim/status/2134833108021092591
 
 ## Week 4 — 10 to 17 November 2026
 

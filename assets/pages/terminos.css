@@ -29,6 +29,7 @@
 .q-dlist{margin:0 0 16px 1.1em;display:grid;gap:8px;max-width:68ch}
 .q-dlist li{font-size:15px;line-height:1.6;color:var(--ink-2);padding-left:4px}
 .q-dlist li::marker{color:var(--accent)}
+.q-dlist code{overflow-wrap:anywhere}   /* a 56-character contract id must wrap on a phone */
 
 /* the disclaimer, set apart */
 .q-disc{border-left:2px solid var(--copper);background:var(--panel);padding:14px 16px;margin:6px 0 18px;display:grid;gap:8px}

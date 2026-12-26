@@ -2,14 +2,26 @@
 
 Status (13 Dec 2026): **merged and deployed** to qwatt.org with PR #85 (`38ffcda`): `constancia.html` (record a
 statement) and `comprobar.html` (check one). Decisions D-R1 to D-R4 and D-R6 below were approved by both founders
-(Jay 11 and 13 Dec, Diego in his review of PR #85 on 13 Dec). **Not yet tried against the real testnet**: the
-contract is deployed at the ceremony (Thu 17 Dec, or Fri 18 Dec). Its address goes into `evidence/testnet/contract.json`, and both
+(Jay 11 and 13 Dec, Diego in his review of PR #85 on 13 Dec). **Not tried against the real testnet as of 13 Dec (done on 26 Dec, see the update below)**: the
+contract was to be deployed at the ceremony (Thu 17 Dec, or Fri 18 Dec). Its address goes into `evidence/testnet/contract.json`, and both
 pages accept only that contract (`docs/CONTRACT-RECORD.md`, added 13 Dec).
 
 **Update (23 Dec 2026):** the ceremony ran on Sat 19 Dec and `evidence/testnet/contract.json` is `live` since
 23 Dec. Both pages now accept the published contract, and both were tried in Chromium against the real testnet RPC
-without a wallet (`docs/CONTRACT-RECORD.md`, 23 Dec). Still not tried: a signature, a `sendTransaction` and a
-statement that is recorded on testnet.
+without a wallet (`docs/CONTRACT-RECORD.md`, 23 Dec). Not tried as of 23 Dec (all done on 26 Dec, see the next
+update): a signature, a `sendTransaction` and a statement that is recorded on testnet.
+
+**Update (26 Dec 2026):** the page has now recorded two statements on Stellar testnet, both with simulated data.
+- **C** (0 to 5,000 Wh): signed with stellar-cli, pasted and sent through the page. Transaction
+  [`aada5691…`](https://stellar.expert/explorer/testnet/tx/aada5691c95007e90fd5ae566060ed0b03da717007976421147532c0a2ebd10e), ledger 6454276.
+- **A** (0 to 412,000 Wh): signed in Freighter, the first statement signed in a browser wallet. Transaction
+  [`c1d107d7…`](https://stellar.expert/explorer/testnet/tx/c1d107d7180ff404eda29c7161c03f9422e5a99590c16bc645a5d35980e21e8d), ledger 6454511.
+  The founders report that this wallet is now called Varial Wallet; the page still says Freighter.
+- **Defect found:** after sending, the page showed "The contract returned another fingerprint: null" beside a correct
+  record, because the RPC's `getTransaction` answers without `returnValue`. Fixed in PR #106 (merged 26 Dec 14:29 UTC,
+  not deployed yet at 14:48 UTC). The fix has not been seen with a new recording on testnet.
+- `statement.json`, the unsigned `retire.xdr` and its manifest are in `evidence/testnet/flows/{A,C}/`. The evidence is in
+  [`I2-DELIVERABLE-2-EVIDENCE.md`](I2-DELIVERABLE-2-EVIDENCE.md).
 
 **Anchored batches** were merged and deployed with PR #86 (`dd11186`, 13 Dec).
 
@@ -63,7 +75,7 @@ D-R3: `https://soroban-testnet.stellar.org` added to the CSP `connect-src`, the 
   full `npm test`. A Playwright run of the page with a **fake Freighter and a fake RPC** (scratch script,
   not in the repository): happy path to "record matches", wrong account selected, no wallet, signed by
   another key (refused before sending), tampered statement (sign button stays off); no horizontal scroll at 390 px.
-- **Not tested:** a real Freighter signature and a real `sendTransaction` on testnet. The testnet RPC is
+- **Not tested on 11 Dec (both done on 26 Dec, see the update at the top):** a real Freighter signature and a real `sendTransaction` on testnet. The testnet RPC is
   not reachable from the build container; this needs a run on a founder's PC before the ceremony (Thu 17 Dec, or Fri 18 Dec).
 
 ## What the SOW asks
@@ -76,7 +88,8 @@ D-R3: `https://soroban-testnet.stellar.org` added to the CSP `connect-src`, the 
 ## Design: the page never builds a transaction
 1. The operator runs `node scripts/flows.mjs retire-xdr` (qwatt-soroban). It checks the site on chain,
    simulates `retire`, refuses unless the simulation returns the expected commitment, and writes the
-   **unsigned** `retire.xdr` with a manifest. Both are published next to the statement.
+   **unsigned** `retire.xdr` with a manifest. Both are published next to the statement
+   (for flows A and C, after the recording).
 2. The retire page loads `statement.json`, `retire.xdr` and the manifest. With `QWATT_CONSTANCIA`
    (the repository's own code, no SDK) it recomputes the statement hash, the retire arguments and the
    expected commitment, and shows them in plain words: site, range in Wh, the disclaimer.
@@ -102,7 +115,7 @@ tested against SDK-made vectors.
   the page sent was checked byte for byte against `viewTx(responsible, contract, 'statement', [fingerprint])`.
 - **Not tested:** the real testnet RPC (not reachable from the build container). The read uses the statement's
   responsible account as the simulation source; it must exist on testnet, which it does once it has recorded.
-- **Next:** after the ceremony, list the published statements on the page (each with its contract and account),
+- **Next (week 3):** list the published statements on the page (each with its contract and account),
   so a visitor can pick one instead of pasting.
 
 ## Decisions (D-R1 to D-R4: Jay 11 Dec, Diego 13 Dec. D-R6: both founders 13 Dec)
