@@ -203,8 +203,12 @@
       if (r.status === 'NOT_FOUND') { root.setTimeout(function () { poll(h, n + 1); }, 2000); return; }
       if (r.status !== 'SUCCESS') { out.innerHTML += row(false, T.failed, { m: r.status }) + '<p>' + txLink(h) + '</p>'; return; }
       out.innerHTML += row(true, T.done, { l: r.ledger });
-      var got = r.returnValue ? C.decodeScVal(r.returnValue) : null;
-      out.innerHTML += got === st.args.commitment ? row(true, T.returned, null, got) : row(false, T.notReturned, { h: String(got) });
+      /* The RPC's getTransaction answers with resultMetaXdr and no returnValue field: without one there is
+         nothing to compare here, and readRecord below checks the fingerprint the contract keeps. */
+      if (r.returnValue) {
+        var got = C.decodeScVal(r.returnValue);
+        out.innerHTML += got === st.args.commitment ? row(true, T.returned, null, got) : row(false, T.notReturned, { h: String(got) });
+      }
       out.innerHTML += '<p>' + txLink(h) + '</p>';
       readRecord(false);
     }).catch(function (e) { out.innerHTML += row(false, T.rpcErr, { m: e.message }); });
