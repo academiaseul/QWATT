@@ -11,17 +11,32 @@
 > **Resumen.** Los flujos A y C están hechos: cada uno tiene su constancia publicada y su transacción en Stellar testnet, del sábado 26 de diciembre de 2026. El flujo B era opcional y no se hizo. La página para registrar constancias funcionó con la testnet real, incluida una firma hecha en la billetera Freighter. Faltan el video y la publicación de la semana 2.
 >
 > - **Constancia C** (autogeneración): 0 a 5.000 Wh, firmada con stellar-cli y enviada desde la página.
-> - **Constancia A** (techo compartido): 0 a 412.000 Wh, firmada en Freighter. Es la primera firma del proyecto hecha en una billetera de navegador.
+> - **Constancia A** (techo compartido): 0 a 412.000 Wh, firmada en Freighter. Es la primera constancia firmada en una billetera de navegador.
 > - **Lo que falló:** la página mostró una línea roja equivocada junto a un registro correcto. La corrección está integrada, pero aún no está en el sitio. Además, el computador del verificador se congeló y hubo que reiniciarlo.
+> - **Compruébalo tú:** abre [qwatt.org/comprobar.html](https://qwatt.org/comprobar.html) y carga la constancia; no necesitas billetera.
+> - **Sigue en curso:** la corrida de 14 días termina el 7 de enero de 2027 y aún no tiene resultado. El código del contrato todavía no es público.
 > - **Límite:** los dos fundadores tienen las dos claves del relé y dos de las tres claves de gobierno.
 >
 > Toda la energía es simulada y todo ocurre solo en Stellar testnet.
+
+## Words used here
+
+- **Statement** (*constancia*): a public file that says how a range of energy, in Wh, is assigned.
+- **Site:** an installation registered in the contract. The three sites here are simulated.
+- **Batch:** a published file with a group of energy records and their total.
+- **Accrual:** the relay adds a published batch's Wh to a site's total in the contract.
+- **Relay:** two programs, each with its own key. Both must sign before the contract accepts an accrual.
+- **Fingerprint:** the SHA-256 hash of a file or statement. If one character changes, the fingerprint changes.
+- **Commitment:** a hash the contract keeps with each statement. It ties the statement to its site and its range of Wh.
+- **Gates:** the automatic checks each 5-minute interval must pass before it enters a batch.
+- **Anchored:** the batch's fingerprint is in a transaction on Stellar testnet.
+- **Assurance A0:** the lowest level. The input is simulated; no meter measured it.
 
 ## Promised items (plan page, section 04)
 
 | Promised | Status | Evidence |
 |---|---|---|
-| Statement schemas for allocation, consumption check and self-generation: canonical JSON, salted commitments, rows in a Merkle tree, a bilingual disclaimer and no monetary field | Done. Allocation (A) and self-generation (C) are recorded on testnet. The consumption check has only been tested offline. | [`protocol/statements.js`](../protocol/statements.js); `node protocol/statements.test.js`: 14 passed, 0 failed. |
+| Statement schemas for allocation, consumption check and self-generation: canonical JSON, salted commitments, rows in a Merkle tree, a bilingual disclaimer and no monetary field | Done. Allocation (A) and self-generation (C) are recorded on testnet. The consumption check has not run on testnet. It was tested offline and, by the record on the [Deliverable 1 page](I2-DELIVERABLE-1-EVIDENCE.md), rehearsed on a local network in CI; those CI logs are not public. | [`protocol/statements.js`](../protocol/statements.js); `node protocol/statements.test.js`: 14 passed, 0 failed. |
 | Flow A (shared roof), with its published statement and its transaction | Done, 26 Dec | [statement](../evidence/testnet/flows/A/statement.json), [transaction](https://stellar.expert/explorer/testnet/tx/c1d107d7180ff404eda29c7161c03f9422e5a99590c16bc645a5d35980e21e8d) |
 | Flow B (consumption check, stretch) | **Not done.** Optional, and first on the plan's list to cut. | None: its site is not registered and it has no transaction. |
 | Flow C (self-generation), with its published statement and its transaction | Done, 26 Dec | [statement](../evidence/testnet/flows/C/statement.json), [transaction](https://stellar.expert/explorer/testnet/tx/aada5691c95007e90fd5ae566060ed0b03da717007976421147532c0a2ebd10e) |
@@ -60,7 +75,7 @@ The two extensions keep the asset contracts readable on testnet until ledgers 79
 
 ## How anyone can check it
 
-1. **In a browser, with no wallet.** Open [qwatt.org/comprobar.html](https://qwatt.org/comprobar.html), paste [A's](../evidence/testnet/flows/A/statement.json) or [C's](../evidence/testnet/flows/C/statement.json) `statement.json` and press **Check**. Then press **Read the record**. The browser recomputes the fingerprint and compares it with the record the contract keeps. Step 3 of that page (the batches) has no published configuration for this contract yet.
+1. **In a browser, with no wallet.** Open [qwatt.org/comprobar.html](https://qwatt.org/comprobar.html), download [A's](https://raw.githubusercontent.com/academiaseul/QWATT/main/evidence/testnet/flows/A/statement.json) or [C's](https://raw.githubusercontent.com/academiaseul/QWATT/main/evidence/testnet/flows/C/statement.json) `statement.json` and choose that file in section 1. Both checks start by themselves. (If you paste the text instead, press **Check**, then **Read the record**.) The browser recomputes the fingerprint and compares it with the record the contract keeps. Step 3 of that page (the batches) has no published configuration for this contract yet.
 2. **The batch behind each statement.** Run `sha256sum evidence/testnet/reconcile-v3/batches/*.json`. Each hash must equal the file name and the batch hash inside the accrual transaction.
 3. **The fingerprints, in Node.** In a clone of this repository (nothing to install):
 
@@ -93,7 +108,7 @@ The two extensions keep the asset contracts readable on testnet until ledgers 79
 
 - **The two founders hold both relay keys and two of the three governance keys.** The two of them can register a site and accrue energy without anyone else. This is a public record, not an independent one.
 - **Simulated input.** The Wh of A and C come from two published files that say so. No meter produced them.
-- **A statement is permanent.** The contract has no way to be upgraded and a recorded range cannot be recorded again.
+- **A recorded statement cannot be edited, but testnet does not keep it for ever.** The contract's public functions include none to edit or delete a statement or to upgrade the contract, and by design a recorded range cannot be recorded again. Its storage on testnet must be extended to stay readable: the contract and both statement records are currently live until about 25 Jan 2027 (ledgers 6972468 to 6972911, at 5 seconds per ledger). After that they would have to be restored before anyone can read them. Testnet itself can also be reset.
 - **The rows are not public.** A reader sees how many rows a statement has (A: 7, C: 1) and their root, not who has how much.
 - **The contract's code is not public yet**, so a reader can check its records and transactions but not its source.
 - **The event archive is not published yet.** It is a local copy on the verifier host.

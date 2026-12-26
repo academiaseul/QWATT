@@ -1,6 +1,6 @@
 # Registro de cambios · QWATT
 
-Lo que hicimos cada semana de los sprints de Instawards Chile: el primero empezó el 19 oct 2026 y el segundo, el 14 dic 2026. El trabajo anterior a ese día está en [docs/PRIOR-WORK.md](docs/PRIOR-WORK.md).
+Lo que hicimos cada semana de los sprints de Instawards Chile: el primero empezó el 19 oct 2026 y el segundo, el 14 dic 2026. El trabajo anterior al 19 oct 2026 está en [docs/PRIOR-WORK.md](docs/PRIOR-WORK.md).
 
 *Traducción al español. El texto oficial es [CHANGELOG.md](CHANGELOG.md), en inglés.*
 
@@ -9,7 +9,7 @@ Lo que hicimos cada semana de los sprints de Instawards Chile: el primero empez�
 *Escrito el sábado 26 de diciembre. Toda la energía es simulada; solo Stellar testnet.*
 
 ### Resumen
-Hay dos constancias registradas en Stellar testnet: la del flujo C (autogeneración, 0 a 5.000 Wh) y la del flujo A (techo compartido, 0 a 412.000 Wh). La constancia A lleva nuestra primera firma hecha en una billetera de navegador. El relé ya funciona y hay una nueva corrida de 14 días en curso. El flujo B era opcional y no se hizo. Evidencia: [docs/I2-DELIVERABLE-2-EVIDENCE.md](docs/I2-DELIVERABLE-2-EVIDENCE.md).
+Hay dos constancias registradas en Stellar testnet: la del flujo C (autogeneración, 0 a 5.000 Wh) y la del flujo A (techo compartido, 0 a 412.000 Wh). La constancia A es la primera que firmamos en una billetera de navegador. El relé ya funciona y hay una nueva corrida de 14 días en curso. El flujo B era opcional y no se hizo. Evidencia: [docs/I2-DELIVERABLE-2-EVIDENCE.md](docs/I2-DELIVERABLE-2-EVIDENCE.md).
 
 ### Agregado
 - **Constancias registradas, 26 dic:** C [`aada5691…`](https://stellar.expert/explorer/testnet/tx/aada5691c95007e90fd5ae566060ed0b03da717007976421147532c0a2ebd10e) y A [`c1d107d7…`](https://stellar.expert/explorer/testnet/tx/c1d107d7180ff404eda29c7161c03f9422e5a99590c16bc645a5d35980e21e8d). Cada una era pública antes de registrarse ([PR #105](https://github.com/academiaseul/QWATT/pull/105)); ahora también están a su lado las transacciones preparadas, sin firmar.
@@ -29,9 +29,10 @@ Hay dos constancias registradas en Stellar testnet: la del flujo C (autogeneraci
 - El computador del verificador se congeló y se reinició cerca de las 14:20 UTC del 26 dic. Los servicios volvieron solos.
 - Una transacción del relé falló el 26 dic porque su comisión era muy baja. El relé envió una nueva unos dos minutos después.
 - Los dos fundadores tienen las dos claves del relé y dos de las tres claves de gobierno.
+- Cuatro páginas del sitio y tres documentos anteriores tenían texto desactualizado sobre el relé, los sitios registrados o la firma desde el navegador. Lo corregimos junto con este registro.
 
 ### Próximo
-Semana 3: conciliación v3 sobre este contrato, una lista pública de constancias, la comprobación de lotes en la página de prueba y doce rechazos publicados.
+Semana 3: conciliación v3 sobre este contrato, una lista pública de constancias, la comprobación de lotes en `comprobar.html` y doce rechazos publicados.
 
 ### Enlaces
 - **Video:** (enlace por agregar)

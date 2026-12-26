@@ -2,19 +2,19 @@
 
 Status (13 Dec 2026): **merged and deployed** to qwatt.org with PR #85 (`38ffcda`): `constancia.html` (record a
 statement) and `comprobar.html` (check one). Decisions D-R1 to D-R4 and D-R6 below were approved by both founders
-(Jay 11 and 13 Dec, Diego in his review of PR #85 on 13 Dec). **Not yet tried against the real testnet**: the
-contract is deployed at the ceremony (Thu 17 Dec, or Fri 18 Dec). Its address goes into `evidence/testnet/contract.json`, and both
+(Jay 11 and 13 Dec, Diego in his review of PR #85 on 13 Dec). **Not tried against the real testnet as of 13 Dec (done on 26 Dec, see the update below)**: the
+contract was to be deployed at the ceremony (Thu 17 Dec, or Fri 18 Dec). Its address goes into `evidence/testnet/contract.json`, and both
 pages accept only that contract (`docs/CONTRACT-RECORD.md`, added 13 Dec).
 
 **Update (23 Dec 2026):** the ceremony ran on Sat 19 Dec and `evidence/testnet/contract.json` is `live` since
 23 Dec. Both pages now accept the published contract, and both were tried in Chromium against the real testnet RPC
-without a wallet (`docs/CONTRACT-RECORD.md`, 23 Dec). Still not tried: a signature, a `sendTransaction` and a
-statement that is recorded on testnet.
+without a wallet (`docs/CONTRACT-RECORD.md`, 23 Dec). Not tried as of 23 Dec (all done on 26 Dec, see the next
+update): a signature, a `sendTransaction` and a statement that is recorded on testnet.
 
 **Update (26 Dec 2026):** the page has now recorded two statements on Stellar testnet, both with simulated data.
 - **C** (0 to 5,000 Wh): signed with stellar-cli, pasted and sent through the page. Transaction
   [`aada5691…`](https://stellar.expert/explorer/testnet/tx/aada5691c95007e90fd5ae566060ed0b03da717007976421147532c0a2ebd10e), ledger 6454276.
-- **A** (0 to 412,000 Wh): signed in Freighter, the first real wallet signature. Transaction
+- **A** (0 to 412,000 Wh): signed in Freighter, the first statement signed in a browser wallet. Transaction
   [`c1d107d7…`](https://stellar.expert/explorer/testnet/tx/c1d107d7180ff404eda29c7161c03f9422e5a99590c16bc645a5d35980e21e8d), ledger 6454511.
   The founders report that this wallet is now called Varial Wallet; the page still says Freighter.
 - **Defect found:** after sending, the page showed "The contract returned another fingerprint: null" beside a correct

@@ -87,6 +87,9 @@ pages that read a contract now judge it against this file, through `assets/qwatt
     answer "no record". The only calls to the RPC were `simulateTransaction`.
   - **Still not tested:** a signature (Freighter or pasted), a `sendTransaction`, a statement that is recorded on
     testnet, the site's own response headers (the local server sends none), and qwatt.org itself after the merge.
+  - **Update, 26 Dec 2026:** the first three are done. Statement C was signed with stellar-cli and pasted, statement A
+    was signed in Freighter, and both were sent from the page and recorded on testnet with simulated data
+    ([`I2-DELIVERABLE-2-EVIDENCE.md`](I2-DELIVERABLE-2-EVIDENCE.md)). The response headers were not checked again here.
 
 ## Resolved
 - **Simulated flow sites and reconciliation v3** (13 Dec, same PR). The flow sites A, B and C are accrued at level

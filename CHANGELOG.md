@@ -1,6 +1,6 @@
 # Changelog · QWATT
 
-What we did each week of the Instawards Chile sprints: the first started on 19 Oct 2026, the second on 14 Dec 2026. Work from before that day is in [docs/PRIOR-WORK.md](docs/PRIOR-WORK.md).
+What we did each week of the Instawards Chile sprints: the first started on 19 Oct 2026, the second on 14 Dec 2026. Work from before 19 Oct 2026 is in [docs/PRIOR-WORK.md](docs/PRIOR-WORK.md).
 
 *Versión en español: [CHANGELOG.es.md](CHANGELOG.es.md).*
 
@@ -9,7 +9,7 @@ What we did each week of the Instawards Chile sprints: the first started on 19 O
 *Written on Sat 26 December. All energy is simulated; Stellar testnet only.*
 
 ### Summary
-Two statements are recorded on Stellar testnet: flow C (self-generation, 0 to 5,000 Wh) and flow A (shared roof, 0 to 412,000 Wh). Statement A carries our first signature made in a browser wallet. The relay now runs, and a new 14-day run is in progress. Flow B was optional and was not done. Evidence: [docs/I2-DELIVERABLE-2-EVIDENCE.md](docs/I2-DELIVERABLE-2-EVIDENCE.md).
+Two statements are recorded on Stellar testnet: flow C (self-generation, 0 to 5,000 Wh) and flow A (shared roof, 0 to 412,000 Wh). Statement A is our first statement signed in a browser wallet. The relay now runs, and a new 14-day run is in progress. Flow B was optional and was not done. Evidence: [docs/I2-DELIVERABLE-2-EVIDENCE.md](docs/I2-DELIVERABLE-2-EVIDENCE.md).
 
 ### Added
 - **Statements recorded, 26 Dec:** C [`aada5691…`](https://stellar.expert/explorer/testnet/tx/aada5691c95007e90fd5ae566060ed0b03da717007976421147532c0a2ebd10e) and A [`c1d107d7…`](https://stellar.expert/explorer/testnet/tx/c1d107d7180ff404eda29c7161c03f9422e5a99590c16bc645a5d35980e21e8d). Each statement was public before it was recorded ([PR #105](https://github.com/academiaseul/QWATT/pull/105)); the unsigned prepared transactions are now beside them.
@@ -29,9 +29,10 @@ Two statements are recorded on Stellar testnet: flow C (self-generation, 0 to 5,
 - The verifier computer froze and was restarted at about 14:20 UTC on 26 Dec. The services came back by themselves.
 - One relay transaction failed on 26 Dec for too low a fee. The relay sent a new one about two minutes later.
 - The two founders hold both relay keys and two of the three governance keys.
+- Four pages of the site and three older documents had outdated text about the relay, the registered sites or browser signing. We corrected them together with this entry.
 
 ### Next
-Week 3: reconciliation v3 on this contract, a public list of statements, the batch check on the proof page and twelve published refusals.
+Week 3: reconciliation v3 on this contract, a public list of statements, the batch check on `comprobar.html` and twelve published refusals.
 
 ### Links
 - **Video:** (link to add)
