@@ -73,11 +73,24 @@ it. The evidence that the published issuers are locked is control **P1**, which 
 signer). The two attempts signed with a locked issuer's key run on the throwaway deployment.
 
 Only what fails in a ledger has a transaction to link: RF01, RF03, RF04, RF10 and RF11. The other seven stop earlier, so
-there is no transaction. For six of them the result file keeps the unsigned call, and `--check` simulates it again. For
+there is no transaction in a ledger to link. For six of them the result file keeps the unsigned call, and `--check` simulates it again. For
 RF09 (and one attempt of RF11) the network rejects the envelope itself. The file keeps the exact unsigned envelope of every
 transaction sent. `--check` recomputes each hash from it, compares each attempt's call and arguments with the ones this script
 makes, and looks for the rejected envelopes on the network: they must be in no ledger, and the accounts must need the missing
 signature. The rejection code, and that the envelope was really sent, come only from the run's own record.
+
+For RF04, RF10 and RF11 the ledger only shows that the call "trapped" (`invokeHostFunctionTrapped`). The reason,
+authorization, comes from the simulation made just before sending, and is kept in the run's record.
+
+**Links, once the run is published.** Each of the twelve gets at least one link. RF01, RF03, RF04, RF10 and RF11 link to
+their failed transaction. The other seven link to the published record, the contract the attempt ran on (for RF02, the
+QWATT asset contract) and the script. The table of links goes on this page after the run; the `refusals.md` that the
+script writes shows "none" for those seven.
+So the result is twelve refusals, five of them with a transaction in a ledger, and never "twelve transactions".
+
+> En RF04, RF10 y RF11 el ledger solo muestra que la llamada falló ("trapped"). El motivo, la autorización, sale de la
+> simulación hecha justo antes de enviar. Cinco rechazos enlazan a su transacción; los otros siete, al registro publicado,
+> al contrato y al script.
 
 ## What a testnet run would send
 
