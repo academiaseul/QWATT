@@ -1,0 +1,905 @@
+{
+ "format": "qwatt-refusals/v1",
+ "mode": "full",
+ "status": "complete",
+ "generated_at": "2026-12-27T19:43:21.495Z",
+ "network": {
+  "name": "local",
+  "label": "local standalone network",
+  "passphrase": "Standalone Network ; February 2017",
+  "protocol": 30
+ },
+ "note": "Prototype with simulated data. Public values only: the keys existed in memory during the run. tx_xdr is the unsigned transaction.",
+ "script_commit": "8edb511775c785bda6a80d1cac782d01e40d872d",
+ "script_modified": true,
+ "wasm": {
+  "sha256": "1138c96563ea66781fe65acc0c8306ae9b95ec25e3fae703db4c7515c50b7fee",
+  "bytes": 14226
+ },
+ "published": {
+  "contract": "CCPFJHVVU7MMIYO3R3LMT2R4FX2I3PLHVUP7NKH2LYD4YD7ZEFLGNDF6",
+  "relay": "GCWLFMGRA45G4LZFZ7EEOIKBFCJKJPCIIKBGI5ME6ZCXXRXF4NUUIMSR",
+  "assets": {
+   "live": {
+    "code": "QWATT",
+    "account": "GDW5RHM6KUIM3RRR2KOOISMQJK77FG5ALKZF6WJJZ7O4VTYUG24FYTV2",
+    "contract": "CBPXSVQ73DPLDAYSNXWJFVSKEMH2S44GMZIB46QYAPB7HE4ZFIFQJ6EP"
+   },
+   "sim": {
+    "code": "QWA0SIM",
+    "account": "GBVECAM4U234C6OGE6EKL36HK3LWBEOQDSVNJ5Z6EH4PA2WGFKZVI2B3",
+    "contract": "CBRQHDS4K6JW4QGAKASRHYD5IFW3ISFVWP3JCBZSBDPIESEGKAB6RFUD"
+   }
+  },
+  "open_site": "1032d95045389f8a71afdd2ff09333d803afdc67b5d1f1b79d322543e6ed5146",
+  "stated_site": "78e00c8877fea8a5c5435ec6a39d3177251608edae462d96aaab04c8fc3f4cb3",
+  "statement": "d7230cb8974951da3faa62da2a39c99aa9b7349722f4d80ba3811f8e3c10093c"
+ },
+ "throwaway": {
+  "contract": "CACNWKDQIZCSMAHR3DKPLPOI6TLWQCQBDPDAGI24L77ZQ3PDOBW6CHD3",
+  "relay": "GB5SV2HKV6W77JTSBAAMOD3R7WWJHSPGV26YE7GUCWWRQB5G4MFVT4II",
+  "assets": {
+   "live": {
+    "code": "REFTEST1",
+    "account": "GB2N37OUCSKEV7JXGW6JYCUCTZWOQSQZLWWIFSAIC5EOCNHAMO5CN2C2",
+    "contract": "CAEDKCNRSYK7ZG53XL7W4ZZDJEDILTEHPRJ2BA7WFEYWR4DSMDPKBSYS"
+   },
+   "sim": {
+    "code": "REFTEST0",
+    "account": "GAZYJJOJI7YNTTUIVSFUED5JJSGMVEBSZKCTMJJ6CMZA6ZIMSD3UR3XK",
+    "contract": "CBTXMZRABRF4RVMNJR647LNXRZ7QF4CXG6DQGYZOCPODM7X74KGHWBVI"
+   }
+  },
+  "sites": {
+   "live": "6518831e852dd266252793e5624b3b82d594d4ea92071d8c9ead3fc13cb4ca6e",
+   "simulated": "b8dd3b500ba0af78b07a16b4c4e55ccbd7a049faa523ac2c742b728892d54028",
+   "frozen": "f6770cee29c749715d4f6f04a6e2e29155a61cb2c4ab159df5ef87c148878ad9"
+  }
+ },
+ "entries": {
+  "asset-transfer": {
+   "status": "REFUSED_IN_SIMULATION",
+   "error": "HostError: Error(Contract, #10)",
+   "simulated_at": 525,
+   "signatures": "none asked",
+   "tx_xdr": "AAAAAgAAAAC8I/mMxKimHC/j/ZbgUU75fnAJWKdzBaups85M2+t8sQAAJxAAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAABrMWuHAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABX3lWH9jesYMSbeyS1kojD6lzhmZQHnoYA8Pzk5kqCwQAAAAIdHJhbnNmZXIAAAADAAAAEgAAAAGeVJ61p9jEYduO1snqPC30jb1nrR/2qPpeB8wP+SFWZgAAABIAAAAAAAAAALwj+YzEqKYcL+P9luBRTvl+cAlYp3MFq6mzzkzb63yxAAAACgAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAA="
+  },
+  "accrue-outsider-published": {
+   "status": "REFUSED_IN_SIMULATION",
+   "error": "HostError: Error(Auth, InvalidAction)",
+   "accepted_without_signature_check": true,
+   "unsigned_entries": 0,
+   "simulated_at": 525,
+   "tx_xdr": "AAAAAgAAAAC8I/mMxKimHC/j/ZbgUU75fnAJWKdzBaups85M2+t8sQAAJxAAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAABrMWuHAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABnlSetafYxGHbjtbJ6jwt9I29Z60f9qj6XgfMD/khVmYAAAAGYWNjcnVlAAAAAAAFAAAADQAAACAQMtlQRTifinGv3S/wkzPYA6/cZ7XR8bedMiVD5u1RRgAAAAUAAAAAAAAAAgAAAAkAAAAAAAAAAAAAAAAAMibVAAAADQAAACB01EgPuxBRNHiQcIffPpCCNsWgV3hsstkMx0FHl6ryegAAAAMAAAAAAAAAAQAAAAIAAAAAAAAAAKyysNEHOm4vJc/IRyFBKJKkvEhCgmR1hPZFe8bl42lEWUuHNLOLcncAAAJxAAAAEAAAAAEAAAABAAAAEQAAAAEAAAACAAAADwAAAApwdWJsaWNfa2V5AAAAAAANAAAAILwj+YzEqKYcL+P9luBRTvl+cAlYp3MFq6mzzkzb63yxAAAADwAAAAlzaWduYXR1cmUAAAAAAAANAAAAQJlqtle0+0QqY+mU3/aiRbCton+qnkCxEGIYv6+K3tH/BsWas6N+jN1JUCoVVTSgu5LIESUlnE2JTIRtiFNN/QgAAAAAAAAAAZ5UnrWn2MRh247Wyeo8LfSNvWetH/ao+l4HzA/5IVZmAAAABmFjY3J1ZQAAAAAABQAAAA0AAAAgEDLZUEU4n4pxr90v8JMz2AOv3Ge10fG3nTIlQ+btUUYAAAAFAAAAAAAAAAIAAAAJAAAAAAAAAAAAAAAAADIm1QAAAA0AAAAgdNRID7sQUTR4kHCH3z6QgjbFoFd4bLLZDMdBR5eq8noAAAADAAAAAAAAAAAAAAAAAAAAAA=="
+  },
+  "retire-outsider-published": {
+   "status": "REFUSED_IN_SIMULATION",
+   "error": "HostError: Error(Auth, InvalidAction)",
+   "accepted_without_signature_check": true,
+   "unsigned_entries": 0,
+   "simulated_at": 525,
+   "tx_xdr": "AAAAAgAAAAC8I/mMxKimHC/j/ZbgUU75fnAJWKdzBaups85M2+t8sQAAJxAAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAABrMWuHAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABnlSetafYxGHbjtbJ6jwt9I29Z60f9qj6XgfMD/khVmYAAAAGcmV0aXJlAAAAAAAEAAAADQAAACAQMtlQRTifinGv3S/wkzPYA6/cZ7XR8bedMiVD5u1RRgAAAAkAAAAAAAAAAAAAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAADNUAAAANAAAAILa1laAjxG4GvGgj2SZlB9bKmo9ZdNVEwNMskau0FOSfAAAAAQAAAAIAAAAAAAAAAN1KPjMCQ5MIEJLkPoGUHkSwyrLg/q4SDN5RQzyiq6xVfBfNr+yn7xoAAAJxAAAAEAAAAAEAAAABAAAAEQAAAAEAAAACAAAADwAAAApwdWJsaWNfa2V5AAAAAAANAAAAILwj+YzEqKYcL+P9luBRTvl+cAlYp3MFq6mzzkzb63yxAAAADwAAAAlzaWduYXR1cmUAAAAAAAANAAAAQOTIwXM4/p25nv3xRhWb2cEjkxbvLoCcxlhskF7bMHrlxdN+uIUNAHRdOTMKmLmqE0C1s5g9UfdF7ZFJvghAsQMAAAAAAAAAAZ5UnrWn2MRh247Wyeo8LfSNvWetH/ao+l4HzA/5IVZmAAAABnJldGlyZQAAAAAABAAAAA0AAAAgEDLZUEU4n4pxr90v8JMz2AOv3Ge10fG3nTIlQ+btUUYAAAAJAAAAAAAAAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAzVAAAADQAAACC2tZWgI8RuBrxoI9kmZQfWypqPWXTVRMDTLJGrtBTknwAAAAAAAAAAAAAAAA=="
+  },
+  "mint-outsider-published": {
+   "status": "REFUSED_IN_SIMULATION",
+   "error": "HostError: Error(Auth, InvalidAction)",
+   "accepted_without_signature_check": true,
+   "unsigned_entries": 1,
+   "simulated_at": 525,
+   "tx_xdr": "AAAAAgAAAAC8I/mMxKimHC/j/ZbgUU75fnAJWKdzBaups85M2+t8sQAAJxAAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAABrMWuHAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABX3lWH9jesYMSbeyS1kojD6lzhmZQHnoYA8Pzk5kqCwQAAAAEbWludAAAAAIAAAASAAAAAZ5UnrWn2MRh247Wyeo8LfSNvWetH/ao+l4HzA/5IVZmAAAACgAAAAAAAAAAAAAAAAAAAAoAAAABAAAAAgAAAAGeVJ61p9jEYduO1snqPC30jb1nrR/2qPpeB8wP+SFWZljgIg+LWxB4AAAAAAAAAAEAAAAAAAAAAV95Vh/Y3rGDEm3sktZKIw+pc4ZmUB56GAPD85OZKgsEAAAABG1pbnQAAAACAAAAEgAAAAGeVJ61p9jEYduO1snqPC30jb1nrR/2qPpeB8wP+SFWZgAAAAoAAAAAAAAAAAAAAAAAAAAKAAAAAAAAAAAAAAAA"
+  },
+  "payment": {
+   "step": "payment",
+   "hash": "67f3db158b1bae1955378b66ab89fc7fa2c0363417305fb959bedca1dba43d5f",
+   "status": "FAILED",
+   "ledger": 527,
+   "result": "txFailed/opInner/payment/paymentUnderfunded",
+   "fee_stroops": 100,
+   "tx_xdr": "AAAAAgAAAAC8I/mMxKimHC/j/ZbgUU75fnAJWKdzBaups85M2+t8sQAAJxAAAAINAAAAAgAAAAEAAAAAAAAAAAAAAABrMWsQAAAAAAAAAAEAAAAAAAAAAQAAAAAqfg8ZIB1TfKRw90aV0IqdwwQca2ExRHbEPpzGMms1HgAAAAJRV0FUVAAAAAAAAAAAAAAA7didnlUQzcYx0pzkSZBKv/KboFqyX1kpz93KzxQ2uFwAAAAAAJiWgAAAAAAAAAAA"
+  },
+  "offer": {
+   "step": "offer",
+   "hash": "6a1a27104a2f87044f610d34e8ceb083bd554b48ec8a161877d556cae847412e",
+   "status": "FAILED",
+   "ledger": 528,
+   "result": "txFailed/opInner/manageSellOffer/manageSellOfferUnderfunded",
+   "fee_stroops": 100,
+   "tx_xdr": "AAAAAgAAAAC8I/mMxKimHC/j/ZbgUU75fnAJWKdzBaups85M2+t8sQAAJxAAAAINAAAAAwAAAAEAAAAAAAAAAAAAAABrMWsRAAAAAAAAAAEAAAAAAAAAAwAAAAJRV0FUVAAAAAAAAAAAAAAA7didnlUQzcYx0pzkSZBKv/KboFqyX1kpz93KzxQ2uFwAAAAAAAAAAACYloAAAAABAAAAAQAAAAAAAAAAAAAAAAAAAAA="
+  },
+  "retire-reused": {
+   "status": "REFUSED_IN_SIMULATION",
+   "error": "HostError: Error(Contract, #16)",
+   "simulated_at": 549,
+   "signatures": "none asked",
+   "tx_xdr": "AAAAAgAAAABiPTaxLXXYVFKoCZ/2jlnyWvmEBw8nNT9Spa6hMqfy4QAAJxAAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAABrMWufAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABBNsocEZFJgDx2NT1vcj012gKARvGAyNcX/+YbeNwbeEAAAAGcmV0aXJlAAAAAAAEAAAADQAAACBlGIMehS3SZiUnk+ViSzuC1ZTU6pIHHYyerT/BPLTKbgAAAAkAAAAAAAAAAAAAAAAABklgAAAACQAAAAAAAAAAAAAAAAAGTUgAAAANAAAAIKfX+ZOyoimmGQY0wiiQfal62lavOdI0/kYINeZyXvIQAAAAAAAAAAAAAAAA",
+   "recheck_xdr": "AAAAAgAAAABiPTaxLXXYVFKoCZ/2jlnyWvmEBw8nNT9Spa6hMqfy4QAAJxAAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAABrMWurAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABBNsocEZFJgDx2NT1vcj012gKARvGAyNcX/+YbeNwbeEAAAAGcmV0aXJlAAAAAAAEAAAADQAAACBlGIMehS3SZiUnk+ViSzuC1ZTU6pIHHYyerT/BPLTKbgAAAAkAAAAAAAAAAAAAAAAABk88AAAACQAAAAAAAAAAAAAAAAAGUTAAAAANAAAAIKfX+ZOyoimmGQY0wiiQfal62lavOdI0/kYINeZyXvIQAAAAAAAAAAAAAAAA"
+  },
+  "accrue-simulated-on-live": {
+   "status": "REFUSED_IN_SIMULATION",
+   "error": "HostError: Error(Contract, #7)",
+   "simulated_at": 549,
+   "signatures": "none asked",
+   "tx_xdr": "AAAAAgAAAAB7Kujqr63/pnIIAMcPcf2sk8nmrr2CfNQVrRgHpuMLWQAAJxAAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAABrMWufAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABBNsocEZFJgDx2NT1vcj012gKARvGAyNcX/+YbeNwbeEAAAAGYWNjcnVlAAAAAAAFAAAADQAAACBlGIMehS3SZiUnk+ViSzuC1ZTU6pIHHYyerT/BPLTKbgAAAAUAAAAAAAAAAgAAAAkAAAAAAAAAAAAAAAAYrSOAAAAADQAAACAvFCOmSm5bdOPZvo6lxRX74EwUZiVgEX+1RjJXfS0EigAAAAMAAAAAAAAAAAAAAAAAAAAA",
+   "recheck_xdr": "AAAAAgAAAAB7Kujqr63/pnIIAMcPcf2sk8nmrr2CfNQVrRgHpuMLWQAAJxAAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAABrMWurAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABBNsocEZFJgDx2NT1vcj012gKARvGAyNcX/+YbeNwbeEAAAAGYWNjcnVlAAAAAAAFAAAADQAAACBlGIMehS3SZiUnk+ViSzuC1ZTU6pIHHYyerT/BPLTKbgAAAAUAAAAAAAAAAgAAAAkAAAAAAAAAAAAAAAAYrSOAAAAADQAAACAvFCOmSm5bdOPZvo6lxRX74EwUZiVgEX+1RjJXfS0EigAAAAMAAAAAAAAAAAAAAAAAAAAA"
+  },
+  "range-overlap": {
+   "status": "REFUSED_IN_SIMULATION",
+   "error": "HostError: Error(Contract, #13)",
+   "simulated_at": 549,
+   "signatures": "none asked",
+   "tx_xdr": "AAAAAgAAAABiPTaxLXXYVFKoCZ/2jlnyWvmEBw8nNT9Spa6hMqfy4QAAJxAAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAABrMWufAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABBNsocEZFJgDx2NT1vcj012gKARvGAyNcX/+YbeNwbeEAAAAGcmV0aXJlAAAAAAAEAAAADQAAACBlGIMehS3SZiUnk+ViSzuC1ZTU6pIHHYyerT/BPLTKbgAAAAkAAAAAAAAAAAAAAAAAAABkAAAACQAAAAAAAAAAAAAAAAAAAMgAAAANAAAAIMkvuRtBOzmJjtQw1rFjAh3MtQwqY2rc+59mKfATTl95AAAAAAAAAAAAAAAA",
+   "recheck_xdr": "AAAAAgAAAABiPTaxLXXYVFKoCZ/2jlnyWvmEBw8nNT9Spa6hMqfy4QAAJxAAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAABrMWurAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABBNsocEZFJgDx2NT1vcj012gKARvGAyNcX/+YbeNwbeEAAAAGcmV0aXJlAAAAAAAEAAAADQAAACBlGIMehS3SZiUnk+ViSzuC1ZTU6pIHHYyerT/BPLTKbgAAAAkAAAAAAAAAAAAAAAAAAABkAAAACQAAAAAAAAAAAAAAAAAAAMgAAAANAAAAIMkvuRtBOzmJjtQw1rFjAh3MtQwqY2rc+59mKfATTl95AAAAAAAAAAAAAAAA"
+  },
+  "range-stale": {
+   "status": "REFUSED_IN_SIMULATION",
+   "error": "HostError: Error(Contract, #13)",
+   "simulated_at": 549,
+   "signatures": "none asked",
+   "tx_xdr": "AAAAAgAAAABiPTaxLXXYVFKoCZ/2jlnyWvmEBw8nNT9Spa6hMqfy4QAAJxAAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAABrMWufAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABBNsocEZFJgDx2NT1vcj012gKARvGAyNcX/+YbeNwbeEAAAAGcmV0aXJlAAAAAAAEAAAADQAAACBlGIMehS3SZiUnk+ViSzuC1ZTU6pIHHYyerT/BPLTKbgAAAAkAAAAAAAAAAAAAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAGSWAAAAANAAAAIBg+1+UOiFprMAZEdSB+lorXp144D+jwUfV8myjPxuCzAAAAAAAAAAAAAAAA",
+   "recheck_xdr": "AAAAAgAAAABiPTaxLXXYVFKoCZ/2jlnyWvmEBw8nNT9Spa6hMqfy4QAAJxAAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAABrMWurAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABBNsocEZFJgDx2NT1vcj012gKARvGAyNcX/+YbeNwbeEAAAAGcmV0aXJlAAAAAAAEAAAADQAAACBlGIMehS3SZiUnk+ViSzuC1ZTU6pIHHYyerT/BPLTKbgAAAAkAAAAAAAAAAAAAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAGSWAAAAANAAAAIBg+1+UOiFprMAZEdSB+lorXp144D+jwUfV8myjPxuCzAAAAAAAAAAAAAAAA"
+  },
+  "range-gap": {
+   "status": "REFUSED_IN_SIMULATION",
+   "error": "HostError: Error(Contract, #14)",
+   "simulated_at": 549,
+   "signatures": "none asked",
+   "tx_xdr": "AAAAAgAAAABiPTaxLXXYVFKoCZ/2jlnyWvmEBw8nNT9Spa6hMqfy4QAAJxAAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAABrMWufAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABBNsocEZFJgDx2NT1vcj012gKARvGAyNcX/+YbeNwbeEAAAAGcmV0aXJlAAAAAAAEAAAADQAAACBlGIMehS3SZiUnk+ViSzuC1ZTU6pIHHYyerT/BPLTKbgAAAAkAAAAAAAAAAAAAAAAABknEAAAACQAAAAAAAAAAAAAAAAAGTUgAAAANAAAAILTEajDpHe4GqtQ7dMib5+DOt2D8Z78qV79sVeiHd6QjAAAAAAAAAAAAAAAA",
+   "recheck_xdr": "AAAAAgAAAABiPTaxLXXYVFKoCZ/2jlnyWvmEBw8nNT9Spa6hMqfy4QAAJxAAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAABrMWurAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABBNsocEZFJgDx2NT1vcj012gKARvGAyNcX/+YbeNwbeEAAAAGcmV0aXJlAAAAAAAEAAAADQAAACBlGIMehS3SZiUnk+ViSzuC1ZTU6pIHHYyerT/BPLTKbgAAAAkAAAAAAAAAAAAAAAAABk+gAAAACQAAAAAAAAAAAAAAAAAGUTAAAAANAAAAILTEajDpHe4GqtQ7dMib5+DOt2D8Z78qV79sVeiHd6QjAAAAAAAAAAAAAAAA"
+  },
+  "range-over": {
+   "status": "REFUSED_IN_SIMULATION",
+   "error": "HostError: Error(Contract, #15)",
+   "simulated_at": 549,
+   "signatures": "none asked",
+   "tx_xdr": "AAAAAgAAAABiPTaxLXXYVFKoCZ/2jlnyWvmEBw8nNT9Spa6hMqfy4QAAJxAAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAABrMWufAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABBNsocEZFJgDx2NT1vcj012gKARvGAyNcX/+YbeNwbeEAAAAGcmV0aXJlAAAAAAAEAAAADQAAACBlGIMehS3SZiUnk+ViSzuC1ZTU6pIHHYyerT/BPLTKbgAAAAkAAAAAAAAAAAAAAAAABklgAAAACQAAAAAAAAAAAAAAAAAGTUkAAAANAAAAIAU1YW92MYMTe+6lXOo3EJnTQzvM544/HLSkL2h2oDUWAAAAAAAAAAAAAAAA",
+   "recheck_xdr": "AAAAAgAAAABiPTaxLXXYVFKoCZ/2jlnyWvmEBw8nNT9Spa6hMqfy4QAAJxAAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAABrMWurAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABBNsocEZFJgDx2NT1vcj012gKARvGAyNcX/+YbeNwbeEAAAAGcmV0aXJlAAAAAAAEAAAADQAAACBlGIMehS3SZiUnk+ViSzuC1ZTU6pIHHYyerT/BPLTKbgAAAAkAAAAAAAAAAAAAAAAABk88AAAACQAAAAAAAAAAAAAAAAAGUTEAAAANAAAAIAU1YW92MYMTe+6lXOo3EJnTQzvM544/HLSkL2h2oDUWAAAAAAAAAAAAAAAA"
+  },
+  "frozen-retire": {
+   "status": "REFUSED_IN_SIMULATION",
+   "error": "HostError: Error(Contract, #4)",
+   "simulated_at": 549,
+   "signatures": "none asked",
+   "tx_xdr": "AAAAAgAAAABiPTaxLXXYVFKoCZ/2jlnyWvmEBw8nNT9Spa6hMqfy4QAAJxAAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAABrMWufAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABBNsocEZFJgDx2NT1vcj012gKARvGAyNcX/+YbeNwbeEAAAAGcmV0aXJlAAAAAAAEAAAADQAAACD2dwzuKcdJcV1PbwSm4uKRVaYcssSrFZ3174fBSIeK2QAAAAkAAAAAAAAAAAAAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAJxAAAAANAAAAIEp6EQIpIyG3vHUbioRZoR+KhzMtKT3h9u41iuqJijExAAAAAAAAAAAAAAAA",
+   "recheck_xdr": "AAAAAgAAAABiPTaxLXXYVFKoCZ/2jlnyWvmEBw8nNT9Spa6hMqfy4QAAJxAAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAABrMWurAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABBNsocEZFJgDx2NT1vcj012gKARvGAyNcX/+YbeNwbeEAAAAGcmV0aXJlAAAAAAAEAAAADQAAACD2dwzuKcdJcV1PbwSm4uKRVaYcssSrFZ3174fBSIeK2QAAAAkAAAAAAAAAAAAAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAJxAAAAANAAAAIEp6EQIpIyG3vHUbioRZoR+KhzMtKT3h9u41iuqJijExAAAAAAAAAAAAAAAA"
+  },
+  "frozen-accrue": {
+   "status": "REFUSED_IN_SIMULATION",
+   "error": "HostError: Error(Contract, #4)",
+   "simulated_at": 549,
+   "signatures": "none asked",
+   "tx_xdr": "AAAAAgAAAAB7Kujqr63/pnIIAMcPcf2sk8nmrr2CfNQVrRgHpuMLWQAAJxAAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAABrMWufAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABBNsocEZFJgDx2NT1vcj012gKARvGAyNcX/+YbeNwbeEAAAAGYWNjcnVlAAAAAAAFAAAADQAAACD2dwzuKcdJcV1PbwSm4uKRVaYcssSrFZ3174fBSIeK2QAAAAUAAAAAAAAAAQAAAAkAAAAAAAAAAAAAAAAAp9jAAAAADQAAACA3dweRtl5riyCGD2PNHOXPz2kj7UYYRliy+VkuITZ5LwAAAAMAAAACAAAAAAAAAAAAAAAA",
+   "recheck_xdr": "AAAAAgAAAAB7Kujqr63/pnIIAMcPcf2sk8nmrr2CfNQVrRgHpuMLWQAAJxAAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAABrMWurAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABBNsocEZFJgDx2NT1vcj012gKARvGAyNcX/+YbeNwbeEAAAAGYWNjcnVlAAAAAAAFAAAADQAAACD2dwzuKcdJcV1PbwSm4uKRVaYcssSrFZ3174fBSIeK2QAAAAUAAAAAAAAAAQAAAAkAAAAAAAAAAAAAAAAAp9jAAAAADQAAACA3dweRtl5riyCGD2PNHOXPz2kj7UYYRliy+VkuITZ5LwAAAAMAAAACAAAAAAAAAAAAAAAA"
+  },
+  "accrue-replay": {
+   "status": "REFUSED_IN_SIMULATION",
+   "error": "HostError: Error(Contract, #8)",
+   "simulated_at": 549,
+   "signatures": "none asked",
+   "tx_xdr": "AAAAAgAAAAB7Kujqr63/pnIIAMcPcf2sk8nmrr2CfNQVrRgHpuMLWQAAJxAAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAABrMWufAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABBNsocEZFJgDx2NT1vcj012gKARvGAyNcX/+YbeNwbeEAAAAGYWNjcnVlAAAAAAAFAAAADQAAACBlGIMehS3SZiUnk+ViSzuC1ZTU6pIHHYyerT/BPLTKbgAAAAUAAAAAAAAAAQAAAAkAAAAAAAAAAAAAAAAYneFAAAAADQAAACATyS8qSnTNnx+s8OFqdH5FIfM5lZ+j9CeJ0egfWqq+EQAAAAMAAAACAAAAAAAAAAAAAAAA",
+   "recheck_xdr": "AAAAAgAAAAB7Kujqr63/pnIIAMcPcf2sk8nmrr2CfNQVrRgHpuMLWQAAJxAAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAABrMWurAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABBNsocEZFJgDx2NT1vcj012gKARvGAyNcX/+YbeNwbeEAAAAGYWNjcnVlAAAAAAAFAAAADQAAACBlGIMehS3SZiUnk+ViSzuC1ZTU6pIHHYyerT/BPLTKbgAAAAUAAAAAAAAAAQAAAAkAAAAAAAAAAAAAAAAYneFAAAAADQAAACATyS8qSnTNnx+s8OFqdH5FIfM5lZ+j9CeJ0egfWqq+EQAAAAMAAAACAAAAAAAAAAAAAAAA"
+  },
+  "accrue-outsider": {
+   "step": "accrue-outsider",
+   "hash": "43733985bd8be640dc91a4ab138aae2461fc74d0e8da376b0827611931fab1cb",
+   "status": "FAILED",
+   "ledger": 551,
+   "result": "txFailed/opInner/invokeHostFunction/invokeHostFunctionTrapped",
+   "fee_stroops": 14424,
+   "accepted_without_signature_check": true,
+   "unsigned_entries": 0,
+   "simulated_at": 549,
+   "tx_xdr": "AAAAAgAAAAC8I/mMxKimHC/j/ZbgUU75fnAJWKdzBaups85M2+t8sQAAJxAAAAINAAAABgAAAAEAAAAAAAAAAAAAAABrMWsnAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABBNsocEZFJgDx2NT1vcj012gKARvGAyNcX/+YbeNwbeEAAAAGYWNjcnVlAAAAAAAFAAAADQAAACBlGIMehS3SZiUnk+ViSzuC1ZTU6pIHHYyerT/BPLTKbgAAAAUAAAAAAAAAAgAAAAkAAAAAAAAAAAAAAAAYrSOAAAAADQAAACAvFCOmSm5bdOPZvo6lxRX74EwUZiVgEX+1RjJXfS0EigAAAAMAAAACAAAAAQAAAAIAAAAAAAAAAHsq6Oqvrf+mcggAxw9x/ayTyeauvYJ81BWtGAem4wtZfuytMOKY5PQAAAKJAAAAEAAAAAEAAAABAAAAEQAAAAEAAAACAAAADwAAAApwdWJsaWNfa2V5AAAAAAANAAAAILwj+YzEqKYcL+P9luBRTvl+cAlYp3MFq6mzzkzb63yxAAAADwAAAAlzaWduYXR1cmUAAAAAAAANAAAAQKLycx/Y8F3sLj4PMfHlCSCGByYx+kjD5PKIwUzwuRDWJ02dbpgh8Rt5eUCWrdC7m9OsRS41cDhEGbxGj0zk4AEAAAAAAAAAAQTbKHBGRSYA8djU9b3I9NdoCgEbxgMjXF//mG3jcG3hAAAABmFjY3J1ZQAAAAAABQAAAA0AAAAgZRiDHoUt0mYlJ5PlYks7gtWU1OqSBx2Mnq0/wTy0ym4AAAAFAAAAAAAAAAIAAAAJAAAAAAAAAAAAAAAAGK0jgAAAAA0AAAAgLxQjpkpuW3Tj2b6OpcUV++BMFGYlYBF/tUYyV30tBIoAAAADAAAAAgAAAAAAAAAAAAAAAA==",
+   "simulation_error": "HostError: Error(Auth, InvalidAction)"
+  },
+  "accrue-one-key": {
+   "step": "accrue-one-key",
+   "hash": "8871747ce014617c46b8831a3f433092d7774896325b3b841f00d4042e000d1d",
+   "status": "REJECTED_AT_SUBMIT",
+   "result": "txBadAuth",
+   "accepted_without_signature_check": true,
+   "unsigned_entries": 0,
+   "simulated_at": 551,
+   "tx_xdr": "AAAAAgAAAAB7Kujqr63/pnIIAMcPcf2sk8nmrr2CfNQVrRgHpuMLWQAAJxAAAAINAAAABgAAAAEAAAAAAAAAAAAAAABrMWspAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABBNsocEZFJgDx2NT1vcj012gKARvGAyNcX/+YbeNwbeEAAAAGYWNjcnVlAAAAAAAFAAAADQAAACBlGIMehS3SZiUnk+ViSzuC1ZTU6pIHHYyerT/BPLTKbgAAAAUAAAAAAAAAAgAAAAkAAAAAAAAAAAAAAAAYrSOAAAAADQAAACAvFCOmSm5bdOPZvo6lxRX74EwUZiVgEX+1RjJXfS0EigAAAAMAAAACAAAAAQAAAAAAAAAAAAAAAQTbKHBGRSYA8djU9b3I9NdoCgEbxgMjXF//mG3jcG3hAAAABmFjY3J1ZQAAAAAABQAAAA0AAAAgZRiDHoUt0mYlJ5PlYks7gtWU1OqSBx2Mnq0/wTy0ym4AAAAFAAAAAAAAAAIAAAAJAAAAAAAAAAAAAAAAGK0jgAAAAA0AAAAgLxQjpkpuW3Tj2b6OpcUV++BMFGYlYBF/tUYyV30tBIoAAAADAAAAAgAAAAAAAAAAAAAAAA=="
+  },
+  "retire-outsider": {
+   "step": "retire-outsider",
+   "hash": "6e58211bc733e57e0e848394dc0195e2f8e2b06a54adf328b06ed24021bb3129",
+   "status": "FAILED",
+   "ledger": 552,
+   "result": "txFailed/opInner/invokeHostFunction/invokeHostFunctionTrapped",
+   "fee_stroops": 18068,
+   "accepted_without_signature_check": true,
+   "unsigned_entries": 0,
+   "simulated_at": 551,
+   "tx_xdr": "AAAAAgAAAAC8I/mMxKimHC/j/ZbgUU75fnAJWKdzBaups85M2+t8sQAAJxAAAAINAAAABwAAAAEAAAAAAAAAAAAAAABrMWspAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABBNsocEZFJgDx2NT1vcj012gKARvGAyNcX/+YbeNwbeEAAAAGcmV0aXJlAAAAAAAEAAAADQAAACBlGIMehS3SZiUnk+ViSzuC1ZTU6pIHHYyerT/BPLTKbgAAAAkAAAAAAAAAAAAAAAAABklgAAAACQAAAAAAAAAAAAAAAAAGTUgAAAANAAAAIP3/SJxSdXEDpK46VE1un4pgkxfcBSq3LNEa+MAvu4HIAAAAAQAAAAIAAAAAAAAAAGI9NrEtddhUUqgJn/aOWfJa+YQHDyc1P1KlrqEyp/LhIPzK7uMVsvcAAAKLAAAAEAAAAAEAAAABAAAAEQAAAAEAAAACAAAADwAAAApwdWJsaWNfa2V5AAAAAAANAAAAILwj+YzEqKYcL+P9luBRTvl+cAlYp3MFq6mzzkzb63yxAAAADwAAAAlzaWduYXR1cmUAAAAAAAANAAAAQAFl4ba7X5qVHvLecFs1hXXIxyhYl6cbf7Tr6WCmfrlnLQplVJfMCFHqGKWWEoM6YY525Itq0C157dNnPQIEYgoAAAAAAAAAAQTbKHBGRSYA8djU9b3I9NdoCgEbxgMjXF//mG3jcG3hAAAABnJldGlyZQAAAAAABAAAAA0AAAAgZRiDHoUt0mYlJ5PlYks7gtWU1OqSBx2Mnq0/wTy0ym4AAAAJAAAAAAAAAAAAAAAAAAZJYAAAAAkAAAAAAAAAAAAAAAAABk1IAAAADQAAACD9/0icUnVxA6SuOlRNbp+KYJMX3AUqtyzRGvjAL7uByAAAAAAAAAAAAAAAAA==",
+   "simulation_error": "HostError: Error(Auth, InvalidAction)"
+  },
+  "issuer-payment": {
+   "step": "issuer-payment",
+   "hash": "d0c058d5d93792cb6080899cbdcba79f255d736b33fac2c22a5be5859cb80acf",
+   "status": "REJECTED_AT_SUBMIT",
+   "result": "txBadAuth",
+   "tx_xdr": "AAAAAgAAAAB03f3UFJRK/Tc1vJwKgp5s6EoZXayCyAgXSOE04GO6JgAAJxAAAAINAAAAAwAAAAEAAAAAAAAAAAAAAABrMWsqAAAAAAAAAAEAAAAAAAAAAQAAAAC8I/mMxKimHC/j/ZbgUU75fnAJWKdzBaups85M2+t8sQAAAAJSRUZURVNUMQAAAAAAAAAAdN391BSUSv03NbycCoKebOhKGV2sgsgIF0jhNOBjuiYAAAAAAJiWgAAAAAAAAAAA"
+  },
+  "issuer-mint": {
+   "step": "issuer-mint",
+   "hash": "a396bbb0aea5cf62e4a7a70627e386d79096b6c185f26fdbb9b8b83f7ec2fbbd",
+   "status": "FAILED",
+   "ledger": 553,
+   "result": "txFailed/opInner/invokeHostFunction/invokeHostFunctionTrapped",
+   "fee_stroops": 13374,
+   "accepted_without_signature_check": true,
+   "unsigned_entries": 0,
+   "simulated_at": 552,
+   "tx_xdr": "AAAAAgAAAAC8I/mMxKimHC/j/ZbgUU75fnAJWKdzBaups85M2+t8sQAAJxAAAAINAAAACAAAAAEAAAAAAAAAAAAAAABrMWsqAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABCDUJsZYV/Ju7uv9uZyNJBoXMh3xToIP2KTFo8HJg3qAAAAAEbWludAAAAAIAAAASAAAAAAAAAAC8I/mMxKimHC/j/ZbgUU75fnAJWKdzBaups85M2+t8sQAAAAoAAAAAAAAAAAAAAAAAAAAKAAAAAQAAAAIAAAABBNsocEZFJgDx2NT1vcj012gKARvGAyNcX/+YbeNwbeF0oVYdRR7kAQAAAowAAAAQAAAAAQAAAAEAAAARAAAAAQAAAAIAAAAPAAAACnB1YmxpY19rZXkAAAAAAA0AAAAgdN391BSUSv03NbycCoKebOhKGV2sgsgIF0jhNOBjuiYAAAAPAAAACXNpZ25hdHVyZQAAAAAAAA0AAABAb7ztjdrO9kgNOg2MADXhFfa6MNjnr68q2udsvMI44BT/ozdKxW8mhvJtpCkDWziH8IR8BRD8hEh8WfeqJ/eKBgAAAAAAAAABCDUJsZYV/Ju7uv9uZyNJBoXMh3xToIP2KTFo8HJg3qAAAAAEbWludAAAAAIAAAASAAAAAAAAAAC8I/mMxKimHC/j/ZbgUU75fnAJWKdzBaups85M2+t8sQAAAAoAAAAAAAAAAAAAAAAAAAAKAAAAAAAAAAAAAAAA",
+   "simulation_error": "HostError: Error(Auth, InvalidAction)"
+  }
+ },
+ "controls": [
+  {
+   "id": "P0",
+   "title": "the attempts changed nothing in the published contract, and the outsiders held 0 QWATT",
+   "pass": true,
+   "detail": "identical before and after; held 0 and 0"
+  },
+  {
+   "id": "C0",
+   "title": "the refused attempts changed nothing: sites, contract balances, the outsider's balance",
+   "pass": true,
+   "detail": "identical before and after"
+  },
+  {
+   "id": "C1",
+   "title": "the next accrual, signed with both relay keys, is accepted",
+   "pass": true,
+   "detail": "SUCCESS"
+  },
+  {
+   "id": "C2",
+   "title": "the next range, with a new statement and the responsible account's signature, is accepted",
+   "pass": true,
+   "detail": "SUCCESS"
+  },
+  {
+   "id": "C3",
+   "title": "once governance unfreezes the site, it accepts a statement",
+   "pass": true,
+   "detail": "SUCCESS, SUCCESS"
+  },
+  {
+   "id": "C4",
+   "title": "nothing is left outstanding: the contract and the outsider hold 0",
+   "pass": true,
+   "detail": "0, 0, 0"
+  }
+ ],
+ "observations": [
+  {
+   "key": "bid",
+   "title": "An offer to acquire units on the network's exchange",
+   "status": "SUCCESS",
+   "hash": "8dda1cb1582a4d034b9ac1aebd9b0344384d40d9d72a1de4de53bacb301b77ec",
+   "ledger": 554,
+   "cancelled": "SUCCESS",
+   "note": "The network accepts it, because the issuers set no authorization flag. It cannot fill, since no account holds a unit. The run cancelled it."
+  }
+ ],
+ "state": {
+  "published": {
+   "before": {
+    "open_site": {
+     "accrual_digest": "82b6460ecffb5ba63772ddf148dfc6abb6ef0d6d44c9fe9e1bfb7643d1b6eeb8",
+     "accrued_wh": "3285",
+     "class": 0,
+     "cumulative_mwh": "3285741",
+     "frozen": false,
+     "next_seq": "2",
+     "responsible": "GDOUUPRTAJBZGCAQSLSD5AMUDZCLBSVS4D7K4EQM3ZIUGPFCVOWFK55Q",
+     "retired_wh": "0",
+     "retirements": 0
+    },
+    "stated_site": {
+     "accrual_digest": "e38bded13054d81593731f1fd444f1de6c58aad1d07cca53e580d63e5bb320b4",
+     "accrued_wh": "412000",
+     "class": 0,
+     "cumulative_mwh": "412000000",
+     "frozen": false,
+     "next_seq": "1",
+     "responsible": "GDOUUPRTAJBZGCAQSLSD5AMUDZCLBSVS4D7K4EQM3ZIUGPFCVOWFK55Q",
+     "retired_wh": "412000",
+     "retirements": 1
+    },
+    "contract_QWATT": "0",
+    "contract_QWA0SIM": "0"
+   },
+   "after": {
+    "open_site": {
+     "accrual_digest": "82b6460ecffb5ba63772ddf148dfc6abb6ef0d6d44c9fe9e1bfb7643d1b6eeb8",
+     "accrued_wh": "3285",
+     "class": 0,
+     "cumulative_mwh": "3285741",
+     "frozen": false,
+     "next_seq": "2",
+     "responsible": "GDOUUPRTAJBZGCAQSLSD5AMUDZCLBSVS4D7K4EQM3ZIUGPFCVOWFK55Q",
+     "retired_wh": "0",
+     "retirements": 0
+    },
+    "stated_site": {
+     "accrual_digest": "e38bded13054d81593731f1fd444f1de6c58aad1d07cca53e580d63e5bb320b4",
+     "accrued_wh": "412000",
+     "class": 0,
+     "cumulative_mwh": "412000000",
+     "frozen": false,
+     "next_seq": "1",
+     "responsible": "GDOUUPRTAJBZGCAQSLSD5AMUDZCLBSVS4D7K4EQM3ZIUGPFCVOWFK55Q",
+     "retired_wh": "412000",
+     "retirements": 1
+    },
+    "contract_QWATT": "0",
+    "contract_QWA0SIM": "0"
+   }
+  },
+  "throwaway": {
+   "before": {
+    "live": {
+     "accrual_digest": "7e08ac91400ef10cc0dffa839d0a21c60533f81fd92e6d10a96e3b1b45914504",
+     "accrued_wh": "413000",
+     "class": 1,
+     "cumulative_mwh": "413000000",
+     "frozen": false,
+     "next_seq": "2",
+     "responsible": "GBRD2NVRFV25QVCSVAEZ75UOLHZFV6MEA4HSONJ7KKS25IJSU7ZOCPA6",
+     "retired_wh": "412000",
+     "retirements": 1
+    },
+    "simulated": {
+     "accrual_digest": "ae7657282fa4f8421b6f04f0600d0f042b4c50aeae1a14c9f9153b285559c390",
+     "accrued_wh": "5000",
+     "class": 0,
+     "cumulative_mwh": "5000000",
+     "frozen": false,
+     "next_seq": "1",
+     "responsible": "GBRD2NVRFV25QVCSVAEZ75UOLHZFV6MEA4HSONJ7KKS25IJSU7ZOCPA6",
+     "retired_wh": "0",
+     "retirements": 0
+    },
+    "frozen": {
+     "accrual_digest": "d6fa27a1f66a0fc2deff05ae83b9f80ba610fb2d12ddd54ed9585b55d207d623",
+     "accrued_wh": "10000",
+     "class": 1,
+     "cumulative_mwh": "10000000",
+     "frozen": true,
+     "next_seq": "1",
+     "responsible": "GBRD2NVRFV25QVCSVAEZ75UOLHZFV6MEA4HSONJ7KKS25IJSU7ZOCPA6",
+     "retired_wh": "0",
+     "retirements": 0
+    },
+    "contract_live": "0",
+    "contract_sim": "0",
+    "outsider_live": "0"
+   },
+   "after": {
+    "live": {
+     "accrual_digest": "7e08ac91400ef10cc0dffa839d0a21c60533f81fd92e6d10a96e3b1b45914504",
+     "accrued_wh": "413000",
+     "class": 1,
+     "cumulative_mwh": "413000000",
+     "frozen": false,
+     "next_seq": "2",
+     "responsible": "GBRD2NVRFV25QVCSVAEZ75UOLHZFV6MEA4HSONJ7KKS25IJSU7ZOCPA6",
+     "retired_wh": "412000",
+     "retirements": 1
+    },
+    "simulated": {
+     "accrual_digest": "ae7657282fa4f8421b6f04f0600d0f042b4c50aeae1a14c9f9153b285559c390",
+     "accrued_wh": "5000",
+     "class": 0,
+     "cumulative_mwh": "5000000",
+     "frozen": false,
+     "next_seq": "1",
+     "responsible": "GBRD2NVRFV25QVCSVAEZ75UOLHZFV6MEA4HSONJ7KKS25IJSU7ZOCPA6",
+     "retired_wh": "0",
+     "retirements": 0
+    },
+    "frozen": {
+     "accrual_digest": "d6fa27a1f66a0fc2deff05ae83b9f80ba610fb2d12ddd54ed9585b55d207d623",
+     "accrued_wh": "10000",
+     "class": 1,
+     "cumulative_mwh": "10000000",
+     "frozen": true,
+     "next_seq": "1",
+     "responsible": "GBRD2NVRFV25QVCSVAEZ75UOLHZFV6MEA4HSONJ7KKS25IJSU7ZOCPA6",
+     "retired_wh": "0",
+     "retirements": 0
+    },
+    "contract_live": "0",
+    "contract_sim": "0",
+    "outsider_live": "0"
+   },
+   "end": {
+    "live": {
+     "accrual_digest": "bb3c5d7dbf33cdfed15e96e21f72b283983f4bd2765e96e05344eebaa1f060b9",
+     "accrued_wh": "414000",
+     "class": 1,
+     "cumulative_mwh": "414000000",
+     "frozen": false,
+     "next_seq": "3",
+     "responsible": "GBRD2NVRFV25QVCSVAEZ75UOLHZFV6MEA4HSONJ7KKS25IJSU7ZOCPA6",
+     "retired_wh": "413500",
+     "retirements": 2
+    },
+    "simulated": {
+     "accrual_digest": "ae7657282fa4f8421b6f04f0600d0f042b4c50aeae1a14c9f9153b285559c390",
+     "accrued_wh": "5000",
+     "class": 0,
+     "cumulative_mwh": "5000000",
+     "frozen": false,
+     "next_seq": "1",
+     "responsible": "GBRD2NVRFV25QVCSVAEZ75UOLHZFV6MEA4HSONJ7KKS25IJSU7ZOCPA6",
+     "retired_wh": "0",
+     "retirements": 0
+    },
+    "frozen": {
+     "accrual_digest": "d6fa27a1f66a0fc2deff05ae83b9f80ba610fb2d12ddd54ed9585b55d207d623",
+     "accrued_wh": "10000",
+     "class": 1,
+     "cumulative_mwh": "10000000",
+     "frozen": true,
+     "next_seq": "1",
+     "responsible": "GBRD2NVRFV25QVCSVAEZ75UOLHZFV6MEA4HSONJ7KKS25IJSU7ZOCPA6",
+     "retired_wh": "5000",
+     "retirements": 1
+    },
+    "contract_live": "0",
+    "contract_sim": "0",
+    "outsider_live": "0"
+   }
+  }
+ },
+ "transactions": [
+  {
+   "step": "standin-accounts",
+   "hash": "1b4554ecc2eea002d3916a3b2449b1cee7d41e079fdc17a77c4d97225d28462a",
+   "status": "SUCCESS",
+   "local_only": true,
+   "ledger": 507,
+   "result": "txSuccess/opInner/createAccount/createAccountSuccess",
+   "fee_stroops": 700
+  },
+  {
+   "step": "standin-wasm-upload",
+   "hash": "27fb9fbefdbe0cee65f7d4794093a57333716031e8e8b4fb038ab3fc0cb44888",
+   "status": "SUCCESS",
+   "local_only": true,
+   "ledger": 508,
+   "result": "txSuccess/opInner/invokeHostFunction/invokeHostFunctionSuccess",
+   "fee_stroops": 36418
+  },
+  {
+   "step": "standin-gov-setup",
+   "hash": "69ca1bf049d5f7be6f334e94aecd7ea907be9499bc91c558a9141fb632b422d6",
+   "status": "SUCCESS",
+   "local_only": true,
+   "ledger": 509,
+   "result": "txSuccess/opInner/setOptions/setOptionsSuccess",
+   "fee_stroops": 400
+  },
+  {
+   "step": "standin-relay-setup",
+   "hash": "63ffe8a5fb3e7bebe30747e03ab03804c99a3e7e9af28bdcbf33320c4e45c5e1",
+   "status": "SUCCESS",
+   "local_only": true,
+   "ledger": 510,
+   "result": "txSuccess/opInner/setOptions/setOptionsSuccess",
+   "fee_stroops": 300
+  },
+  {
+   "step": "standin-asset-live",
+   "hash": "9229d72bffc227b2d355507d2d807eaf6612fe7cb862a095fbe345485bfd99e1",
+   "status": "SUCCESS",
+   "local_only": true,
+   "ledger": 511,
+   "result": "txSuccess/opInner/invokeHostFunction/invokeHostFunctionSuccess",
+   "fee_stroops": 51711
+  },
+  {
+   "step": "standin-asset-sim",
+   "hash": "c472700f56f50c0d4357c5be21ae35409b6e500c7b2a0f7be25a8b7a251150bc",
+   "status": "SUCCESS",
+   "local_only": true,
+   "ledger": 512,
+   "result": "txSuccess/opInner/invokeHostFunction/invokeHostFunctionSuccess",
+   "fee_stroops": 51711
+  },
+  {
+   "step": "standin-contract",
+   "hash": "2c01ed47ee5c4ff675aa13845425e5b0faa26c7d8c8f996e163f86ceeee35de5",
+   "status": "SUCCESS",
+   "local_only": true,
+   "ledger": 513,
+   "result": "txSuccess/opInner/invokeHostFunction/invokeHostFunctionSuccess",
+   "fee_stroops": 184052
+  },
+  {
+   "step": "standin-admin-live",
+   "hash": "8a22de11ad5c756fa301ace5c138720ca36b206572c1487bc5d411f804c9501e",
+   "status": "SUCCESS",
+   "local_only": true,
+   "ledger": 514,
+   "result": "txSuccess/opInner/invokeHostFunction/invokeHostFunctionSuccess",
+   "fee_stroops": 3786
+  },
+  {
+   "step": "standin-admin-sim",
+   "hash": "96691ac2ffd6ba30b33f3051607338a8ade521d711722e9a82ebe2fee4dc350e",
+   "status": "SUCCESS",
+   "local_only": true,
+   "ledger": 515,
+   "result": "txSuccess/opInner/invokeHostFunction/invokeHostFunctionSuccess",
+   "fee_stroops": 3786
+  },
+  {
+   "step": "standin-lock-live",
+   "hash": "36092a6b2994500749750fc82bb3deedbcb463d971de164003a0cdbf56a4dc8a",
+   "status": "SUCCESS",
+   "local_only": true,
+   "ledger": 516,
+   "result": "txSuccess/opInner/setOptions/setOptionsSuccess",
+   "fee_stroops": 100
+  },
+  {
+   "step": "standin-lock-sim",
+   "hash": "8f30a2cbb1422441ba4c72e9fc4a044bd9aaa6b217f03a7f5a7f1c7ffc3e0307",
+   "status": "SUCCESS",
+   "local_only": true,
+   "ledger": 517,
+   "result": "txSuccess/opInner/setOptions/setOptionsSuccess",
+   "fee_stroops": 100
+  },
+  {
+   "step": "standin-site-open",
+   "hash": "6b3a474225d3b32261f6826b67085afc4dc26f548ff39b7e5d18f15e6af37590",
+   "status": "SUCCESS",
+   "local_only": true,
+   "ledger": 518,
+   "result": "txSuccess/opInner/invokeHostFunction/invokeHostFunctionSuccess",
+   "fee_stroops": 208761
+  },
+  {
+   "step": "standin-site-stated",
+   "hash": "bffd1eff7d7d645f732ded7fc29c14bb80bb6c5f2eaa4e6ca0a01ba9e8d89bdb",
+   "status": "SUCCESS",
+   "local_only": true,
+   "ledger": 519,
+   "result": "txSuccess/opInner/invokeHostFunction/invokeHostFunctionSuccess",
+   "fee_stroops": 208761
+  },
+  {
+   "step": "standin-accrue-open-0",
+   "hash": "a3264340d37798d130b240e653553bed00218e35ad5bef38494e3e20ddad652c",
+   "status": "SUCCESS",
+   "local_only": true,
+   "ledger": 520,
+   "result": "txSuccess/opInner/invokeHostFunction/invokeHostFunctionSuccess",
+   "fee_stroops": 5386
+  },
+  {
+   "step": "standin-accrue-open-1",
+   "hash": "1e61b3e00b7cd3a87dd572cc43edc874c3468dbbf9c1fc9d19ee9eb3e8cc1257",
+   "status": "SUCCESS",
+   "local_only": true,
+   "ledger": 521,
+   "result": "txSuccess/opInner/invokeHostFunction/invokeHostFunctionSuccess",
+   "fee_stroops": 5386
+  },
+  {
+   "step": "standin-accrue-stated-0",
+   "hash": "88b394786668c00f053640d9fea4e3c33445a4c0265ddb5ef04ccae821aee455",
+   "status": "SUCCESS",
+   "local_only": true,
+   "ledger": 522,
+   "result": "txSuccess/opInner/invokeHostFunction/invokeHostFunctionSuccess",
+   "fee_stroops": 5386
+  },
+  {
+   "step": "standin-retire-stated-0",
+   "hash": "40983dbba2df3c1dd46e53e71da683081c716a6903156600d755a7d14cf6296f",
+   "status": "SUCCESS",
+   "local_only": true,
+   "ledger": 523,
+   "result": "txSuccess/opInner/invokeHostFunction/invokeHostFunctionSuccess",
+   "fee_stroops": 262837
+  },
+  {
+   "step": "accounts",
+   "hash": "24294b8b885e6f0a8d390c6e3c0c92eedc172b458693f0c39b6c5cfbe2bca914",
+   "status": "SUCCESS",
+   "ledger": 525,
+   "result": "txSuccess/opInner/createAccount/createAccountSuccess",
+   "fee_stroops": 700
+  },
+  {
+   "step": "published-trustlines",
+   "hash": "4bf9d5fb485fe3baf3bf2a6c313b825a4a2e587fc442f7f1091271d43b874773",
+   "status": "SUCCESS",
+   "ledger": 526,
+   "result": "txSuccess/opInner/changeTrust/changeTrustSuccess",
+   "fee_stroops": 200
+  },
+  {
+   "step": "payment",
+   "hash": "67f3db158b1bae1955378b66ab89fc7fa2c0363417305fb959bedca1dba43d5f",
+   "status": "FAILED",
+   "ledger": 527,
+   "result": "txFailed/opInner/payment/paymentUnderfunded",
+   "fee_stroops": 100
+  },
+  {
+   "step": "offer",
+   "hash": "6a1a27104a2f87044f610d34e8ceb083bd554b48ec8a161877d556cae847412e",
+   "status": "FAILED",
+   "ledger": 528,
+   "result": "txFailed/opInner/manageSellOffer/manageSellOfferUnderfunded",
+   "fee_stroops": 100
+  },
+  {
+   "step": "published-trustlines-removed",
+   "hash": "0d8985cde4ff8792b9e2ce3ca493e4b48146065bb22c9e5326d11ff9c8bf75e6",
+   "status": "SUCCESS",
+   "ledger": 529,
+   "result": "txSuccess/opInner/changeTrust/changeTrustSuccess",
+   "fee_stroops": 200
+  },
+  {
+   "step": "gov-setup",
+   "hash": "163bb0adcc0b4d07ef13b96fef206d54c4432bf094392d11059266a1d69fa9f6",
+   "status": "SUCCESS",
+   "ledger": 530,
+   "result": "txSuccess/opInner/setOptions/setOptionsSuccess",
+   "fee_stroops": 400
+  },
+  {
+   "step": "relay-setup",
+   "hash": "cb3332dad1e7ef6ed53bc4429d379f43557d4e27831a15ad46fde3106c2eae1b",
+   "status": "SUCCESS",
+   "ledger": 531,
+   "result": "txSuccess/opInner/setOptions/setOptionsSuccess",
+   "fee_stroops": 300
+  },
+  {
+   "step": "asset-live",
+   "hash": "93de6da4c966da28d267503fcce4be231bed648439ee8feaca6cde325d8f6920",
+   "status": "SUCCESS",
+   "ledger": 532,
+   "result": "txSuccess/opInner/invokeHostFunction/invokeHostFunctionSuccess",
+   "fee_stroops": 52101
+  },
+  {
+   "step": "asset-sim",
+   "hash": "282d787bd705a7e4d37134d012f934a6e4372f9ce914327e61c66a7dc9437c3b",
+   "status": "SUCCESS",
+   "ledger": 533,
+   "result": "txSuccess/opInner/invokeHostFunction/invokeHostFunctionSuccess",
+   "fee_stroops": 52101
+  },
+  {
+   "step": "contract",
+   "hash": "2b83062b7074015696f2bd326c0ef4f9fa83435e4163f2f5117a238d63746c31",
+   "status": "SUCCESS",
+   "ledger": 534,
+   "result": "txSuccess/opInner/invokeHostFunction/invokeHostFunctionSuccess",
+   "fee_stroops": 184052
+  },
+  {
+   "step": "admin-live",
+   "hash": "1d209bbe0cc03e62529592016c85c548b7ed43f251a1d645be8fcc4f83da7fe0",
+   "status": "SUCCESS",
+   "ledger": 535,
+   "result": "txSuccess/opInner/invokeHostFunction/invokeHostFunctionSuccess",
+   "fee_stroops": 3798
+  },
+  {
+   "step": "admin-sim",
+   "hash": "9ac88320af0f8d7bb7030fc12fb899747f09d26f715d28998d24e3745b9724e6",
+   "status": "SUCCESS",
+   "ledger": 536,
+   "result": "txSuccess/opInner/invokeHostFunction/invokeHostFunctionSuccess",
+   "fee_stroops": 3798
+  },
+  {
+   "step": "lock-live",
+   "hash": "7f92e220bb7dbd38322307ddaf669c85f1956b56898abf989c4e1e2816719716",
+   "status": "SUCCESS",
+   "ledger": 537,
+   "result": "txSuccess/opInner/setOptions/setOptionsSuccess",
+   "fee_stroops": 100
+  },
+  {
+   "step": "lock-sim",
+   "hash": "c9739646b76bac6d9370164ee4a4ef5faf99374f321bceff96a4035841314ce9",
+   "status": "SUCCESS",
+   "ledger": 538,
+   "result": "txSuccess/opInner/setOptions/setOptionsSuccess",
+   "fee_stroops": 100
+  },
+  {
+   "step": "site-live",
+   "hash": "6298becadbf315dfbc55e71c91a96759cfd73464122d198e9f5c428e29059a5e",
+   "status": "SUCCESS",
+   "ledger": 539,
+   "result": "txSuccess/opInner/invokeHostFunction/invokeHostFunctionSuccess",
+   "fee_stroops": 208761
+  },
+  {
+   "step": "site-sim",
+   "hash": "9e8a9842e776c58a27939d9a1fb845c65ab69bdbed5044569fae786b7a6898e7",
+   "status": "SUCCESS",
+   "ledger": 540,
+   "result": "txSuccess/opInner/invokeHostFunction/invokeHostFunctionSuccess",
+   "fee_stroops": 208761
+  },
+  {
+   "step": "site-frozen",
+   "hash": "681f189f2ee59d1361d793204d7f94283b7c2cb7ee1a5dbffad3ccbc6141a35a",
+   "status": "SUCCESS",
+   "ledger": 541,
+   "result": "txSuccess/opInner/invokeHostFunction/invokeHostFunctionSuccess",
+   "fee_stroops": 208761
+  },
+  {
+   "step": "accrue-live-0",
+   "hash": "8db9d397fac178735d54c5cd89cd5ffc512f11f8896f0de0319d130e28d5fdd2",
+   "status": "SUCCESS",
+   "ledger": 543,
+   "result": "txSuccess/opInner/invokeHostFunction/invokeHostFunctionSuccess",
+   "fee_stroops": 5386
+  },
+  {
+   "step": "accrue-live-1",
+   "hash": "53e20ddc7823a202ae667b8eccfd8cb900d2b6d7038ef8bb2f6cfcce7402e9ae",
+   "status": "SUCCESS",
+   "ledger": 544,
+   "result": "txSuccess/opInner/invokeHostFunction/invokeHostFunctionSuccess",
+   "fee_stroops": 5386
+  },
+  {
+   "step": "accrue-sim-0",
+   "hash": "f99d84f86edf82c2bdf0f5150b70736039ae6ea3ec1b9a27c15c023452f0e021",
+   "status": "SUCCESS",
+   "ledger": 545,
+   "result": "txSuccess/opInner/invokeHostFunction/invokeHostFunctionSuccess",
+   "fee_stroops": 5386
+  },
+  {
+   "step": "accrue-frozen-0",
+   "hash": "7008a735dc69b4d3fcb3a6a573358a63bcdf956c90eb0b79cb320f7076e9b742",
+   "status": "SUCCESS",
+   "ledger": 546,
+   "result": "txSuccess/opInner/invokeHostFunction/invokeHostFunctionSuccess",
+   "fee_stroops": 5386
+  },
+  {
+   "step": "retire-live-0",
+   "hash": "5c344c10de0f1d1ab7c9aac1e1dbfbaa9e486a227b28f153468994929191e241",
+   "status": "SUCCESS",
+   "ledger": 547,
+   "result": "txSuccess/opInner/invokeHostFunction/invokeHostFunctionSuccess",
+   "fee_stroops": 262856
+  },
+  {
+   "step": "freeze",
+   "hash": "5b1204da3cee5b80217ba4276ed9d96e74a83ac766e54f44f266713df527e064",
+   "status": "SUCCESS",
+   "ledger": 548,
+   "result": "txSuccess/opInner/invokeHostFunction/invokeHostFunctionSuccess",
+   "fee_stroops": 3902
+  },
+  {
+   "step": "throwaway-trustline",
+   "hash": "7724d9381a4422f7241aeceb21fc73ae2664bf74aaf1a80a16cbba75f84a02c6",
+   "status": "SUCCESS",
+   "ledger": 549,
+   "result": "txSuccess/opInner/changeTrust/changeTrustSuccess",
+   "fee_stroops": 100
+  },
+  {
+   "step": "accrue-outsider",
+   "hash": "43733985bd8be640dc91a4ab138aae2461fc74d0e8da376b0827611931fab1cb",
+   "status": "FAILED",
+   "ledger": 551,
+   "result": "txFailed/opInner/invokeHostFunction/invokeHostFunctionTrapped",
+   "fee_stroops": 14424
+  },
+  {
+   "step": "accrue-one-key",
+   "hash": "8871747ce014617c46b8831a3f433092d7774896325b3b841f00d4042e000d1d",
+   "status": "REJECTED_AT_SUBMIT",
+   "result": "txBadAuth"
+  },
+  {
+   "step": "retire-outsider",
+   "hash": "6e58211bc733e57e0e848394dc0195e2f8e2b06a54adf328b06ed24021bb3129",
+   "status": "FAILED",
+   "ledger": 552,
+   "result": "txFailed/opInner/invokeHostFunction/invokeHostFunctionTrapped",
+   "fee_stroops": 18068
+  },
+  {
+   "step": "issuer-payment",
+   "hash": "d0c058d5d93792cb6080899cbdcba79f255d736b33fac2c22a5be5859cb80acf",
+   "status": "REJECTED_AT_SUBMIT",
+   "result": "txBadAuth"
+  },
+  {
+   "step": "issuer-mint",
+   "hash": "a396bbb0aea5cf62e4a7a70627e386d79096b6c185f26fdbb9b8b83f7ec2fbbd",
+   "status": "FAILED",
+   "ledger": 553,
+   "result": "txFailed/opInner/invokeHostFunction/invokeHostFunctionTrapped",
+   "fee_stroops": 13374
+  },
+  {
+   "step": "bid",
+   "hash": "8dda1cb1582a4d034b9ac1aebd9b0344384d40d9d72a1de4de53bacb301b77ec",
+   "status": "SUCCESS",
+   "ledger": 554,
+   "result": "txSuccess/opInner/manageBuyOffer/manageBuyOfferSuccess",
+   "fee_stroops": 100
+  },
+  {
+   "step": "bid-cancelled",
+   "hash": "068cdd1c1390e38b8986dce479653ea7ccfd6c8a7b2458ad4a26065477fe4ad7",
+   "status": "SUCCESS",
+   "ledger": 555,
+   "result": "txSuccess/opInner/manageBuyOffer/manageBuyOfferSuccess",
+   "fee_stroops": 100
+  },
+  {
+   "step": "control-accrue",
+   "hash": "ecc693cca615718018264d40d36c1ed61d7ec478bc9e78bb9257e1c23ce61b34",
+   "status": "SUCCESS",
+   "ledger": 556,
+   "result": "txSuccess/opInner/invokeHostFunction/invokeHostFunctionSuccess",
+   "fee_stroops": 5386
+  },
+  {
+   "step": "control-retire",
+   "hash": "c65df2a136065aa104553728b88f7fed873908fb66e579a4e5a7aeba2452169b",
+   "status": "SUCCESS",
+   "ledger": 557,
+   "result": "txSuccess/opInner/invokeHostFunction/invokeHostFunctionSuccess",
+   "fee_stroops": 171721
+  },
+  {
+   "step": "control-unfreeze",
+   "hash": "56730d8bc3d262a808bba3e78c2277971f900649314754e68cb379ba1e0edce0",
+   "status": "SUCCESS",
+   "ledger": 558,
+   "result": "txSuccess/opInner/invokeHostFunction/invokeHostFunctionSuccess",
+   "fee_stroops": 3902
+  },
+  {
+   "step": "control-unfrozen-retire",
+   "hash": "42c1c53171a887451fc066455fd213bb9feb7b80cac6f7ab90702878683dadaf",
+   "status": "SUCCESS",
+   "ledger": 560,
+   "result": "txSuccess/opInner/invokeHostFunction/invokeHostFunctionSuccess",
+   "fee_stroops": 167353
+  },
+  {
+   "step": "refreeze",
+   "hash": "d1786df5d7cef844bcb95b34f77bfb1d77d53622cad5d04fd1e2c4ad2edc095d",
+   "status": "SUCCESS",
+   "ledger": 561,
+   "result": "txSuccess/opInner/invokeHostFunction/invokeHostFunctionSuccess",
+   "fee_stroops": 3902
+  }
+ ],
+ "summary": {
+  "refused_as_expected": 12,
+  "total": 12,
+  "controls_passed": 6,
+  "controls": 6,
+  "transactions_sent": 36
+ }
+}
