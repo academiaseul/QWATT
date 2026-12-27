@@ -1,18 +1,18 @@
 # Instaward #2 · Deliverable 2 evidence · statements and flows on testnet
 
-**Flows A and C are done: each has its published statement and its transaction on Stellar testnet, recorded on Sat 26 Dec 2026. Flow B was optional and was not done. The page to record a statement works against the real testnet, including one signature made in the Freighter wallet. The week 2 video and public post do not exist yet. All the energy is simulated (class QWA0SIM); nothing here is real generation.**
+**Flows A and C are done: each has its published statement and its transaction on Stellar testnet, recorded on Sat 26 Dec 2026. Flow B was optional and was not done. The page to record a statement works against the real testnet, including one signature made in the Freighter wallet. The week 2 [video](https://youtu.be/Rh9ap5z7SAU) and [post](https://x.com/ch1ngukim/status/2137283558116880891) were published on Sun 27 Dec. All the energy is simulated (class QWA0SIM); nothing here is real generation.**
 
-- **Date:** Sat 26 Dec 2026 (Day 13). Due Sun 27 Dec. The chain, feed and log facts below were read between 14:45 and 14:50 UTC on 26 Dec from Horizon testnet, the testnet RPC and the public repositories, with public `main` at `f55a077`.
+- **Date:** Sat 26 Dec 2026 (Day 13), updated Sun 27 Dec. Due Sun 27 Dec. The chain, feed and log facts below were read between 14:45 and 14:50 UTC on 26 Dec from Horizon testnet, the testnet RPC and the public repositories, with public `main` at `f55a077`.
 - **Source of the promise:** [`instaward-2.html`](../instaward-2.html), section 04, "Deliverable 2 · Week 2 (21–27 Dec)". One row per promise below.
 - **Contract:** `CDF2DG5BZPX2PNSJNVCAW7DZPFR6NV6WM5BKDUSY5Q5COGZBDIPDFTCF`, a prototype ([`evidence/testnet/contract.json`](../evidence/testnet/contract.json)).
 - **Scope:** Stellar testnet only, simulated data, assurance A0. QWATT is not electricity, not an investment, not a REC and not a carbon credit.
 - **What rests on the founders' word:** the chain shows which key signed, not which person or which program. Who signed, and with which wallet, is reported by the founders.
 
-> **Resumen.** Los flujos A y C están hechos: cada uno tiene su constancia publicada y su transacción en Stellar testnet, del sábado 26 de diciembre de 2026. El flujo B era opcional y no se hizo. La página para registrar constancias funcionó con la testnet real, incluida una firma hecha en la billetera Freighter. Faltan el video y la publicación de la semana 2.
+> **Resumen.** Los flujos A y C están hechos: cada uno tiene su constancia publicada y su transacción en Stellar testnet, del sábado 26 de diciembre de 2026. El flujo B era opcional y no se hizo. La página para registrar constancias funcionó con la testnet real, incluida una firma hecha en la billetera Freighter. El [video](https://youtu.be/Rh9ap5z7SAU) y la [publicación](https://x.com/ch1ngukim/status/2137283558116880891) de la semana 2 salieron el domingo 27 de diciembre.
 >
 > - **Constancia C** (autogeneración): 0 a 5.000 Wh, firmada con stellar-cli y enviada desde la página.
 > - **Constancia A** (techo compartido): 0 a 412.000 Wh, firmada en Freighter. Es la primera constancia firmada en una billetera de navegador.
-> - **Lo que falló:** la página mostró una línea roja equivocada junto a un registro correcto. La corrección está integrada, pero aún no está en el sitio. Además, el computador del verificador se congeló y hubo que reiniciarlo.
+> - **Lo que falló:** la página mostró una línea roja equivocada junto a un registro correcto. La corrección se desplegó el 26 de diciembre. Además, el computador del verificador se congeló y hubo que reiniciarlo, y el 27 de diciembre perdió internet unas cuatro horas; los lotes atrasados se firmaron al volver.
 > - **Compruébalo tú:** abre [qwatt.org/comprobar.html](https://qwatt.org/comprobar.html) y carga la constancia; no necesitas billetera.
 > - **Sigue en curso:** la corrida de 14 días termina el 7 de enero de 2027 y aún no tiene resultado. El código del contrato todavía no es público.
 > - **Límite:** los dos fundadores tienen las dos claves del relé y dos de las tres claves de gobierno.
@@ -42,7 +42,7 @@
 | Flow C (self-generation), with its published statement and its transaction | Done, 26 Dec | [statement](../evidence/testnet/flows/C/statement.json), [transaction](https://stellar.expert/explorer/testnet/tx/aada5691c95007e90fd5ae566060ed0b03da717007976421147532c0a2ebd10e) |
 | A page to record a statement: the site's responsible party signs in Freighter | Done. A was signed in Freighter; C was signed with stellar-cli and sent through the same page. | [qwatt.org/constancia.html](https://qwatt.org/constancia.html), [`docs/CONSTANCIA-PAGE.md`](CONSTANCIA-PAGE.md). The page showed one wrong red line: see "What went wrong". |
 | No page ever asks for a secret key | Done | Rule R-SECRET in `node ops/site.test.js`: 0 failures. |
-| Week video and public post | **Not done yet** | Video: (link to add). Post: (link to add). |
+| Week video and public post | Done, 27 Dec | [Video](https://youtu.be/Rh9ap5z7SAU), [post on X](https://x.com/ch1ngukim/status/2137283558116880891) |
 
 ## Every transaction
 
@@ -96,13 +96,14 @@ The two extensions keep the asset contracts readable on testnet until ledgers 79
 - The 14-day run `instaward2` started on 24 Dec at 03:00 UTC and ends on 7 Jan 2027 at 03:00 UTC. **It has not finished, so there is no final result.** Feed: [`qwatt-evidence/instaward2`](https://github.com/academiaseul/qwatt-evidence/tree/main/instaward2). Verifier log: [`qwatt-verifier-log/instaward2`](https://github.com/academiaseul/qwatt-verifier-log/tree/main/instaward2).
 - At 14:48 UTC on 26 Dec it had 59 anchored batches (0 to 58), each with two signatures, on [GCPZ…GVSX](https://stellar.expert/explorer/testnet/account/GCPZ3BQLASR42H3SM4SJP5RZ65HQXQHAHV33TDS6DRI2CDJVQL3YGVSX).
 - The two-key relay copies each anchored batch into the contract, on the site `relay-simulated` (registered on 22 Dec, [`40cb142041cc44032b2358c30c1f18bb0c09ffdbc671e016f4c60335a69ce065`](https://stellar.expert/explorer/testnet/tx/40cb142041cc44032b2358c30c1f18bb0c09ffdbc671e016f4c60335a69ce065)). Its first record is [`39f88aef4b5182435983d7eb351166b48095331db873f7b3a47efbfa4cb9c834`](https://stellar.expert/explorer/testnet/tx/39f88aef4b5182435983d7eb351166b48095331db873f7b3a47efbfa4cb9c834), 24 Dec 14:36:29 UTC. It had also reached batch 58.
-- The first scheduled fault (25 Dec, 16:10 to 16:30 UTC) was announced in the feed's `faults.json`. The gates refused all 4 intervals of that window with the announced reason, `agreement.diverge`. The rest of the faults are still to come or not yet reviewed here.
+- The first scheduled fault (25 Dec, 16:10 to 16:30 UTC) was announced in the feed's `faults.json`. The gates refused all 4 intervals of that window with the announced reason, `agreement.diverge`. **Update, 27 Dec:** the next three were refused too, each for an announced reason: the disconnected meter (26 Dec, 15:10 to 15:30 UTC, `agreement.diverge`), the night injection (27 Dec, 04:40 to 04:55 UTC, `elevation.night`) and the implausible ramp (27 Dec, 17:40 to 17:45 UTC, `nameplate.over`). The rest are still to come.
 
 ## What went wrong
 
-- **A wrong red line on the page.** While C and A were recorded, `constancia.html` showed "The contract returned another fingerprint: null" beside a record that was correct. The testnet RPC answers without the `returnValue` field, and the page compared the expected fingerprint with nothing. The records themselves were not affected. Fixed in [PR #106](https://github.com/academiaseul/QWATT/pull/106), merged on 26 Dec at 14:29 UTC. At 14:48 UTC GitHub showed no production deployment of that fix yet, so qwatt.org may still show the line.
+- **A wrong red line on the page.** While C and A were recorded, `constancia.html` showed "The contract returned another fingerprint: null" beside a record that was correct. The testnet RPC answers without the `returnValue` field, and the page compared the expected fingerprint with nothing. The records themselves were not affected. Fixed in [PR #106](https://github.com/academiaseul/QWATT/pull/106), merged on 26 Dec at 14:29 UTC. It reached production with [PR #107](https://github.com/academiaseul/QWATT/pull/107), deployed on 26 Dec at 15:05 UTC. The fix has not been seen with a new recording on testnet.
 - **The verifier computer froze.** It was restarted at about 14:20 UTC on 26 Dec, and the services came back by themselves (the founders' report; the public verifier log shows a new start at 14:20:24 UTC). Batches 0 to 58 are all anchored, and batch 58 had landed before the restart.
-- **One relay transaction failed and was sent again.** On 26 Dec at 14:04:30 UTC the network refused the record of batch 58 because its refundable fee was too low ([`e29cbba904fa65289f1750d5b9400dff8624d6e9cc7a1b9f91e1ec4655f46e69`](https://stellar.expert/explorer/testnet/tx/e29cbba904fa65289f1750d5b9400dff8624d6e9cc7a1b9f91e1ec4655f46e69)). The relay prepared and signed a new one, which landed at 14:06:40 UTC ([`6a8ce5b4ac42f0114d574841907215c5630c292d0c5fbf3adf1a399edd62a86f`](https://stellar.expert/explorer/testnet/tx/6a8ce5b4ac42f0114d574841907215c5630c292d0c5fbf3adf1a399edd62a86f)). It is the relay's only failed transaction so far.
+- **Two relay transactions failed and were sent again.** On 26 Dec at 14:04:30 UTC the network refused the record of batch 58 because its refundable fee was too low ([`e29cbba904fa65289f1750d5b9400dff8624d6e9cc7a1b9f91e1ec4655f46e69`](https://stellar.expert/explorer/testnet/tx/e29cbba904fa65289f1750d5b9400dff8624d6e9cc7a1b9f91e1ec4655f46e69)). The relay prepared and signed a new one, which landed at 14:06:40 UTC ([`6a8ce5b4ac42f0114d574841907215c5630c292d0c5fbf3adf1a399edd62a86f`](https://stellar.expert/explorer/testnet/tx/6a8ce5b4ac42f0114d574841907215c5630c292d0c5fbf3adf1a399edd62a86f)). The same happened to batch 59: refused at 15:04:45 UTC ([`d65cbfc189c02a878f92273fac86ab7e5e9d202830a97c07d4445d77fab9ea8c`](https://stellar.expert/explorer/testnet/tx/d65cbfc189c02a878f92273fac86ab7e5e9d202830a97c07d4445d77fab9ea8c)), and recorded at 15:05:50 UTC with a higher fee ([`d6f096cbbba61d11cb61a58ee4495bbb665f6f82e4e0490d337329eacb38aa33`](https://stellar.expert/explorer/testnet/tx/d6f096cbbba61d11cb61a58ee4495bbb665f6f82e4e0490d337329eacb38aa33)). The likely cause, not proven, is that the storage cost rose between preparing the transaction and sending it. As of 27 Dec 20:40 UTC these two are the relay's only failed transactions.
+- **The verifier computer lost its internet connection.** On 27 Dec no batch was anchored between 06:02 and 10:37 UTC (the cause is the founders' report; the gap is visible on the anchoring account). The verifier signed the waiting batches when it came back, and by 10:45 UTC the anchors and the relay were up to date, with nothing lost.
 
 ## Limits
 
@@ -115,8 +116,6 @@ The two extensions keep the asset contracts readable on testnet until ledgers 79
 
 ## Not done, and next
 
-1. Week 2 video and post. Video: (link to add). Post: (link to add).
-2. Flow B. The Day 30 measure asks for 3 flows; today there are 2.
-3. Deployment of PR #106, then a look at the page on qwatt.org.
-4. Planned for week 3, not started here as evidence: reconciliation v3 on this contract, the public list of statements, the batch check on `comprobar.html`, and the twelve refusals.
-5. Review of this page by the second founder.
+1. Flow B. The Day 30 measure asks for 3 flows; today there are 2.
+2. Planned for week 3, not started here as evidence: reconciliation v3 on this contract, the public list of statements, the batch check on `comprobar.html`, and the twelve refusals.
+3. Review of this page by the second founder.

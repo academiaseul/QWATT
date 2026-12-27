@@ -19,7 +19,7 @@ update): a signature, a `sendTransaction` and a statement that is recorded on te
   The founders report that this wallet is now called Varial Wallet; the page still says Freighter.
 - **Defect found:** after sending, the page showed "The contract returned another fingerprint: null" beside a correct
   record, because the RPC's `getTransaction` answers without `returnValue`. Fixed in PR #106 (merged 26 Dec 14:29 UTC,
-  not deployed yet at 14:48 UTC). The fix has not been seen with a new recording on testnet.
+  deployed 26 Dec 15:05 UTC with PR #107). The fix has not been seen with a new recording on testnet.
 - `statement.json`, the unsigned `retire.xdr` and its manifest are in `evidence/testnet/flows/{A,C}/`. The evidence is in
   [`I2-DELIVERABLE-2-EVIDENCE.md`](I2-DELIVERABLE-2-EVIDENCE.md).
 
