@@ -1,6 +1,8 @@
 /**
  * QWATT · comprobar.html: check a published statement against the QWATT contract on Stellar testnet.
  *
+ *   0. The public list: evidence/testnet/statements.json names each recorded statement's file, transaction and
+ *      date; the range and the type come from the statement file itself. One button loads that file and runs 1 to 3.
  *   1. The visitor pastes a statement file. QWATT_CONSTANCIA (assets/qwatt-constancia.js), the repository's
  *      own code, checks format v1 and recomputes the statement's fingerprint. Nothing is sent.
  *   2. The page asks the contract for its record under that fingerprint with one read-only
@@ -25,6 +27,8 @@
   var RPC = 'https://soroban-testnet.stellar.org';
   var EXAMPLE = '/evidence/demo/comprobar/';
   var EXAMPLE_CONFIG = '/evidence/demo/reconcile-v3/proof/config.json';   // synthetic: ops/test-fixtures/reconcile-v3.js
+  var LIST = '/evidence/testnet/statements.json';   // the public list of recorded statements
+  var EXPLORER = 'https://stellar.expert/explorer/testnet';
   function $(id) { return d.getElementById(id); }
   var pub = null;   // Promise of the published contract: { state: live | pending | unreadable, record, problems }
   function published() { if (!pub) pub = CT ? CT.load() : Promise.resolve({ state: 'unreadable', record: null, problems: ['assets/qwatt-contract.js did not load'] }); return pub; }
@@ -63,13 +67,40 @@
     rowWhat: { es: 'Fila {u}: {w} Wh · camino de {p} paso(s) hasta la raíz publicada', en: 'Row {u}: {w} Wh · path of {p} step(s) up to the published root' },
     rowWhy: { es: 'El camino no llega a la raíz de esta constancia (otra constancia, o la fila, la sal o el camino cambiaron)', en: 'The path does not reach this statement\'s root (another statement, or the row, salt or path changed)' },
     exErr: { es: 'No pudimos cargar el ejemplo: {m}', en: 'Could not load the example: {m}' },
-    cfgNone: { es: 'Falta la configuración v3. La del despliegue real aún no está publicada; el ejemplo trae una de demostración.', en: 'The v3 configuration is missing. The real deployment\'s is not published yet; the example brings a demonstration one.' },
+    cfgNone: { es: 'Falta la configuración v3. El registro publicado del contrato no nombra ninguna; el ejemplo trae una de demostración.', en: 'The v3 configuration is missing. The published contract record names none; the example brings a demonstration one.' },
     cfgOther: { es: '✗ ESTA NO ES LA CONFIGURACIÓN PUBLICADA', en: '✗ THIS IS NOT THE PUBLISHED CONFIGURATION' },
     cfgOtherWhy: { es: 'Solo cuentan la configuración v3 publicada de QWATT ({p}) y el ejemplo de esta página. Otra configuración puede describir cualquier contrato.', en: 'Only QWATT\'s published v3 configuration ({p}) and this page\'s example count. Another configuration can describe any contract.' },
     cfgNotPub: { es: 'Aún no hay configuración v3 publicada: aún no está en este sitio. Prueba el ejemplo.', en: 'There is no published v3 configuration yet: it is not on this site yet. Try the example.' },
     runOther: { es: 'La corrida describe el contrato {c}, no el publicado de QWATT.', en: 'The run describes contract {c}, not the published QWATT contract.' },
     noEngine: { es: 'El código de la conciliación v3 no cargó; recarga la página.', en: 'The reconciliation v3 code did not load; reload the page.' },
     bReading: { es: 'Leyendo el archivo de eventos y los anclajes… {w}', en: 'Reading the event archive and the anchors… {w}' },
+    bNoArch: { es: '… EL ARCHIVO DE EVENTOS AÚN NO ESTÁ PUBLICADO', en: '… THE EVENT ARCHIVE IS NOT PUBLISHED YET' },
+    bNoArchWhy: { es: 'Este paso necesita el archivo de eventos del contrato, que aún no está en {u}. No se comprobó ningún lote: esto no es un fallo de la constancia. Los pasos 1 y 2 no lo necesitan.', en: 'This step needs the contract\'s event archive, which is not at {u} yet. No batch was checked: this is not a failure of the statement. Steps 1 and 2 do not need it.' },
+    bLimited: { es: 'Un servidor público rechazó la lectura por ahora, casi siempre por demasiadas lecturas seguidas desde tu conexión ({m}). No es un fallo de la constancia: espera unos minutos y vuelve a intentarlo.', en: 'A public server refused the read for now, usually because of too many reads in a row from your connection ({m}). This is not a failure of the statement: wait a few minutes and try again.' },
+    wArchive: { es: 'eventos', en: 'events' },
+    wSegments: { es: 'segmentos {n}', en: 'segments {n}' },
+    wBatches: { es: 'lotes', en: 'batches' },
+    wAnchors: { es: 'anclajes', en: 'anchors' },
+    lType: { es: 'Constancia {i} · {t}', en: 'Statement {i} · {t}' },
+    lRange: { es: 'Rango', en: 'Range' },
+    lRangeV: { es: '{a} a {b} Wh · datos {c}', en: '{a} to {b} Wh · {c} data' },
+    lDate: { es: 'Registrada', en: 'Recorded' },
+    lDateV: { es: '{d} · ledger {l}', en: '{d} · ledger {l}' },
+    lTx: { es: 'Transacción', en: 'Transaction' },
+    lFile: { es: 'Archivo', en: 'File' },
+    lGo: { es: 'Comprobar la constancia {i}', en: 'Check statement {i}' },
+    lErr: { es: 'No pudimos leer la lista de constancias ({u}): {m}', en: 'Could not read the list of statements ({u}): {m}' },
+    lErrOne: { es: 'No pudimos leer el archivo de esta constancia: {m}', en: 'Could not read this statement\'s file: {m}' },
+    lOther: { es: 'La lista nombra otro contrato, no el publicado de QWATT: no la mostramos.', en: 'The list names another contract, not the published QWATT one: we do not show it.' },
+    newTab: { es: '(abre en una pestaña nueva)', en: '(opens in a new tab)' },
+    lRunning: { es: 'Comprobando…', en: 'Checking…' },
+    s1: { es: '1 · Formato y huella', en: '1 · Format and fingerprint' },
+    s2: { es: '2 · Registro en el contrato', en: '2 · Record in the contract' },
+    s3: { es: '3 · Lotes detrás del rango', en: '3 · Batches behind the range' },
+    sOk: { es: 'coincide', en: 'matches' },
+    sBad: { es: 'no coincide o no se pudo leer', en: 'does not match, or could not be read' },
+    sWait: { es: 'pendiente', en: 'pending' },
+    sMore: { es: 'Ver el detalle, paso a paso', en: 'See the detail, step by step' },
     bErr: { es: 'No pudimos leer el archivo o los anclajes: {m}', en: 'Could not read the archive or the anchors: {m}' },
     bOk: { es: '✓ EL RANGO VIENE DE LOTES ANCLADOS', en: '✓ THE RANGE COMES FROM ANCHORED BATCHES' },
     bOkSim: { es: '✓ EL RANGO VIENE DE LOTES SIMULADOS PUBLICADOS', en: '✓ THE RANGE COMES FROM PUBLISHED SIMULATED BATCHES' },
@@ -103,6 +134,13 @@
     'file-differs': { es: 'El archivo publicado del lote {s} no es el que acreditó el contrato (otra huella, o dice otro sitio, número o total)', en: 'The published file of batch {s} is not the one the contract accrued (another fingerprint, or it says another site, number or total)' },
     lines: { es: 'La conciliación v3 de este archivo falla en: {l}. Mira la página de conciliación.', en: 'Reconciliation v3 of this archive fails on: {l}. See the reconciliation page.' }
   };
+
+  var TYPE = {
+    allocation: { es: 'reparto de un techo compartido', en: 'split of a shared roof' },
+    self_generation: { es: 'autogeneración', en: 'self-generation' },
+    billing_check: { es: 'revisión de consumo', en: 'consumption check' }
+  };
+  var DOING = { archive: T.wArchive, segments: T.wSegments, batches: T.wBatches, anchors: T.wAnchors };
 
   var st = null;   // { statement, args, source }
 
@@ -138,10 +176,11 @@
       if (st !== asked) return;
       if (info.state === 'live') {
         if (!$('qpContract').value && /^G[A-Z2-7]{55}$/.test(asked.source)) $('qpContract').value = info.record.contract;   // a published file, not the example
-        if (!$('qpConfig').value.trim() && CT.configUrl(info)) $('qpConfig').value = CT.configUrl(info);
+        /* a published file (it names its responsible account) never runs on the example's configuration left by a click before */
+        var cfg = $('qpConfig').value.trim();
+        if ((!cfg || (cfg === EXAMPLE_CONFIG && asked.source && !file.reconcile_config)) && CT.configUrl(info)) $('qpConfig').value = CT.configUrl(info);
       }
-      readRecord();
-      if ($('qpConfig').value.trim()) readBatches();
+      return Promise.all([readRecord(), $('qpConfig').value.trim() ? readBatches() : null]);
     });
   }
 
@@ -196,7 +235,7 @@
         return null;
       }
       out.innerHTML = row(null, T.bReading, { w: '' });
-      return R3.run(url, { via: 'api', onProgress: function (w) { if (st === asked) out.innerHTML = row(null, T.bReading, { w: String(w) }); } });
+      return R3.run(url, { via: 'api', onProgress: function (w) { if (st === asked) out.innerHTML = row(null, T.bReading, { w: doing(w) }); } });
     }).then(function (rep) {
       if (!rep || st !== asked) return;
       if (!isExample && (rep.demo || CT.judge(info, rep.contract) !== 'ok')) { out.innerHTML = verdict(false, T.cfgOther) + row(false, T.runOther, { c: String(rep.contract || '—') }); return; }
@@ -220,7 +259,18 @@
       p.problems.forEach(function (x) { if (PROBLEM[x.code]) html.push(row(x.code === 'not-archived' ? null : false, PROBLEM[x.code], x.vars)); });
       html.push(row(rep.verdict === 'RECONCILED' ? true : rep.verdict === 'PENDING' ? null : false, T.full, { v: function (lg) { return T[rep.verdict][lg]; } }));
       out.innerHTML = head + html.join('');
-    }).catch(function (e) { if (st === asked) out.innerHTML = row(false, T.bErr, { m: e && e.message ? e.message : String(e) }); });
+    }).catch(function (e) {
+      if (st !== asked) return;
+      var m = e && e.message ? e.message : String(e);
+      if (e && e.code === R3.NOT_PUBLISHED) out.innerHTML = verdict(null, T.bNoArch) + row(null, T.bNoArchWhy, { u: e.url });
+      else if (/HTTP (403|429)\b/.test(m)) out.innerHTML = row(null, T.bLimited, { m: m });
+      else out.innerHTML = row(false, T.bErr, { m: m });
+    });
+  }
+  /** What the engine is reading, in words: "segments 40" → segmentos 40 / segments 40. */
+  function doing(w) {
+    var p = String(w).split(' '), o = DOING[p[0]];
+    return function (lg) { return o ? o[lg].replace('{n}', p[1] || '') : p[0] === 'horizon' ? 'Horizon' : ''; };
   }
 
   /* == 4 · the visitor's own row, against the published root (local only) == */
@@ -232,6 +282,56 @@
     out.innerHTML = verdict(ok, ok ? T.rowOk : T.rowBad) + (ok
       ? row(true, T.rowWhat, { u: String(rf.row.unit || '—'), w: wh(rf.row.wh), p: rf.proof.length })
       : row(false, T.rowWhy, null, note));
+  }
+
+  /* == the public list of recorded statements == */
+  function getJson(u) { return root.fetch(u, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); }); }
+  function day(iso) { return String(iso).replace('T', ' ').replace(/:\d\dZ$/, ' UTC'); }
+  function dl(k, v) { return '<div><dt>' + pair(k) + '</dt><dd>' + v + '</dd></div>'; }
+  function ext(href, words) { return '<a class="q-link" href="' + S.esc(href) + '" target="_blank" rel="noopener">' + words + '<span class="q-ext" aria-hidden="true">↗</span><span class="q-vh">' + pair(T.newTab) + '</span></a>'; }
+
+  function card(x) {
+    var li = d.createElement('li'), file = null, s = null, txt = '', why = '';
+    li.className = 'qp-item';
+    li.setAttribute('data-id', x.id);
+    return getJson(x.file).then(function (t) { txt = t; file = JSON.parse(t); s = file.statement; C.prepare(s); }).catch(function (e) { s = null; why = e.message; }).then(function () {
+      li.innerHTML = '<h3>' + pair(T.lType, { i: x.id, t: function (lg) { return s && TYPE[s.type] ? TYPE[s.type][lg] : '—'; } }) + '</h3><dl>' +
+        dl(T.lRange, s ? pair(T.lRangeV, { a: wh(s.range.start_wh), b: wh(s.range.end_wh), c: function (lg) { return (s.data_class === 'live' ? T.live : T.sim)[lg]; } }) : '—') +
+        dl(T.lDate, pair(T.lDateV, { d: day(x.recorded_at), l: String(x.ledger) })) +
+        dl(T.lTx, ext(EXPLORER + '/tx/' + x.tx_hash, '<code translate="no">' + S.esc(x.tx_hash.slice(0, 8)) + '…</code>')) +
+        dl(T.lFile, ext(x.file, '<code translate="no">statement.json</code>')) + '</dl>' +
+        (s ? '<p><button type="button" class="q-btn">' + pair(T.lGo, { i: x.id }) + '</button></p><div class="qp-sum" aria-live="polite"></div>' : row(false, T.lErrOne, { m: why }));
+      if (s) li.querySelector('button').addEventListener('click', function () { checkListed(txt, li); });
+      return li;
+    });
+  }
+  /** What a step's box says now: ok, bad or wait (its verdict line, or its first row when it gave none). */
+  function stateOf(id) { var n = $(id).querySelector('.qc-verdict') || $(id).querySelector('.qc-row'); return n ? n.getAttribute('data-st') : 'wait'; }
+  function checkListed(txt, li) {
+    var sum = li.querySelector('.qp-sum'), all = d.querySelectorAll('.qp-list button');
+    Array.prototype.forEach.call(d.querySelectorAll('.qp-sum'), function (n) { n.innerHTML = ''; });
+    $('qpStmt').value = txt; $('qpRow').value = ''; $('qpContract').value = ''; $('qpConfig').value = '';
+    sum.innerHTML = row(null, T.lRunning);
+    Array.prototype.forEach.call(all, function (b) { b.disabled = true; });
+    var done = Promise.resolve(check()), mine = st;
+    return done.then(function () {
+      Array.prototype.forEach.call(all, function (b) { b.disabled = false; });
+      if (st !== mine) { sum.innerHTML = ''; return; }   // another statement was checked meanwhile
+      sum.innerHTML = [['s1', 'qpLocal'], ['s2', 'qpRecordOut'], ['s3', 'qpBatchesOut']].map(function (p) {
+        var v = stateOf(p[1]), w = v === 'ok' ? T.sOk : v === 'bad' ? T.sBad : T.sWait;
+        return row(v === 'ok' ? true : v === 'bad' ? false : null, { es: T[p[0]].es + ': ' + w.es, en: T[p[0]].en + ': ' + w.en });
+      }).join('') + '<p><a class="q-link" href="#h-1">' + pair(T.sMore) + '</a></p>';
+    });
+  }
+  function list() {
+    var box = $('qpList');
+    if (!box) return Promise.resolve();
+    return Promise.all([getJson(LIST).then(JSON.parse), published()]).then(function (r) {
+      var L = r[0], info = r[1];
+      if (!L || L.format !== 'qwatt-statements/v1' || !Array.isArray(L.statements) || !L.statements.every(function (x) { return x && /^[A-Z0-9-]{1,12}$/.test(x.id) && /^\/evidence\/testnet\/flows\/[A-Za-z0-9-]+\/statement\.json$/.test(x.file) && /^[0-9a-f]{64}$/.test(x.tx_hash); })) throw new Error('format');
+      if (info.state === 'live' && L.contract !== info.record.contract) { box.innerHTML = '<li>' + row(false, T.lOther, null, String(L.contract)) + '</li>'; return; }
+      return Promise.all(L.statements.map(card)).then(function (items) { box.innerHTML = ''; items.forEach(function (li) { box.appendChild(li); }); });
+    }).catch(function (e) { box.innerHTML = '<li>' + row(false, T.lErr, { u: LIST, m: e.message }) + '</li>'; });
   }
 
   /* == files and the example == */
@@ -260,6 +360,8 @@
     $('qpExample').addEventListener('click', example);
     readFile($('qpStmtFile'), $('qpStmt'), check);
     readFile($('qpRowFile'), $('qpRow'), checkRow);
+    published().then(function (info) { if (CT && CT.configUrl(info) && !$('qpConfig').value.trim()) $('qpConfig').value = CT.configUrl(info); });
+    list();
   }
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', init); else init();
 }(typeof self !== 'undefined' ? self : this));

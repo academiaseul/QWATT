@@ -42,6 +42,11 @@ t('the committed file is valid and live: the contract of the 19 Dec 2026 ceremon
   eq(CT.validate(f), [], 'problems'); eq(f.status, 'live', 'status');
   eq([f.contract, f.deployed], ['CDF2DG5BZPX2PNSJNVCAW7DZPFR6NV6WM5BKDUSY5Q5COGZBDIPDFTCF', '2026-12-19'], 'contract and date');
 });
+t('the committed file names the published v3 configuration, which is on this site', () => {
+  const f = JSON.parse(fs.readFileSync(path.join(ROOT, CT.PATH), 'utf8'));
+  eq(CT.configUrl({ state: 'live', record: f }), '/evidence/testnet/reconcile-v3/config.json', 'configUrl');
+  eq(JSON.parse(fs.readFileSync(path.join(ROOT, f.reconcile_config), 'utf8')).contract, f.contract, 'the configuration is for this contract');
+});
 t('the three pages that read a contract load assets/qwatt-contract.js before their own script', () => {
   for (const [page, own] of [['comprobar.html', 'comprobar.js'], ['constancia.html', 'constancia.js'], ['reconcile.html', 'reconcile-v3.js']]) {
     const s = [...fs.readFileSync(path.join(ROOT, page), 'utf8').matchAll(/<script defer src="([^"]+)"/g)].map((m) => m[1]);

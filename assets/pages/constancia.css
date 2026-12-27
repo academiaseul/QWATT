@@ -35,3 +35,13 @@
 .qc-verdict[data-st=bad]{color:var(--red)}
 .qc-verdict[data-st=wait]{color:var(--gold)}
 .qp-demo{font-size:13px;color:var(--ink-2,inherit);margin:4px 0 8px}
+
+/* comprobar.html · the public list of recorded statements */
+.q-sec .qp-list{list-style:none;padding:0;margin:20px 0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.q-sec .qp-item{max-width:none;min-width:0;padding:16px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.qp-item h3{font-size:15.5px;line-height:1.35;margin-bottom:10px;color:var(--ink)}
+.qp-item dl{display:grid;gap:6px;margin:0 0 14px;font-size:14px}
+.qp-item dl div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px}
+.qp-item dt{color:var(--ink-3)}
+.qp-item dd{margin:0;color:var(--ink-2);overflow-wrap:anywhere}
+.qp-sum{display:grid;gap:6px;margin-top:10px}

@@ -1,0 +1,52 @@
+{
+ "format": "qwatt-reconcile/v3-config",
+ "note": "Stellar testnet, simulated data only.",
+ "network_passphrase": "Test SDF Network ; September 2015",
+ "archive": "https://raw.githubusercontent.com/academiaseul/qwatt-verifier-log/main/instaward2/events/",
+ "contract": "CDF2DG5BZPX2PNSJNVCAW7DZPFR6NV6WM5BKDUSY5Q5COGZBDIPDFTCF",
+ "assets": [
+  {
+   "class": 1,
+   "code": "QWATT",
+   "account": "GDHZXFE3W3HZZCEAUIGTVRTVVRRT3GAFC4623VFZW22PSBOREVSTI3GA",
+   "contract": "CCDNNKEGGJDX5V3CQCYVTVO5YTRSYAMR7SMGWW6HMRH2VHUQBBH3GR5G"
+  },
+  {
+   "class": 0,
+   "code": "QWA0SIM",
+   "account": "GDWNPCSYNB7IO5VDGBAOCSPN63VXI7J4XSBKCACHMI2JDTROIYOZCOB7",
+   "contract": "CDLMNUEXZSXK62IE72KCUBGEOBMFS6ZC66K6LFNK5Q4QH7MOTOGCD4ZP"
+  }
+ ],
+ "relay": {
+  "account": "GCZBCVSGQHMHXLUPWVSEPHMVSLKUB3JD5QIWWJLDFUWIZ323ZZ4F65MS",
+  "proposer": "GDDYISHYNN4A2ZOHBPQQ5E652WPGREQERHXLFAKWVUSB6ZLOA2B555DY",
+  "verifier": "GDDJXEAE4QNUMHBMKGSXZRST3TK6HV4GBKUWLJ6Y5W7DS5XQXL3NVH76"
+ },
+ "sites": [
+  {
+   "id": "919413548238867c9718c7132ba9759f3377718ac8d58f52310e2cfc902b6d32",
+   "level": 0,
+   "anchors": {
+    "account": "GCPZ3BQLASR42H3SM4SJP5RZ65HQXQHAHV33TDS6DRI2CDJVQL3YGVSX",
+    "proposer": "GAUILMEQ4R2MVBOAUSLXRZ2GGDTWEFPSUWD5CAT3UFTFSCP2KETEITZT",
+    "verifier": "GAJCK4PA3CFEZNQD3TLVWWSMHIXGIBV33SIYWZM6CUTMLH7LQKKSYI3U",
+    "third": "GCA6IH2O4N3UOCLTEBEFQ6DA4Y4367G6SWRUTE47Y7VGBHIV64BAMBSD"
+   }
+  },
+  {
+   "id": "a0496e71c294cfadb1a5c5f5ac95aa3fb36c96c19b560b706de30f7ced35d2e7",
+   "level": 0,
+   "simulated": {
+    "batches": "batches/"
+   }
+  },
+  {
+   "id": "0c954e1e055bc36cb856f12ed3ecd2ee5fb54561ae5fb9be076d76668e7fa801",
+   "level": 0,
+   "simulated": {
+    "batches": "batches/"
+   }
+  }
+ ]
+}

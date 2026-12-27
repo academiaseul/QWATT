@@ -5,9 +5,10 @@ One file on qwatt.org says which contract is QWATT's on Stellar testnet. Until t
 Merging that change is the only edit the site needs.
 
 **Status (23 Dec 2026): `live`.** The ceremony ran on Sat 19 Dec 2026 (planned for 17 or 18 Dec). The file was
-written on 23 Dec and names the contract `CDF2DG5BZPX2PNSJNVCAW7DZPFR6NV6WM5BKDUSY5Q5COGZBDIPDFTCF`. It has no
-`reconcile_config` yet: step 4 below is still to do, so `comprobar.html` step 3 runs only the page's example and
-`reconcile.html` names the contract without a published run.
+written on 23 Dec and names the contract `CDF2DG5BZPX2PNSJNVCAW7DZPFR6NV6WM5BKDUSY5Q5COGZBDIPDFTCF`. Since
+27 Dec it names the v3 configuration `/evidence/testnet/reconcile-v3/config.json` (step 4 below), so `reconcile.html`
+offers the published run first and `comprobar.html` step 3 uses it by default. The event archive that configuration
+points to is not published yet; until then both pages say so and give no verdict on the batches.
 
 ## Why the pages need it
 A statement file names a contract, and a reconciliation config names one too. Anyone can deploy a contract that
@@ -90,6 +91,11 @@ pages that read a contract now judge it against this file, through `assets/qwatt
   - **Update, 26 Dec 2026:** the first three are done. Statement C was signed with stellar-cli and pasted, statement A
     was signed in Freighter, and both were sent from the page and recorded on testnet with simulated data
     ([`I2-DELIVERABLE-2-EVIDENCE.md`](I2-DELIVERABLE-2-EVIDENCE.md)). The response headers were not checked again here.
+
+- **27 Dec 2026: `reconcile_config` added.** `ops/contract-record.js` ran again with the ceremony's config, the check output of
+  23 Dec and the ten step manifests, plus `--reconcile-config /evidence/testnet/reconcile-v3/config.json`, with the Horizon
+  check on (ten transactions landed). Only that line of the file changed. `ceremony.mjs check` was not run again.
+  `node ops/contract-record.test.js`: 11/11.
 
 ## Resolved
 - **Simulated flow sites and reconciliation v3** (13 Dec, same PR). The flow sites A, B and C are accrued at level
