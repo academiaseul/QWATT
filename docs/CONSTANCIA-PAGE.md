@@ -31,8 +31,10 @@ update): a signature, a `sendTransaction` and a statement that is recorded on te
 - Step 3 uses the published v3 configuration by default (`docs/RECONCILE-V3.md`, "The published run"). A pasted published
   statement no longer runs on the example's configuration left by an earlier click.
 - The event archive is **not published yet**: until it is, step 3 says so and marks nothing as failed. Steps 1 and 2 work.
-- Tested: `ops/comprobar.test.js` 16/16 (4 new: the list against the contract record, the statement files, the prepared
-  transactions, the evidence page, the configuration and the batch files). Chromium with the real testnet RPC and
+- A read that fails (GitHub, Horizon or the RPC) shows "no result for now" and why, never a red cross. Red is only for a real
+  mismatch.
+- Tested: `ops/comprobar.test.js` 17/17 (5 new: the list against the contract record, the statement files, the prepared
+  transactions, the evidence page, the configuration and the batch files, no red for a failed read). Chromium with the real testnet RPC and
   Horizon, and the archive served from a local copy: A and C match on the three steps, back to their published batch
   files. Not tested: the archive on GitHub, and qwatt.org after a deployment.
 

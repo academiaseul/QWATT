@@ -93,6 +93,11 @@ t('the page has the list, its data file, and the checks the button runs', () => 
   for (const id of ['qpList', 'qpStmt', 'qpContract', 'qpConfig', 'qpLocal', 'qpRecordOut', 'qpBatchesOut']) if (!html.includes(`id="${id}"`)) throw new Error('#' + id);
   if (!html.includes('href="/evidence/testnet/statements.json"') || !js.includes("LIST = '/evidence/testnet/statements.json'")) throw new Error('data file');
 });
+t('every figure is written for each language, and nothing unread is shown as a mismatch', () => {
+  const js = fs.readFileSync(at('assets/pages/comprobar.js'), 'utf8');
+  if (!/function wh\(n\) \{ return function \(lg\)/.test(js)) throw new Error('wh() must give one text per language');
+  for (const k of ['cUnread', 'noEngine', 'rpcErr', 'bErr', 'bLimited', 'bNoArchWhy']) { if (new RegExp('row\\(false, T\\.' + k + '\\b').test(js) || !new RegExp('row\\(null, T\\.' + k + '\\b').test(js)) throw new Error(k + ' must be a wait, not a cross'); }
+});
 
 /* step 3: the anchored batches behind the range, read from the example's demonstration archive on disk
    exactly as the page reads it (same engine, same files, same order) */

@@ -64,11 +64,17 @@ The synthetic sets are in `evidence/demo/reconcile-v3/`. A third set, `proof/`, 
   an error with code `archive-not-published`. The page says nothing was reconciled, and shows neither RECONCILED nor
   BROKEN. (Before this change the same state read BROKEN.) An archive with only `archive.json` missing is BROKEN;
   with only `manifest.jsonl` missing it has no window yet, and is PENDING.
-- **Expect PENDING while the run goes on.** The archive keeps whole one-hour windows, so the newest anchor is usually on
-  Horizon before its accrual is archived. The `anchors` line then says "1 anchor … not accrued yet".
-- **Reads:** one request per hourly window that holds events, one after the other, so a run takes longer as the archive
-  grows. GitHub answers 60 commit lookups an hour per address without a login. A 403 or 429 is shown as "a public
-  server refused the read for now", not as a verdict.
+- **When the archive goes public,** add `"archive_published": "<UTC date>"` to the config. From then on a missing archive
+  is BROKEN ("the archive was public since … and is not at … now"), not "not published".
+- **Expect PENDING while the run goes on.** The archive keeps whole one-hour windows, so the newest anchor is usually
+  on Horizon before its accrual is archived. The `anchors` line then says "1 anchor … not accrued yet in the archive,
+  and newer than its last window (or within 10 minutes of its end)", and the page says this is normal. If an anchor is
+  older than that, the line says "the relay is behind" and the page says it is not the normal wait. Three hours after
+  the archiver stops, `fresh` goes pending too.
+- **Reads:** one request per hourly window that holds events, up to six at a time. A read that drops or gets a server
+  error is tried once more. The proof page keeps one report for five minutes, so checking a second statement reads
+  nothing again. GitHub answers 60 commit lookups an hour per address without a login. A 403 or 429 is shown as "a
+  public server refused the read for now", not as a verdict.
 
 Reproduce it: `node ops/reconcile-v3.js --config evidence/testnet/reconcile-v3/config.json`
 
@@ -138,14 +144,18 @@ refuses any other network.
 
 ## Tested and not tested
 - **Tested (27 Dec, the published run):**
-  - `ops/reconcile-v3.test.js`: 26 of 26. New: a missing archive is an error and never a verdict; the committed config is
-    valid, on the published contract, with its batch files published by their hash.
+  - `ops/reconcile-v3.test.js`: 28 of 28. New: a missing archive is an error and never a verdict; the committed config is
+    valid, on the published contract, with its batch files published by their hash; an anchor newer than the archive and one the
+    archive is already past; one retry and no more; an archive that was public and is gone.
   - The terminal script with real Horizon testnet and a **local copy** of the archive (188 windows, 97 events, 0 gaps):
     PENDING, eleven lines ok, `anchors` pending with 1 anchor not accrued yet. With the committed config as it is: exit
     2, "not published".
   - Chromium on a local server with the site's CSP, 390 and 1280 px, ES and EN, real Horizon and real testnet RPC: 179 of 179
     checks (scratch script, not in the repository). GitHub was **simulated**: the archive URL was answered from the local copy,
     with a made-up commit id, then with 404 (not published), then with a 403 from api.github.com.
+  - Chromium at 390 px, a second scratch script, 20 of 20: switching language after a check, keyboard focus, one report for two
+    statements, an old anchor (Horizon's answer edited by the test), and Horizon, GitHub or the RPC failing (never a red cross; a
+    changed character still is one).
 - **Not tested (27 Dec):** the archive read from GitHub itself, because it is not there yet; qwatt.org after a deployment;
   a RECONCILED verdict on the real run.
 - **Tested (13 Dec, local end to end, PR #87 with qwatt-soroban PR #8):** the rehearsal's own contract on

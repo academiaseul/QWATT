@@ -60,7 +60,7 @@
     recBad: { es: '✗ EL REGISTRO NO COINCIDE', en: '✗ THE RECORD DOES NOT MATCH' },
     recRow: { es: 'Registro guardado en el ledger {l} · rango {a} a {b} Wh', en: 'Record stored in ledger {l} · range {a} to {b} Wh' },
     recCommit: { es: 'Compromiso recalculado igual al del contrato', en: 'Recomputed commitment equal to the contract\'s' },
-    rpcErr: { es: 'No pudimos leer Stellar testnet: {m}', en: 'Could not read Stellar testnet: {m}' },
+    rpcErr: { es: 'No pudimos leer Stellar testnet ({m}). No es un fallo de la constancia: vuelve a intentarlo.', en: 'Could not read Stellar testnet ({m}). This is not a failure of the statement: try again.' },
     rowJson: { es: 'El archivo de tu fila no es JSON válido', en: 'Your row file is not valid JSON' },
     rowOk: { es: '✓ TU FILA ESTÁ EN ESTA CONSTANCIA', en: '✓ YOUR ROW IS IN THIS STATEMENT' },
     rowBad: { es: '✗ TU FILA NO ESTÁ EN ESTA CONSTANCIA', en: '✗ YOUR ROW IS NOT IN THIS STATEMENT' },
@@ -74,8 +74,8 @@
     runOther: { es: 'La corrida describe el contrato {c}, no el publicado de QWATT.', en: 'The run describes contract {c}, not the published QWATT contract.' },
     noEngine: { es: 'El código de la conciliación v3 no cargó; recarga la página.', en: 'The reconciliation v3 code did not load; reload the page.' },
     bReading: { es: 'Leyendo el archivo de eventos y los anclajes… {w}', en: 'Reading the event archive and the anchors… {w}' },
-    bNoArch: { es: '… EL ARCHIVO DE EVENTOS AÚN NO ESTÁ PUBLICADO', en: '… THE EVENT ARCHIVE IS NOT PUBLISHED YET' },
-    bNoArchWhy: { es: 'Este paso necesita el archivo de eventos del contrato, que aún no está en {u}. No se comprobó ningún lote: esto no es un fallo de la constancia. Los pasos 1 y 2 no lo necesitan.', en: 'This step needs the contract\'s event archive, which is not at {u} yet. No batch was checked: this is not a failure of the statement. Steps 1 and 2 do not need it.' },
+    bNoArch: { es: '… AHORA NO HAY ARCHIVO DE EVENTOS PUBLICADO', en: '… THERE IS NO PUBLISHED EVENT ARCHIVE NOW' },
+    bNoArchWhy: { es: 'Este paso necesita el archivo de eventos del contrato, y ahora no hay ninguno en {u}. No se comprobó ningún lote: esto no es un fallo de la constancia. Los pasos 1 y 2 no lo necesitan.', en: 'This step needs the contract\'s event archive, and there is none at {u} now. No batch was checked: this is not a failure of the statement. Steps 1 and 2 do not need it.' },
     bLimited: { es: 'Un servidor público rechazó la lectura por ahora, casi siempre por demasiadas lecturas seguidas desde tu conexión ({m}). No es un fallo de la constancia: espera unos minutos y vuelve a intentarlo.', en: 'A public server refused the read for now, usually because of too many reads in a row from your connection ({m}). This is not a failure of the statement: wait a few minutes and try again.' },
     wArchive: { es: 'eventos', en: 'events' },
     wSegments: { es: 'segmentos {n}', en: 'segments {n}' },
@@ -98,10 +98,10 @@
     s2: { es: '2 · Registro en el contrato', en: '2 · Record in the contract' },
     s3: { es: '3 · Lotes detrás del rango', en: '3 · Batches behind the range' },
     sOk: { es: 'coincide', en: 'matches' },
-    sBad: { es: 'no coincide o no se pudo leer', en: 'does not match, or could not be read' },
-    sWait: { es: 'pendiente', en: 'pending' },
+    sBad: { es: 'no coincide', en: 'does not match' },
+    sWait: { es: 'sin resultado por ahora (mira el detalle)', en: 'no result for now (see the detail)' },
     sMore: { es: 'Ver el detalle, paso a paso', en: 'See the detail, step by step' },
-    bErr: { es: 'No pudimos leer el archivo o los anclajes: {m}', en: 'Could not read the archive or the anchors: {m}' },
+    bErr: { es: 'No pudimos leer el archivo o los anclajes ({m}). No es un fallo de la constancia: vuelve a intentarlo.', en: 'Could not read the archive or the anchors ({m}). This is not a failure of the statement: try again.' },
     bOk: { es: '✓ EL RANGO VIENE DE LOTES ANCLADOS', en: '✓ THE RANGE COMES FROM ANCHORED BATCHES' },
     bOkSim: { es: '✓ EL RANGO VIENE DE LOTES SIMULADOS PUBLICADOS', en: '✓ THE RANGE COMES FROM PUBLISHED SIMULATED BATCHES' },
     simSite: { es: 'Sitio simulado (nivel A0, sin anclajes): cada lote es un archivo publicado, y su SHA-256 es la huella que guardó el contrato. Datos simulados, no mediciones.', en: 'Simulated site (level A0, no anchors): each batch is a published file, and its SHA-256 is the fingerprint the contract stored. Simulated data, not measurements.' },
@@ -149,7 +149,8 @@
       pair(words, vars) + (note ? '<small>' + S.esc(note) + '</small>' : '') + '</div></div>';
   }
   function verdict(ok, words) { return '<p class="qc-verdict" data-st="' + (ok === null ? 'wait' : ok ? 'ok' : 'bad') + '">' + pair(words) + '</p>'; }
-  function wh(n) { return S.fmtNum ? S.fmtNum(Number(n)) : String(n); }
+  /** A figure for pair(): written for each language, so switching the page's language switches its separators too. */
+  function wh(n) { return function (lg) { return S.fmtNum(Number(n), lg); }; }
 
   /* == 1 · the statement, in the browser == */
   function check() {
@@ -198,7 +199,7 @@
       if (st !== asked) return;
       var j = CT ? CT.judge(info, contract) : 'unreadable';
       if (j === 'pending') { out.innerHTML = row(null, T.cPending); return; }
-      if (j === 'unreadable') { out.innerHTML = row(false, T.cUnread, { u: CT ? CT.PATH : 'assets/qwatt-contract.js', m: info.problems.join('; ') }); return; }
+      if (j === 'unreadable') { out.innerHTML = row(null, T.cUnread, { u: CT ? CT.PATH : 'assets/qwatt-contract.js', m: info.problems.join('; ') }); return; }
       if (j === 'missing') { out.innerHTML = row(false, T.noContract); return; }
       if (j === 'other') { out.innerHTML = verdict(false, T.cOther) + row(false, T.cOtherWhy, { c: contract, p: info.record.contract }); return; }
       return readPublished(asked, contract, out);
@@ -216,15 +217,21 @@
       out.innerHTML = verdict(r.ok, r.ok ? T.recOk : T.recBad) + row(true, T.cOk, null, contract) +
         row(r.ok, T.recRow, { l: String(rec.ledger), a: wh(rec.start_wh), b: wh(rec.end_wh) }, r.ok ? '' : r.reasons.join(' · ')) +
         (r.ok ? row(true, T.recCommit, null, rec.commitment) : '');
-    }).catch(function (e) { if (st === asked) out.innerHTML = row(false, T.rpcErr, { m: e.message }); });
+    }).catch(function (e) { if (st === asked) out.innerHTML = row(null, T.rpcErr, { m: e.message }); });
   }
 
   /* == 3 · the anchored batches behind the range (event archive + Horizon, GET only, through QWATT_RECONCILE3) == */
-  function readBatches() {
+  var kept = null, KEEP_MS = 5 * 60000;   // the last report { url, at, rep }: checking A and then C reads the archive once
+  function report(url, fresh, onProgress) {
+    if (!fresh && kept && kept.url === url && Date.now() - kept.at < KEEP_MS) return Promise.resolve(kept.rep);
+    return R3.run(url, { via: 'api', onProgress: onProgress }).then(function (rep) { kept = { url: url, at: Date.now(), rep: rep }; return rep; });
+  }
+  /** fresh: read everything again (the step's own button). */
+  function readBatches(fresh) {
     var out = $('qpBatchesOut'), url = $('qpConfig').value.trim();
     if (!st) { out.innerHTML = row(false, T.first); return Promise.resolve(); }
     if (!url) { out.innerHTML = row(false, T.cfgNone); return Promise.resolve(); }
-    if (!R3 || !R3.proveStatement) { out.innerHTML = row(false, T.noEngine); return Promise.resolve(); }
+    if (!R3 || !R3.proveStatement) { out.innerHTML = row(null, T.noEngine); return Promise.resolve(); }
     var asked = st, isExample = url === EXAMPLE_CONFIG, info = null;
     return published().then(function (got) {
       info = got;
@@ -235,7 +242,11 @@
         return null;
       }
       out.innerHTML = row(null, T.bReading, { w: '' });
-      return R3.run(url, { via: 'api', onProgress: function (w) { if (st === asked) out.innerHTML = row(null, T.bReading, { w: doing(w) }); } });
+      var read = function (again) { return report(url, again, function (w) { if (st === asked) out.innerHTML = row(null, T.bReading, { w: doing(w) }); }); };
+      return read(fresh === true).then(function (rep) {
+        /* a kept report may be older than the statement's record: read again before saying it is not there */
+        return fresh !== true && R3.proveStatement(rep, asked.args).state === 'pending' ? read(true) : rep;
+      });
     }).then(function (rep) {
       if (!rep || st !== asked) return;
       if (!isExample && (rep.demo || CT.judge(info, rep.contract) !== 'ok')) { out.innerHTML = verdict(false, T.cfgOther) + row(false, T.runOther, { c: String(rep.contract || '—') }); return; }
@@ -264,7 +275,7 @@
       var m = e && e.message ? e.message : String(e);
       if (e && e.code === R3.NOT_PUBLISHED) out.innerHTML = verdict(null, T.bNoArch) + row(null, T.bNoArchWhy, { u: e.url });
       else if (/HTTP (403|429)\b/.test(m)) out.innerHTML = row(null, T.bLimited, { m: m });
-      else out.innerHTML = row(false, T.bErr, { m: m });
+      else out.innerHTML = row(null, T.bErr, { m: m });   // nothing was compared: no red
     });
   }
   /** What the engine is reading, in words: "segments 40" → segmentos 40 / segments 40. */
@@ -308,6 +319,7 @@
   /** What a step's box says now: ok, bad or wait (its verdict line, or its first row when it gave none). */
   function stateOf(id) { var n = $(id).querySelector('.qc-verdict') || $(id).querySelector('.qc-row'); return n ? n.getAttribute('data-st') : 'wait'; }
   function checkListed(txt, li) {
+    var button = li.querySelector('button');
     var sum = li.querySelector('.qp-sum'), all = d.querySelectorAll('.qp-list button');
     Array.prototype.forEach.call(d.querySelectorAll('.qp-sum'), function (n) { n.innerHTML = ''; });
     $('qpStmt').value = txt; $('qpRow').value = ''; $('qpContract').value = ''; $('qpConfig').value = '';
@@ -316,6 +328,7 @@
     var done = Promise.resolve(check()), mine = st;
     return done.then(function () {
       Array.prototype.forEach.call(all, function (b) { b.disabled = false; });
+      if (d.activeElement === d.body) button.focus({ preventScroll: true });   // disabling the button dropped the keyboard's place
       if (st !== mine) { sum.innerHTML = ''; return; }   // another statement was checked meanwhile
       sum.innerHTML = [['s1', 'qpLocal'], ['s2', 'qpRecordOut'], ['s3', 'qpBatchesOut']].map(function (p) {
         var v = stateOf(p[1]), w = v === 'ok' ? T.sOk : v === 'bad' ? T.sBad : T.sWait;
@@ -355,7 +368,7 @@
     if (!$('qpCheck')) return;
     $('qpCheck').addEventListener('click', check);
     $('qpRecord').addEventListener('click', function () { readRecord(); });
-    $('qpBatches').addEventListener('click', function () { readBatches(); });
+    $('qpBatches').addEventListener('click', function () { readBatches(true); });
     $('qpRowCheck').addEventListener('click', checkRow);
     $('qpExample').addEventListener('click', example);
     readFile($('qpStmtFile'), $('qpStmt'), check);

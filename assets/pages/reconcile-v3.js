@@ -27,7 +27,7 @@
   var W = { RECONCILED: { es: 'CONCILIADO', en: 'RECONCILED' }, PENDING: { es: 'PENDIENTE', en: 'PENDING' }, BROKEN: { es: 'ROTO', en: 'BROKEN' } };
   var V = {
     RECONCILED: { es: 'El registro del contrato cuadra con sus lotes: cada acumulación es un lote anclado con dos firmas (o, en un sitio simulado, un archivo de lote publicado), cada constancia cierra un tramo ya acumulado y ninguna unidad queda fuera de una constancia.', en: "The contract's record matches its batches: every accrual is a batch anchored with two signatures (or, on a simulated site, a published batch file), every statement closes a range already accrued, and no unit is left outside a statement." },
-    PENDING: { es: 'Nada se contradice, pero falta algo por llegar: anclajes que el relé aún no acumula, o un archivo de eventos atrasado. Es normal mientras la corrida avanza.', en: 'Nothing contradicts anything, but something has not arrived yet: anchors the relay has not accrued, or an event archive that is behind. Normal while the run goes on.' },
+    PENDING: { es: 'Nada se contradice, pero falta algo por llegar: anclajes que el relé aún no acumula, o un archivo de eventos atrasado. La línea pendiente dice cuál.', en: 'Nothing contradicts anything, but something has not arrived yet: anchors the relay has not accrued, or an event archive that is behind. The pending line says which.' },
     BROKEN: { es: 'Algo no cuadra. Cada línea rota dice qué encontró y dónde.', en: 'Something does not match. Each broken line says what it found and where.' }
   };
   var C = {
@@ -46,6 +46,8 @@
   };
   var ST = { ok: { es: 'bien', en: 'ok' }, pending: { es: 'pendiente', en: 'pending' }, broken: { es: 'roto', en: 'broken' } };
   var T = {
+    normal: { es: 'Es lo normal mientras la corrida avanza: los anclajes que faltan son más nuevos que la última hora archivada, o de sus últimos minutos.', en: 'This is normal while the run goes on: the missing anchors are newer than the last archived hour, or from its last minutes.' },
+    late: { es: 'Esto no es la espera normal: hay anclajes más antiguos que la última hora archivada y sin acumular. El relé va atrasado.', en: 'This is not the normal wait: some anchors are older than the last archived hour and not accrued. The relay is behind.' },
     demo: { es: 'Ejemplo: datos sintéticos hechos por ops/test-fixtures/reconcile-v3.js con claves de prueba. No vienen de la red.', en: 'Example: synthetic data made by ops/test-fixtures/reconcile-v3.js with test keys. Not from the network.' },
     tampered: { es: 'Un carácter de un segmento se cambió antes de comprobarlo.', en: 'One character of one segment was changed before the check.' },
     read: { es: 'Leído {t} · {src}', en: 'Read {t} · {src}' },
@@ -61,9 +63,9 @@
     failed: { es: 'No se pudo conciliar: {m}', en: 'Could not reconcile: {m}' },
     noUrl: { es: 'Escribe la URL de una configuración v3.', en: 'Enter the URL of a v3 configuration.' },
     noEngine: { es: 'El código de conciliación no cargó; recarga la página.', en: 'The reconciliation code did not load; reload the page.' },
-    pubRun: { es: 'El primer botón concilia la corrida de Instaward #2 en Stellar testnet, con datos simulados: el contrato publicado de QWATT {c}, desplegado en la ceremonia del {d}. Si su archivo de eventos no está publicado, la página lo dice y no da ningún veredicto. Los otros tres botones usan datos sintéticos.', en: 'The first button reconciles the Instaward #2 run on Stellar testnet, with simulated data: the published QWATT contract {c}, deployed at the ceremony of {d}. If its event archive is not published, the page says so and gives no verdict. The other three buttons use synthetic data.' },
+    pubRun: { es: 'El primer botón concilia la corrida de Instaward #2 en Stellar testnet, con datos simulados: el contrato publicado de QWATT {c}, desplegado en la ceremonia del {d}. Si su archivo de eventos no está publicado, la página lo dice y no da ningún veredicto. Mientras la corrida esté en curso, espera PENDIENTE: el último anclaje suele llegar antes que su hora archivada. Los otros tres botones usan datos sintéticos.', en: 'The first button reconciles the Instaward #2 run on Stellar testnet, with simulated data: the published QWATT contract {c}, deployed at the ceremony of {d}. If its event archive is not published, the page says so and gives no verdict. While the run is on, expect PENDING: the newest anchor usually arrives before its hour is archived. The other three buttons use synthetic data.' },
     noRun: { es: 'No hay una corrida publicada que conciliar: el registro del contrato no se pudo leer o no nombra una configuración v3.', en: 'There is no published run to reconcile: the contract record could not be read or names no v3 configuration.' },
-    noArchive: { es: 'El archivo de eventos aún no está publicado en {u}. No se concilió nada: esto no es CONCILIADO ni ROTO. Mientras tanto, prueba los ejemplos.', en: 'The event archive is not published yet at {u}. Nothing was reconciled: this is neither RECONCILED nor BROKEN. Meanwhile, try the examples.' },
+    noArchive: { es: 'Ahora no hay un archivo de eventos en {u}. No se concilió nada: esto no es CONCILIADO ni ROTO. Mientras tanto, prueba los ejemplos.', en: 'There is no event archive at {u} now. Nothing was reconciled: this is neither RECONCILED nor BROKEN. Meanwhile, try the examples.' },
     limited: { es: 'Un servidor público rechazó la lectura por ahora, casi siempre por demasiadas lecturas seguidas desde tu conexión ({m}). No es un veredicto: espera unos minutos y vuelve a intentarlo.', en: 'A public server refused the read for now, usually because of too many reads in a row from your connection ({m}). This is not a verdict: wait a few minutes and try again.' },
     pubWait: { es: 'Contrato publicado {c}, desplegado el {d}. Su configuración v3 se publica cuando el archivo de eventos esté en marcha.', en: 'Published contract {c}, deployed on {d}. Its v3 configuration is published once the event archive is running.' },
     isPub: { es: 'Es el contrato publicado de QWATT.', en: 'It is the published QWATT contract.' },
@@ -115,6 +117,9 @@
     var body = el('div', 'v-body');
     if (foreign) body.appendChild(el('p', 'v-other', jj === 'pending' ? T.noPub : jj === 'unreadable' ? T.pubUnread : T.notPub, { p: rep.pub.record ? rep.pub.record.contract : '' }));
     body.appendChild(el('p', null, V[rep.verdict]));
+    var open1 = rep.checks.filter(function (c) { return c.state !== 'ok'; });
+    if (rep.sites.some(function (s) { return s.late > 0; })) body.appendChild(el('p', null, T.late));
+    else if (rep.verdict === 'PENDING' && open1.length === 1 && open1[0].id === 'anchors') body.appendChild(el('p', null, T.normal));
     if (rep.demo) body.appendChild(el('p', 'v-intro', T.demo));
     else if (jj === 'ok') body.appendChild(el('p', 'v-intro', T.isPub));
     if (how === 'tamper') body.appendChild(el('p', 'v-intro', T.tampered));
@@ -194,7 +199,7 @@
     if (busy) return;
     if (!R3) { say(T.noEngine); return; }
     busy = true;
-    var buttons = d.querySelectorAll('[data-v3], #v3Go');
+    var buttons = d.querySelectorAll('[data-v3], #v3Go'), had = d.activeElement;
     $('v3Result').hidden = true;   // never leave the last run's verdict beside another run's message
     Array.prototype.forEach.call(buttons, function (b) { b.disabled = true; });
     try {
@@ -212,6 +217,7 @@
     } finally {
       busy = false;
       Array.prototype.forEach.call(buttons, function (b) { b.disabled = false; });
+      if (d.activeElement === d.body && had && had.focus) had.focus({ preventScroll: true });   // disabling the button dropped the keyboard's place
     }
   }
 

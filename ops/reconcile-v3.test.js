@@ -118,6 +118,38 @@ test('anchors not accrued yet make it PENDING, never BROKEN', async () => {
   eq(rep.verdict, 'PENDING', 'verdict'); eq(notOk(rep), 'anchors:pending', 'only the anchors line'); eq(rep.sites[0].waiting, 2, 'waiting');
 });
 
+test('an anchor newer than the archive waits normally; one the archive is already past says the relay is behind', async () => {
+  const at = async (ledgers) => {
+    const files = filesOf({ waiting: 2 }), h = JSON.parse(files['horizon.json']), head = JSON.parse(files['events/manifest.jsonl'].trim().split('\n').pop()).to_ledger;
+    const list = Object.values(h.anchors)[0]; list.slice(-2).forEach((a, i) => { a.ledger = head + ledgers[i]; });
+    files['horizon.json'] = JSON.stringify(h);
+    const rep = await run(files); eq(rep.verdict, 'PENDING', 'verdict'); eq(rep.sites[0].waiting, 2, 'waiting');
+    return { late: rep.sites[0].late, notes: rep.checks.find((c) => c.id === 'anchors').notes.join(' | ') };
+  };
+  const newer = await at([-119, 50]); eq(newer.late, 0, 'late'); assert(/^2 anchors .*newer than its last window/.test(newer.notes) && !/behind/.test(newer.notes), newer.notes);
+  const mixed = await at([-120, 1]); eq(mixed.late, 1, 'late'); assert(/^1 anchor .*the relay is behind \| 1 anchor .*newer/.test(mixed.notes), mixed.notes);
+});
+
+test('reads: one more try after a server error or a dropped connection, none after a refusal; segments are read a few at a time', async () => {
+  const files = filesOf(), real = global.fetch, seen = {}; let open = 0, most = 0;
+  const serve = (fault) => { global.fetch = async (url) => {
+    const rel = String(url).replace('http://x/', ''); seen[rel] = (seen[rel] || 0) + 1;
+    open++; most = Math.max(most, open); await new Promise((r) => setTimeout(r, 5)); open--;
+    const f = fault(rel, seen[rel]); if (f === 'drop') throw new TypeError('fetch failed'); if (f) return new Response('x', { status: f });
+    return files[rel] == null ? new Response('', { status: 404 }) : new Response(files[rel]);
+  }; };
+  const load = async () => { for (const k of Object.keys(seen)) delete seen[k]; return R3.run('http://x/config.json'); };
+  try {
+    const seg = (rel) => rel.startsWith('events/segments/');
+    serve((rel, n) => (seg(rel) && n === 1 ? 503 : rel === 'horizon.json' && n === 1 ? 'drop' : 0));
+    eq((await load()).verdict, 'RECONCILED', 'one fault per file'); assert(most > 1 && most <= 6, 'at the same time: ' + most);
+    for (const [f, n] of [[503, 2], ['drop', 2], [403, 1], [429, 1]]) {
+      serve((rel) => (seg(rel) ? f : 0)); let e = null; try { await load(); } catch (x) { e = x; }
+      assert(e, f + ' gave a verdict'); eq(Math.max(...Object.keys(seen).filter(seg).map((k) => seen[k])), n, 'tries after ' + f);
+    }
+  } finally { global.fetch = real; }
+});
+
 test('a stale archive makes it PENDING', async () => {
   const files = filesOf(), c = JSON.parse(files['config.json']);
   c.now = '2026-12-17T03:00:00Z'; files['config.json'] = JSON.stringify(c);
@@ -241,6 +273,10 @@ test('no archive at its URL is "not published": an error with its code, never a 
     const rep = await run(half);
     eq(states(rep)[line], state, 'without ' + only); assert(rep.verdict !== 'RECONCILED', 'without ' + only);
   }
+  /* once the config says the archive went public, the same absence is a fault */
+  const c = JSON.parse(gone['config.json']); c.archive_published = '2026-12-28'; gone['config.json'] = JSON.stringify(c);
+  const lost = await run(gone); eq(lost.verdict, 'BROKEN', 'public, then gone'); assert(lost.checks[0].notes.some((n) => /was public since 2026-12-28/.test(n)), lost.checks[0].notes.join());
+  assert(R3.checkConfig({ ...c, archive_published: 'yes' }).join().includes('archive_published'), 'not a date');
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'r3-none-'));
   fs.writeFileSync(path.join(dir, 'config.json'), filesOf()['config.json']);
   const p = spawnSync(process.execPath, [path.join(__dirname, 'reconcile-v3.js'), '--config', path.join(dir, 'config.json')], { encoding: 'utf8' });

@@ -15,7 +15,7 @@
  *   accruals   per site: seq 0, 1, 2… with no hole, the digest chain recomputed, accrued Wh = floor(mWh/1000)
  *   anchors    for a site with anchors: accrual n carries anchor n's batch hash and total, and anchor n is
  *              signed proposer+verifier (or the stand-in proposer+third); anchors not accrued yet make the
- *              verdict PENDING
+ *              verdict PENDING, and the note says which: newer than the archive (normal), or older (the relay is behind)
  *   simulated  for a simulated site (level 0, no anchors: accrued by the relay account from a published
  *              file, qwatt-soroban scripts/operate.mjs accrue-simulated): each accrual's batch file is
  *              published at <batches>/<batch_hash>.json, its SHA-256 is the batch hash, and it says
@@ -36,7 +36,8 @@
  *
  * API: load(configUrl, opt) → input; reconcile(input) → report; run(configUrl, opt) → report;
  *      load and run throw an error with code NOT_PUBLISHED when the archive's URL holds neither archive.json nor
- *      manifest.jsonl: nothing was read, so there is no verdict to give. Without archive.json alone it is BROKEN; without manifest.jsonl alone, an archive with no window yet (PENDING).
+ *      manifest.jsonl: nothing was read, so there is no verdict to give. Once the config says archive_published
+ *      (the UTC date the archive went public), the same absence is BROKEN: what was public is gone. Without archive.json alone it is BROKEN; without manifest.jsonl alone, an archive with no window yet (PENDING).
  *      verifyArchive(files); decodeScVal(b64); assetContractId(code, account, passphrase); FORMAT_CONFIG;
  *      checkBatch(text, accrual); siteIdOf(label).
  */
@@ -51,6 +52,8 @@
   var NOT_PUBLISHED = 'archive-not-published';
   var UNITS_PER_WH = 10n;          // the contract's STROOPS_PER_WH: 1 Wh = 10 units of the asset's smallest step
   var MWH_PER_WH = 1000n;
+  var GRACE_LEDGERS = 120;         // about 10 min: an anchor this close to the end of the last window may be accrued in the next one
+  var READ_AHEAD = 6;              // archive segments read at the same time
   var ZERO64 = '0'.repeat(64);
   var EMPTY_SHA = 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855';   // SHA-256 of no bytes
   var FORMAT_BATCH = 'qwatt-simulated-batch/v1';
@@ -281,14 +284,39 @@
     if (typeof AbortSignal !== 'undefined' && AbortSignal.timeout) opt.signal = AbortSignal.timeout(ms || 20000);
     var r = await fetch(url, opt);
     if (r.status === 404) return null;
-    if (!r.ok) throw new Error(url + ': HTTP ' + r.status);
+    if (!r.ok) { var e = new Error(url + ': HTTP ' + r.status); e.status = r.status; throw e; }
     return r.text();
+  }
+  /** One more try after a dropped connection, a timeout or a server error; never after a refusal (4xx). */
+  async function getTextTwice(url, ms) {
+    try { return await getText(url, ms); } catch (e) {
+      if (e.status && e.status < 500) throw e;
+      await new Promise(function (r) { setTimeout(r, 500); });
+      return getText(url, ms);
+    }
+  }
+  /** A segment reader that also starts the next few reads of the manifest's list, so the archive is not read one file at a time. */
+  function readAhead(manifest, read) {
+    var rels = [], started = {};
+    String(manifest || '').split('\n').forEach(function (t) {
+      var l; try { l = JSON.parse(t); } catch (e) { return; }
+      if (l && !l.gap && l.events > 0 && Number.isInteger(l.from_ledger) && Number.isInteger(l.to_ledger)) rels.push('segments/' + l.from_ledger + '-' + l.to_ledger + '.jsonl');
+    });
+    var start = function (rel) {
+      if (!started[rel]) { started[rel] = read(rel); started[rel].catch(function () {}); }   // a failed read is thrown when its turn comes
+      return started[rel];
+    };
+    return function (rel) {
+      var i = rels.indexOf(rel);
+      if (i >= 0) rels.slice(i, i + READ_AHEAD).forEach(start);
+      return start(rel);
+    };
   }
   function joinUrl(base, rel) { return String(base).replace(/\/+$/, '') + '/' + rel; }
 
   /** The asset as Horizon lists it (GET /assets?asset_code&asset_issuer): null when Horizon lists nothing for it. */
   async function fetchAssetRecord(horizon, code, account) {
-    var j = await getText(String(horizon).replace(/\/+$/, '') + '/assets?asset_code=' + encodeURIComponent(code) + '&asset_issuer=' + encodeURIComponent(account));
+    var j = await getTextTwice(String(horizon).replace(/\/+$/, '') + '/assets?asset_code=' + encodeURIComponent(code) + '&asset_issuer=' + encodeURIComponent(account));
     j = j == null ? null : JSON.parse(j);
     var recs = (j && j._embedded && j._embedded.records) || [];
     return recs.filter(function (r) { return r.asset_code === code && r.asset_issuer === account; })[0] || null;
@@ -321,6 +349,7 @@
       }
     });
     if (typeof c.archive !== 'string' || !c.archive) p.push('archive (the events/ URL) is missing');
+    if (c.archive_published != null && !/^\d{4}-\d{2}-\d{2}$/.test(c.archive_published)) p.push('archive_published must be a UTC date (YYYY-MM-DD)');
     return p;
   }
 
@@ -334,7 +363,7 @@
   async function load(configUrl, opt) {
     opt = opt || {};
     var say = opt.onProgress || function () {};
-    var get = opt.getText || getText;
+    var get = opt.getText || getTextTwice;
     var json = async function (u) { var t = await get(u, opt.timeoutMs); return t == null ? null : JSON.parse(t); };
     var here = typeof location !== 'undefined' ? location.href : undefined;
     var config = await json(new URL(configUrl, here).href);
@@ -347,16 +376,18 @@
     say('archive');
     var nFetched = 0;
     var headerText = await get(joinUrl(pinned.base, 'archive.json'), opt.timeoutMs), manifestText = await get(joinUrl(pinned.base, 'manifest.jsonl'), opt.timeoutMs);
-    if (headerText == null && manifestText == null) {
-      var none = new Error('there is no event archive at ' + base + ': it is not published (yet), so nothing was reconciled');
+    if (headerText == null && manifestText == null && !config.archive_published) {
+      var none = new Error('there is no event archive at ' + base + ' now: it is not published, so nothing was reconciled');
       none.code = NOT_PUBLISHED; none.url = base;
       throw none;
     }
+    var ahead = readAhead(manifestText, function (rel) { return get(joinUrl(pinned.base, rel), opt.timeoutMs); });
     var archive = await verifyArchive({
       header: headerText,
       manifest: manifestText,
-      segment: function (rel) { nFetched++; if (nFetched % 10 === 0) say('segments ' + nFetched); return get(joinUrl(pinned.base, rel), opt.timeoutMs); },
+      segment: function (rel) { nFetched++; if (nFetched % 10 === 0) say('segments ' + nFetched); return ahead(rel); },
     });
+    if (headerText == null && manifestText == null) archive.problems.push('the archive was public since ' + config.archive_published + ' and is not at ' + base + ' now');
     var h = { accounts: {}, assets: {}, anchors: {} };
     if (config.demo) {
       say('snapshot');
@@ -586,7 +617,7 @@
           xa.sim_ok = fc.ok; xa.sim_problem = fc.code;
           if (!fc.ok) broken('simulated', 'site ' + sc.id.slice(0, 8) + '… accrual ' + xa.seq + ': ' + fc.why);
         }
-        siteOut.push({ id: st.id, level: st.level, class: st.klass, simulated: true, accruals: st.accruals, statements: st.statements, anchors: 0, waiting: 0,
+        siteOut.push({ id: st.id, level: st.level, class: st.klass, simulated: true, accruals: st.accruals, statements: st.statements, anchors: 0, waiting: 0, late: 0,
           modes: { normal: 0, 'stand-in': 0, broken: 0 }, accrued_wh: st.accrued, closed_wh: st.closed, open_wh: st.accrued - st.closed, cumulative_mwh: st.cum });
         continue;
       }
@@ -608,8 +639,12 @@
         if (an.cumulative_mwh == null || BigInt(an.cumulative_mwh) !== x.cumulative_mwh) broken('anchors', 'accrual ' + x.seq + ': total ' + x.cumulative_mwh + ' mWh, anchor ' + x.seq + ' wrote ' + an.cumulative_mwh);
       });
       var waiting = anchors.length - st.accruals.length;
-      if (waiting > 0) pending('anchors', waiting + ' anchor' + (waiting === 1 ? '' : 's') + ' of ' + sc.anchors.account.slice(0, 8) + '… not accrued yet (the relay is behind, or the archive is)');
-      siteOut.push({ id: st.id, level: st.level, class: st.klass, simulated: false, accruals: st.accruals, statements: st.statements, anchors: anchors.length, waiting: Math.max(0, waiting), modes: modes,
+      /* an anchor the archive should already hold the accrual of: at or before the last archived window, less the grace */
+      var late = anchors.slice(st.accruals.length).filter(function (x) { return ar.head && Number(x.ledger) <= ar.head.ledger - GRACE_LEDGERS; }).length;
+      var count = function (n) { return n + ' anchor' + (n === 1 ? '' : 's') + ' of ' + sc.anchors.account.slice(0, 8) + '… not accrued yet'; };
+      if (late > 0) pending('anchors', count(late) + ', though older than the archive\'s last window: the relay is behind');
+      if (waiting - late > 0) pending('anchors', count(waiting - late) + ' in the archive, and newer than its last window (or within 10 minutes of its end)');
+      siteOut.push({ id: st.id, level: st.level, class: st.klass, simulated: false, accruals: st.accruals, statements: st.statements, anchors: anchors.length, waiting: Math.max(0, waiting), late: late, modes: modes,
         accrued_wh: st.accrued, closed_wh: st.closed, open_wh: st.accrued - st.closed, cumulative_mwh: st.cum });
     }
     if (!siteOut.some(function (x) { return x.accruals.length; })) pending('accruals', 'no accrual archived yet');
