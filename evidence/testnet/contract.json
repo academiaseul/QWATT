@@ -123,6 +123,6 @@
    }
   ]
  },
- "reconcile_config": null,
+ "reconcile_config": "/evidence/testnet/reconcile-v3/config.json",
  "source": "ops/contract-record.js: the setup ceremony config, its check and its ten step manifests"
 }

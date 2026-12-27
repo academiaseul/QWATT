@@ -1,0 +1,23 @@
+{
+ "format": "qwatt-statements/v1",
+ "updated": "2026-12-27",
+ "note": "Every statement recorded by the QWATT contract on Stellar testnet. Simulated data only. The range, the type and the fingerprint are read from each statement file, never from this list.",
+ "network": "testnet",
+ "contract": "CDF2DG5BZPX2PNSJNVCAW7DZPFR6NV6WM5BKDUSY5Q5COGZBDIPDFTCF",
+ "statements": [
+  {
+   "id": "A",
+   "file": "/evidence/testnet/flows/A/statement.json",
+   "tx_hash": "c1d107d7180ff404eda29c7161c03f9422e5a99590c16bc645a5d35980e21e8d",
+   "ledger": 6454511,
+   "recorded_at": "2026-12-26T14:43:35Z"
+  },
+  {
+   "id": "C",
+   "file": "/evidence/testnet/flows/C/statement.json",
+   "tx_hash": "aada5691c95007e90fd5ae566060ed0b03da717007976421147532c0a2ebd10e",
+   "ledger": 6454276,
+   "recorded_at": "2026-12-26T14:24:00Z"
+  }
+ ]
+}

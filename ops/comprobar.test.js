@@ -58,6 +58,47 @@ t('no record, another range, another class or another commitment do not', () => 
   cases.forEach(([rec, want]) => { const r = C.recordOk(file.statement, rec); if (r.ok || !r.reasons.join(' ').includes(want === 'no record' ? 'no record' : want)) throw new Error(want + ': ' + JSON.stringify(r)); });
 });
 
+/* the public list of recorded statements (section «Constancias publicadas») */
+const S = require('../relay/node_modules/@stellar/stellar-sdk');
+const at = (p) => path.join(ROOT, p);
+const json = (p) => JSON.parse(fs.readFileSync(at(p), 'utf8'));
+const LIST = json('evidence/testnet/statements.json'), REC = json('evidence/testnet/contract.json');
+t('the public list is on the published contract and holds every published flow, once', () => {
+  eq([LIST.format, LIST.network, LIST.contract], ['qwatt-statements/v1', 'testnet', REC.contract], 'header');
+  eq(LIST.statements.map((x) => x.file).sort(), fs.readdirSync(at('evidence/testnet/flows')).sort().map((f) => `/evidence/testnet/flows/${f}/statement.json`), 'files');
+  eq(new Set(LIST.statements.map((x) => x.id)).size, LIST.statements.length, 'ids');
+});
+t('each listed statement: valid, its declared fingerprint, and the transaction that was prepared for it', () => {
+  for (const x of LIST.statements) {
+    const f = json(x.file), dir = path.dirname(x.file), a = C.prepare(f.statement);
+    eq(a.statement_hash, f.statement_hash, x.id + ' fingerprint'); eq(f.statement.data_class, 'simulated', x.id + ' data class');
+    const tx = S.TransactionBuilder.fromXDR(fs.readFileSync(at(dir + '/retire.xdr'), 'utf8').trim(), REC.network_passphrase), hash = Buffer.from(tx.hash()).toString('hex');
+    eq([x.tx_hash, json(dir + '/retire.manifest.json').tx_hash], [hash, hash], x.id + ' transaction');
+    const row = fs.readFileSync(at('docs/I2-DELIVERABLE-2-EVIDENCE.md'), 'utf8').split('\n').find((l) => l.startsWith('| **Statement ' + x.id + ' recorded**'));
+    const day = Number(x.recorded_at.slice(8, 10)) + ' Dec ' + x.recorded_at.slice(11, 19);
+    if (!row || !row.includes(x.tx_hash) || !row.includes('| ' + x.ledger + ' |') || !row.includes(day)) throw new Error(x.id + ': ledger or date differ from the evidence page');
+  }
+});
+t('each listed statement\'s site is in the published configuration, and one published batch file covers its range', () => {
+  const cfg = json(REC.reconcile_config), files = fs.readdirSync(at('evidence/testnet/reconcile-v3/batches')).map((f) => json('evidence/testnet/reconcile-v3/batches/' + f));
+  for (const x of LIST.statements) {
+    const f = json(x.file), s = cfg.sites.find((y) => y.id === f.statement.site_id);
+    if (!s || !s.simulated) throw new Error(x.id + ': site not in the configuration as simulated');
+    const b = files.filter((y) => y.site === f.site);
+    eq(b.map((y) => String(BigInt(y.cumulative_mwh) / 1000n)), [String(f.statement.range.end_wh)], x.id + ' batch total');
+  }
+});
+t('the page has the list, its data file, and the checks the button runs', () => {
+  const html = fs.readFileSync(at('comprobar.html'), 'utf8'), js = fs.readFileSync(at('assets/pages/comprobar.js'), 'utf8');
+  for (const id of ['qpList', 'qpStmt', 'qpContract', 'qpConfig', 'qpLocal', 'qpRecordOut', 'qpBatchesOut']) if (!html.includes(`id="${id}"`)) throw new Error('#' + id);
+  if (!html.includes('href="/evidence/testnet/statements.json"') || !js.includes("LIST = '/evidence/testnet/statements.json'")) throw new Error('data file');
+});
+t('every figure is written for each language, and nothing unread is shown as a mismatch', () => {
+  const js = fs.readFileSync(at('assets/pages/comprobar.js'), 'utf8');
+  if (!/function wh\(n\) \{ return function \(lg\)/.test(js)) throw new Error('wh() must give one text per language');
+  for (const k of ['cUnread', 'noEngine', 'rpcErr', 'bErr', 'bLimited', 'bNoArchWhy']) { if (new RegExp('row\\(false, T\\.' + k + '\\b').test(js) || !new RegExp('row\\(null, T\\.' + k + '\\b').test(js)) throw new Error(k + ' must be a wait, not a cross'); }
+});
+
 /* step 3: the anchored batches behind the range, read from the example's demonstration archive on disk
    exactly as the page reads it (same engine, same files, same order) */
 async function batches() {

@@ -136,7 +136,7 @@ function auditHistory(gitDir, { kind = 'evidence', branch = 'main', since, recor
       const rp = splitRun(e.p);
       if (!rp) { problems.push(`${where}: outside the layout`); continue; }
       if (e.st === 'A') {
-        if (rp.rel.endsWith('.jsonl')) checks.push({ type: 'complete', where, path: e.p, id: e.d });
+        if (rp.rel.endsWith('.jsonl')) checks.push({ type: 'complete', where, path: e.p, id: e.d, mayBeEmpty: /^events\/segments\//.test(rp.rel) });   // an event window with no event is an empty file (archive/events.js)
         const m = /^pending\/(.+)\.xdr$/.exec(rp.rel);
         if (m) {
           const b = `${rp.run}/batches/${m[1]}.json`;
@@ -175,7 +175,7 @@ function auditHistory(gitDir, { kind = 'evidence', branch = 'main', since, recor
       const buf = blobs.get(ch.id);
       if (!buf) { problems.push(`${ch.where}: blob ${ch.id.slice(0, 7)} missing`); continue; }
       if (ch.type === 'complete') {
-        if (!buf.length || buf[buf.length - 1] !== 0x0a) problems.push(`${ch.where}: ends mid-line`);
+        if (buf.length ? buf[buf.length - 1] !== 0x0a : !ch.mayBeEmpty) problems.push(`${ch.where}: ends mid-line`);
       } else if (ch.type === 'grow') {
         const prev = lastBuf.get(ch.path);
         const old = prev && prev.id === ch.old ? prev.buf : blobs.get(ch.old);

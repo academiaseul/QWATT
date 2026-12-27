@@ -472,6 +472,9 @@ test('event archive (Instaward #2): the verifier log carries events/ — archive
   for (const f of tree(remote).filter((x) => x.startsWith('run/events/'))) { const d = path.join(out, f.slice('run/events/'.length)); fs.mkdirSync(path.dirname(d), { recursive: true }); fs.writeFileSync(d, show(remote, f)); }
   const c = EV.checkArchive(out);
   assert(c.ok && c.windows === 3 && c.events === 5, `published archive checks: ${c.problems.join('; ')}`);
+  /* 1010-1019 had no event: its file is empty, and the history audit accepts that */
+  const audited = require('./evidence-audit').auditHistory(remote, { kind: 'verifier-log' });
+  eq(audited.problems.join('; '), '', 'the public history audit accepts an empty window');
   const n = count(remote);
   fs.appendFileSync(path.join(ev, 'segments', '1000-1009.jsonl'), 'x\n');
   const e = throwsIntegrity(() => PF.publishOnce(o));

@@ -118,6 +118,38 @@ test('anchors not accrued yet make it PENDING, never BROKEN', async () => {
   eq(rep.verdict, 'PENDING', 'verdict'); eq(notOk(rep), 'anchors:pending', 'only the anchors line'); eq(rep.sites[0].waiting, 2, 'waiting');
 });
 
+test('an anchor newer than the archive waits normally; one the archive is already past says the relay is behind', async () => {
+  const at = async (ledgers) => {
+    const files = filesOf({ waiting: 2 }), h = JSON.parse(files['horizon.json']), head = JSON.parse(files['events/manifest.jsonl'].trim().split('\n').pop()).to_ledger;
+    const list = Object.values(h.anchors)[0]; list.slice(-2).forEach((a, i) => { a.ledger = head + ledgers[i]; });
+    files['horizon.json'] = JSON.stringify(h);
+    const rep = await run(files); eq(rep.verdict, 'PENDING', 'verdict'); eq(rep.sites[0].waiting, 2, 'waiting');
+    return { late: rep.sites[0].late, notes: rep.checks.find((c) => c.id === 'anchors').notes.join(' | ') };
+  };
+  const newer = await at([-119, 50]); eq(newer.late, 0, 'late'); assert(/^2 anchors .*newer than its last window/.test(newer.notes) && !/behind/.test(newer.notes), newer.notes);
+  const mixed = await at([-120, 1]); eq(mixed.late, 1, 'late'); assert(/^1 anchor .*the relay is behind \| 1 anchor .*newer/.test(mixed.notes), mixed.notes);
+});
+
+test('reads: one more try after a server error or a dropped connection, none after a refusal; segments are read a few at a time', async () => {
+  const files = filesOf(), real = global.fetch, seen = {}; let open = 0, most = 0;
+  const serve = (fault) => { global.fetch = async (url) => {
+    const rel = String(url).replace('http://x/', ''); seen[rel] = (seen[rel] || 0) + 1;
+    open++; most = Math.max(most, open); await new Promise((r) => setTimeout(r, 5)); open--;
+    const f = fault(rel, seen[rel]); if (f === 'drop') throw new TypeError('fetch failed'); if (f) return new Response('x', { status: f });
+    return files[rel] == null ? new Response('', { status: 404 }) : new Response(files[rel]);
+  }; };
+  const load = async () => { for (const k of Object.keys(seen)) delete seen[k]; return R3.run('http://x/config.json'); };
+  try {
+    const seg = (rel) => rel.startsWith('events/segments/');
+    serve((rel, n) => (seg(rel) && n === 1 ? 503 : rel === 'horizon.json' && n === 1 ? 'drop' : 0));
+    eq((await load()).verdict, 'RECONCILED', 'one fault per file'); assert(most > 1 && most <= 6, 'at the same time: ' + most);
+    for (const [f, n] of [[503, 2], ['drop', 2], [403, 1], [429, 1]]) {
+      serve((rel) => (seg(rel) ? f : 0)); let e = null; try { await load(); } catch (x) { e = x; }
+      assert(e, f + ' gave a verdict'); eq(Math.max(...Object.keys(seen).filter(seg).map((k) => seen[k])), n, 'tries after ' + f);
+    }
+  } finally { global.fetch = real; }
+});
+
 test('a stale archive makes it PENDING', async () => {
   const files = filesOf(), c = JSON.parse(files['config.json']);
   c.now = '2026-12-17T03:00:00Z'; files['config.json'] = JSON.stringify(c);
@@ -232,6 +264,42 @@ test('the browser archive check agrees with archive/events.js on the same direct
   eq(verdicts.join(), 'true,true,false,true,false,false', 'indented or compact is the same header; another key order or an extra key is not (a declared gap is a gap, not a fault, in both)');
 });
 
+test('no archive at its URL is "not published": an error with its code, never a verdict; half an archive is never RECONCILED', async () => {
+  const gone = filesOf(); for (const k of Object.keys(gone)) if (k.startsWith('events/')) delete gone[k];
+  let e = null; try { await run(gone); } catch (x) { e = x; }
+  assert(e, 'a missing archive gave a verdict'); eq(e.code, R3.NOT_PUBLISHED, 'code'); eq(e.url, 'mem://x/events/', 'url');
+  for (const [only, line, state] of [['archive.json', 'archive', 'broken'], ['manifest.jsonl', 'fresh', 'pending']]) {
+    const half = filesOf(); delete half['events/' + only];
+    const rep = await run(half);
+    eq(states(rep)[line], state, 'without ' + only); assert(rep.verdict !== 'RECONCILED', 'without ' + only);
+  }
+  /* once the config says the archive went public, the same absence is a fault */
+  const c = JSON.parse(gone['config.json']); c.archive_published = '2026-12-28'; gone['config.json'] = JSON.stringify(c);
+  const lost = await run(gone); eq(lost.verdict, 'BROKEN', 'public, then gone'); assert(lost.checks[0].notes.some((n) => /was public since 2026-12-28/.test(n)), lost.checks[0].notes.join());
+  assert(R3.checkConfig({ ...c, archive_published: 'yes' }).join().includes('archive_published'), 'not a date');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'r3-none-'));
+  fs.writeFileSync(path.join(dir, 'config.json'), filesOf()['config.json']);
+  const p = spawnSync(process.execPath, [path.join(__dirname, 'reconcile-v3.js'), '--config', path.join(dir, 'config.json')], { encoding: 'utf8' });
+  fs.rmSync(dir, { recursive: true });
+  eq(p.status, 2, 'exit code'); assert(/not published/.test(p.stderr) && !/BROKEN|RECONCILED/.test(p.stdout), 'terminal output: ' + p.stdout + p.stderr);
+});
+test('the published run\'s config is valid, on the published contract, and its simulated batches are published by their hash', async () => {
+  const at = path.join(__dirname, '..', 'evidence/testnet/');
+  const rec = JSON.parse(fs.readFileSync(at + 'contract.json', 'utf8')), cfg = JSON.parse(fs.readFileSync(at + 'reconcile-v3/config.json', 'utf8'));
+  eq(rec.reconcile_config, '/evidence/testnet/reconcile-v3/config.json', 'the contract record names it');
+  eq(R3.checkConfig(cfg).join('; '), '', 'problems');
+  assert(!cfg.demo, 'not a demonstration');
+  for (const k of ['network_passphrase', 'contract']) eq(cfg[k], rec[k], k);
+  for (const k of ['assets', 'relay']) eq(JSON.stringify(cfg[k]), JSON.stringify(rec[k]), k);
+  eq(cfg.archive, 'https://raw.githubusercontent.com/academiaseul/qwatt-verifier-log/main/instaward2/events/', 'archive');
+  const PIN = require('../assets/qwatt-pin.js').parse(cfg.archive);
+  eq([PIN.owner, PIN.repo, PIN.ref, PIN.dir].join(' '), 'academiaseul qwatt-verifier-log main instaward2/events', 'the archive is read at one commit');
+  eq(cfg.sites.map((s) => s.id).join(), (await Promise.all(['relay-simulated', 'flow-a-shared-roof', 'flow-c-self-generation'].map(R3.siteIdOf))).join(), 'site ids');
+  assert(cfg.sites.every((s) => s.level === 0), 'every site is level 0');
+  const files = fs.readdirSync(at + 'reconcile-v3/batches');
+  eq(files.length, 2, 'batch files');
+  for (const f of files) eq(sha(fs.readFileSync(at + 'reconcile-v3/batches/' + f)) + '.json', f, 'batch file name');
+});
 test('the config is checked before anything is read', async () => {
   const base = JSON.parse(filesOf()['config.json']);
   const bad = [

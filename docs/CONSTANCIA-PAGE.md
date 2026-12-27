@@ -23,6 +23,21 @@ update): a signature, a `sendTransaction` and a statement that is recorded on te
 - `statement.json`, the unsigned `retire.xdr` and its manifest are in `evidence/testnet/flows/{A,C}/`. The evidence is in
   [`I2-DELIVERABLE-2-EVIDENCE.md`](I2-DELIVERABLE-2-EVIDENCE.md).
 
+**Update (27 Dec 2026): the public list and the batch check on the real run.**
+- `comprobar.html` opens with «Constancias publicadas»: statements A and C with range, date, transaction, file and one button.
+  The button loads the published file and runs steps 1, 2 and 3; the card shows one line for each. The list is
+  `evidence/testnet/statements.json` (`qwatt-statements/v1`: file, transaction, ledger and time of each statement); range and
+  type are read from the statement file. **Add an entry there for each new recorded statement.**
+- Step 3 uses the published v3 configuration by default (`docs/RECONCILE-V3.md`, "The published run"). A pasted published
+  statement no longer runs on the example's configuration left by an earlier click.
+- The event archive is **not published yet**: until it is, step 3 says so and marks nothing as failed. Steps 1 and 2 work.
+- A read that fails (GitHub, Horizon or the RPC) shows "no result for now" and why, never a red cross. Red is only for a real
+  mismatch.
+- Tested: `ops/comprobar.test.js` 17/17 (5 new: the list against the contract record, the statement files, the prepared
+  transactions, the evidence page, the configuration and the batch files, no red for a failed read). Chromium with the real testnet RPC and
+  Horizon, and the archive served from a local copy: A and C match on the three steps, back to their published batch
+  files. Not tested: the archive on GitHub, and qwatt.org after a deployment.
+
 **Anchored batches** were merged and deployed with PR #86 (`dd11186`, 13 Dec).
 
 **Disclaimer by data class (14 Dec, not deployed yet):** as in qwatt-soroban `statements/`, a statement carries the
@@ -115,8 +130,7 @@ tested against SDK-made vectors.
   the page sent was checked byte for byte against `viewTx(responsible, contract, 'statement', [fingerprint])`.
 - **Not tested:** the real testnet RPC (not reachable from the build container). The read uses the statement's
   responsible account as the simulation source; it must exist on testnet, which it does once it has recorded.
-- **Next (week 3):** list the published statements on the page (each with its contract and account),
-  so a visitor can pick one instead of pasting.
+- **Done 27 Dec:** the list of published statements, so a visitor can pick one instead of pasting (see the update at the top).
 
 ## Decisions (D-R1 to D-R4: Jay 11 Dec, Diego 13 Dec. D-R6: both founders 13 Dec)
 | # | Site rule today | Proposal |

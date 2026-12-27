@@ -4,9 +4,10 @@
  * reproduce its verdict without a browser. Read-only: the published event archive and Horizon (GET).
  *
  *   node ops/reconcile-v3.js --config <URL or path to a qwatt-reconcile/v3-config JSON> [--horizon <URL>] [--json]
+ *   node ops/reconcile-v3.js --config evidence/testnet/reconcile-v3/config.json      (the run on Stellar testnet)
  *   node ops/reconcile-v3.js --config evidence/demo/reconcile-v3/broken/config.json     (the demonstration, offline)
  *
- * Exit: 0 RECONCILED · 3 PENDING · 1 BROKEN · 2 could not run.
+ * Exit: 0 RECONCILED · 3 PENDING · 1 BROKEN · 2 could not run (also when the event archive is not published at its URL).
  */
 'use strict';
 const fs = require('fs');
