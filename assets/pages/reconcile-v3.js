@@ -1,7 +1,9 @@
 /**
  * QWATT · reconcile.html, section «El contrato, contra los anclajes» — reconciliation v3 (Instaward #2)
  * ---------------------------------------------------------------------------
- * Runs assets/qwatt-reconcile3.js (the same code as ops/reconcile-v3.js) on a v3 configuration: the two
+ * Runs assets/qwatt-reconcile3.js (the same code as ops/reconcile-v3.js) on a v3 configuration: the published
+ * run (named by evidence/testnet/contract.json, first button; if its event archive is not at its URL the page
+ * says so and gives no verdict), the two
  * synthetic examples under /evidence/demo/reconcile-v3/, or a configuration URL. Read-only: the published
  * event archive and Horizon, by GET. Every value from those sources is written with textContent, never as
  * markup. The script sends nothing to QWATT and keeps nothing in browser storage.
@@ -59,8 +61,10 @@
     failed: { es: 'No se pudo conciliar: {m}', en: 'Could not reconcile: {m}' },
     noUrl: { es: 'Escribe la URL de una configuración v3.', en: 'Enter the URL of a v3 configuration.' },
     noEngine: { es: 'El código de conciliación no cargó; recarga la página.', en: 'The reconciliation code did not load; reload the page.' },
-    pubRun: { es: 'Corrida de Instaward #2 en Stellar testnet: el contrato publicado de QWATT {c}, desplegado en la ceremonia del {d}.', en: 'The Instaward #2 run on Stellar testnet: the published QWATT contract {c}, deployed at the ceremony of {d}.' },
-    pubGo: { es: 'Conciliar la corrida publicada', en: 'Reconcile the published run' },
+    pubRun: { es: 'El primer botón concilia la corrida de Instaward #2 en Stellar testnet, con datos simulados: el contrato publicado de QWATT {c}, desplegado en la ceremonia del {d}. Si su archivo de eventos no está publicado, la página lo dice y no da ningún veredicto. Los otros tres botones usan datos sintéticos.', en: 'The first button reconciles the Instaward #2 run on Stellar testnet, with simulated data: the published QWATT contract {c}, deployed at the ceremony of {d}. If its event archive is not published, the page says so and gives no verdict. The other three buttons use synthetic data.' },
+    noRun: { es: 'No hay una corrida publicada que conciliar: el registro del contrato no se pudo leer o no nombra una configuración v3.', en: 'There is no published run to reconcile: the contract record could not be read or names no v3 configuration.' },
+    noArchive: { es: 'El archivo de eventos aún no está publicado en {u}. No se concilió nada: esto no es CONCILIADO ni ROTO. Mientras tanto, prueba los ejemplos.', en: 'The event archive is not published yet at {u}. Nothing was reconciled: this is neither RECONCILED nor BROKEN. Meanwhile, try the examples.' },
+    limited: { es: 'Un servidor público rechazó la lectura por ahora, casi siempre por demasiadas lecturas seguidas desde tu conexión ({m}). No es un veredicto: espera unos minutos y vuelve a intentarlo.', en: 'A public server refused the read for now, usually because of too many reads in a row from your connection ({m}). This is not a verdict: wait a few minutes and try again.' },
     pubWait: { es: 'Contrato publicado {c}, desplegado el {d}. Su configuración v3 se publica cuando el archivo de eventos esté en marcha.', en: 'Published contract {c}, deployed on {d}. Its v3 configuration is published once the event archive is running.' },
     isPub: { es: 'Es el contrato publicado de QWATT.', en: 'It is the published QWATT contract.' },
     notPub: { es: 'No es el contrato publicado de QWATT ({p}): esta corrida describe otro despliegue y no prueba nada sobre QWATT.', en: 'It is not the published QWATT contract ({p}): this run describes another deployment and proves nothing about QWATT.' },
@@ -69,7 +73,8 @@
     ok: { es: 'sin observaciones', en: 'nothing found' }
   };
   var WHAT = { archive: { es: 'el archivo de eventos', en: 'the event archive' }, snapshot: { es: 'las respuestas de ejemplo', en: 'the example answers' },
-    horizon: { es: 'Horizon', en: 'Horizon' }, anchors: { es: 'los anclajes', en: 'the anchors' }, batches: { es: 'los archivos de lotes simulados', en: 'the simulated batch files' } };
+    horizon: { es: 'Horizon', en: 'Horizon' }, anchors: { es: 'los anclajes', en: 'the anchors' }, batches: { es: 'los archivos de lotes simulados', en: 'the simulated batch files' },
+    segments: { es: 'los segmentos del archivo de eventos', en: 'the event archive segments' } };
 
   /* == helpers (both languages into a node, as a data-l pair) == */
 
@@ -190,17 +195,20 @@
     if (!R3) { say(T.noEngine); return; }
     busy = true;
     var buttons = d.querySelectorAll('[data-v3], #v3Go');
+    $('v3Result').hidden = true;   // never leave the last run's verdict beside another run's message
     Array.prototype.forEach.call(buttons, function (b) { b.disabled = true; });
     try {
       var rep = await R3.run(configUrl, {
         via: 'api', getText: how === 'tamper' ? tamperedFetch() : undefined,
-        onProgress: function (w) { var k = String(w).split(' ')[0]; say(T.loading, { what: WHAT[k] || w }); }
+        onProgress: function (w) { var p = String(w).split(' '), o = WHAT[p[0]], n = p[1] ? ' (' + p[1] + ')' : ''; say(T.loading, { what: o ? { es: o.es + n, en: o.en + n } : w }); }
       });
       $('v3Progress').textContent = '';
       rep.pub = await pub;
       render(rep, how);
     } catch (e) {
-      say(T.failed, { m: e && e.message ? e.message : String(e) });
+      var m = e && e.message ? e.message : String(e);
+      if (e && e.code === R3.NOT_PUBLISHED) say(T.noArchive, { u: e.url });
+      else say(/HTTP (403|429)\b/.test(m) ? T.limited : T.failed, { m: m });
     } finally {
       busy = false;
       Array.prototype.forEach.call(buttons, function (b) { b.disabled = false; });
@@ -211,6 +219,7 @@
     Array.prototype.forEach.call(d.querySelectorAll('[data-v3]'), function (b) {
       b.addEventListener('click', function () {
         var k = b.getAttribute('data-v3');
+        if (k === 'published') { pub.then(function (info) { var u = CT ? CT.configUrl(info) : null; if (u) run(u, k); else say(T.noRun); }); return; }
         run(DEMO[k === 'tamper' ? 'reconciled' : k], k);
       });
     });
@@ -223,18 +232,12 @@
     pub.then(showPublished);
   }
 
-  /** After the ceremony, the note above the examples names the published contract and runs its config. */
+  /** The note above the buttons names the published contract; the first button runs its config. */
   function showPublished(info) {
     var box = $('v3Run');
     if (!box || !info || info.state !== 'live') return;
     var r = info.record, url = CT.configUrl(info);
     put(box, url ? T.pubRun : T.pubWait, { c: r.contract, d: r.deployed });
-    if (!url) return;
-    var b = el('button', 'q-btn', T.pubGo);
-    b.type = 'button'; b.setAttribute('data-v3', 'published');
-    b.addEventListener('click', function () { run(url, 'published'); });
-    box.appendChild(d.createTextNode(' '));
-    box.appendChild(b);
   }
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', start); else start();
 }(typeof self !== 'undefined' ? self : this));

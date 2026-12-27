@@ -35,6 +35,8 @@
  * so an archived accrual whose file is missing is BROKEN, never waiting.
  *
  * API: load(configUrl, opt) → input; reconcile(input) → report; run(configUrl, opt) → report;
+ *      load and run throw an error with code NOT_PUBLISHED when the archive's URL holds neither archive.json nor
+ *      manifest.jsonl: nothing was read, so there is no verdict to give. Without archive.json alone it is BROKEN; without manifest.jsonl alone, an archive with no window yet (PENDING).
  *      verifyArchive(files); decodeScVal(b64); assetContractId(code, account, passphrase); FORMAT_CONFIG;
  *      checkBatch(text, accrual); siteIdOf(label).
  */
@@ -46,6 +48,7 @@
 
   var FORMAT_CONFIG = 'qwatt-reconcile/v3-config';
   var FORMAT_ARCHIVE = 'qwatt-events/v1';
+  var NOT_PUBLISHED = 'archive-not-published';
   var UNITS_PER_WH = 10n;          // the contract's STROOPS_PER_WH: 1 Wh = 10 units of the asset's smallest step
   var MWH_PER_WH = 1000n;
   var ZERO64 = '0'.repeat(64);
@@ -343,9 +346,15 @@
     var pinned = PIN && PIN.pinBase ? await PIN.pinBase(base, { via: opt.via, timeoutMs: opt.timeoutMs }) : { base: base, commit: null };
     say('archive');
     var nFetched = 0;
+    var headerText = await get(joinUrl(pinned.base, 'archive.json'), opt.timeoutMs), manifestText = await get(joinUrl(pinned.base, 'manifest.jsonl'), opt.timeoutMs);
+    if (headerText == null && manifestText == null) {
+      var none = new Error('there is no event archive at ' + base + ': it is not published (yet), so nothing was reconciled');
+      none.code = NOT_PUBLISHED; none.url = base;
+      throw none;
+    }
     var archive = await verifyArchive({
-      header: await get(joinUrl(pinned.base, 'archive.json'), opt.timeoutMs),
-      manifest: await get(joinUrl(pinned.base, 'manifest.jsonl'), opt.timeoutMs),
+      header: headerText,
+      manifest: manifestText,
       segment: function (rel) { nFetched++; if (nFetched % 10 === 0) say('segments ' + nFetched); return get(joinUrl(pinned.base, rel), opt.timeoutMs); },
     });
     var h = { accounts: {}, assets: {}, anchors: {} };
@@ -695,6 +704,6 @@
     return out;
   }
 
-  return { FORMAT_CONFIG: FORMAT_CONFIG, FORMAT_BATCH: FORMAT_BATCH, CHECKS: CHECKS, checkBatch: checkBatch, siteIdOf: siteIdOf, UNITS_PER_WH: UNITS_PER_WH, load: load, reconcile: reconcile, run: run, proveStatement: proveStatement, verifyArchive: verifyArchive,
+  return { NOT_PUBLISHED: NOT_PUBLISHED, FORMAT_CONFIG: FORMAT_CONFIG, FORMAT_BATCH: FORMAT_BATCH, CHECKS: CHECKS, checkBatch: checkBatch, siteIdOf: siteIdOf, UNITS_PER_WH: UNITS_PER_WH, load: load, reconcile: reconcile, run: run, proveStatement: proveStatement, verifyArchive: verifyArchive,
     decodeScVal: decodeScVal, assetContractId: assetContractId, checkConfig: checkConfig, accrualDigest: accrualDigest, rangeCommitment: rangeCommitment, eventLine: eventLine, manifestLine: manifestLine };
 }));
