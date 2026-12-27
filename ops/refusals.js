@@ -87,7 +87,7 @@ function findKey(v, key) {
   return null;
 }
 
-/** What a transaction asks for, read from its XDR: { type, source, contract, fn, asset, amount }. */
+/** What a transaction asks for, read from its XDR: { type, source, contract, fn, args, asset, amount, destination, price }. */
 function describe(xdr, passphrase) {
   const t = S.TransactionBuilder.fromXDR(xdr, passphrase), op = t.operations[0];
   const d = { type: op.type, source: op.source || t.source };
@@ -98,18 +98,19 @@ function describe(xdr, passphrase) {
     d.args = i.args.map((a) => plain(S.scValToNative(a)));
   }
   const asset = op.asset || op.selling;
-  if (asset) { d.asset = asset.isNative() ? 'native' : `${asset.getCode()}:${asset.getIssuer()}`; d.amount = op.amount; }
+  if (asset) { d.asset = asset.isNative() ? 'native' : `${asset.getCode()}:${asset.getIssuer()}`; d.amount = op.amount; if (op.destination) d.destination = op.destination; if (op.price) d.price = String(op.price); }
   return d;
 }
 
 /* ── the network ── */
 class Net {
   /** allow: the steps that may be sent, or null for a read-only connection. */
-  constructor({ name, rpc, allow = null, server, log = () => {} }) {
+  constructor({ name, rpc, allow = null, server, log = () => {}, keep = () => {} }) {
     this.name = name; this.cfg = NETWORKS[name]; this.passphrase = this.cfg.passphrase;
     this.rpcUrl = rpc || this.cfg.rpc;
     this.server = server || new S.rpc.Server(this.rpcUrl, { allowHttp: /^http:\/\/(localhost|127\.0\.0\.1)[:/]/.test(this.rpcUrl) });
     this.allow = allow; this.sent = []; this.accounts = new Map(); this.minLedger = 0; this.log = log;
+    this.keep = keep;        // writes the record down: before each envelope is sent, and after its result
   }
 
   async open() {
@@ -167,13 +168,16 @@ class Net {
     }
     return new S.Account(g, this.accounts.get(g));
   }
-  async send(step, tx, extra) {
+  /** Signs, records the exact unsigned envelope and its hash, and only then sends. */
+  async send(step, tx, signers = [], extra = {}) {
     if (!this.allow) throw new Refuse(`read-only: ${step} was not sent`);
     if (!this.allow.has(step)) throw new Refuse(`${step} is not in the plan: not sent`);
     if (this.sent.some((s) => s.step === step)) throw new Refuse(`${step} was already sent once: not sent again`);
-    const rec = { step, hash: hex(tx.hash()), status: 'SENDING' };
+    const rec = { step, hash: hex(tx.hash()), status: 'SENDING', sent_xdr: tx.toXDR() };
+    for (const k of signers) tx.sign(k);
     if (this.name === 'local' && !C.PLAN.some((p) => p.step === step)) rec.local_only = true;
     this.sent.push(rec);
+    this.keep();
     const r = await this.server.sendTransaction(tx);
     if (r.status === 'ERROR') Object.assign(rec, { status: 'REJECTED_AT_SUBMIT', result: resultPath(r.errorResult.result) });
     else if (r.status !== 'PENDING') throw new Error(`${step}: the RPC answered ${r.status}`);
@@ -186,8 +190,9 @@ class Net {
       this.accounts.set(tx.source, tx.sequence);
       Object.defineProperty(rec, 'raw', { value: t, enumerable: false });
     }
-    this.log(`  ${step}: ${rec.status} ${rec.result}`);
-    const e = { ...rec, ...extra };
+    this.keep();
+    this.log(`  ${step}: ${rec.status} ${rec.result} ${rec.hash}`);
+    const { sent_xdr, ...seen } = rec, e = { ...seen, ...extra };        // the envelope stays in the list of transactions
     Object.defineProperty(e, 'raw', { value: rec.raw, enumerable: false });
     return e;
   }
@@ -195,9 +200,7 @@ class Net {
     const b = new S.TransactionBuilder(await this.account(source), { fee: FEE, networkPassphrase: this.passphrase });
     for (const op of ops) b.addOperation(op);
     const tx = b.setTimeout(180).build();
-    const unsigned = tx.toXDR();
-    for (const k of signers) tx.sign(k);
-    return this.send(step, tx, { tx_xdr: unsigned });
+    return this.send(step, tx, signers, { tx_xdr: tx.toXDR() });
   }
 
   /**
@@ -234,8 +237,7 @@ class Net {
       if (!step) return { status: 'ACCEPTED_IN_SIMULATION', ...extra };
       tx = S.rpc.assembleTransaction(build(signed), second).build();
     }
-    for (const k of signers) tx.sign(k);
-    return this.send(step, tx, extra);
+    return this.send(step, tx, signers, extra);
   }
 }
 class Refuse extends Error {}
@@ -318,24 +320,24 @@ function publishedUnchanged(before, after) {
   return { pass, detail: pass ? (moved ? `its own relay accrued ${moved} more in the meantime` : 'identical before and after') : 'before and after differ' };
 }
 
+const unused = (l) => hex(sha256('refusals: unused statement ' + l));
 /** The outsider's attempts that need no transaction. `outsider` is a throwaway key; its account need not exist. */
 async function simulatePublished(net, P, outsider) {
   const entries = {}, g = outsider.publicKey(), as = { source: g };
-  const other = (l) => hex(sha256('refusals: unused statement ' + l));
   entries['asset-transfer'] = await net.invoke(call(P.assets.live.contract, 'transfer', addr(P.contract), addr(g), i128(1)), as);
   for (let i = 0; i < 3; i++) {
     const s = await net.view(P.contract, 'site', b32(P.open_site));
-    entries['accrue-outsider-published'] = await net.invoke(accrueOp(P.contract, P.open_site, s.next_seq, BigInt(s.cumulative_mwh) + 1000n, other('batch'), Number(s.class) === 0 ? 0 : 2), { ...as, auth: { [P.relay]: outsider } });
+    entries['accrue-outsider-published'] = await net.invoke(accrueOp(P.contract, P.open_site, s.next_seq, BigInt(s.cumulative_mwh) + 1000n, unused('batch'), Number(s.class) === 0 ? 0 : 2), { ...as, auth: { [P.relay]: outsider } });
     if (!/Error\(Contract, #8\)/.test(entries['accrue-outsider-published'].error || '')) break;     // the relay accrued in between: read again
   }
   const open = await net.view(P.contract, 'site', b32(P.open_site));
-  entries['retire-outsider-published'] = await net.invoke(retireOp(P.contract, P.open_site, open.retired_wh, open.accrued_wh, other('outsider')), { ...as, auth: { [open.responsible]: outsider } });
+  entries['retire-outsider-published'] = await net.invoke(retireOp(P.contract, P.open_site, open.retired_wh, open.accrued_wh, unused('outsider')), { ...as, auth: { [open.responsible]: outsider } });
   entries['mint-outsider-published'] = await net.invoke(call(P.assets.live.contract, 'mint', addr(P.contract), i128(10)), { ...as, auth: {} });
   return entries;
 }
 async function simulateExtras(net, P) {
   const s = await net.view(P.contract, 'site', b32(P.open_site)), t = await net.view(P.contract, 'site', b32(P.stated_site));
-  const other = hex(sha256('refusals: unused statement extra')), level = Number(s.class) === 0 ? 2 : 0;
+  const other = unused('extra'), level = Number(s.class) === 0 ? 2 : 0;
   const R = BigInt(s.retired_wh), A = BigInt(s.accrued_wh);
   const ops = {
     'x-reused': retireOp(P.contract, P.open_site, R, A, P.statement),
@@ -378,6 +380,37 @@ async function buildStandIn(net, wasm) {
   return { ...D, open_site: open, stated_site: stated, statement: st };        // public values only: the keys end here
 }
 
+/* ── the calls on the throwaway deployment: the run makes them, and --check compares a result file with them ── */
+const LIVE = siteId('refusals-live'), SIM = siteId('refusals-simulated'), FRZ = siteId('refusals-frozen');
+const batch = (n) => hex(sha256('refusals: batch ' + n)), st = (n) => hex(sha256('refusals: statement ' + n));
+const NEXT = 414000000;
+const FIRST = [412000, 413000], AGAIN = [413500, 414000];      // [closed, accrued] Wh of the live site: at the attempts, and at the end of the run
+function throwawayCalls(D) {
+  const accrue = (site, seq, mwh, level) => accrueOp(D.contract, site, seq, mwh, batch(site.slice(0, 8) + seq), level);
+  const retire = (site, a, b, s) => retireOp(D.contract, site, a, b, s);
+  /* the calls the contract refuses by its own rules. start/end follow the site's state, so that the same
+     refusals can be asked again after the controls. */
+  const byRule = ([retired, accrued]) => ({
+    'retire-reused': [retire(LIVE, retired, accrued, st('first')), 'responsible'],
+    'accrue-simulated-on-live': [accrue(LIVE, 2, NEXT, 0), 'relay'],
+    'range-overlap': [retire(LIVE, 100, 200, st('overlap')), 'responsible'],
+    'range-stale': [retire(LIVE, 0, 412000, st('stale')), 'responsible'],
+    'range-gap': [retire(LIVE, retired + 100, accrued, st('gap')), 'responsible'],
+    'range-over': [retire(LIVE, retired, accrued + 1, st('over')), 'responsible'],
+    'frozen-retire': [retire(FRZ, 0, 10000, st('frozen')), 'responsible'],
+    'frozen-accrue': [accrue(FRZ, 1, 11000000, 2), 'relay'],
+    'accrue-replay': [accrue(LIVE, 1, 413000000, 2), 'relay'],
+  });
+  const sent = (outsider) => ({
+    'accrue-outsider': [accrue(LIVE, 2, NEXT, 2), 'outsider'],
+    'accrue-one-key': [accrue(LIVE, 2, NEXT, 2), 'relay'],
+    'retire-outsider': [retire(LIVE, 412000, 413000, st('outsider')), 'outsider'],
+    'issuer-payment': [S.Operation.payment({ destination: outsider, asset: new S.Asset(D.assets.live.code, D.assets.live.account), amount: '1' }), 'issuerLive'],
+    'issuer-mint': [call(D.assets.live.contract, 'mint', addr(outsider), i128(10)), 'outsider'],
+  });
+  return { accrue, retire, byRule, sent };
+}
+
 /* ── the full run ── */
 async function fullRun(net, run, P, log) {
   const K = newKeys(), g = (n) => K[n].publicKey(), entries = run.entries;
@@ -386,6 +419,8 @@ async function fullRun(net, run, P, log) {
 
   /* 1. the published deployment, as an outsider */
   log('published deployment, as an outsider');
+  const locked = await lockedState(net, P);
+  control('P1', 'the published relay account needs both keys and both published issuers are locked', lockedOk(locked), 'read from their accounts');
   await openAccounts(net, K, 'accounts');
   const before = await snapshotPublished(net, P);
   const QWATT = new S.Asset(P.assets.live.code, P.assets.live.account);
@@ -399,7 +434,7 @@ async function fullRun(net, run, P, log) {
     held = [await net.trust(g('outsider'), QWATT), await net.trust(g('second'), QWATT)];
   } finally { await must(net.classic('published-trustlines-removed', K.outsider, trust('0'), [K.outsider, K.second])); }
   const after = await snapshotPublished(net, P), same = publishedUnchanged(before, after);
-  run.state.published = { before, after };
+  run.state.published = { before, after, locked };
   control('P0', 'the attempts changed nothing in the published contract, and the outsiders held 0 QWATT', same.pass && held.join() === '0,0', `${same.detail}; held ${held.join(' and ')}`);
 
   /* 2. the throwaway deployment */
@@ -408,15 +443,11 @@ async function fullRun(net, run, P, log) {
   const D = await deploy(net, K, C.THROWAWAY_CODES, ''), id = D.contract;
   run.throwaway = { ...D, sites: {} };
   if (await net.wasmHashOf(id) !== C.WASM_SHA256) throw new Error('the throwaway contract does not run the published Wasm');
-  const LIVE = siteId('refusals-live'), SIM = siteId('refusals-simulated'), FRZ = siteId('refusals-frozen');
   run.throwaway.sites = { live: LIVE, simulated: SIM, frozen: FRZ };
   const register = (step, site, klass) => must(asGov(net, K, step, call(id, 'register_site', b32(site), addr(g('responsible')), u32(klass), u64(0))), step);
   await register('site-live', LIVE, 1); await register('site-sim', SIM, 0); await register('site-frozen', FRZ, 1);
-  const batch = (n) => hex(sha256('refusals: batch ' + n)), st = (n) => hex(sha256('refusals: statement ' + n));
-  const accrue = (site, seq, mwh, level) => accrueOp(id, site, seq, mwh, batch(site.slice(0, 8) + seq), level);
-  const retire = (site, a, b, s) => retireOp(id, site, a, b, s);
+  const { accrue, retire, byRule, sent } = throwawayCalls(D), sends = sent(g('outsider'));
   const freeze = (step, on) => asGov(net, K, step, call(id, 'set_frozen', b32(FRZ), S.nativeToScVal(on)));
-  const NEXT = 414000000;
   await must(asRelay(net, K, 'accrue-live-0', accrue(LIVE, 0, 412000999, 2)), 'accrue-live-0');
   await must(asRelay(net, K, 'accrue-live-1', accrue(LIVE, 1, 413000000, 2)), 'accrue-live-1');
   await must(asRelay(net, K, 'accrue-sim-0', accrue(SIM, 0, 5000000, 0)), 'accrue-sim-0');
@@ -432,25 +463,12 @@ async function fullRun(net, run, P, log) {
   });
   const s0 = await snapshot();
 
-  /* the calls the contract refuses by its own rules. start/end follow the site's state, so that the same
-     refusals can be asked again after the controls. */
-  const byRule = (retired, accrued) => ({
-    'retire-reused': [retire(LIVE, retired, accrued, st('first')), K.responsible],
-    'accrue-simulated-on-live': [accrue(LIVE, 2, NEXT, 0), K.relay],
-    'range-overlap': [retire(LIVE, 100, 200, st('overlap')), K.responsible],
-    'range-stale': [retire(LIVE, 0, 412000, st('stale')), K.responsible],
-    'range-gap': [retire(LIVE, retired + 100, accrued, st('gap')), K.responsible],
-    'range-over': [retire(LIVE, retired, accrued + 1, st('over')), K.responsible],
-    'frozen-retire': [retire(FRZ, 0, 10000, st('frozen')), K.responsible],
-    'frozen-accrue': [accrue(FRZ, 1, 11000000, 2), K.relay],
-    'accrue-replay': [accrue(LIVE, 1, 413000000, 2), K.relay],
-  });
-  for (const [key, [op, who]] of Object.entries(byRule(412000, 413000))) await attempt(key, net.invoke(op, { source: who.publicKey() }));
-  await attempt('accrue-outsider', net.invoke(accrue(LIVE, 2, NEXT, 2), { step: 'accrue-outsider', source: K.outsider, auth: { [g('relay')]: K.outsider }, force: true }));
-  await attempt('accrue-one-key', net.invoke(accrue(LIVE, 2, NEXT, 2), { step: 'accrue-one-key', source: K.relay, signers: [K.proposer] }));
-  await attempt('retire-outsider', net.invoke(retire(LIVE, 412000, 413000, st('outsider')), { step: 'retire-outsider', source: K.outsider, auth: { [g('responsible')]: K.outsider }, force: true }));
-  await attempt('issuer-payment', net.classic('issuer-payment', K.issuerLive, [S.Operation.payment({ destination: g('outsider'), asset: T1, amount: '1' })]));
-  await attempt('issuer-mint', net.invoke(call(D.assets.live.contract, 'mint', addr(g('outsider')), i128(10)), { step: 'issuer-mint', source: K.outsider, auth: { [id]: K.issuerLive }, force: true }));
+  for (const [key, [op, who]] of Object.entries(byRule(FIRST))) await attempt(key, net.invoke(op, { source: g(who) }));
+  await attempt('accrue-outsider', net.invoke(sends['accrue-outsider'][0], { step: 'accrue-outsider', source: K.outsider, auth: { [g('relay')]: K.outsider }, force: true }));
+  await attempt('accrue-one-key', net.invoke(sends['accrue-one-key'][0], { step: 'accrue-one-key', source: K.relay, signers: [K.proposer] }));
+  await attempt('retire-outsider', net.invoke(sends['retire-outsider'][0], { step: 'retire-outsider', source: K.outsider, auth: { [g('responsible')]: K.outsider }, force: true }));
+  await attempt('issuer-payment', net.classic('issuer-payment', K.issuerLive, [sends['issuer-payment'][0]]));
+  await attempt('issuer-mint', net.invoke(sends['issuer-mint'][0], { step: 'issuer-mint', source: K.outsider, auth: { [id]: K.issuerLive }, force: true }));
   const s1 = await snapshot();
 
   /* observation: an offer to acquire units is not one of the refusals */
@@ -481,8 +499,8 @@ async function fullRun(net, run, P, log) {
   run.state.throwaway = { before: s0, after: s1, end: s2 };
 
   /* 4. the same refusals against the final state: the calls that --check simulates again later */
-  for (const [key, [op, who]] of Object.entries(byRule(413500, 414000))) {
-    const e = await net.invoke(op, { source: who.publicKey() });
+  for (const [key, [op, who]] of Object.entries(byRule(AGAIN))) {
+    const e = await net.invoke(op, { source: g(who) });
     if (C.judgeAttempt(C.ATTEMPTS.find((a) => a.key === key), e).verdict !== 'REFUSED_AS_EXPECTED') throw new Error(`${key}: refused for another reason at the end of the run: ${e.error || e.status}`);
     entries[key].recheck_xdr = e.tx_xdr;
   }
@@ -503,8 +521,8 @@ function save(run, dir) {
   const json = JSON.stringify(run, null, 1) + '\n', md = C.markdown(run);
   if (SEED.test(json) || SEED.test(md)) throw new Refuse('a secret key would have been written: nothing was saved');
   fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, 'refusals.json'), json);
-  fs.writeFileSync(path.join(dir, 'refusals.md'), md);
+  /* whole files only: a run that is killed leaves the last complete record */
+  for (const [name, body] of [['refusals.json', json], ['refusals.md', md]]) { const f = path.join(dir, name); fs.writeFileSync(f + '.part', body); fs.renameSync(f + '.part', f); }
   return path.join(dir, 'refusals.json');
 }
 
@@ -525,28 +543,58 @@ function checkOffline(run, text) {
     const e = (run.entries || {})[a.key], j = C.judgeAttempt(a, e);
     let pass = j.verdict === 'REFUSED_AS_EXPECTED', detail = j.reason || j.verdict;
     if (pass) {
-      for (const x of [e.tx_xdr, e.recheck_xdr].filter(Boolean)) {
-        const why = wrongCall(a, x, run, net.passphrase);
+      for (const [x, at] of [[e.tx_xdr, FIRST], [e.recheck_xdr, AGAIN]].filter((p) => p[0])) {
+        const why = wrongCall(a, x, run, net.passphrase, at);
         if (why) { pass = false; detail = why; }
       }
       if (!e.tx_xdr) { pass = false; detail = 'no transaction recorded'; }
+      if (pass && a.stops !== 'simulation') { const why = notSent(e, (run.transactions || []).find((t) => t.step === a.key), net.passphrase); if (why) { pass = false; detail = why; } }
       if (a.on === 'throwaway' && a.stops === 'simulation' && !e.recheck_xdr) { pass = false; detail = 'no call recorded for a later check'; }
     }
     add(a.key, pass, detail);
   }
-  const ids = ['P0', 'C0', 'C1', 'C2', 'C3', 'C4'];
-  add('controls', ids.every((i) => (run.controls || []).some((c) => c.id === i && c.pass === true)), ids.join(', '));
+  add('controls', C.CONTROLS.every((i) => (run.controls || []).some((c) => c.id === i && c.pass === true)), C.CONTROLS.join(', '));
+  const lock = ((run.state || {}).published || {}).locked;
+  add('published lock', lock && lockedOk(lock), 'the relay and issuer accounts, as P1 read them');
+  const wrong = (run.transactions || []).filter((t) => hashOf(t.sent_xdr, net.passphrase) !== t.hash).map((t) => t.step);
+  add('envelopes', !wrong.length && (run.transactions || []).length > 0, wrong.length ? `the hash is not the recorded envelope's: ${wrong.join(', ')}` : 'each hash is the one of its recorded envelope');
   const sent = (run.transactions || []).filter((t) => !t.local_only).map((t) => t.step);
   add('plan', sent.join() === C.PLAN.map((p) => p.step).join(), `${sent.length} transactions sent, ${C.PLAN.length} planned`);
   return out;
 }
-function wrongCall(a, xdr, run, passphrase) {
+const hashOf = (xdr, passphrase) => { try { return hex(S.TransactionBuilder.fromXDR(xdr, passphrase).hash()); } catch (e) { return null; } };
+/** An attempt that was sent: its hash, its outcome and its call are the ones of the envelope in the list of transactions. */
+function notSent(e, t, passphrase) {
+  if (!t || !t.sent_xdr) return 'its envelope is not in the list of transactions';
+  if (['hash', 'status', 'result', 'ledger'].some((k) => e[k] !== t[k])) return 'its outcome is not the one in the list of transactions';
+  return JSON.stringify(describe(e.tx_xdr, passphrase)) === JSON.stringify(describe(t.sent_xdr, passphrase)) ? null : 'the envelope sent makes another call';
+}
+/** The arguments of the attempt, as the catalogue's run makes them. at: the live site's totals the call was made for. */
+function wrongArguments(a, d, run, passphrase, at) {
+  const asked = (op) => { const { source, ...x } = describe(new S.TransactionBuilder(new S.Account(d.source, '0'), { fee: FEE, networkPassphrase: passphrase }).addOperation(op).setTimeout(0).build().toXDR(), passphrase); return JSON.stringify(x); };
+  const { source, ...got } = d, is = (op) => (JSON.stringify(got) === asked(op) ? null : `the ${a.call} call has other arguments`);
+  if (a.on === 'throwaway') {
+    const T = throwawayCalls(run.throwaway), s = run.state.throwaway.before.live, who = { responsible: s.responsible, relay: run.throwaway.relay, issuerLive: run.throwaway.assets.live.account };
+    const [op, by] = { ...T.byRule(at), ...T.sent(describe(run.entries['accrue-outsider'].tx_xdr, passphrase).source) }[a.key];
+    return who[by] && who[by] !== source ? `the call is made by ${source}, not by the ${by} account` : is(op);
+  }
+  const P = run.published, QWATT = new S.Asset(P.assets.live.code, P.assets.live.account), { before, after } = run.state.published;
+  if (a.key === 'payment') return d.destination && d.destination !== source ? is(S.Operation.payment({ destination: d.destination, asset: QWATT, amount: '1' })) : 'it pays nobody else';
+  if (a.key === 'offer') return is(S.Operation.manageSellOffer({ selling: QWATT, buying: S.Asset.native(), amount: '1', price: '1' }));
+  if (a.key === 'asset-transfer') return is(call(P.assets.live.contract, 'transfer', addr(P.contract), addr(source), i128(1)));
+  if (a.key === 'mint-outsider-published') return is(call(P.assets.live.contract, 'mint', addr(P.contract), i128(10)));
+  /* the published relay may accrue during the run, so these two follow the site between the two readings */
+  const b = before.open_site, z = after.open_site, within = (v, k, more = 0n) => BigInt(v) >= BigInt(b[k]) + more && BigInt(v) <= BigInt(z[k]) + more;
+  if (a.key === 'accrue-outsider-published') return within(d.args[1], 'next_seq') && within(d.args[2], 'cumulative_mwh', 1000n) ? is(accrueOp(P.contract, P.open_site, d.args[1], d.args[2], unused('batch'), Number(b.class) === 0 ? 0 : 2)) : 'it is not the next accrual of the site';
+  return within(d.args[2], 'accrued_wh') ? is(retireOp(P.contract, P.open_site, b.retired_wh, d.args[2], unused('outsider'))) : 'it is not the next range of the site';
+}
+function wrongCall(a, xdr, run, passphrase, at) {
   let d;
   try { d = describe(xdr, passphrase); } catch (e) { return 'its transaction does not decode'; }
   const D = run[a.on], on = a.call === 'accrue' || a.call === 'retire' ? D.contract : D.assets.live.contract;
   if ((d.fn || d.type) !== a.call) return `the transaction is ${d.fn || d.type}, not ${a.call}`;
   if (d.contract ? d.contract !== on : d.asset !== `${D.assets.live.code}:${D.assets.live.account}`) return `the transaction is about ${d.contract || d.asset}, not the ${a.on} deployment`;
-  return null;
+  try { return wrongArguments(a, d, run, passphrase, at); } catch (e) { return 'its arguments could not be compared: ' + firstLine(e.message); }
 }
 /** Sign again, with a new throwaway key, the entries that were signed: the old signatures expired with their ledger. */
 async function resign(net, xdr) {
@@ -577,7 +625,7 @@ async function checkOnline(net, run) {
       const ok = !t.successful && t.ledger === e.ledger && t.result === e.result && JSON.stringify(same) === JSON.stringify(rec);
       return [ok, `ledger ${t.ledger}, ${t.result}`];
     });
-    if (a.stops === 'submit') await guard(a.key + ': in no ledger', async () => { const t = await transaction(net, e.hash); return [!t || !t.successful, t ? `found in ledger ${t.ledger}` : 'not found, as expected']; });
+    if (a.stops === 'submit') await guard(a.key + ': in no ledger', async () => { const t = await transaction(net, e.hash); return [!t || !t.successful, t ? `found in ledger ${t.ledger}` : 'the recorded envelope was not found, as expected']; });
   }
   return out;
 }
@@ -684,6 +732,9 @@ async function main(argv) {
   await verifyPublished(net, P);
   const run = newRun(net, 'full', P, wasm), out = path.resolve(o.out || path.join(ROOT, 'ops-state', 'refusals-' + o.network));
   if (o.approval) run.approved_commit = o.approval;
+  if (o.network === 'testnet' && fs.existsSync(path.join(out, 'refusals.json'))) throw new Refuse(`${out} already holds the record of a run: give another --out`);
+  net.keep = () => { run.transactions = net.sent; save(run, out); };
+  net.keep();                                        // an output folder that cannot be written stops here, before anything is sent
   try { await fullRun(net, run, P, log); run.status = 'complete'; } catch (e) { run.stopped_by = firstLine(e.message); }
   run.transactions = net.sent;
   const v = C.judge(run.entries);

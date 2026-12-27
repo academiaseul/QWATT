@@ -65,7 +65,7 @@ const REFUSALS = [
     at('retire-outsider', THR, 'ledger', AUTH, 'retire', 'the same, sent to a ledger', 'lo mismo, enviado a un ledger')] },
   { id: 'RF11', title: { en: 'A mint by the locked issuer', es: 'Una emisión del emisor bloqueado' }, attempts: [
     at('mint-outsider-published', PUB, 'simulation', AUTH, 'mint',
-      'an outsider asks the QWATT asset contract for new units', 'una cuenta ajena pide unidades nuevas al contrato del activo QWATT'),
+      'an outsider asks the QWATT asset contract for new units, with no signature from its administrator (control P1 reads the issuers\' lock)', 'una cuenta ajena pide unidades nuevas al contrato del activo QWATT, sin la firma de su administrador (el control P1 lee el bloqueo de los emisores)'),
     at('issuer-payment', THR, 'submit', BAD_AUTH, 'payment', 'the locked issuer pays 1 unit, signed with its own key', 'el emisor bloqueado paga 1 unidad, firmado con su propia clave'),
     at('issuer-mint', THR, 'ledger', AUTH, 'mint', 'a mint signed with the locked issuer\'s key', 'una emisión firmada con la clave del emisor bloqueado')] },
   { id: 'RF12', title: { en: 'A replayed sequence', es: 'Una secuencia repetida' }, attempts: [
@@ -86,6 +86,14 @@ const EXTRAS = [
   at('x-over', PUB, 'simulation', contractReason('OverRetire'), 'retire', 'RF07: a range past what was accrued', 'RF07: un rango mayor que lo acumulado'),
   at('x-replay', PUB, 'simulation', contractReason('SeqReplay'), 'accrue', 'RF12: sequence 0 again', 'RF12: la secuencia 0 otra vez'),
 ];
+
+/** What the refusals do not show. In the report, and on any page that shows the results. */
+const SCOPE = {
+  en: 'RF01 to RF03 show that no outside account holds a unit to move. They do not show that the network forbids transfers. The protection is that units are created and removed in the same call, and that nobody else can create them (RF11, P0, P1, C4).',
+  es: 'RF01 a RF03 muestran que ninguna cuenta ajena tiene una unidad que mover. No muestran que la red prohíba las transferencias. La protección es que las unidades se crean y se eliminan en la misma llamada, y que nadie más puede crearlas (RF11, P0, P1, C4).',
+};
+/** The controls of a full run, in the order they are recorded. */
+const CONTROLS = ['P1', 'P0', 'C0', 'C1', 'C2', 'C3', 'C4'];
 
 /* ── the transactions of a testnet run ── */
 const tx = (step, on, lands, what) => ({ step, on, lands, what });
@@ -205,6 +213,7 @@ function markdown(run) {
   o.push('');
   const list = rows.flatMap((r) => r.attempts.map((x, i) => ({ id: r.id, title: i ? null : r.title, a: x.attempt, e: x.entry, verdict: x.verdict, reason: x.reason })));
   table(run.mode === 'simulate' ? list.filter((x) => x.e) : list);
+  o.push(SCOPE.en, '', SCOPE.es, '');
   if (run.extras) {
     o.push('## Also asked of the published contract, by simulation (not counted)', '', 'No signature is needed: the simulation answers what the contract would say to the right account.', '');
     table(EXTRAS.map((a) => ({ id: '-', a, e: run.extras[a.key], ...judgeAttempt(a, run.extras[a.key]) })));
@@ -223,4 +232,4 @@ function markdown(run) {
   return o.join('\n');
 }
 
-module.exports = { FORMAT, WASM_SHA256, THROWAWAY_CODES, PUBLISHED_CODES, CONTRACT_ERRORS, REFUSALS, ATTEMPTS, EXTRAS, PLAN, planCounts, judge, judgeAttempt, markdown, onLedger, txLink, where };
+module.exports = { FORMAT, WASM_SHA256, THROWAWAY_CODES, PUBLISHED_CODES, CONTRACT_ERRORS, REFUSALS, ATTEMPTS, EXTRAS, SCOPE, CONTROLS, PLAN, planCounts, judge, judgeAttempt, markdown, onLedger, txLink, where };

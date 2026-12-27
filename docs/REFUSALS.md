@@ -5,7 +5,7 @@ written approval. What exists today:
 
 | What | State |
 |---|---|
-| Full run on a local standalone network | Done, twice, with the same result: 12 of 12 refused for the expected reason, 6 of 6 controls. Not testnet. |
+| Full run on a local standalone network | Done, twice, with the same result: 12 of 12 refused for the expected reason, 7 of 7 controls. Not testnet. |
 | Read-only simulations against the published testnet contract | Done on 27 Dec 2026: 4 of 4 counted attempts and 6 of 6 extra ones, no transaction sent |
 | Full run on Stellar testnet | **NOT RUN.** There are no testnet links to show yet |
 
@@ -61,10 +61,23 @@ Two deployments run the same Wasm (`1138c965…b7fee`):
 | RF11 | A mint by the locked issuer (3 attempts) | published; throwaway | authorization; `txBadAuth`; authorization | simulation; in no ledger; a ledger |
 | RF12 | A replayed sequence | throwaway | `#8` | simulation |
 
+RF01 to RF03 show that no outside account holds a unit to move. They do not show that the network forbids transfers. The
+protection is that units are created and removed in the same call, and that nobody else can create them (RF11, P0, P1, C4).
+
+> RF01 a RF03 muestran que ninguna cuenta ajena tiene una unidad que mover. No muestran que la red prohíba las
+> transferencias. La protección es que las unidades se crean y se eliminan en la misma llamada, y que nadie más puede
+> crearlas (RF11, P0, P1, C4).
+
+RF11's attempt on the published asset carries no signature from the asset's administrator, and any asset on the network would refuse
+it. The evidence that the published issuers are locked is control **P1**, which reads their accounts (master weight 0, no other
+signer). The two attempts signed with a locked issuer's key run on the throwaway deployment.
+
 Only what fails in a ledger has a transaction to link: RF01, RF03, RF04, RF10 and RF11. The other seven stop earlier, so
 there is no transaction. For six of them the result file keeps the unsigned call, and `--check` simulates it again. For
-RF09 (and one attempt of RF11) the network rejects the envelope itself; `--check` confirms that it is in no ledger and that
-the accounts need the missing signature, but the rejection code comes from the run's own record.
+RF09 (and one attempt of RF11) the network rejects the envelope itself. The file keeps the exact unsigned envelope of every
+transaction sent. `--check` recomputes each hash from it, compares each attempt's call and arguments with the ones this script
+makes, and looks for the rejected envelopes on the network: they must be in no ledger, and the accounts must need the missing
+signature. The rejection code, and that the envelope was really sent, come only from the run's own record.
 
 ## What a testnet run would send
 
@@ -77,7 +90,8 @@ throwaway accounts. The script refuses to send a step that is not in this list, 
 - **To create the accounts, 1.**
 
 `--network testnet` also needs `--i-have-approval <commit>`, and the script must be identical to that commit. Mainnet is always
-refused, by name and by network passphrase. Keys are made in memory and never printed or written; the script refuses to save a
+refused, by name and by network passphrase. The result file is written before each transaction is sent and again after its
+result, so a run that is cut short still leaves its record, marked incomplete. A testnet run does not overwrite an earlier record. Keys are made in memory and never printed or written; the script refuses to save a
 file that contains one.
 
 ## Limits

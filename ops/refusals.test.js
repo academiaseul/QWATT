@@ -40,6 +40,7 @@ test('the doc states the plan\'s own numbers', () => {
   const doc = fs.readFileSync(path.join(__dirname, '..', 'docs', 'REFUSALS.md'), 'utf8'), n = C.planCounts();
   assert(doc.includes(`**${n.sent} transactions**: ${n.accepted} accepted, ${n.failed} that fail in a ledger and ${n.rejected_at_submit} refused when sent`), 'counts');
   for (const r of C.REFUSALS) assert(doc.includes(r.id), r.id);
+  const flat = doc.replace(/\n> ?/g, ' ').replace(/\s+/g, ' '); assert(flat.includes(C.SCOPE.en) && flat.includes(C.SCOPE.es), 'what RF01 to RF03 do not show, in both languages');
 });
 test('a refusal counts only for its own reason and at its own stop', () => {
   const e = fresh().entries;
@@ -90,6 +91,18 @@ test('nothing is sent when read-only, outside the plan, or twice', async () => {
   await refuses(() => net.send('payment', tx(net)), /not sent again/, 'twice');
   eq(s.sends, 1, 'sends');
 });
+test('every envelope is written down before it is sent, and its result after', async () => {
+  const s = stub(''), log = [], seen = [];
+  const net = new R.Net({ name: 'testnet', server: s, allow: new Set(['payment', 'offer']), log: (x) => log.push(x), keep: () => seen.push([s.sends, net.sent[net.sent.length - 1].status]) });
+  const tx = net.draft(new S.Contract(fresh().published.contract).call('config')), want = Buffer.from(tx.hash()).toString('hex');
+  const e = await net.send('payment', tx, [S.Keypair.random()]);
+  eq(JSON.stringify(seen), JSON.stringify([[0, 'SENDING'], [1, 'REJECTED_AT_SUBMIT']])); assert(log[0].includes(want), 'the hash is printed');
+  const t = net.sent[0], back = S.TransactionBuilder.fromXDR(t.sent_xdr, net.passphrase);
+  eq(Buffer.from(back.hash()).toString('hex'), t.hash, 'the envelope gives the hash'); eq(back.signatures.length, 0, 'unsigned'); eq(e.hash, t.hash);
+  net.keep = () => { throw new Error('disk full'); };
+  let m = ''; try { await net.send('offer', net.draft(new S.Contract(fresh().published.contract).call('config'))); } catch (x) { m = x.message; }
+  eq(m, 'disk full'); eq(s.sends, 1, 'nothing is sent that cannot be written down');
+});
 test('a secret never reaches a file or a message', async () => {
   const secret = S.Keypair.random().secret(), dir = fs.mkdtempSync(path.join(os.tmpdir(), 'refusals-'));
   await refuses(() => R.save({ ...fresh(), note: secret }, dir), /nothing was saved/, 'save');
@@ -116,6 +129,16 @@ test('the recorded local run passes the offline check; a changed file does not',
   eq(edit((r) => { delete r.entries['range-gap'].recheck_xdr; }), 'range-gap', 'nothing to check later');
   eq(edit((r) => { r.controls.find((c) => c.id === 'C1').pass = false; }), 'controls', 'a failed control');
   eq(edit((r) => { r.transactions.pop(); }), 'plan', 'a transaction left out');
+  eq(edit((r) => { r.controls = r.controls.filter((c) => c.id !== 'P1'); }), 'controls', 'no reading of the published lock');
+  eq(edit((r) => { r.state.published.locked.issuer_live.master = 1; }), 'published lock', 'an issuer that can still sign');
+  /* made-up hashes, in the attempt alone or also in the list */
+  eq(edit((r) => { r.entries['accrue-one-key'].hash = 'ab'.repeat(32); r.entries['issuer-payment'].hash = 'cd'.repeat(32); }), 'accrue-one-key,issuer-payment', 'made-up hashes');
+  eq(edit((r) => { r.entries['accrue-one-key'].hash = r.transactions.find((t) => t.step === 'accrue-one-key').hash = 'ab'.repeat(32); }), 'envelopes', 'a made-up hash in both places');
+  eq(edit((r) => { const t = r.transactions.find((x) => x.step === 'issuer-payment'), u = r.transactions.find((x) => x.step === 'throwaway-trustline'); t.sent_xdr = u.sent_xdr; r.entries['issuer-payment'].hash = t.hash = u.hash; }), 'issuer-payment', 'another real envelope');
+  /* the right function with another attempt's arguments */
+  for (const [k, from] of [['retire-reused', 'range-over'], ['range-overlap', 'range-stale'], ['frozen-retire', 'range-gap'], ['accrue-replay', 'accrue-simulated-on-live']]) for (const x of ['tx_xdr', 'recheck_xdr']) eq(edit((r) => { r.entries[k][x] = r.entries[from][x]; }), k, `${k} with the ${x} of ${from}`);
+  eq(edit((r) => { r.entries['range-gap'].tx_xdr = r.entries['range-gap'].recheck_xdr; }), 'range-gap', 'the later call in place of the first');
+  for (const a of C.ATTEMPTS) for (const b of C.ATTEMPTS) if (a !== b && a.call === b.call && a.on === b.on && !(/^accrue-(outsider|one-key)$/.test(a.key) && /^accrue-(outsider|one-key)$/.test(b.key))) assert(edit((r) => { r.entries[a.key].tx_xdr = r.entries[b.key].tx_xdr; }).split(',').includes(a.key), `${a.key} with the call of ${b.key}`);
   eq(edit((r) => { r.wasm.sha256 = '0'.repeat(64); }), 'wasm', 'another Wasm');
   eq(edit((r) => { r.status = 'incomplete'; }), 'format', 'an incomplete run');
   eq(edit((r) => { r.note = S.Keypair.random().secret(); }), 'no secret', 'a secret');
@@ -129,6 +152,7 @@ test('the report links only what is in a testnet ledger, and says when a run is 
   assert(md.includes('/tx/' + r.entries.payment.hash), 'a failed transaction is linked');
   assert(!md.includes('/tx/' + r.entries['issuer-payment'].hash) && !md.includes('/tx/' + r.entries['accrue-one-key'].hash), 'an envelope refused when sent is not');
   assert(/12 of 12 refused for the expected reason/.test(md));
+  assert(md.includes(C.SCOPE.en) && md.includes(C.SCOPE.es), 'the report says what RF01 to RF03 do not show');
   assert(/INCOMPLETE/.test(C.markdown({ ...r, status: 'incomplete' })));
   const ro = C.markdown({ ...r, mode: 'simulate', throwaway: null });
   assert(/No transaction was sent/.test(ro) && !/12 of 12/.test(ro));
