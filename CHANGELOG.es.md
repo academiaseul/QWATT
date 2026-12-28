@@ -4,6 +4,20 @@ Lo que hicimos cada semana de los sprints de Instawards Chile: el primero empez�
 
 *Traducción al español. El texto oficial es [CHANGELOG.md](CHANGELOG.md), en inglés.*
 
+## Instaward #2, semana 3 (28 de diciembre de 2026 al 3 de enero de 2027)
+
+*En curso. Escrito el lunes 28 de diciembre. Toda la energía es simulada; solo Stellar testnet.*
+
+### Resumen
+Los doce rechazos corrieron en Stellar testnet el 28 de diciembre: 12 de 12 rechazados por el motivo esperado y 7 de 7 controles aprobados. La Entrega 3 no está completa: el archivo de eventos aún no es público. Evidencia: [docs/REFUSALS.md](docs/REFUSALS.md).
+
+### Agregado
+- **Los doce rechazos en testnet, 28 dic**, de 21:53:58 a 21:56 UTC, con el visto bueno previo y por escrito de los dos fundadores. La corrida envió 36 transacciones: 29 aceptadas, 5 que fallaron en un ledger y 2 rechazadas al enviarlas, que no están en ningún ledger. Cinco de los doce rechazos tienen una transacción fallida que enlazar: RF01 [`99d26d57…`](https://stellar.expert/explorer/testnet/tx/99d26d57e8731c0bd6b3da0e22af97cbadf4fb948422ea4a30b56cf29033d037), RF03 [`18b3c728…`](https://stellar.expert/explorer/testnet/tx/18b3c728802e77b9eb04c614a484c1d12d2bd141acee817cdfcffd0d81284f1c), RF04 [`e86af29a…`](https://stellar.expert/explorer/testnet/tx/e86af29aea81f87d2b343def1f444ea18a6216de8dfe313d929fd6f644b39c1a), RF10 [`7decfea8…`](https://stellar.expert/explorer/testnet/tx/7decfea8276b75bd2e0360b49ac580a94f0d04829fb7dd0e65427000d8e07b18), RF11 [`a28584ad…`](https://stellar.expert/explorer/testnet/tx/a28584ada96d95e10456265f4cd22a6f40aa25bf3223e4a70952ce675ffd02fa). Los otros siete se detienen antes de un ledger.
+- **El registro de la corrida**, en [evidence/testnet/refusals](evidence/testnet/refusals). Cualquiera puede comprobarlo sin claves: `node ops/refusals.js --check evidence/testnet/refusals/refusals.json`.
+
+### Próximo
+La publicación del archivo de eventos, la conciliación v3 sobre este contrato, una lista pública de constancias y la comprobación de lotes en `comprobar.html`.
+
 ## Instaward #2, semana 2 (21 al 27 de diciembre de 2026)
 
 *Escrito el sábado 26 de diciembre y actualizado el domingo 27. Toda la energía es simulada; solo Stellar testnet.*

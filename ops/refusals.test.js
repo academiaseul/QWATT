@@ -2,8 +2,10 @@
 /**
  * The twelve refusals, offline: node ops/refusals.test.js (needs npm ci --prefix relay; no network).
  * Holds the catalogue, the judge, the send guards and the re-check to a recorded LOCAL run
- * (ops/test-fixtures/refusals-local.json). It does not show that anything ran on testnet.
+ * (ops/test-fixtures/refusals-local.json), and the published testnet record (evidence/testnet/refusals/) to its own
+ * offline check and to docs/REFUSALS.md. Only --check without --offline compares that record with testnet.
  */
+const crypto = require('crypto');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
@@ -143,6 +145,20 @@ test('the recorded local run passes the offline check; a changed file does not',
   eq(edit((r) => { r.status = 'incomplete'; }), 'format', 'an incomplete run');
   eq(edit((r) => { r.note = S.Keypair.random().secret(); }), 'no secret', 'a secret');
   assert(edit((r) => { r.network.name = 'testnet'; r.network.passphrase = R.NETWORKS.testnet.passphrase; }).includes('published deployment'), 'a local run renamed to testnet');
+});
+test('the published testnet record passes the offline check, and the doc gives its hashes and links', () => {
+  const dir = path.join(__dirname, '..', 'evidence', 'testnet', 'refusals'), read = (f) => fs.readFileSync(path.join(dir, f), 'utf8');
+  const raw = read('refusals.json'), run = JSON.parse(raw), doc = fs.readFileSync(path.join(__dirname, '..', 'docs', 'REFUSALS.md'), 'utf8');
+  eq(run.network.name, 'testnet'); eq(R.checkOffline(run, raw).filter((c) => !c.pass).map((c) => c.id).join(), '', 'offline check');
+  for (const f of ['refusals.json', 'refusals.md']) assert(doc.includes(crypto.createHash('sha256').update(read(f)).digest('hex')), `sha256 of ${f}`);
+  const links = doc.slice(doc.indexOf('## Links'));
+  for (const r of C.REFUSALS) {
+    const row = links.split('\n').find((l) => l.startsWith(`| ${r.id} |`)), own = r.attempts;
+    assert(row, `${r.id}: no row of links`);
+    const failed = own.filter((a) => a.stops === 'ledger').map((a) => run.entries[a.key].hash);
+    if (failed.length) for (const h of failed) assert(row.includes('/tx/' + h), `${r.id}: its failed transaction`);
+    else assert(!row.includes('/tx/') && row.includes(r.id === 'RF02' ? run.published.assets.live.contract : run.throwaway.contract), `${r.id}: its contract, and no transaction`);
+  }
 });
 test('the report links only what is in a testnet ledger, and says when a run is read-only or incomplete', () => {
   const r = fresh();
