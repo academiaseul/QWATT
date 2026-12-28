@@ -1,0 +1,827 @@
+{
+ "format": "qwatt-refusals/v1",
+ "mode": "full",
+ "status": "complete",
+ "generated_at": "2026-12-28T21:53:58.704Z",
+ "network": {
+  "name": "testnet",
+  "label": "Stellar testnet",
+  "passphrase": "Test SDF Network ; September 2015",
+  "protocol": 30
+ },
+ "note": "Prototype with simulated data. Public values only: the keys existed in memory during the run. tx_xdr is the unsigned transaction.",
+ "script_commit": "087997e71e97f1c507b489f264e40db4e059c6d6",
+ "script_modified": false,
+ "wasm": {
+  "sha256": "1138c96563ea66781fe65acc0c8306ae9b95ec25e3fae703db4c7515c50b7fee",
+  "bytes": 14226
+ },
+ "published": {
+  "contract": "CDF2DG5BZPX2PNSJNVCAW7DZPFR6NV6WM5BKDUSY5Q5COGZBDIPDFTCF",
+  "relay": "GCZBCVSGQHMHXLUPWVSEPHMVSLKUB3JD5QIWWJLDFUWIZ323ZZ4F65MS",
+  "assets": {
+   "live": {
+    "code": "QWATT",
+    "account": "GDHZXFE3W3HZZCEAUIGTVRTVVRRT3GAFC4623VFZW22PSBOREVSTI3GA",
+    "contract": "CCDNNKEGGJDX5V3CQCYVTVO5YTRSYAMR7SMGWW6HMRH2VHUQBBH3GR5G"
+   },
+   "sim": {
+    "code": "QWA0SIM",
+    "account": "GDWNPCSYNB7IO5VDGBAOCSPN63VXI7J4XSBKCACHMI2JDTROIYOZCOB7",
+    "contract": "CDLMNUEXZSXK62IE72KCUBGEOBMFS6ZC66K6LFNK5Q4QH7MOTOGCD4ZP"
+   }
+  },
+  "open_site": "919413548238867c9718c7132ba9759f3377718ac8d58f52310e2cfc902b6d32",
+  "stated_site": "a0496e71c294cfadb1a5c5f5ac95aa3fb36c96c19b560b706de30f7ced35d2e7",
+  "statement": "367608769a0b1e6d548b0d809273d702ffa59e08713879bb6a475d15f9843dbc"
+ },
+ "throwaway": {
+  "contract": "CC3M6WD67U732DKTE6UZJCTMRKRQ3TGKGGBN57GRJSVVTHYAGJAOESG6",
+  "relay": "GATMPU3IEL6K3PRIMIF7LMFCXRAORKA7XWFNUJ7F4OKR6TXD2A7IIX4A",
+  "assets": {
+   "live": {
+    "code": "REFTEST1",
+    "account": "GBUPZC3AAOM4VVTPXDJWDLO7XMR6NFQ4NLCNCC2E7LADLX6VBVOZXHX6",
+    "contract": "CCVB2KWI2L2LO5N5LXOM62RLZTTQMFNEA7VNLOQA6NS6RSPJ6GRIYF5E"
+   },
+   "sim": {
+    "code": "REFTEST0",
+    "account": "GBRY7H3RPXSKPEHLKHWKZS6MDXKO7D2BTCSA5A6C66JUCTD4KVD5NKUC",
+    "contract": "CC5ZNVHHLTXOP2QGEZOFEW33BIDTEHKT3CASXNZDJODXF4YCI7SMZVM4"
+   }
+  },
+  "sites": {
+   "live": "6518831e852dd266252793e5624b3b82d594d4ea92071d8c9ead3fc13cb4ca6e",
+   "simulated": "b8dd3b500ba0af78b07a16b4c4e55ccbd7a049faa523ac2c742b728892d54028",
+   "frozen": "f6770cee29c749715d4f6f04a6e2e29155a61cb2c4ab159df5ef87c148878ad9"
+  }
+ },
+ "entries": {
+  "asset-transfer": {
+   "status": "REFUSED_IN_SIMULATION",
+   "error": "HostError: Error(Contract, #10)",
+   "simulated_at": 6494237,
+   "signatures": "none asked",
+   "tx_xdr": "AAAAAgAAAADoEZ22OHeAG76FK3UN9GUpC8DWI+Nhh92O7yXA7jIp8QAAJxAAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAABrMturAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABhtaohjJHftdigLFZ1d3E4ywBkfyYa1vHZE+qnpAIT7MAAAAIdHJhbnNmZXIAAAADAAAAEgAAAAHLoZuhy++ntkltRAt8eXlj5tfWZ0Kh0ljsOicbIRoeMgAAABIAAAAAAAAAAOgRnbY4d4AbvoUrdQ30ZSkLwNYj42GH3Y7vJcDuMinxAAAACgAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAA="
+  },
+  "accrue-outsider-published": {
+   "status": "REFUSED_IN_SIMULATION",
+   "error": "HostError: Error(Auth, InvalidAction)",
+   "accepted_without_signature_check": true,
+   "unsigned_entries": 0,
+   "simulated_at": 6494237,
+   "tx_xdr": "AAAAAgAAAADoEZ22OHeAG76FK3UN9GUpC8DWI+Nhh92O7yXA7jIp8QAAJxAAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAABrMturAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABy6Gbocvvp7ZJbUQLfHl5Y+bX1mdCodJY7DonGyEaHjIAAAAGYWNjcnVlAAAAAAAFAAAADQAAACCRlBNUgjiGfJcYxxMrqXWfM3dxisjVj1IxDiz8kCttMgAAAAUAAAAAAAAAcgAAAAkAAAAAAAAAAAAAAAAAQyh6AAAADQAAACB01EgPuxBRNHiQcIffPpCCNsWgV3hsstkMx0FHl6ryegAAAAMAAAAAAAAAAQAAAAIAAAAAAAAAALIRVkaB2Huuj7VkR52VktVA7SPsEWslYy0sjO9bznhfXWYa78c4A0wAYxiBAAAAEAAAAAEAAAABAAAAEQAAAAEAAAACAAAADwAAAApwdWJsaWNfa2V5AAAAAAANAAAAIOgRnbY4d4AbvoUrdQ30ZSkLwNYj42GH3Y7vJcDuMinxAAAADwAAAAlzaWduYXR1cmUAAAAAAAANAAAAQHgWmMrKyVoQ5ARW8Cci9KHMyoDwPtpvlIzWjnJTxJbO8Ub46SMLHzHc19ZY1w9Zl9NB/dk3L3SussCq1uvkbAoAAAAAAAAAAcuhm6HL76e2SW1EC3x5eWPm19ZnQqHSWOw6JxshGh4yAAAABmFjY3J1ZQAAAAAABQAAAA0AAAAgkZQTVII4hnyXGMcTK6l1nzN3cYrI1Y9SMQ4s/JArbTIAAAAFAAAAAAAAAHIAAAAJAAAAAAAAAAAAAAAAAEMoegAAAA0AAAAgdNRID7sQUTR4kHCH3z6QgjbFoFd4bLLZDMdBR5eq8noAAAADAAAAAAAAAAAAAAAAAAAAAA=="
+  },
+  "retire-outsider-published": {
+   "status": "REFUSED_IN_SIMULATION",
+   "error": "HostError: Error(Auth, InvalidAction)",
+   "accepted_without_signature_check": true,
+   "unsigned_entries": 0,
+   "simulated_at": 6494237,
+   "tx_xdr": "AAAAAgAAAADoEZ22OHeAG76FK3UN9GUpC8DWI+Nhh92O7yXA7jIp8QAAJxAAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAABrMtusAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABy6Gbocvvp7ZJbUQLfHl5Y+bX1mdCodJY7DonGyEaHjIAAAAGcmV0aXJlAAAAAAAEAAAADQAAACCRlBNUgjiGfJcYxxMrqXWfM3dxisjVj1IxDiz8kCttMgAAAAkAAAAAAAAAAAAAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAETAAAAANAAAAILa1laAjxG4GvGgj2SZlB9bKmo9ZdNVEwNMskau0FOSfAAAAAQAAAAIAAAAAAAAAAMUeCNSvJZrdhhen+QIFVWC/zTtthQuw2ZWAKY8L4+W2WXyM+neoTP8AYxiBAAAAEAAAAAEAAAABAAAAEQAAAAEAAAACAAAADwAAAApwdWJsaWNfa2V5AAAAAAANAAAAIOgRnbY4d4AbvoUrdQ30ZSkLwNYj42GH3Y7vJcDuMinxAAAADwAAAAlzaWduYXR1cmUAAAAAAAANAAAAQAM431WnpzkyBiu4Q7l++GoznABhVTPSAMg80RMn0yaR0AYSbVPGk0jXvGCrVwHgvM7/gM3m5KpbGA6I/gustwsAAAAAAAAAAcuhm6HL76e2SW1EC3x5eWPm19ZnQqHSWOw6JxshGh4yAAAABnJldGlyZQAAAAAABAAAAA0AAAAgkZQTVII4hnyXGMcTK6l1nzN3cYrI1Y9SMQ4s/JArbTIAAAAJAAAAAAAAAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAABEwAAAADQAAACC2tZWgI8RuBrxoI9kmZQfWypqPWXTVRMDTLJGrtBTknwAAAAAAAAAAAAAAAA=="
+  },
+  "mint-outsider-published": {
+   "status": "REFUSED_IN_SIMULATION",
+   "error": "HostError: Error(Auth, InvalidAction)",
+   "accepted_without_signature_check": true,
+   "unsigned_entries": 1,
+   "simulated_at": 6494237,
+   "tx_xdr": "AAAAAgAAAADoEZ22OHeAG76FK3UN9GUpC8DWI+Nhh92O7yXA7jIp8QAAJxAAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAABrMtusAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABhtaohjJHftdigLFZ1d3E4ywBkfyYa1vHZE+qnpAIT7MAAAAEbWludAAAAAIAAAASAAAAAcuhm6HL76e2SW1EC3x5eWPm19ZnQqHSWOw6JxshGh4yAAAACgAAAAAAAAAAAAAAAAAAAAoAAAABAAAAAgAAAAHLoZuhy++ntkltRAt8eXlj5tfWZ0Kh0ljsOicbIRoeMgHfwqDrIgI5AAAAAAAAAAEAAAAAAAAAAYbWqIYyR37XYoCxWdXdxOMsAZH8mGtbx2RPqp6QCE+zAAAABG1pbnQAAAACAAAAEgAAAAHLoZuhy++ntkltRAt8eXlj5tfWZ0Kh0ljsOicbIRoeMgAAAAoAAAAAAAAAAAAAAAAAAAAKAAAAAAAAAAAAAAAA"
+  },
+  "payment": {
+   "step": "payment",
+   "hash": "99d26d57e8731c0bd6b3da0e22af97cbadf4fb948422ea4a30b56cf29033d037",
+   "status": "FAILED",
+   "ledger": 6494239,
+   "result": "txFailed/opInner/payment/paymentUnderfunded",
+   "fee_stroops": 100,
+   "tx_xdr": "AAAAAgAAAADoEZ22OHeAG76FK3UN9GUpC8DWI+Nhh92O7yXA7jIp8QAAJxAAYxgdAAAAAgAAAAEAAAAAAAAAAAAAAABrMts3AAAAAAAAAAEAAAAAAAAAAQAAAABv1h1lzTNNdMeUcJLKayIy8sDVeabKxsiGiuytZeyemQAAAAJRV0FUVAAAAAAAAAAAAAAAz5uUm7bPnIiAog06xnWsYz2YBRc9rdS5trT5BdElZTQAAAAAAJiWgAAAAAAAAAAA"
+  },
+  "offer": {
+   "step": "offer",
+   "hash": "18b3c728802e77b9eb04c614a484c1d12d2bd141acee817cdfcffd0d81284f1c",
+   "status": "FAILED",
+   "ledger": 6494240,
+   "result": "txFailed/opInner/manageSellOffer/manageSellOfferUnderfunded",
+   "fee_stroops": 100,
+   "tx_xdr": "AAAAAgAAAADoEZ22OHeAG76FK3UN9GUpC8DWI+Nhh92O7yXA7jIp8QAAJxAAYxgdAAAAAwAAAAEAAAAAAAAAAAAAAABrMts8AAAAAAAAAAEAAAAAAAAAAwAAAAJRV0FUVAAAAAAAAAAAAAAAz5uUm7bPnIiAog06xnWsYz2YBRc9rdS5trT5BdElZTQAAAAAAAAAAACYloAAAAABAAAAAQAAAAAAAAAAAAAAAAAAAAA="
+  },
+  "retire-reused": {
+   "status": "REFUSED_IN_SIMULATION",
+   "error": "HostError: Error(Contract, #16)",
+   "simulated_at": 6494260,
+   "signatures": "none asked",
+   "tx_xdr": "AAAAAgAAAAAZP/Nj94VraT258edrssF7WR15PlVyAWvpiQew3aV2CwAAJxAAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAABrMtweAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABts9Yfv0/vQ1TJ6mUimyKow3MyjGC3vzRTKtZnwAyQOIAAAAGcmV0aXJlAAAAAAAEAAAADQAAACBlGIMehS3SZiUnk+ViSzuC1ZTU6pIHHYyerT/BPLTKbgAAAAkAAAAAAAAAAAAAAAAABklgAAAACQAAAAAAAAAAAAAAAAAGTUgAAAANAAAAIKfX+ZOyoimmGQY0wiiQfal62lavOdI0/kYINeZyXvIQAAAAAAAAAAAAAAAA",
+   "recheck_xdr": "AAAAAgAAAAAZP/Nj94VraT258edrssF7WR15PlVyAWvpiQew3aV2CwAAJxAAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAABrMtxQAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABts9Yfv0/vQ1TJ6mUimyKow3MyjGC3vzRTKtZnwAyQOIAAAAGcmV0aXJlAAAAAAAEAAAADQAAACBlGIMehS3SZiUnk+ViSzuC1ZTU6pIHHYyerT/BPLTKbgAAAAkAAAAAAAAAAAAAAAAABk88AAAACQAAAAAAAAAAAAAAAAAGUTAAAAANAAAAIKfX+ZOyoimmGQY0wiiQfal62lavOdI0/kYINeZyXvIQAAAAAAAAAAAAAAAA"
+  },
+  "accrue-simulated-on-live": {
+   "status": "REFUSED_IN_SIMULATION",
+   "error": "HostError: Error(Contract, #7)",
+   "simulated_at": 6494260,
+   "signatures": "none asked",
+   "tx_xdr": "AAAAAgAAAAAmx9NoIvytvihiC/WworxA6KgfvYraJ+XjlR9O49A+hAAAJxAAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAABrMtweAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABts9Yfv0/vQ1TJ6mUimyKow3MyjGC3vzRTKtZnwAyQOIAAAAGYWNjcnVlAAAAAAAFAAAADQAAACBlGIMehS3SZiUnk+ViSzuC1ZTU6pIHHYyerT/BPLTKbgAAAAUAAAAAAAAAAgAAAAkAAAAAAAAAAAAAAAAYrSOAAAAADQAAACAvFCOmSm5bdOPZvo6lxRX74EwUZiVgEX+1RjJXfS0EigAAAAMAAAAAAAAAAAAAAAAAAAAA",
+   "recheck_xdr": "AAAAAgAAAAAmx9NoIvytvihiC/WworxA6KgfvYraJ+XjlR9O49A+hAAAJxAAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAABrMtxQAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABts9Yfv0/vQ1TJ6mUimyKow3MyjGC3vzRTKtZnwAyQOIAAAAGYWNjcnVlAAAAAAAFAAAADQAAACBlGIMehS3SZiUnk+ViSzuC1ZTU6pIHHYyerT/BPLTKbgAAAAUAAAAAAAAAAgAAAAkAAAAAAAAAAAAAAAAYrSOAAAAADQAAACAvFCOmSm5bdOPZvo6lxRX74EwUZiVgEX+1RjJXfS0EigAAAAMAAAAAAAAAAAAAAAAAAAAA"
+  },
+  "range-overlap": {
+   "status": "REFUSED_IN_SIMULATION",
+   "error": "HostError: Error(Contract, #13)",
+   "simulated_at": 6494260,
+   "signatures": "none asked",
+   "tx_xdr": "AAAAAgAAAAAZP/Nj94VraT258edrssF7WR15PlVyAWvpiQew3aV2CwAAJxAAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAABrMtweAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABts9Yfv0/vQ1TJ6mUimyKow3MyjGC3vzRTKtZnwAyQOIAAAAGcmV0aXJlAAAAAAAEAAAADQAAACBlGIMehS3SZiUnk+ViSzuC1ZTU6pIHHYyerT/BPLTKbgAAAAkAAAAAAAAAAAAAAAAAAABkAAAACQAAAAAAAAAAAAAAAAAAAMgAAAANAAAAIMkvuRtBOzmJjtQw1rFjAh3MtQwqY2rc+59mKfATTl95AAAAAAAAAAAAAAAA",
+   "recheck_xdr": "AAAAAgAAAAAZP/Nj94VraT258edrssF7WR15PlVyAWvpiQew3aV2CwAAJxAAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAABrMtxRAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABts9Yfv0/vQ1TJ6mUimyKow3MyjGC3vzRTKtZnwAyQOIAAAAGcmV0aXJlAAAAAAAEAAAADQAAACBlGIMehS3SZiUnk+ViSzuC1ZTU6pIHHYyerT/BPLTKbgAAAAkAAAAAAAAAAAAAAAAAAABkAAAACQAAAAAAAAAAAAAAAAAAAMgAAAANAAAAIMkvuRtBOzmJjtQw1rFjAh3MtQwqY2rc+59mKfATTl95AAAAAAAAAAAAAAAA"
+  },
+  "range-stale": {
+   "status": "REFUSED_IN_SIMULATION",
+   "error": "HostError: Error(Contract, #13)",
+   "simulated_at": 6494260,
+   "signatures": "none asked",
+   "tx_xdr": "AAAAAgAAAAAZP/Nj94VraT258edrssF7WR15PlVyAWvpiQew3aV2CwAAJxAAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAABrMtweAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABts9Yfv0/vQ1TJ6mUimyKow3MyjGC3vzRTKtZnwAyQOIAAAAGcmV0aXJlAAAAAAAEAAAADQAAACBlGIMehS3SZiUnk+ViSzuC1ZTU6pIHHYyerT/BPLTKbgAAAAkAAAAAAAAAAAAAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAGSWAAAAANAAAAIBg+1+UOiFprMAZEdSB+lorXp144D+jwUfV8myjPxuCzAAAAAAAAAAAAAAAA",
+   "recheck_xdr": "AAAAAgAAAAAZP/Nj94VraT258edrssF7WR15PlVyAWvpiQew3aV2CwAAJxAAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAABrMtxRAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABts9Yfv0/vQ1TJ6mUimyKow3MyjGC3vzRTKtZnwAyQOIAAAAGcmV0aXJlAAAAAAAEAAAADQAAACBlGIMehS3SZiUnk+ViSzuC1ZTU6pIHHYyerT/BPLTKbgAAAAkAAAAAAAAAAAAAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAGSWAAAAANAAAAIBg+1+UOiFprMAZEdSB+lorXp144D+jwUfV8myjPxuCzAAAAAAAAAAAAAAAA"
+  },
+  "range-gap": {
+   "status": "REFUSED_IN_SIMULATION",
+   "error": "HostError: Error(Contract, #14)",
+   "simulated_at": 6494260,
+   "signatures": "none asked",
+   "tx_xdr": "AAAAAgAAAAAZP/Nj94VraT258edrssF7WR15PlVyAWvpiQew3aV2CwAAJxAAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAABrMtweAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABts9Yfv0/vQ1TJ6mUimyKow3MyjGC3vzRTKtZnwAyQOIAAAAGcmV0aXJlAAAAAAAEAAAADQAAACBlGIMehS3SZiUnk+ViSzuC1ZTU6pIHHYyerT/BPLTKbgAAAAkAAAAAAAAAAAAAAAAABknEAAAACQAAAAAAAAAAAAAAAAAGTUgAAAANAAAAILTEajDpHe4GqtQ7dMib5+DOt2D8Z78qV79sVeiHd6QjAAAAAAAAAAAAAAAA",
+   "recheck_xdr": "AAAAAgAAAAAZP/Nj94VraT258edrssF7WR15PlVyAWvpiQew3aV2CwAAJxAAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAABrMtxRAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABts9Yfv0/vQ1TJ6mUimyKow3MyjGC3vzRTKtZnwAyQOIAAAAGcmV0aXJlAAAAAAAEAAAADQAAACBlGIMehS3SZiUnk+ViSzuC1ZTU6pIHHYyerT/BPLTKbgAAAAkAAAAAAAAAAAAAAAAABk+gAAAACQAAAAAAAAAAAAAAAAAGUTAAAAANAAAAILTEajDpHe4GqtQ7dMib5+DOt2D8Z78qV79sVeiHd6QjAAAAAAAAAAAAAAAA"
+  },
+  "range-over": {
+   "status": "REFUSED_IN_SIMULATION",
+   "error": "HostError: Error(Contract, #15)",
+   "simulated_at": 6494260,
+   "signatures": "none asked",
+   "tx_xdr": "AAAAAgAAAAAZP/Nj94VraT258edrssF7WR15PlVyAWvpiQew3aV2CwAAJxAAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAABrMtwfAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABts9Yfv0/vQ1TJ6mUimyKow3MyjGC3vzRTKtZnwAyQOIAAAAGcmV0aXJlAAAAAAAEAAAADQAAACBlGIMehS3SZiUnk+ViSzuC1ZTU6pIHHYyerT/BPLTKbgAAAAkAAAAAAAAAAAAAAAAABklgAAAACQAAAAAAAAAAAAAAAAAGTUkAAAANAAAAIAU1YW92MYMTe+6lXOo3EJnTQzvM544/HLSkL2h2oDUWAAAAAAAAAAAAAAAA",
+   "recheck_xdr": "AAAAAgAAAAAZP/Nj94VraT258edrssF7WR15PlVyAWvpiQew3aV2CwAAJxAAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAABrMtxRAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABts9Yfv0/vQ1TJ6mUimyKow3MyjGC3vzRTKtZnwAyQOIAAAAGcmV0aXJlAAAAAAAEAAAADQAAACBlGIMehS3SZiUnk+ViSzuC1ZTU6pIHHYyerT/BPLTKbgAAAAkAAAAAAAAAAAAAAAAABk88AAAACQAAAAAAAAAAAAAAAAAGUTEAAAANAAAAIAU1YW92MYMTe+6lXOo3EJnTQzvM544/HLSkL2h2oDUWAAAAAAAAAAAAAAAA"
+  },
+  "frozen-retire": {
+   "status": "REFUSED_IN_SIMULATION",
+   "error": "HostError: Error(Contract, #4)",
+   "simulated_at": 6494260,
+   "signatures": "none asked",
+   "tx_xdr": "AAAAAgAAAAAZP/Nj94VraT258edrssF7WR15PlVyAWvpiQew3aV2CwAAJxAAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAABrMtwfAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABts9Yfv0/vQ1TJ6mUimyKow3MyjGC3vzRTKtZnwAyQOIAAAAGcmV0aXJlAAAAAAAEAAAADQAAACD2dwzuKcdJcV1PbwSm4uKRVaYcssSrFZ3174fBSIeK2QAAAAkAAAAAAAAAAAAAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAJxAAAAANAAAAIEp6EQIpIyG3vHUbioRZoR+KhzMtKT3h9u41iuqJijExAAAAAAAAAAAAAAAA",
+   "recheck_xdr": "AAAAAgAAAAAZP/Nj94VraT258edrssF7WR15PlVyAWvpiQew3aV2CwAAJxAAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAABrMtxRAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABts9Yfv0/vQ1TJ6mUimyKow3MyjGC3vzRTKtZnwAyQOIAAAAGcmV0aXJlAAAAAAAEAAAADQAAACD2dwzuKcdJcV1PbwSm4uKRVaYcssSrFZ3174fBSIeK2QAAAAkAAAAAAAAAAAAAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAJxAAAAANAAAAIEp6EQIpIyG3vHUbioRZoR+KhzMtKT3h9u41iuqJijExAAAAAAAAAAAAAAAA"
+  },
+  "frozen-accrue": {
+   "status": "REFUSED_IN_SIMULATION",
+   "error": "HostError: Error(Contract, #4)",
+   "simulated_at": 6494260,
+   "signatures": "none asked",
+   "tx_xdr": "AAAAAgAAAAAmx9NoIvytvihiC/WworxA6KgfvYraJ+XjlR9O49A+hAAAJxAAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAABrMtwfAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABts9Yfv0/vQ1TJ6mUimyKow3MyjGC3vzRTKtZnwAyQOIAAAAGYWNjcnVlAAAAAAAFAAAADQAAACD2dwzuKcdJcV1PbwSm4uKRVaYcssSrFZ3174fBSIeK2QAAAAUAAAAAAAAAAQAAAAkAAAAAAAAAAAAAAAAAp9jAAAAADQAAACA3dweRtl5riyCGD2PNHOXPz2kj7UYYRliy+VkuITZ5LwAAAAMAAAACAAAAAAAAAAAAAAAA",
+   "recheck_xdr": "AAAAAgAAAAAmx9NoIvytvihiC/WworxA6KgfvYraJ+XjlR9O49A+hAAAJxAAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAABrMtxRAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABts9Yfv0/vQ1TJ6mUimyKow3MyjGC3vzRTKtZnwAyQOIAAAAGYWNjcnVlAAAAAAAFAAAADQAAACD2dwzuKcdJcV1PbwSm4uKRVaYcssSrFZ3174fBSIeK2QAAAAUAAAAAAAAAAQAAAAkAAAAAAAAAAAAAAAAAp9jAAAAADQAAACA3dweRtl5riyCGD2PNHOXPz2kj7UYYRliy+VkuITZ5LwAAAAMAAAACAAAAAAAAAAAAAAAA"
+  },
+  "accrue-replay": {
+   "status": "REFUSED_IN_SIMULATION",
+   "error": "HostError: Error(Contract, #8)",
+   "simulated_at": 6494260,
+   "signatures": "none asked",
+   "tx_xdr": "AAAAAgAAAAAmx9NoIvytvihiC/WworxA6KgfvYraJ+XjlR9O49A+hAAAJxAAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAABrMtwfAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABts9Yfv0/vQ1TJ6mUimyKow3MyjGC3vzRTKtZnwAyQOIAAAAGYWNjcnVlAAAAAAAFAAAADQAAACBlGIMehS3SZiUnk+ViSzuC1ZTU6pIHHYyerT/BPLTKbgAAAAUAAAAAAAAAAQAAAAkAAAAAAAAAAAAAAAAYneFAAAAADQAAACATyS8qSnTNnx+s8OFqdH5FIfM5lZ+j9CeJ0egfWqq+EQAAAAMAAAACAAAAAAAAAAAAAAAA",
+   "recheck_xdr": "AAAAAgAAAAAmx9NoIvytvihiC/WworxA6KgfvYraJ+XjlR9O49A+hAAAJxAAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAABrMtxRAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABts9Yfv0/vQ1TJ6mUimyKow3MyjGC3vzRTKtZnwAyQOIAAAAGYWNjcnVlAAAAAAAFAAAADQAAACBlGIMehS3SZiUnk+ViSzuC1ZTU6pIHHYyerT/BPLTKbgAAAAUAAAAAAAAAAQAAAAkAAAAAAAAAAAAAAAAYneFAAAAADQAAACATyS8qSnTNnx+s8OFqdH5FIfM5lZ+j9CeJ0egfWqq+EQAAAAMAAAACAAAAAAAAAAAAAAAA"
+  },
+  "accrue-outsider": {
+   "step": "accrue-outsider",
+   "hash": "e86af29aea81f87d2b343def1f444ea18a6216de8dfe313d929fd6f644b39c1a",
+   "status": "FAILED",
+   "ledger": 6494261,
+   "result": "txFailed/opInner/invokeHostFunction/invokeHostFunctionTrapped",
+   "fee_stroops": 14424,
+   "accepted_without_signature_check": true,
+   "unsigned_entries": 0,
+   "simulated_at": 6494260,
+   "tx_xdr": "AAAAAgAAAADoEZ22OHeAG76FK3UN9GUpC8DWI+Nhh92O7yXA7jIp8QAAJxAAYxgdAAAABgAAAAEAAAAAAAAAAAAAAABrMtunAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABts9Yfv0/vQ1TJ6mUimyKow3MyjGC3vzRTKtZnwAyQOIAAAAGYWNjcnVlAAAAAAAFAAAADQAAACBlGIMehS3SZiUnk+ViSzuC1ZTU6pIHHYyerT/BPLTKbgAAAAUAAAAAAAAAAgAAAAkAAAAAAAAAAAAAAAAYrSOAAAAADQAAACAvFCOmSm5bdOPZvo6lxRX74EwUZiVgEX+1RjJXfS0EigAAAAMAAAACAAAAAQAAAAIAAAAAAAAAACbH02gi/K2+KGIL9bCivEDoqB+9iton5eOVH07j0D6EYp+ao+aTgPAAYxiYAAAAEAAAAAEAAAABAAAAEQAAAAEAAAACAAAADwAAAApwdWJsaWNfa2V5AAAAAAANAAAAIOgRnbY4d4AbvoUrdQ30ZSkLwNYj42GH3Y7vJcDuMinxAAAADwAAAAlzaWduYXR1cmUAAAAAAAANAAAAQBkawsfcnZtp3yterliVu3xmpAblIQW1vX3N7CX4iOx0Z6Pr405SIocKQOLJfZcdRg0IXRO5UFdUpzRiv2Oy3wgAAAAAAAAAAbbPWH79P70NUyeplIpsiqMNzMoxgt780UyrWZ8AMkDiAAAABmFjY3J1ZQAAAAAABQAAAA0AAAAgZRiDHoUt0mYlJ5PlYks7gtWU1OqSBx2Mnq0/wTy0ym4AAAAFAAAAAAAAAAIAAAAJAAAAAAAAAAAAAAAAGK0jgAAAAA0AAAAgLxQjpkpuW3Tj2b6OpcUV++BMFGYlYBF/tUYyV30tBIoAAAADAAAAAgAAAAAAAAAAAAAAAA==",
+   "simulation_error": "HostError: Error(Auth, InvalidAction)"
+  },
+  "accrue-one-key": {
+   "step": "accrue-one-key",
+   "hash": "b67ea48f28f43bb54d576a08e7bfecb280763ec51bcd87cff4e0a54f6080effe",
+   "status": "REJECTED_AT_SUBMIT",
+   "result": "txBadAuth",
+   "accepted_without_signature_check": true,
+   "unsigned_entries": 0,
+   "simulated_at": 6494261,
+   "tx_xdr": "AAAAAgAAAAAmx9NoIvytvihiC/WworxA6KgfvYraJ+XjlR9O49A+hAAAJxAAYxgdAAAABgAAAAEAAAAAAAAAAAAAAABrMtuqAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABts9Yfv0/vQ1TJ6mUimyKow3MyjGC3vzRTKtZnwAyQOIAAAAGYWNjcnVlAAAAAAAFAAAADQAAACBlGIMehS3SZiUnk+ViSzuC1ZTU6pIHHYyerT/BPLTKbgAAAAUAAAAAAAAAAgAAAAkAAAAAAAAAAAAAAAAYrSOAAAAADQAAACAvFCOmSm5bdOPZvo6lxRX74EwUZiVgEX+1RjJXfS0EigAAAAMAAAACAAAAAQAAAAAAAAAAAAAAAbbPWH79P70NUyeplIpsiqMNzMoxgt780UyrWZ8AMkDiAAAABmFjY3J1ZQAAAAAABQAAAA0AAAAgZRiDHoUt0mYlJ5PlYks7gtWU1OqSBx2Mnq0/wTy0ym4AAAAFAAAAAAAAAAIAAAAJAAAAAAAAAAAAAAAAGK0jgAAAAA0AAAAgLxQjpkpuW3Tj2b6OpcUV++BMFGYlYBF/tUYyV30tBIoAAAADAAAAAgAAAAAAAAAAAAAAAA=="
+  },
+  "retire-outsider": {
+   "step": "retire-outsider",
+   "hash": "7decfea8276b75bd2e0360b49ac580a94f0d04829fb7dd0e65427000d8e07b18",
+   "status": "FAILED",
+   "ledger": 6494262,
+   "result": "txFailed/opInner/invokeHostFunction/invokeHostFunctionTrapped",
+   "fee_stroops": 18067,
+   "accepted_without_signature_check": true,
+   "unsigned_entries": 0,
+   "simulated_at": 6494261,
+   "tx_xdr": "AAAAAgAAAADoEZ22OHeAG76FK3UN9GUpC8DWI+Nhh92O7yXA7jIp8QAAJxAAYxgdAAAABwAAAAEAAAAAAAAAAAAAAABrMtuqAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABts9Yfv0/vQ1TJ6mUimyKow3MyjGC3vzRTKtZnwAyQOIAAAAGcmV0aXJlAAAAAAAEAAAADQAAACBlGIMehS3SZiUnk+ViSzuC1ZTU6pIHHYyerT/BPLTKbgAAAAkAAAAAAAAAAAAAAAAABklgAAAACQAAAAAAAAAAAAAAAAAGTUgAAAANAAAAIP3/SJxSdXEDpK46VE1un4pgkxfcBSq3LNEa+MAvu4HIAAAAAQAAAAIAAAAAAAAAABk/82P3hWtpPbnx52uywXtZHXk+VXIBa+mJB7DdpXYLHk130zRQZXMAYxiZAAAAEAAAAAEAAAABAAAAEQAAAAEAAAACAAAADwAAAApwdWJsaWNfa2V5AAAAAAANAAAAIOgRnbY4d4AbvoUrdQ30ZSkLwNYj42GH3Y7vJcDuMinxAAAADwAAAAlzaWduYXR1cmUAAAAAAAANAAAAQB/kuPnvvWH+rPvys9qOc1u8O8spT5hPmnq5xbxS23wBfZrvXsOoBSXA+F9u2MwBCb21WUCMI7aNSdvPNrxwhwwAAAAAAAAAAbbPWH79P70NUyeplIpsiqMNzMoxgt780UyrWZ8AMkDiAAAABnJldGlyZQAAAAAABAAAAA0AAAAgZRiDHoUt0mYlJ5PlYks7gtWU1OqSBx2Mnq0/wTy0ym4AAAAJAAAAAAAAAAAAAAAAAAZJYAAAAAkAAAAAAAAAAAAAAAAABk1IAAAADQAAACD9/0icUnVxA6SuOlRNbp+KYJMX3AUqtyzRGvjAL7uByAAAAAAAAAAAAAAAAA==",
+   "simulation_error": "HostError: Error(Auth, InvalidAction)"
+  },
+  "issuer-payment": {
+   "step": "issuer-payment",
+   "hash": "62c72451b8cf71370c08251275ed6bd003dfeae88d5e54c9ef576d8b5459ad46",
+   "status": "REJECTED_AT_SUBMIT",
+   "result": "txBadAuth",
+   "tx_xdr": "AAAAAgAAAABo/ItgA5nK1m+402Gt37sj5pYcasTRC0T6wDXf1Q1dmwAAJxAAYxgdAAAAAwAAAAEAAAAAAAAAAAAAAABrMtuvAAAAAAAAAAEAAAAAAAAAAQAAAADoEZ22OHeAG76FK3UN9GUpC8DWI+Nhh92O7yXA7jIp8QAAAAJSRUZURVNUMQAAAAAAAAAAaPyLYAOZytZvuNNhrd+7I+aWHGrE0QtE+sA139UNXZsAAAAAAJiWgAAAAAAAAAAA"
+  },
+  "issuer-mint": {
+   "step": "issuer-mint",
+   "hash": "a28584ada96d95e10456265f4cd22a6f40aa25bf3223e4a70952ce675ffd02fa",
+   "status": "FAILED",
+   "ledger": 6494263,
+   "result": "txFailed/opInner/invokeHostFunction/invokeHostFunctionTrapped",
+   "fee_stroops": 13374,
+   "accepted_without_signature_check": true,
+   "unsigned_entries": 0,
+   "simulated_at": 6494262,
+   "tx_xdr": "AAAAAgAAAADoEZ22OHeAG76FK3UN9GUpC8DWI+Nhh92O7yXA7jIp8QAAJxAAYxgdAAAACAAAAAEAAAAAAAAAAAAAAABrMtuwAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABqh0qyNL0t3W9XdzPaivM5wYVpAfq1boA82XoyenxoowAAAAEbWludAAAAAIAAAASAAAAAAAAAADoEZ22OHeAG76FK3UN9GUpC8DWI+Nhh92O7yXA7jIp8QAAAAoAAAAAAAAAAAAAAAAAAAAKAAAAAQAAAAIAAAABts9Yfv0/vQ1TJ6mUimyKow3MyjGC3vzRTKtZnwAyQOJECYqgDOT26ABjGJoAAAAQAAAAAQAAAAEAAAARAAAAAQAAAAIAAAAPAAAACnB1YmxpY19rZXkAAAAAAA0AAAAgaPyLYAOZytZvuNNhrd+7I+aWHGrE0QtE+sA139UNXZsAAAAPAAAACXNpZ25hdHVyZQAAAAAAAA0AAABAAFTESJ9oLnlWDeUTfDpzwuWQ4ogEEP4zvgiAsa9ubUZ11obmkfUHQnQ9x9Y4SajAvmzeWZcrvkcHmmOB0Re9CwAAAAAAAAABqh0qyNL0t3W9XdzPaivM5wYVpAfq1boA82XoyenxoowAAAAEbWludAAAAAIAAAASAAAAAAAAAADoEZ22OHeAG76FK3UN9GUpC8DWI+Nhh92O7yXA7jIp8QAAAAoAAAAAAAAAAAAAAAAAAAAKAAAAAAAAAAAAAAAA",
+   "simulation_error": "HostError: Error(Auth, InvalidAction)"
+  }
+ },
+ "controls": [
+  {
+   "id": "P1",
+   "title": "the published relay account needs both keys and both published issuers are locked",
+   "pass": true,
+   "detail": "read from their accounts"
+  },
+  {
+   "id": "P0",
+   "title": "the attempts changed nothing in the published contract, and the outsiders held 0 QWATT",
+   "pass": true,
+   "detail": "identical before and after; held 0 and 0"
+  },
+  {
+   "id": "C0",
+   "title": "the refused attempts changed nothing: sites, contract balances, the outsider's balance",
+   "pass": true,
+   "detail": "identical before and after"
+  },
+  {
+   "id": "C1",
+   "title": "the next accrual, signed with both relay keys, is accepted",
+   "pass": true,
+   "detail": "SUCCESS"
+  },
+  {
+   "id": "C2",
+   "title": "the next range, with a new statement and the responsible account's signature, is accepted",
+   "pass": true,
+   "detail": "SUCCESS"
+  },
+  {
+   "id": "C3",
+   "title": "once governance unfreezes the site, it accepts a statement",
+   "pass": true,
+   "detail": "SUCCESS, SUCCESS"
+  },
+  {
+   "id": "C4",
+   "title": "nothing is left outstanding: the contract and the outsider hold 0",
+   "pass": true,
+   "detail": "0, 0, 0"
+  }
+ ],
+ "observations": [
+  {
+   "key": "bid",
+   "title": "An offer to acquire units on the network's exchange",
+   "status": "SUCCESS",
+   "hash": "a94f2368af12a8f16f5f1a89ec83b353f46053d2cda3b77765fcdb5f7303b423",
+   "ledger": 6494264,
+   "cancelled": "SUCCESS",
+   "note": "The network accepts it, because the issuers set no authorization flag. It cannot fill, since no account holds a unit. The run cancelled it."
+  }
+ ],
+ "state": {
+  "published": {
+   "before": {
+    "open_site": {
+     "accrual_digest": "0f02673879470be3500a94fe2f2d319cf4662cd963916a7b3f5456abdbdddd41",
+     "accrued_wh": "4400",
+     "class": 0,
+     "cumulative_mwh": "4400274",
+     "frozen": false,
+     "next_seq": "114",
+     "responsible": "GDCR4CGUV4SZVXMGC6T7SAQFKVQL7TJ3NWCQXMGZSWACTDYL4PS3MQQU",
+     "retired_wh": "0",
+     "retirements": 0
+    },
+    "stated_site": {
+     "accrual_digest": "636b9a7a69a559621631615767751f9e76fd997a5641e311d8f96c31da12972d",
+     "accrued_wh": "412000",
+     "class": 0,
+     "cumulative_mwh": "412000000",
+     "frozen": false,
+     "next_seq": "1",
+     "responsible": "GBOE2UOF7U2G5BMZALC4WM7FGCCWXANWGQALY26AGM52U4MPWMVEV6T7",
+     "retired_wh": "412000",
+     "retirements": 1
+    },
+    "contract_QWATT": "0",
+    "contract_QWA0SIM": "0"
+   },
+   "after": {
+    "open_site": {
+     "accrual_digest": "0f02673879470be3500a94fe2f2d319cf4662cd963916a7b3f5456abdbdddd41",
+     "accrued_wh": "4400",
+     "class": 0,
+     "cumulative_mwh": "4400274",
+     "frozen": false,
+     "next_seq": "114",
+     "responsible": "GDCR4CGUV4SZVXMGC6T7SAQFKVQL7TJ3NWCQXMGZSWACTDYL4PS3MQQU",
+     "retired_wh": "0",
+     "retirements": 0
+    },
+    "stated_site": {
+     "accrual_digest": "636b9a7a69a559621631615767751f9e76fd997a5641e311d8f96c31da12972d",
+     "accrued_wh": "412000",
+     "class": 0,
+     "cumulative_mwh": "412000000",
+     "frozen": false,
+     "next_seq": "1",
+     "responsible": "GBOE2UOF7U2G5BMZALC4WM7FGCCWXANWGQALY26AGM52U4MPWMVEV6T7",
+     "retired_wh": "412000",
+     "retirements": 1
+    },
+    "contract_QWATT": "0",
+    "contract_QWA0SIM": "0"
+   },
+   "locked": {
+    "relay": {
+     "master": 0,
+     "thresholds": [
+      2,
+      2,
+      2
+     ],
+     "signers": [
+      1,
+      1
+     ]
+    },
+    "issuer_live": {
+     "master": 0,
+     "thresholds": [
+      0,
+      0,
+      0
+     ],
+     "signers": []
+    },
+    "issuer_sim": {
+     "master": 0,
+     "thresholds": [
+      0,
+      0,
+      0
+     ],
+     "signers": []
+    }
+   }
+  },
+  "throwaway": {
+   "before": {
+    "live": {
+     "accrual_digest": "7e08ac91400ef10cc0dffa839d0a21c60533f81fd92e6d10a96e3b1b45914504",
+     "accrued_wh": "413000",
+     "class": 1,
+     "cumulative_mwh": "413000000",
+     "frozen": false,
+     "next_seq": "2",
+     "responsible": "GAMT743D66CWW2J5XHY6O25SYF5VSHLZHZKXEALL5GEQPMG5UV3AWCJX",
+     "retired_wh": "412000",
+     "retirements": 1
+    },
+    "simulated": {
+     "accrual_digest": "ae7657282fa4f8421b6f04f0600d0f042b4c50aeae1a14c9f9153b285559c390",
+     "accrued_wh": "5000",
+     "class": 0,
+     "cumulative_mwh": "5000000",
+     "frozen": false,
+     "next_seq": "1",
+     "responsible": "GAMT743D66CWW2J5XHY6O25SYF5VSHLZHZKXEALL5GEQPMG5UV3AWCJX",
+     "retired_wh": "0",
+     "retirements": 0
+    },
+    "frozen": {
+     "accrual_digest": "d6fa27a1f66a0fc2deff05ae83b9f80ba610fb2d12ddd54ed9585b55d207d623",
+     "accrued_wh": "10000",
+     "class": 1,
+     "cumulative_mwh": "10000000",
+     "frozen": true,
+     "next_seq": "1",
+     "responsible": "GAMT743D66CWW2J5XHY6O25SYF5VSHLZHZKXEALL5GEQPMG5UV3AWCJX",
+     "retired_wh": "0",
+     "retirements": 0
+    },
+    "contract_live": "0",
+    "contract_sim": "0",
+    "outsider_live": "0"
+   },
+   "after": {
+    "live": {
+     "accrual_digest": "7e08ac91400ef10cc0dffa839d0a21c60533f81fd92e6d10a96e3b1b45914504",
+     "accrued_wh": "413000",
+     "class": 1,
+     "cumulative_mwh": "413000000",
+     "frozen": false,
+     "next_seq": "2",
+     "responsible": "GAMT743D66CWW2J5XHY6O25SYF5VSHLZHZKXEALL5GEQPMG5UV3AWCJX",
+     "retired_wh": "412000",
+     "retirements": 1
+    },
+    "simulated": {
+     "accrual_digest": "ae7657282fa4f8421b6f04f0600d0f042b4c50aeae1a14c9f9153b285559c390",
+     "accrued_wh": "5000",
+     "class": 0,
+     "cumulative_mwh": "5000000",
+     "frozen": false,
+     "next_seq": "1",
+     "responsible": "GAMT743D66CWW2J5XHY6O25SYF5VSHLZHZKXEALL5GEQPMG5UV3AWCJX",
+     "retired_wh": "0",
+     "retirements": 0
+    },
+    "frozen": {
+     "accrual_digest": "d6fa27a1f66a0fc2deff05ae83b9f80ba610fb2d12ddd54ed9585b55d207d623",
+     "accrued_wh": "10000",
+     "class": 1,
+     "cumulative_mwh": "10000000",
+     "frozen": true,
+     "next_seq": "1",
+     "responsible": "GAMT743D66CWW2J5XHY6O25SYF5VSHLZHZKXEALL5GEQPMG5UV3AWCJX",
+     "retired_wh": "0",
+     "retirements": 0
+    },
+    "contract_live": "0",
+    "contract_sim": "0",
+    "outsider_live": "0"
+   },
+   "end": {
+    "live": {
+     "accrual_digest": "bb3c5d7dbf33cdfed15e96e21f72b283983f4bd2765e96e05344eebaa1f060b9",
+     "accrued_wh": "414000",
+     "class": 1,
+     "cumulative_mwh": "414000000",
+     "frozen": false,
+     "next_seq": "3",
+     "responsible": "GAMT743D66CWW2J5XHY6O25SYF5VSHLZHZKXEALL5GEQPMG5UV3AWCJX",
+     "retired_wh": "413500",
+     "retirements": 2
+    },
+    "simulated": {
+     "accrual_digest": "ae7657282fa4f8421b6f04f0600d0f042b4c50aeae1a14c9f9153b285559c390",
+     "accrued_wh": "5000",
+     "class": 0,
+     "cumulative_mwh": "5000000",
+     "frozen": false,
+     "next_seq": "1",
+     "responsible": "GAMT743D66CWW2J5XHY6O25SYF5VSHLZHZKXEALL5GEQPMG5UV3AWCJX",
+     "retired_wh": "0",
+     "retirements": 0
+    },
+    "frozen": {
+     "accrual_digest": "d6fa27a1f66a0fc2deff05ae83b9f80ba610fb2d12ddd54ed9585b55d207d623",
+     "accrued_wh": "10000",
+     "class": 1,
+     "cumulative_mwh": "10000000",
+     "frozen": true,
+     "next_seq": "1",
+     "responsible": "GAMT743D66CWW2J5XHY6O25SYF5VSHLZHZKXEALL5GEQPMG5UV3AWCJX",
+     "retired_wh": "5000",
+     "retirements": 1
+    },
+    "contract_live": "0",
+    "contract_sim": "0",
+    "outsider_live": "0"
+   }
+  }
+ },
+ "transactions": [
+  {
+   "step": "accounts",
+   "hash": "839f45b92403b9985e54ac99fdd4de42bd4fbb4f14b9ed750db6100aa5f85d7c",
+   "status": "SUCCESS",
+   "sent_xdr": "AAAAAgAAAAAaLzCWDS0PGaXhkKUtQKxe4BVq7ozzWCsP3sE4HO17agABEXAAYxgcAAAAAQAAAAEAAAAAAAAAAAAAAABrMtstAAAAAAAAAAcAAAAAAAAAAAAAAABo/ItgA5nK1m+402Gt37sj5pYcasTRC0T6wDXf1Q1dmwAAAAA7msoAAAAAAAAAAAAAAAAAY4+fcX3kp5DrUeysy8wd1O+PQZikDoPC95NBTHxVR9YAAAAAO5rKAAAAAAAAAAAAAAAAALnEeGT3FCuyEDuTJaDmn/IdwOpAXJqXBgTHD0Ve7GFQAAAAADuaygAAAAAAAAAAAAAAAAAmx9NoIvytvihiC/WworxA6KgfvYraJ+XjlR9O49A+hAAAAAA7msoAAAAAAAAAAAAAAAAAGT/zY/eFa2k9ufHna7LBe1kdeT5VcgFr6YkHsN2ldgsAAAAAO5rKAAAAAAAAAAAAAAAAAOgRnbY4d4AbvoUrdQ30ZSkLwNYj42GH3Y7vJcDuMinxAAAAADuaygAAAAAAAAAAAAAAAABv1h1lzTNNdMeUcJLKayIy8sDVeabKxsiGiuytZeyemQAAAAA7msoAAAAAAAAAAAA=",
+   "ledger": 6494237,
+   "result": "txSuccess/opInner/createAccount/createAccountSuccess",
+   "fee_stroops": 700
+  },
+  {
+   "step": "published-trustlines",
+   "hash": "0d648a7cc345c159f59ed7c2c7bea289119575ef738b3dd83dbd40ad73273c11",
+   "status": "SUCCESS",
+   "sent_xdr": "AAAAAgAAAADoEZ22OHeAG76FK3UN9GUpC8DWI+Nhh92O7yXA7jIp8QAATiAAYxgdAAAAAQAAAAEAAAAAAAAAAAAAAABrMts0AAAAAAAAAAIAAAAAAAAABgAAAAJRV0FUVAAAAAAAAAAAAAAAz5uUm7bPnIiAog06xnWsYz2YBRc9rdS5trT5BdElZTR//////////wAAAAEAAAAAb9YdZc0zTXTHlHCSymsiMvLA1XmmysbIhorsrWXsnpkAAAAGAAAAAlFXQVRUAAAAAAAAAAAAAADPm5Sbts+ciICiDTrGdaxjPZgFFz2t1Lm2tPkF0SVlNH//////////AAAAAAAAAAA=",
+   "ledger": 6494238,
+   "result": "txSuccess/opInner/changeTrust/changeTrustSuccess",
+   "fee_stroops": 200
+  },
+  {
+   "step": "payment",
+   "hash": "99d26d57e8731c0bd6b3da0e22af97cbadf4fb948422ea4a30b56cf29033d037",
+   "status": "FAILED",
+   "sent_xdr": "AAAAAgAAAADoEZ22OHeAG76FK3UN9GUpC8DWI+Nhh92O7yXA7jIp8QAAJxAAYxgdAAAAAgAAAAEAAAAAAAAAAAAAAABrMts3AAAAAAAAAAEAAAAAAAAAAQAAAABv1h1lzTNNdMeUcJLKayIy8sDVeabKxsiGiuytZeyemQAAAAJRV0FUVAAAAAAAAAAAAAAAz5uUm7bPnIiAog06xnWsYz2YBRc9rdS5trT5BdElZTQAAAAAAJiWgAAAAAAAAAAA",
+   "ledger": 6494239,
+   "result": "txFailed/opInner/payment/paymentUnderfunded",
+   "fee_stroops": 100
+  },
+  {
+   "step": "offer",
+   "hash": "18b3c728802e77b9eb04c614a484c1d12d2bd141acee817cdfcffd0d81284f1c",
+   "status": "FAILED",
+   "sent_xdr": "AAAAAgAAAADoEZ22OHeAG76FK3UN9GUpC8DWI+Nhh92O7yXA7jIp8QAAJxAAYxgdAAAAAwAAAAEAAAAAAAAAAAAAAABrMts8AAAAAAAAAAEAAAAAAAAAAwAAAAJRV0FUVAAAAAAAAAAAAAAAz5uUm7bPnIiAog06xnWsYz2YBRc9rdS5trT5BdElZTQAAAAAAAAAAACYloAAAAABAAAAAQAAAAAAAAAAAAAAAAAAAAA=",
+   "ledger": 6494240,
+   "result": "txFailed/opInner/manageSellOffer/manageSellOfferUnderfunded",
+   "fee_stroops": 100
+  },
+  {
+   "step": "published-trustlines-removed",
+   "hash": "73138253e9cc34b88973808209bcc0c4c2c8469a2fb56bb1aec049f486697887",
+   "status": "SUCCESS",
+   "sent_xdr": "AAAAAgAAAADoEZ22OHeAG76FK3UN9GUpC8DWI+Nhh92O7yXA7jIp8QAATiAAYxgdAAAABAAAAAEAAAAAAAAAAAAAAABrMttBAAAAAAAAAAIAAAAAAAAABgAAAAJRV0FUVAAAAAAAAAAAAAAAz5uUm7bPnIiAog06xnWsYz2YBRc9rdS5trT5BdElZTQAAAAAAAAAAAAAAAEAAAAAb9YdZc0zTXTHlHCSymsiMvLA1XmmysbIhorsrWXsnpkAAAAGAAAAAlFXQVRUAAAAAAAAAAAAAADPm5Sbts+ciICiDTrGdaxjPZgFFz2t1Lm2tPkF0SVlNAAAAAAAAAAAAAAAAAAAAAA=",
+   "ledger": 6494241,
+   "result": "txSuccess/opInner/changeTrust/changeTrustSuccess",
+   "fee_stroops": 200
+  },
+  {
+   "step": "gov-setup",
+   "hash": "4e3a81cc7578823cdaa45bb09e4b13a5aa6afdb4ced25474c0c4129c03536de1",
+   "status": "SUCCESS",
+   "sent_xdr": "AAAAAgAAAAC5xHhk9xQrshA7kyWg5p/yHcDqQFyalwYExw9FXuxhUAAAnEAAYxgdAAAAAQAAAAEAAAAAAAAAAAAAAABrMttHAAAAAAAAAAQAAAAAAAAABQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAA+HjZdTb+wspzsBgcUa20IsyDOKLN5KbcnIh7A6fkX3QAAAAEAAAAAAAAABQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAACnCeWkiYqY8XEsSkY/JoOMDuclXjdhjWC8Q9mRNdtXKgAAAAEAAAAAAAAABQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAACfyyPl9wShZhMHEX1/AsOUnwdN+18WHce/4nhat9fuCQAAAAEAAAAAAAAABQAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAQAAAAIAAAABAAAAAgAAAAEAAAADAAAAAAAAAAAAAAAAAAAAAA==",
+   "ledger": 6494242,
+   "result": "txSuccess/opInner/setOptions/setOptionsSuccess",
+   "fee_stroops": 400
+  },
+  {
+   "step": "relay-setup",
+   "hash": "6464bb99b88fe9dd969b815e7e64be31deaa51d9064d6e343685d6b70b4178e0",
+   "status": "SUCCESS",
+   "sent_xdr": "AAAAAgAAAAAmx9NoIvytvihiC/WworxA6KgfvYraJ+XjlR9O49A+hAAAdTAAYxgdAAAAAQAAAAEAAAAAAAAAAAAAAABrMttLAAAAAAAAAAMAAAAAAAAABQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAACgNOKeAmFvke55sB6lu/zILBah5+DQbMSGPCiUObBKOQAAAAEAAAAAAAAABQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAACjYc/NdtDAUYIMNqtrXmINcQlV9jtQSTgWYyybgs33QQAAAAEAAAAAAAAABQAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAQAAAAIAAAABAAAAAgAAAAEAAAACAAAAAAAAAAAAAAAAAAAAAA==",
+   "ledger": 6494243,
+   "result": "txSuccess/opInner/setOptions/setOptionsSuccess",
+   "fee_stroops": 300
+  },
+  {
+   "step": "asset-live",
+   "hash": "5bac30c8225b5f2ea1afa40cfd2e8a351b0a74628a9aa445d00a3ac59e923f7e",
+   "status": "SUCCESS",
+   "sent_xdr": "AAAAAgAAAAAaLzCWDS0PGaXhkKUtQKxe4BVq7ozzWCsP3sE4HO17agABoFkAYxgcAAAAAgAAAAEAAAAAAAAAAAAAAABrMttQAAAAAAAAAAEAAAAAAAAAGAAAAAEAAAABAAAAAlJFRlRFU1QxAAAAAAAAAABo/ItgA5nK1m+402Gt37sj5pYcasTRC0T6wDXf1Q1dmwAAAAEAAAAAAAAAAQAAAAAAAAAAAAAAAQAAAAYAAAABqh0qyNL0t3W9XdzPaivM5wYVpAfq1boA82XoyenxoowAAAAUAAAAAQACta0AAAAAAAAB7AAAAAAAAXlJAAAAAA==",
+   "ledger": 6494244,
+   "result": "txSuccess/opInner/invokeHostFunction/invokeHostFunctionSuccess",
+   "fee_stroops": 80275
+  },
+  {
+   "step": "asset-sim",
+   "hash": "87f96f0df9ad34b3d97ddb9ecc83ab2b0b18b865d22664cf6d223729a0596e98",
+   "status": "SUCCESS",
+   "sent_xdr": "AAAAAgAAAAAaLzCWDS0PGaXhkKUtQKxe4BVq7ozzWCsP3sE4HO17agABoFkAYxgcAAAAAwAAAAEAAAAAAAAAAAAAAABrMttVAAAAAAAAAAEAAAAAAAAAGAAAAAEAAAABAAAAAlJFRlRFU1QwAAAAAAAAAABjj59xfeSnkOtR7KzLzB3U749BmKQOg8L3k0FMfFVH1gAAAAEAAAAAAAAAAQAAAAAAAAAAAAAAAQAAAAYAAAABu5bU51zu5+oGJlxSW3sKBzIdU9iBK7cjS4dy8wJH5MwAAAAUAAAAAQACta0AAAAAAAAB7AAAAAAAAXlJAAAAAA==",
+   "ledger": 6494245,
+   "result": "txSuccess/opInner/invokeHostFunction/invokeHostFunctionSuccess",
+   "fee_stroops": 80275
+  },
+  {
+   "step": "contract",
+   "hash": "a81b6ed4a598d0742f8609c5f6458946b60a8d8b998fc30a8e00f90645f15e92",
+   "status": "SUCCESS",
+   "sent_xdr": "AAAAAgAAAAAaLzCWDS0PGaXhkKUtQKxe4BVq7ozzWCsP3sE4HO17agAFSYoAYxgcAAAABAAAAAEAAAAAAAAAAAAAAABrMttbAAAAAAAAAAEAAAAAAAAAGAAAAAMAAAAAAAAAAAAAAAAaLzCWDS0PGaXhkKUtQKxe4BVq7ozzWCsP3sE4HO17ak2lp4lvti3Y9QYhk18WOhws+SLhF3syTPCrLNxOMfE5AAAAABE4yWVj6mZ4H+ZazAyDBq6blewl4/rnA9tMdRXFC3/uAAAABAAAABIAAAAAAAAAALnEeGT3FCuyEDuTJaDmn/IdwOpAXJqXBgTHD0Ve7GFQAAAAEgAAAAAAAAAAJsfTaCL8rb4oYgv1sKK8QOioH72K2ifl45UfTuPQPoQAAAASAAAAAaodKsjS9Ld1vV3cz2orzOcGFaQH6tW6APNl6Mnp8aKMAAAAEgAAAAG7ltTnXO7n6gYmXFJbewoHMh1T2IErtyNLh3LzAkfkzAAAAAEAAAAAAAAAAgAAAAAAAAAAAAAAABovMJYNLQ8ZpeGQpS1ArF7gFWrujPNYKw/ewTgc7XtqTaWniW+2Ldj1BiGTXxY6HCz5IuEXezJM8Kss3E4x8TkAAAAAETjJZWPqZngf5lrMDIMGrpuV7CXj+ucD20x1FcULf+4AAAAEAAAAEgAAAAAAAAAAucR4ZPcUK7IQO5MloOaf8h3A6kBcmpcGBMcPRV7sYVAAAAASAAAAAAAAAAAmx9NoIvytvihiC/WworxA6KgfvYraJ+XjlR9O49A+hAAAABIAAAABqh0qyNL0t3W9XdzPaivM5wYVpAfq1boA82XoyenxoowAAAASAAAAAbuW1Odc7ufqBiZcUlt7CgcyHVPYgSu3I0uHcvMCR+TMAAAAAAAAAAEAAAAAAAAAAQAAAAcROMllY+pmeB/mWswMgwaum5XsJeP65wPbTHUVxQt/7gAAAAEAAAAGAAAAAbbPWH79P70NUyeplIpsiqMNzMoxgt780UyrWZ8AMkDiAAAAFAAAAAEAEEGxAAAAAAAAAawAAAAAAAUiegAAAAA=",
+   "ledger": 6494246,
+   "result": "txSuccess/opInner/invokeHostFunction/invokeHostFunctionSuccess",
+   "fee_stroops": 289091
+  },
+  {
+   "step": "admin-live",
+   "hash": "f6d090eddb20d249d3d43c92e0d47d4886ae2c3fe00595292cc2591018f63ad8",
+   "status": "SUCCESS",
+   "sent_xdr": "AAAAAgAAAABo/ItgA5nK1m+402Gt37sj5pYcasTRC0T6wDXf1Q1dmwAASJ0AYxgdAAAAAQAAAAEAAAAAAAAAAAAAAABrMttfAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABqh0qyNL0t3W9XdzPaivM5wYVpAfq1boA82XoyenxoowAAAAJc2V0X2FkbWluAAAAAAAAAQAAABIAAAABts9Yfv0/vQ1TJ6mUimyKow3MyjGC3vzRTKtZnwAyQOIAAAABAAAAAAAAAAAAAAABqh0qyNL0t3W9XdzPaivM5wYVpAfq1boA82XoyenxoowAAAAJc2V0X2FkbWluAAAAAAAAAQAAABIAAAABts9Yfv0/vQ1TJ6mUimyKow3MyjGC3vzRTKtZnwAyQOIAAAAAAAAAAQAAAAAAAAAAAAAAAQAAAAYAAAABqh0qyNL0t3W9XdzPaivM5wYVpAfq1boA82XoyenxoowAAAAUAAAAAQADQIkAAAAAAAAB6AAAAAAAACGNAAAAAA==",
+   "ledger": 6494247,
+   "result": "txSuccess/opInner/invokeHostFunction/invokeHostFunctionSuccess",
+   "fee_stroops": 3798
+  },
+  {
+   "step": "admin-sim",
+   "hash": "86db7aff56ce2a1288f9935678b4ec819bbdb843789b5ce0ab15df0c8547aaec",
+   "status": "SUCCESS",
+   "sent_xdr": "AAAAAgAAAABjj59xfeSnkOtR7KzLzB3U749BmKQOg8L3k0FMfFVH1gAASJ0AYxgdAAAAAQAAAAEAAAAAAAAAAAAAAABrMttkAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABu5bU51zu5+oGJlxSW3sKBzIdU9iBK7cjS4dy8wJH5MwAAAAJc2V0X2FkbWluAAAAAAAAAQAAABIAAAABts9Yfv0/vQ1TJ6mUimyKow3MyjGC3vzRTKtZnwAyQOIAAAABAAAAAAAAAAAAAAABu5bU51zu5+oGJlxSW3sKBzIdU9iBK7cjS4dy8wJH5MwAAAAJc2V0X2FkbWluAAAAAAAAAQAAABIAAAABts9Yfv0/vQ1TJ6mUimyKow3MyjGC3vzRTKtZnwAyQOIAAAAAAAAAAQAAAAAAAAAAAAAAAQAAAAYAAAABu5bU51zu5+oGJlxSW3sKBzIdU9iBK7cjS4dy8wJH5MwAAAAUAAAAAQADQIkAAAAAAAAB6AAAAAAAACGNAAAAAA==",
+   "ledger": 6494248,
+   "result": "txSuccess/opInner/invokeHostFunction/invokeHostFunctionSuccess",
+   "fee_stroops": 3798
+  },
+  {
+   "step": "lock-live",
+   "hash": "bc456412cdd807278c57a8759d44fb23e56ba3ed44516d696da36ebcddf2a99c",
+   "status": "SUCCESS",
+   "sent_xdr": "AAAAAgAAAABo/ItgA5nK1m+402Gt37sj5pYcasTRC0T6wDXf1Q1dmwAAJxAAYxgdAAAAAgAAAAEAAAAAAAAAAAAAAABrMttpAAAAAAAAAAEAAAAAAAAABQAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+   "ledger": 6494249,
+   "result": "txSuccess/opInner/setOptions/setOptionsSuccess",
+   "fee_stroops": 100
+  },
+  {
+   "step": "lock-sim",
+   "hash": "a7249b1ec50c808dd7bc96bb8ba33671715ac92ef99cf8d8777cdf1face00bee",
+   "status": "SUCCESS",
+   "sent_xdr": "AAAAAgAAAABjj59xfeSnkOtR7KzLzB3U749BmKQOg8L3k0FMfFVH1gAAJxAAYxgdAAAAAgAAAAEAAAAAAAAAAAAAAABrMttuAAAAAAAAAAEAAAAAAAAABQAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+   "ledger": 6494250,
+   "result": "txSuccess/opInner/setOptions/setOptionsSuccess",
+   "fee_stroops": 100
+  },
+  {
+   "step": "site-live",
+   "hash": "eadab05d420cadf37969656aa1a52f09d08d1a22f98b50517518ed6209a0e491",
+   "status": "SUCCESS",
+   "sent_xdr": "AAAAAgAAAAC5xHhk9xQrshA7kyWg5p/yHcDqQFyalwYExw9FXuxhUAAF+jAAYxgdAAAAAgAAAAEAAAAAAAAAAAAAAABrMttzAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABts9Yfv0/vQ1TJ6mUimyKow3MyjGC3vzRTKtZnwAyQOIAAAANcmVnaXN0ZXJfc2l0ZQAAAAAAAAQAAAANAAAAIGUYgx6FLdJmJSeT5WJLO4LVlNTqkgcdjJ6tP8E8tMpuAAAAEgAAAAAAAAAAGT/zY/eFa2k9ufHna7LBe1kdeT5VcgFr6YkHsN2ldgsAAAADAAAAAQAAAAUAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAG2z1h+/T+9DVMnqZSKbIqjDczKMYLe/NFMq1mfADJA4gAAAA1yZWdpc3Rlcl9zaXRlAAAAAAAABAAAAA0AAAAgZRiDHoUt0mYlJ5PlYks7gtWU1OqSBx2Mnq0/wTy0ym4AAAASAAAAAAAAAAAZP/Nj94VraT258edrssF7WR15PlVyAWvpiQew3aV2CwAAAAMAAAABAAAABQAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAgAAAAYAAAABts9Yfv0/vQ1TJ6mUimyKow3MyjGC3vzRTKtZnwAyQOIAAAAUAAAAAQAAAAcROMllY+pmeB/mWswMgwaum5XsJeP65wPbTHUVxQt/7gAAAAEAAAAGAAAAAbbPWH79P70NUyeplIpsiqMNzMoxgt780UyrWZ8AMkDiAAAAEAAAAAEAAAACAAAADwAAAARTaXRlAAAADQAAACBlGIMehS3SZiUnk+ViSzuC1ZTU6pIHHYyerT/BPLTKbgAAAAEAC0Y8AAAAAAAAAegAAAAAAAXTIAAAAAA=",
+   "ledger": 6494251,
+   "result": "txSuccess/opInner/invokeHostFunction/invokeHostFunctionSuccess",
+   "fee_stroops": 328525
+  },
+  {
+   "step": "site-sim",
+   "hash": "e9790970ead3db103e08bc4b805df4ba888f8b7d51a6af207980874a7fd65c88",
+   "status": "SUCCESS",
+   "sent_xdr": "AAAAAgAAAAC5xHhk9xQrshA7kyWg5p/yHcDqQFyalwYExw9FXuxhUAAF+jAAYxgdAAAAAwAAAAEAAAAAAAAAAAAAAABrMtt5AAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABts9Yfv0/vQ1TJ6mUimyKow3MyjGC3vzRTKtZnwAyQOIAAAANcmVnaXN0ZXJfc2l0ZQAAAAAAAAQAAAANAAAAILjdO1ALoK94sHoWtMTlXMvXoEn6pSOsLHQrcoiS1UAoAAAAEgAAAAAAAAAAGT/zY/eFa2k9ufHna7LBe1kdeT5VcgFr6YkHsN2ldgsAAAADAAAAAAAAAAUAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAG2z1h+/T+9DVMnqZSKbIqjDczKMYLe/NFMq1mfADJA4gAAAA1yZWdpc3Rlcl9zaXRlAAAAAAAABAAAAA0AAAAguN07UAugr3iweha0xOVcy9egSfqlI6wsdCtyiJLVQCgAAAASAAAAAAAAAAAZP/Nj94VraT258edrssF7WR15PlVyAWvpiQew3aV2CwAAAAMAAAAAAAAABQAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAgAAAAYAAAABts9Yfv0/vQ1TJ6mUimyKow3MyjGC3vzRTKtZnwAyQOIAAAAUAAAAAQAAAAcROMllY+pmeB/mWswMgwaum5XsJeP65wPbTHUVxQt/7gAAAAEAAAAGAAAAAbbPWH79P70NUyeplIpsiqMNzMoxgt780UyrWZ8AMkDiAAAAEAAAAAEAAAACAAAADwAAAARTaXRlAAAADQAAACC43TtQC6CveLB6FrTE5VzL16BJ+qUjrCx0K3KIktVAKAAAAAEAC0Y8AAAAAAAAAegAAAAAAAXTIAAAAAA=",
+   "ledger": 6494252,
+   "result": "txSuccess/opInner/invokeHostFunction/invokeHostFunctionSuccess",
+   "fee_stroops": 328525
+  },
+  {
+   "step": "site-frozen",
+   "hash": "dbd9c9ad543d72d058d781175c20d6741b41179590a6afacd389bf5c00419f6d",
+   "status": "SUCCESS",
+   "sent_xdr": "AAAAAgAAAAC5xHhk9xQrshA7kyWg5p/yHcDqQFyalwYExw9FXuxhUAAF+jAAYxgdAAAABAAAAAEAAAAAAAAAAAAAAABrMtt9AAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABts9Yfv0/vQ1TJ6mUimyKow3MyjGC3vzRTKtZnwAyQOIAAAANcmVnaXN0ZXJfc2l0ZQAAAAAAAAQAAAANAAAAIPZ3DO4px0lxXU9vBKbi4pFVphyyxKsVnfXvh8FIh4rZAAAAEgAAAAAAAAAAGT/zY/eFa2k9ufHna7LBe1kdeT5VcgFr6YkHsN2ldgsAAAADAAAAAQAAAAUAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAG2z1h+/T+9DVMnqZSKbIqjDczKMYLe/NFMq1mfADJA4gAAAA1yZWdpc3Rlcl9zaXRlAAAAAAAABAAAAA0AAAAg9ncM7inHSXFdT28EpuLikVWmHLLEqxWd9e+HwUiHitkAAAASAAAAAAAAAAAZP/Nj94VraT258edrssF7WR15PlVyAWvpiQew3aV2CwAAAAMAAAABAAAABQAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAgAAAAYAAAABts9Yfv0/vQ1TJ6mUimyKow3MyjGC3vzRTKtZnwAyQOIAAAAUAAAAAQAAAAcROMllY+pmeB/mWswMgwaum5XsJeP65wPbTHUVxQt/7gAAAAEAAAAGAAAAAbbPWH79P70NUyeplIpsiqMNzMoxgt780UyrWZ8AMkDiAAAAEAAAAAEAAAACAAAADwAAAARTaXRlAAAADQAAACD2dwzuKcdJcV1PbwSm4uKRVaYcssSrFZ3174fBSIeK2QAAAAEAC0Y8AAAAAAAAAegAAAAAAAXTIAAAAAA=",
+   "ledger": 6494253,
+   "result": "txSuccess/opInner/invokeHostFunction/invokeHostFunctionSuccess",
+   "fee_stroops": 328525
+  },
+  {
+   "step": "accrue-live-0",
+   "hash": "005ad0f610814cf460f9f4170cf3e23c84adea9ecb472de438e8ad25d1f1a13f",
+   "status": "SUCCESS",
+   "sent_xdr": "AAAAAgAAAAAmx9NoIvytvihiC/WworxA6KgfvYraJ+XjlR9O49A+hAAATooAYxgdAAAAAgAAAAEAAAAAAAAAAAAAAABrMtuCAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABts9Yfv0/vQ1TJ6mUimyKow3MyjGC3vzRTKtZnwAyQOIAAAAGYWNjcnVlAAAAAAAFAAAADQAAACBlGIMehS3SZiUnk+ViSzuC1ZTU6pIHHYyerT/BPLTKbgAAAAUAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAYjqLnAAAADQAAACDp8hWjDQk/4AViFTh8Wcs1lxGaBRxqC8XuesvRRjiJSwAAAAMAAAACAAAAAQAAAAAAAAAAAAAAAbbPWH79P70NUyeplIpsiqMNzMoxgt780UyrWZ8AMkDiAAAABmFjY3J1ZQAAAAAABQAAAA0AAAAgZRiDHoUt0mYlJ5PlYks7gtWU1OqSBx2Mnq0/wTy0ym4AAAAFAAAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAGI6i5wAAAA0AAAAg6fIVow0JP+AFYhU4fFnLNZcRmgUcagvF7nrL0UY4iUsAAAADAAAAAgAAAAAAAAABAAAAAAAAAAIAAAAGAAAAAbbPWH79P70NUyeplIpsiqMNzMoxgt780UyrWZ8AMkDiAAAAFAAAAAEAAAAHETjJZWPqZngf5lrMDIMGrpuV7CXj+ucD20x1FcULf+4AAAABAAAABgAAAAG2z1h+/T+9DVMnqZSKbIqjDczKMYLe/NFMq1mfADJA4gAAABAAAAABAAAAAgAAAA8AAAAEU2l0ZQAAAA0AAAAgZRiDHoUt0mYlJ5PlYks7gtWU1OqSBx2Mnq0/wTy0ym4AAAABAA1XHAAAAAAAAAHoAAAAAAAAJ3oAAAAA",
+   "ledger": 6494254,
+   "result": "txSuccess/opInner/invokeHostFunction/invokeHostFunctionSuccess",
+   "fee_stroops": 5386
+  },
+  {
+   "step": "accrue-live-1",
+   "hash": "a2b574136891a5f440e0c223bbf78f06e0ddd1905d8abb8024c5e6c964f00f71",
+   "status": "SUCCESS",
+   "sent_xdr": "AAAAAgAAAAAmx9NoIvytvihiC/WworxA6KgfvYraJ+XjlR9O49A+hAAATooAYxgdAAAAAwAAAAEAAAAAAAAAAAAAAABrMtuHAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABts9Yfv0/vQ1TJ6mUimyKow3MyjGC3vzRTKtZnwAyQOIAAAAGYWNjcnVlAAAAAAAFAAAADQAAACBlGIMehS3SZiUnk+ViSzuC1ZTU6pIHHYyerT/BPLTKbgAAAAUAAAAAAAAAAQAAAAkAAAAAAAAAAAAAAAAYneFAAAAADQAAACATyS8qSnTNnx+s8OFqdH5FIfM5lZ+j9CeJ0egfWqq+EQAAAAMAAAACAAAAAQAAAAAAAAAAAAAAAbbPWH79P70NUyeplIpsiqMNzMoxgt780UyrWZ8AMkDiAAAABmFjY3J1ZQAAAAAABQAAAA0AAAAgZRiDHoUt0mYlJ5PlYks7gtWU1OqSBx2Mnq0/wTy0ym4AAAAFAAAAAAAAAAEAAAAJAAAAAAAAAAAAAAAAGJ3hQAAAAA0AAAAgE8kvKkp0zZ8frPDhanR+RSHzOZWfo/QnidHoH1qqvhEAAAADAAAAAgAAAAAAAAABAAAAAAAAAAIAAAAGAAAAAbbPWH79P70NUyeplIpsiqMNzMoxgt780UyrWZ8AMkDiAAAAFAAAAAEAAAAHETjJZWPqZngf5lrMDIMGrpuV7CXj+ucD20x1FcULf+4AAAABAAAABgAAAAG2z1h+/T+9DVMnqZSKbIqjDczKMYLe/NFMq1mfADJA4gAAABAAAAABAAAAAgAAAA8AAAAEU2l0ZQAAAA0AAAAgZRiDHoUt0mYlJ5PlYks7gtWU1OqSBx2Mnq0/wTy0ym4AAAABAA1XHAAAAAAAAAHoAAAAAAAAJ3oAAAAA",
+   "ledger": 6494255,
+   "result": "txSuccess/opInner/invokeHostFunction/invokeHostFunctionSuccess",
+   "fee_stroops": 5386
+  },
+  {
+   "step": "accrue-sim-0",
+   "hash": "bcbd6513994dc071c922736ac8e25c8a31e5b3d43f7ed81291f7b25527e4529b",
+   "status": "SUCCESS",
+   "sent_xdr": "AAAAAgAAAAAmx9NoIvytvihiC/WworxA6KgfvYraJ+XjlR9O49A+hAAATooAYxgdAAAABAAAAAEAAAAAAAAAAAAAAABrMtuMAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABts9Yfv0/vQ1TJ6mUimyKow3MyjGC3vzRTKtZnwAyQOIAAAAGYWNjcnVlAAAAAAAFAAAADQAAACC43TtQC6CveLB6FrTE5VzL16BJ+qUjrCx0K3KIktVAKAAAAAUAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAATEtAAAAADQAAACBgeUMKd/B2LnLIeU/VmD6QWOL/iEagSbOn4hx+qVV8oAAAAAMAAAAAAAAAAQAAAAAAAAAAAAAAAbbPWH79P70NUyeplIpsiqMNzMoxgt780UyrWZ8AMkDiAAAABmFjY3J1ZQAAAAAABQAAAA0AAAAguN07UAugr3iweha0xOVcy9egSfqlI6wsdCtyiJLVQCgAAAAFAAAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAExLQAAAAA0AAAAgYHlDCnfwdi5yyHlP1Zg+kFji/4hGoEmzp+IcfqlVfKAAAAADAAAAAAAAAAAAAAABAAAAAAAAAAIAAAAGAAAAAbbPWH79P70NUyeplIpsiqMNzMoxgt780UyrWZ8AMkDiAAAAFAAAAAEAAAAHETjJZWPqZngf5lrMDIMGrpuV7CXj+ucD20x1FcULf+4AAAABAAAABgAAAAG2z1h+/T+9DVMnqZSKbIqjDczKMYLe/NFMq1mfADJA4gAAABAAAAABAAAAAgAAAA8AAAAEU2l0ZQAAAA0AAAAguN07UAugr3iweha0xOVcy9egSfqlI6wsdCtyiJLVQCgAAAABAA1XHAAAAAAAAAHoAAAAAAAAJ3oAAAAA",
+   "ledger": 6494256,
+   "result": "txSuccess/opInner/invokeHostFunction/invokeHostFunctionSuccess",
+   "fee_stroops": 5386
+  },
+  {
+   "step": "accrue-frozen-0",
+   "hash": "88f2ffbc40fd6f5060639df701b1135b5e55912e92a69868e3ff44be37ed81e9",
+   "status": "SUCCESS",
+   "sent_xdr": "AAAAAgAAAAAmx9NoIvytvihiC/WworxA6KgfvYraJ+XjlR9O49A+hAAATooAYxgdAAAABQAAAAEAAAAAAAAAAAAAAABrMtuRAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABts9Yfv0/vQ1TJ6mUimyKow3MyjGC3vzRTKtZnwAyQOIAAAAGYWNjcnVlAAAAAAAFAAAADQAAACD2dwzuKcdJcV1PbwSm4uKRVaYcssSrFZ3174fBSIeK2QAAAAUAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAmJaAAAAADQAAACA7BUi2MSwpddYmTAQX95M2nTFZGB6plje9DpK9kiMXLAAAAAMAAAACAAAAAQAAAAAAAAAAAAAAAbbPWH79P70NUyeplIpsiqMNzMoxgt780UyrWZ8AMkDiAAAABmFjY3J1ZQAAAAAABQAAAA0AAAAg9ncM7inHSXFdT28EpuLikVWmHLLEqxWd9e+HwUiHitkAAAAFAAAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAJiWgAAAAA0AAAAgOwVItjEsKXXWJkwEF/eTNp0xWRgeqZY3vQ6SvZIjFywAAAADAAAAAgAAAAAAAAABAAAAAAAAAAIAAAAGAAAAAbbPWH79P70NUyeplIpsiqMNzMoxgt780UyrWZ8AMkDiAAAAFAAAAAEAAAAHETjJZWPqZngf5lrMDIMGrpuV7CXj+ucD20x1FcULf+4AAAABAAAABgAAAAG2z1h+/T+9DVMnqZSKbIqjDczKMYLe/NFMq1mfADJA4gAAABAAAAABAAAAAgAAAA8AAAAEU2l0ZQAAAA0AAAAg9ncM7inHSXFdT28EpuLikVWmHLLEqxWd9e+HwUiHitkAAAABAA1XHAAAAAAAAAHoAAAAAAAAJ3oAAAAA",
+   "ledger": 6494257,
+   "result": "txSuccess/opInner/invokeHostFunction/invokeHostFunctionSuccess",
+   "fee_stroops": 5386
+  },
+  {
+   "step": "retire-live-0",
+   "hash": "a6c42d538da4ce5050b47f8539c70cea7c7e762701429c6a0983a8b3ed12434e",
+   "status": "SUCCESS",
+   "sent_xdr": "AAAAAgAAAAAZP/Nj94VraT258edrssF7WR15PlVyAWvpiQew3aV2CwAHZr8AYxgdAAAAAQAAAAEAAAAAAAAAAAAAAABrMtuWAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABts9Yfv0/vQ1TJ6mUimyKow3MyjGC3vzRTKtZnwAyQOIAAAAGcmV0aXJlAAAAAAAEAAAADQAAACBlGIMehS3SZiUnk+ViSzuC1ZTU6pIHHYyerT/BPLTKbgAAAAkAAAAAAAAAAAAAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAGSWAAAAANAAAAIKfX+ZOyoimmGQY0wiiQfal62lavOdI0/kYINeZyXvIQAAAAAQAAAAAAAAAAAAAAAbbPWH79P70NUyeplIpsiqMNzMoxgt780UyrWZ8AMkDiAAAABnJldGlyZQAAAAAABAAAAA0AAAAgZRiDHoUt0mYlJ5PlYks7gtWU1OqSBx2Mnq0/wTy0ym4AAAAJAAAAAAAAAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAABklgAAAADQAAACCn1/mTsqIpphkGNMIokH2petpWrznSNP5GCDXmcl7yEAAAAAAAAAABAAAAAAAAAAQAAAAAAAAAAGj8i2ADmcrWb7jTYa3fuyPmlhxqxNELRPrANd/VDV2bAAAABgAAAAGqHSrI0vS3db1d3M9qK8znBhWkB+rVugDzZejJ6fGijAAAABQAAAABAAAABgAAAAG2z1h+/T+9DVMnqZSKbIqjDczKMYLe/NFMq1mfADJA4gAAABQAAAABAAAABxE4yWVj6mZ4H+ZazAyDBq6blewl4/rnA9tMdRXFC3/uAAAAAwAAAAYAAAABqh0qyNL0t3W9XdzPaivM5wYVpAfq1boA82XoyenxoowAAAAQAAAAAQAAAAIAAAAPAAAAB0JhbGFuY2UAAAAAEgAAAAG2z1h+/T+9DVMnqZSKbIqjDczKMYLe/NFMq1mfADJA4gAAAAEAAAAGAAAAAbbPWH79P70NUyeplIpsiqMNzMoxgt780UyrWZ8AMkDiAAAAEAAAAAEAAAACAAAADwAAAARTaXRlAAAADQAAACBlGIMehS3SZiUnk+ViSzuC1ZTU6pIHHYyerT/BPLTKbgAAAAEAAAAGAAAAAbbPWH79P70NUyeplIpsiqMNzMoxgt780UyrWZ8AMkDiAAAAEAAAAAEAAAACAAAADwAAAAlTdGF0ZW1lbnQAAAAAAAANAAAAIKfX+ZOyoimmGQY0wiiQfal62lavOdI0/kYINeZyXvIQAAAAAQAUvSUAAACQAAAEQAAAAAAABz+vAAAAAA==",
+   "ledger": 6494258,
+   "result": "txSuccess/opInner/invokeHostFunction/invokeHostFunctionSuccess",
+   "fee_stroops": 410106
+  },
+  {
+   "step": "freeze",
+   "hash": "57ea260f926a8dba76ce9907974dda29231ff8cdb39ca5f350a8a1e68320bd17",
+   "status": "SUCCESS",
+   "sent_xdr": "AAAAAgAAAAC5xHhk9xQrshA7kyWg5p/yHcDqQFyalwYExw9FXuxhUAAASBIAYxgdAAAABQAAAAEAAAAAAAAAAAAAAABrMtubAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABts9Yfv0/vQ1TJ6mUimyKow3MyjGC3vzRTKtZnwAyQOIAAAAKc2V0X2Zyb3plbgAAAAAAAgAAAA0AAAAg9ncM7inHSXFdT28EpuLikVWmHLLEqxWd9e+HwUiHitkAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAAG2z1h+/T+9DVMnqZSKbIqjDczKMYLe/NFMq1mfADJA4gAAAApzZXRfZnJvemVuAAAAAAACAAAADQAAACD2dwzuKcdJcV1PbwSm4uKRVaYcssSrFZ3174fBSIeK2QAAAAAAAAABAAAAAAAAAAEAAAAAAAAAAgAAAAYAAAABts9Yfv0/vQ1TJ6mUimyKow3MyjGC3vzRTKtZnwAyQOIAAAAUAAAAAQAAAAcROMllY+pmeB/mWswMgwaum5XsJeP65wPbTHUVxQt/7gAAAAEAAAAGAAAAAbbPWH79P70NUyeplIpsiqMNzMoxgt780UyrWZ8AMkDiAAAAEAAAAAEAAAACAAAADwAAAARTaXRlAAAADQAAACD2dwzuKcdJcV1PbwSm4uKRVaYcssSrFZ3174fBSIeK2QAAAAEAC5/JAAAAAAAAAegAAAAAAAAhAgAAAAA=",
+   "ledger": 6494259,
+   "result": "txSuccess/opInner/invokeHostFunction/invokeHostFunctionSuccess",
+   "fee_stroops": 3902
+  },
+  {
+   "step": "throwaway-trustline",
+   "hash": "98c59da2c15c5ce8d063d4177bf83b0e8616d63243191ef397ca5da0a831efb5",
+   "status": "SUCCESS",
+   "sent_xdr": "AAAAAgAAAADoEZ22OHeAG76FK3UN9GUpC8DWI+Nhh92O7yXA7jIp8QAAJxAAYxgdAAAABQAAAAEAAAAAAAAAAAAAAABrMtugAAAAAAAAAAEAAAAAAAAABgAAAAJSRUZURVNUMQAAAAAAAAAAaPyLYAOZytZvuNNhrd+7I+aWHGrE0QtE+sA139UNXZt//////////wAAAAAAAAAA",
+   "ledger": 6494260,
+   "result": "txSuccess/opInner/changeTrust/changeTrustSuccess",
+   "fee_stroops": 100
+  },
+  {
+   "step": "accrue-outsider",
+   "hash": "e86af29aea81f87d2b343def1f444ea18a6216de8dfe313d929fd6f644b39c1a",
+   "status": "FAILED",
+   "sent_xdr": "AAAAAgAAAADoEZ22OHeAG76FK3UN9GUpC8DWI+Nhh92O7yXA7jIp8QAqIzQAYxgdAAAABgAAAAEAAAAAAAAAAAAAAABrMtunAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABts9Yfv0/vQ1TJ6mUimyKow3MyjGC3vzRTKtZnwAyQOIAAAAGYWNjcnVlAAAAAAAFAAAADQAAACBlGIMehS3SZiUnk+ViSzuC1ZTU6pIHHYyerT/BPLTKbgAAAAUAAAAAAAAAAgAAAAkAAAAAAAAAAAAAAAAYrSOAAAAADQAAACAvFCOmSm5bdOPZvo6lxRX74EwUZiVgEX+1RjJXfS0EigAAAAMAAAACAAAAAQAAAAIAAAAAAAAAACbH02gi/K2+KGIL9bCivEDoqB+9iton5eOVH07j0D6EYp+ao+aTgPAAYxiYAAAAEAAAAAEAAAABAAAAEQAAAAEAAAACAAAADwAAAApwdWJsaWNfa2V5AAAAAAANAAAAIOgRnbY4d4AbvoUrdQ30ZSkLwNYj42GH3Y7vJcDuMinxAAAADwAAAAlzaWduYXR1cmUAAAAAAAANAAAAQBkawsfcnZtp3yterliVu3xmpAblIQW1vX3N7CX4iOx0Z6Pr405SIocKQOLJfZcdRg0IXRO5UFdUpzRiv2Oy3wgAAAAAAAAAAbbPWH79P70NUyeplIpsiqMNzMoxgt780UyrWZ8AMkDiAAAABmFjY3J1ZQAAAAAABQAAAA0AAAAgZRiDHoUt0mYlJ5PlYks7gtWU1OqSBx2Mnq0/wTy0ym4AAAAFAAAAAAAAAAIAAAAJAAAAAAAAAAAAAAAAGK0jgAAAAA0AAAAgLxQjpkpuW3Tj2b6OpcUV++BMFGYlYBF/tUYyV30tBIoAAAADAAAAAgAAAAAAAAABAAAAAAAAAAMAAAAAAAAAACbH02gi/K2+KGIL9bCivEDoqB+9iton5eOVH07j0D6EAAAABgAAAAG2z1h+/T+9DVMnqZSKbIqjDczKMYLe/NFMq1mfADJA4gAAABQAAAABAAAABxE4yWVj6mZ4H+ZazAyDBq6blewl4/rnA9tMdRXFC3/uAAAAAgAAAAYAAAAAAAAAACbH02gi/K2+KGIL9bCivEDoqB+9iton5eOVH07j0D6EAAAAFWKfmqPmk4DwAAAAAAAAAAYAAAABts9Yfv0/vQ1TJ6mUimyKow3MyjGC3vzRTKtZnwAyQOIAAAAQAAAAAQAAAAIAAAAPAAAABFNpdGUAAAANAAAAIGUYgx6FLdJmJSeT5WJLO4LVlNTqkgcdjJ6tP8E8tMpuAAAAAQBEfJIAACf4AAApRAAAAAAAFP4SAAAAAA==",
+   "ledger": 6494261,
+   "result": "txFailed/opInner/invokeHostFunction/invokeHostFunctionTrapped",
+   "fee_stroops": 14424
+  },
+  {
+   "step": "accrue-one-key",
+   "hash": "b67ea48f28f43bb54d576a08e7bfecb280763ec51bcd87cff4e0a54f6080effe",
+   "status": "REJECTED_AT_SUBMIT",
+   "sent_xdr": "AAAAAgAAAAAmx9NoIvytvihiC/WworxA6KgfvYraJ+XjlR9O49A+hAAATooAYxgdAAAABgAAAAEAAAAAAAAAAAAAAABrMtuqAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABts9Yfv0/vQ1TJ6mUimyKow3MyjGC3vzRTKtZnwAyQOIAAAAGYWNjcnVlAAAAAAAFAAAADQAAACBlGIMehS3SZiUnk+ViSzuC1ZTU6pIHHYyerT/BPLTKbgAAAAUAAAAAAAAAAgAAAAkAAAAAAAAAAAAAAAAYrSOAAAAADQAAACAvFCOmSm5bdOPZvo6lxRX74EwUZiVgEX+1RjJXfS0EigAAAAMAAAACAAAAAQAAAAAAAAAAAAAAAbbPWH79P70NUyeplIpsiqMNzMoxgt780UyrWZ8AMkDiAAAABmFjY3J1ZQAAAAAABQAAAA0AAAAgZRiDHoUt0mYlJ5PlYks7gtWU1OqSBx2Mnq0/wTy0ym4AAAAFAAAAAAAAAAIAAAAJAAAAAAAAAAAAAAAAGK0jgAAAAA0AAAAgLxQjpkpuW3Tj2b6OpcUV++BMFGYlYBF/tUYyV30tBIoAAAADAAAAAgAAAAAAAAABAAAAAAAAAAIAAAAGAAAAAbbPWH79P70NUyeplIpsiqMNzMoxgt780UyrWZ8AMkDiAAAAFAAAAAEAAAAHETjJZWPqZngf5lrMDIMGrpuV7CXj+ucD20x1FcULf+4AAAABAAAABgAAAAG2z1h+/T+9DVMnqZSKbIqjDczKMYLe/NFMq1mfADJA4gAAABAAAAABAAAAAgAAAA8AAAAEU2l0ZQAAAA0AAAAgZRiDHoUt0mYlJ5PlYks7gtWU1OqSBx2Mnq0/wTy0ym4AAAABAA1XHAAAAAAAAAHoAAAAAAAAJ3oAAAAA",
+   "result": "txBadAuth"
+  },
+  {
+   "step": "retire-outsider",
+   "hash": "7decfea8276b75bd2e0360b49ac580a94f0d04829fb7dd0e65427000d8e07b18",
+   "status": "FAILED",
+   "sent_xdr": "AAAAAgAAAADoEZ22OHeAG76FK3UN9GUpC8DWI+Nhh92O7yXA7jIp8QA79gwAYxgdAAAABwAAAAEAAAAAAAAAAAAAAABrMtuqAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABts9Yfv0/vQ1TJ6mUimyKow3MyjGC3vzRTKtZnwAyQOIAAAAGcmV0aXJlAAAAAAAEAAAADQAAACBlGIMehS3SZiUnk+ViSzuC1ZTU6pIHHYyerT/BPLTKbgAAAAkAAAAAAAAAAAAAAAAABklgAAAACQAAAAAAAAAAAAAAAAAGTUgAAAANAAAAIP3/SJxSdXEDpK46VE1un4pgkxfcBSq3LNEa+MAvu4HIAAAAAQAAAAIAAAAAAAAAABk/82P3hWtpPbnx52uywXtZHXk+VXIBa+mJB7DdpXYLHk130zRQZXMAYxiZAAAAEAAAAAEAAAABAAAAEQAAAAEAAAACAAAADwAAAApwdWJsaWNfa2V5AAAAAAANAAAAIOgRnbY4d4AbvoUrdQ30ZSkLwNYj42GH3Y7vJcDuMinxAAAADwAAAAlzaWduYXR1cmUAAAAAAAANAAAAQB/kuPnvvWH+rPvys9qOc1u8O8spT5hPmnq5xbxS23wBfZrvXsOoBSXA+F9u2MwBCb21WUCMI7aNSdvPNrxwhwwAAAAAAAAAAbbPWH79P70NUyeplIpsiqMNzMoxgt780UyrWZ8AMkDiAAAABnJldGlyZQAAAAAABAAAAA0AAAAgZRiDHoUt0mYlJ5PlYks7gtWU1OqSBx2Mnq0/wTy0ym4AAAAJAAAAAAAAAAAAAAAAAAZJYAAAAAkAAAAAAAAAAAAAAAAABk1IAAAADQAAACD9/0icUnVxA6SuOlRNbp+KYJMX3AUqtyzRGvjAL7uByAAAAAAAAAABAAAAAAAAAAQAAAAAAAAAABk/82P3hWtpPbnx52uywXtZHXk+VXIBa+mJB7DdpXYLAAAABgAAAAGqHSrI0vS3db1d3M9qK8znBhWkB+rVugDzZejJ6fGijAAAABQAAAABAAAABgAAAAG2z1h+/T+9DVMnqZSKbIqjDczKMYLe/NFMq1mfADJA4gAAABQAAAABAAAABxE4yWVj6mZ4H+ZazAyDBq6blewl4/rnA9tMdRXFC3/uAAAABAAAAAYAAAAAAAAAABk/82P3hWtpPbnx52uywXtZHXk+VXIBa+mJB7DdpXYLAAAAFR5Nd9M0UGVzAAAAAAAAAAYAAAABqh0qyNL0t3W9XdzPaivM5wYVpAfq1boA82XoyenxoowAAAAQAAAAAQAAAAIAAAAPAAAAB0JhbGFuY2UAAAAAEgAAAAG2z1h+/T+9DVMnqZSKbIqjDczKMYLe/NFMq1mfADJA4gAAAAEAAAAGAAAAAbbPWH79P70NUyeplIpsiqMNzMoxgt780UyrWZ8AMkDiAAAAEAAAAAEAAAACAAAADwAAAARTaXRlAAAADQAAACBlGIMehS3SZiUnk+ViSzuC1ZTU6pIHHYyerT/BPLTKbgAAAAEAAAAGAAAAAbbPWH79P70NUyeplIpsiqMNzMoxgt780UyrWZ8AMkDiAAAAEAAAAAEAAAACAAAADwAAAAlTdGF0ZW1lbnQAAAAAAAANAAAAIP3/SJxSdXEDpK46VE1un4pgkxfcBSq3LNEa+MAvu4HIAAAAAQBT7uAAACegAAArnAAAAAAAHed+AAAAAA==",
+   "ledger": 6494262,
+   "result": "txFailed/opInner/invokeHostFunction/invokeHostFunctionTrapped",
+   "fee_stroops": 18067
+  },
+  {
+   "step": "issuer-payment",
+   "hash": "62c72451b8cf71370c08251275ed6bd003dfeae88d5e54c9ef576d8b5459ad46",
+   "status": "REJECTED_AT_SUBMIT",
+   "sent_xdr": "AAAAAgAAAABo/ItgA5nK1m+402Gt37sj5pYcasTRC0T6wDXf1Q1dmwAAJxAAYxgdAAAAAwAAAAEAAAAAAAAAAAAAAABrMtuvAAAAAAAAAAEAAAAAAAAAAQAAAADoEZ22OHeAG76FK3UN9GUpC8DWI+Nhh92O7yXA7jIp8QAAAAJSRUZURVNUMQAAAAAAAAAAaPyLYAOZytZvuNNhrd+7I+aWHGrE0QtE+sA139UNXZsAAAAAAJiWgAAAAAAAAAAA",
+   "result": "txBadAuth"
+  },
+  {
+   "step": "issuer-mint",
+   "hash": "a28584ada96d95e10456265f4cd22a6f40aa25bf3223e4a70952ce675ffd02fa",
+   "status": "FAILED",
+   "sent_xdr": "AAAAAgAAAADoEZ22OHeAG76FK3UN9GUpC8DWI+Nhh92O7yXA7jIp8QApfMQAYxgdAAAACAAAAAEAAAAAAAAAAAAAAABrMtuwAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABqh0qyNL0t3W9XdzPaivM5wYVpAfq1boA82XoyenxoowAAAAEbWludAAAAAIAAAASAAAAAAAAAADoEZ22OHeAG76FK3UN9GUpC8DWI+Nhh92O7yXA7jIp8QAAAAoAAAAAAAAAAAAAAAAAAAAKAAAAAQAAAAIAAAABts9Yfv0/vQ1TJ6mUimyKow3MyjGC3vzRTKtZnwAyQOJECYqgDOT26ABjGJoAAAAQAAAAAQAAAAEAAAARAAAAAQAAAAIAAAAPAAAACnB1YmxpY19rZXkAAAAAAA0AAAAgaPyLYAOZytZvuNNhrd+7I+aWHGrE0QtE+sA139UNXZsAAAAPAAAACXNpZ25hdHVyZQAAAAAAAA0AAABAAFTESJ9oLnlWDeUTfDpzwuWQ4ogEEP4zvgiAsa9ubUZ11obmkfUHQnQ9x9Y4SajAvmzeWZcrvkcHmmOB0Re9CwAAAAAAAAABqh0qyNL0t3W9XdzPaivM5wYVpAfq1boA82XoyenxoowAAAAEbWludAAAAAIAAAASAAAAAAAAAADoEZ22OHeAG76FK3UN9GUpC8DWI+Nhh92O7yXA7jIp8QAAAAoAAAAAAAAAAAAAAAAAAAAKAAAAAAAAAAEAAAAAAAAAAwAAAAYAAAABqh0qyNL0t3W9XdzPaivM5wYVpAfq1boA82XoyenxoowAAAAUAAAAAQAAAAYAAAABts9Yfv0/vQ1TJ6mUimyKow3MyjGC3vzRTKtZnwAyQOIAAAAUAAAAAQAAAAcROMllY+pmeB/mWswMgwaum5XsJeP65wPbTHUVxQt/7gAAAAIAAAABAAAAAOgRnbY4d4AbvoUrdQ30ZSkLwNYj42GH3Y7vJcDuMinxAAAAAlJFRlRFU1QxAAAAAAAAAABo/ItgA5nK1m+402Gt37sj5pYcasTRC0T6wDXf1Q1dmwAAAAYAAAABts9Yfv0/vQ1TJ6mUimyKow3MyjGC3vzRTKtZnwAyQOIAAAAVRAmKoAzk9ugAAAAAACdovgAAJ4wAACfUAAAAAAAUqtoAAAAA",
+   "ledger": 6494263,
+   "result": "txFailed/opInner/invokeHostFunction/invokeHostFunctionTrapped",
+   "fee_stroops": 13374
+  },
+  {
+   "step": "bid",
+   "hash": "a94f2368af12a8f16f5f1a89ec83b353f46053d2cda3b77765fcdb5f7303b423",
+   "status": "SUCCESS",
+   "sent_xdr": "AAAAAgAAAADoEZ22OHeAG76FK3UN9GUpC8DWI+Nhh92O7yXA7jIp8QAAJxAAYxgdAAAACQAAAAEAAAAAAAAAAAAAAABrMtu1AAAAAAAAAAEAAAAAAAAADAAAAAAAAAACUkVGVEVTVDEAAAAAAAAAAGj8i2ADmcrWb7jTYa3fuyPmlhxqxNELRPrANd/VDV2bAAAAAACYloAAAAABAAAAAQAAAAAAAAAAAAAAAAAAAAA=",
+   "ledger": 6494264,
+   "result": "txSuccess/opInner/manageBuyOffer/manageBuyOfferSuccess",
+   "fee_stroops": 100
+  },
+  {
+   "step": "bid-cancelled",
+   "hash": "9f7784e967358fc51ac7e49a23b498609095cf9174a3430e77f17bfbaf46d74f",
+   "status": "SUCCESS",
+   "sent_xdr": "AAAAAgAAAADoEZ22OHeAG76FK3UN9GUpC8DWI+Nhh92O7yXA7jIp8QAAJxAAYxgdAAAACgAAAAEAAAAAAAAAAAAAAABrMtu5AAAAAAAAAAEAAAAAAAAADAAAAAAAAAACUkVGVEVTVDEAAAAAAAAAAGj8i2ADmcrWb7jTYa3fuyPmlhxqxNELRPrANd/VDV2bAAAAAAAAAAAAAAABAAAAAQAAAAAAFtRmAAAAAAAAAAA=",
+   "ledger": 6494265,
+   "result": "txSuccess/opInner/manageBuyOffer/manageBuyOfferSuccess",
+   "fee_stroops": 100
+  },
+  {
+   "step": "control-accrue",
+   "hash": "29421f6ffbcdde7bd911af0b79ee74ac7fe5c09ef554cfda1b176aff8e5be34e",
+   "status": "SUCCESS",
+   "sent_xdr": "AAAAAgAAAAAmx9NoIvytvihiC/WworxA6KgfvYraJ+XjlR9O49A+hAAATooAYxgdAAAABgAAAAEAAAAAAAAAAAAAAABrMtu+AAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABts9Yfv0/vQ1TJ6mUimyKow3MyjGC3vzRTKtZnwAyQOIAAAAGYWNjcnVlAAAAAAAFAAAADQAAACBlGIMehS3SZiUnk+ViSzuC1ZTU6pIHHYyerT/BPLTKbgAAAAUAAAAAAAAAAgAAAAkAAAAAAAAAAAAAAAAYrSOAAAAADQAAACAvFCOmSm5bdOPZvo6lxRX74EwUZiVgEX+1RjJXfS0EigAAAAMAAAACAAAAAQAAAAAAAAAAAAAAAbbPWH79P70NUyeplIpsiqMNzMoxgt780UyrWZ8AMkDiAAAABmFjY3J1ZQAAAAAABQAAAA0AAAAgZRiDHoUt0mYlJ5PlYks7gtWU1OqSBx2Mnq0/wTy0ym4AAAAFAAAAAAAAAAIAAAAJAAAAAAAAAAAAAAAAGK0jgAAAAA0AAAAgLxQjpkpuW3Tj2b6OpcUV++BMFGYlYBF/tUYyV30tBIoAAAADAAAAAgAAAAAAAAABAAAAAAAAAAIAAAAGAAAAAbbPWH79P70NUyeplIpsiqMNzMoxgt780UyrWZ8AMkDiAAAAFAAAAAEAAAAHETjJZWPqZngf5lrMDIMGrpuV7CXj+ucD20x1FcULf+4AAAABAAAABgAAAAG2z1h+/T+9DVMnqZSKbIqjDczKMYLe/NFMq1mfADJA4gAAABAAAAABAAAAAgAAAA8AAAAEU2l0ZQAAAA0AAAAgZRiDHoUt0mYlJ5PlYks7gtWU1OqSBx2Mnq0/wTy0ym4AAAABAA1XHAAAAAAAAAHoAAAAAAAAJ3oAAAAA",
+   "ledger": 6494266,
+   "result": "txSuccess/opInner/invokeHostFunction/invokeHostFunctionSuccess",
+   "fee_stroops": 5386
+  },
+  {
+   "step": "control-retire",
+   "hash": "97bb39c5b6bca46ed62cfaef2b494551291a837202c8165ce2a67ac24de4b51c",
+   "status": "SUCCESS",
+   "sent_xdr": "AAAAAgAAAADoEZ22OHeAG76FK3UN9GUpC8DWI+Nhh92O7yXA7jIp8QAE1S8AYxgdAAAACwAAAAEAAAAAAAAAAAAAAABrMtvDAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABts9Yfv0/vQ1TJ6mUimyKow3MyjGC3vzRTKtZnwAyQOIAAAAGcmV0aXJlAAAAAAAEAAAADQAAACBlGIMehS3SZiUnk+ViSzuC1ZTU6pIHHYyerT/BPLTKbgAAAAkAAAAAAAAAAAAAAAAABklgAAAACQAAAAAAAAAAAAAAAAAGTzwAAAANAAAAIIuCAhu/toG/r5vvYk7ibxrpIKVciPLpOl47NY+Y69WoAAAAAQAAAAIAAAAAAAAAABk/82P3hWtpPbnx52uywXtZHXk+VXIBa+mJB7DdpXYLUz2Mkb22mL4AYxieAAAAEAAAAAEAAAABAAAAEQAAAAEAAAACAAAADwAAAApwdWJsaWNfa2V5AAAAAAANAAAAIBk/82P3hWtpPbnx52uywXtZHXk+VXIBa+mJB7DdpXYLAAAADwAAAAlzaWduYXR1cmUAAAAAAAANAAAAQAllL0ZVjjL8t1MU8dbWIKc/p1Y7gjF+W89jXK7rLNp1/af4SOdExQ9rxUgR/D7iR4p2pBw6BvxFVLjIcRB8WAAAAAAAAAAAAbbPWH79P70NUyeplIpsiqMNzMoxgt780UyrWZ8AMkDiAAAABnJldGlyZQAAAAAABAAAAA0AAAAgZRiDHoUt0mYlJ5PlYks7gtWU1OqSBx2Mnq0/wTy0ym4AAAAJAAAAAAAAAAAAAAAAAAZJYAAAAAkAAAAAAAAAAAAAAAAABk88AAAADQAAACCLggIbv7aBv6+b72JO4m8a6SClXIjy6TpeOzWPmOvVqAAAAAAAAAABAAAAAAAAAAQAAAAAAAAAABk/82P3hWtpPbnx52uywXtZHXk+VXIBa+mJB7DdpXYLAAAABgAAAAGqHSrI0vS3db1d3M9qK8znBhWkB+rVugDzZejJ6fGijAAAABQAAAABAAAABgAAAAG2z1h+/T+9DVMnqZSKbIqjDczKMYLe/NFMq1mfADJA4gAAABQAAAABAAAABxE4yWVj6mZ4H+ZazAyDBq6blewl4/rnA9tMdRXFC3/uAAAABAAAAAYAAAAAAAAAABk/82P3hWtpPbnx52uywXtZHXk+VXIBa+mJB7DdpXYLAAAAFVM9jJG9tpi+AAAAAAAAAAYAAAABqh0qyNL0t3W9XdzPaivM5wYVpAfq1boA82XoyenxoowAAAAQAAAAAQAAAAIAAAAPAAAAB0JhbGFuY2UAAAAAEgAAAAG2z1h+/T+9DVMnqZSKbIqjDczKMYLe/NFMq1mfADJA4gAAAAEAAAAGAAAAAbbPWH79P70NUyeplIpsiqMNzMoxgt780UyrWZ8AMkDiAAAAEAAAAAEAAAACAAAADwAAAARTaXRlAAAADQAAACBlGIMehS3SZiUnk+ViSzuC1ZTU6pIHHYyerT/BPLTKbgAAAAEAAAAGAAAAAbbPWH79P70NUyeplIpsiqMNzMoxgt780UyrWZ8AMkDiAAAAEAAAAAEAAAACAAAADwAAAAlTdGF0ZW1lbnQAAAAAAAANAAAAIIuCAhu/toG/r5vvYk7ibxrpIKVciPLpOl47NY+Y69WoAAAAAQAiSHgAAACQAAAEjAAAAAAABK4fAAAAAA==",
+   "ledger": 6494267,
+   "result": "txSuccess/opInner/invokeHostFunction/invokeHostFunctionSuccess",
+   "fee_stroops": 264011
+  },
+  {
+   "step": "control-unfreeze",
+   "hash": "44d27a2622190dccb7578eaa1678a2374ae050a15d8b0ca9f0eb39ef65aa4e9f",
+   "status": "SUCCESS",
+   "sent_xdr": "AAAAAgAAAAC5xHhk9xQrshA7kyWg5p/yHcDqQFyalwYExw9FXuxhUAAASBIAYxgdAAAABgAAAAEAAAAAAAAAAAAAAABrMtvIAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABts9Yfv0/vQ1TJ6mUimyKow3MyjGC3vzRTKtZnwAyQOIAAAAKc2V0X2Zyb3plbgAAAAAAAgAAAA0AAAAg9ncM7inHSXFdT28EpuLikVWmHLLEqxWd9e+HwUiHitkAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAG2z1h+/T+9DVMnqZSKbIqjDczKMYLe/NFMq1mfADJA4gAAAApzZXRfZnJvemVuAAAAAAACAAAADQAAACD2dwzuKcdJcV1PbwSm4uKRVaYcssSrFZ3174fBSIeK2QAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAgAAAAYAAAABts9Yfv0/vQ1TJ6mUimyKow3MyjGC3vzRTKtZnwAyQOIAAAAUAAAAAQAAAAcROMllY+pmeB/mWswMgwaum5XsJeP65wPbTHUVxQt/7gAAAAEAAAAGAAAAAbbPWH79P70NUyeplIpsiqMNzMoxgt780UyrWZ8AMkDiAAAAEAAAAAEAAAACAAAADwAAAARTaXRlAAAADQAAACD2dwzuKcdJcV1PbwSm4uKRVaYcssSrFZ3174fBSIeK2QAAAAEAC5/JAAAAAAAAAegAAAAAAAAhAgAAAAA=",
+   "ledger": 6494268,
+   "result": "txSuccess/opInner/invokeHostFunction/invokeHostFunctionSuccess",
+   "fee_stroops": 3902
+  },
+  {
+   "step": "control-unfrozen-retire",
+   "hash": "b9cf5e9849ea98cd6494ecd0bc3805d8beef3d558e051c56d8b31564ebae9de3",
+   "status": "SUCCESS",
+   "sent_xdr": "AAAAAgAAAAAZP/Nj94VraT258edrssF7WR15PlVyAWvpiQew3aV2CwAEw1MAYxgdAAAAAgAAAAEAAAAAAAAAAAAAAABrMtvOAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABts9Yfv0/vQ1TJ6mUimyKow3MyjGC3vzRTKtZnwAyQOIAAAAGcmV0aXJlAAAAAAAEAAAADQAAACD2dwzuKcdJcV1PbwSm4uKRVaYcssSrFZ3174fBSIeK2QAAAAkAAAAAAAAAAAAAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAE4gAAAANAAAAIKHj3BYefWj73L4TGkjLemlrOuXH+ZlmXY81V792mWHIAAAAAQAAAAAAAAAAAAAAAbbPWH79P70NUyeplIpsiqMNzMoxgt780UyrWZ8AMkDiAAAABnJldGlyZQAAAAAABAAAAA0AAAAg9ncM7inHSXFdT28EpuLikVWmHLLEqxWd9e+HwUiHitkAAAAJAAAAAAAAAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAABOIAAAADQAAACCh49wWHn1o+9y+ExpIy3ppazrlx/mZZl2PNVe/dplhyAAAAAAAAAABAAAAAAAAAAMAAAAGAAAAAaodKsjS9Ld1vV3cz2orzOcGFaQH6tW6APNl6Mnp8aKMAAAAFAAAAAEAAAAGAAAAAbbPWH79P70NUyeplIpsiqMNzMoxgt780UyrWZ8AMkDiAAAAFAAAAAEAAAAHETjJZWPqZngf5lrMDIMGrpuV7CXj+ucD20x1FcULf+4AAAADAAAABgAAAAGqHSrI0vS3db1d3M9qK8znBhWkB+rVugDzZejJ6fGijAAAABAAAAABAAAAAgAAAA8AAAAHQmFsYW5jZQAAAAASAAAAAbbPWH79P70NUyeplIpsiqMNzMoxgt780UyrWZ8AMkDiAAAAAQAAAAYAAAABts9Yfv0/vQ1TJ6mUimyKow3MyjGC3vzRTKtZnwAyQOIAAAAQAAAAAQAAAAIAAAAPAAAABFNpdGUAAAANAAAAIPZ3DO4px0lxXU9vBKbi4pFVphyyxKsVnfXvh8FIh4rZAAAAAQAAAAYAAAABts9Yfv0/vQ1TJ6mUimyKow3MyjGC3vzRTKtZnwAyQOIAAAAQAAAAAQAAAAIAAAAPAAAACVN0YXRlbWVudAAAAAAAAA0AAAAgoePcFh59aPvcvhMaSMt6aWs65cf5mWZdjzVXv3aZYcgAAAABABT41wAAAAAAAARAAAAAAAAEnEMAAAAA",
+   "ledger": 6494269,
+   "result": "txSuccess/opInner/invokeHostFunction/invokeHostFunctionSuccess",
+   "fee_stroops": 259634
+  },
+  {
+   "step": "refreeze",
+   "hash": "690833847f0535293250072ae95951a4efef0037e3c0beb23348b78a7e17e2c9",
+   "status": "SUCCESS",
+   "sent_xdr": "AAAAAgAAAAC5xHhk9xQrshA7kyWg5p/yHcDqQFyalwYExw9FXuxhUAAASBIAYxgdAAAABwAAAAEAAAAAAAAAAAAAAABrMtvSAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABts9Yfv0/vQ1TJ6mUimyKow3MyjGC3vzRTKtZnwAyQOIAAAAKc2V0X2Zyb3plbgAAAAAAAgAAAA0AAAAg9ncM7inHSXFdT28EpuLikVWmHLLEqxWd9e+HwUiHitkAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAAG2z1h+/T+9DVMnqZSKbIqjDczKMYLe/NFMq1mfADJA4gAAAApzZXRfZnJvemVuAAAAAAACAAAADQAAACD2dwzuKcdJcV1PbwSm4uKRVaYcssSrFZ3174fBSIeK2QAAAAAAAAABAAAAAAAAAAEAAAAAAAAAAgAAAAYAAAABts9Yfv0/vQ1TJ6mUimyKow3MyjGC3vzRTKtZnwAyQOIAAAAUAAAAAQAAAAcROMllY+pmeB/mWswMgwaum5XsJeP65wPbTHUVxQt/7gAAAAEAAAAGAAAAAbbPWH79P70NUyeplIpsiqMNzMoxgt780UyrWZ8AMkDiAAAAEAAAAAEAAAACAAAADwAAAARTaXRlAAAADQAAACD2dwzuKcdJcV1PbwSm4uKRVaYcssSrFZ3174fBSIeK2QAAAAEAC5/JAAAAAAAAAegAAAAAAAAhAgAAAAA=",
+   "ledger": 6494270,
+   "result": "txSuccess/opInner/invokeHostFunction/invokeHostFunctionSuccess",
+   "fee_stroops": 3902
+  }
+ ],
+ "approved_commit": "087997e71e97f1c507b489f264e40db4e059c6d6",
+ "summary": {
+  "refused_as_expected": 12,
+  "total": 12,
+  "controls_passed": 7,
+  "controls": 7,
+  "transactions_sent": 36
+ }
+}

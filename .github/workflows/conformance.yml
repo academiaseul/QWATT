@@ -70,7 +70,7 @@ jobs:
       - name: Reconciliation v3 — the contract's events against the anchors, as reconcile.html runs it (Instaward #2)
         if: ${{ !cancelled() }}
         run: node ops/reconcile-v3.test.js
-      - name: The twelve refusals — catalogue, judge, send guards and the recorded local run, offline (Instaward #2, Deliverable 3)
+      - name: The twelve refusals — catalogue, judge, send guards, the recorded local run and the published testnet record, offline (Instaward #2, Deliverable 3)
         if: ${{ !cancelled() }}
         run: node ops/refusals.test.js
       - name: Reconciliation (Deliverable 4) — the logic reconcile.html runs in the browser

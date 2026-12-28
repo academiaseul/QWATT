@@ -131,7 +131,7 @@ This is the stand-in drill and kill tests carried over from Instaward #1 ([`docs
 8. **Public record of the contract and keys:** `contract.json`, `stellar.toml` and the key table in `docs/KEY-MANAGEMENT.md`, as above. Owner: Jay Kim.
 9. **`CHANGELOG.md`: entries for weeks 1 and 2 of the second sprint added** (update of 26 Dec).
 10. **Relay rehearsal: not done. The services themselves run on testnet since 24 Dec 2026 (update of 26 Dec).** As of 20 Dec: the plan's Days 1 to 3 rehearsal covered the setup and the flows in CI only. The relay proposer and verifier services had never run against a deployment, locally or on testnet, and neither repository records a rehearsal run by hand by a founder. Owners: both founders, before item 1.
-11. **Rules with an open part:** rule 5 (relay and reconciliation on this deployment) and rule 17 (the voice confirmation of the third signer's key has one line of record). The twelve refusals have not run on testnet. Owners: both founders.
+11. **Rules with an open part:** rule 5 (relay and reconciliation on this deployment) and rule 17 (the voice confirmation of the third signer's key has one line of record). The twelve refusals ran on testnet on 28 Dec 2026, 12 of 12 for the expected reason ([`REFUSALS.md`](REFUSALS.md)) (update of 28 Dec). As of 20 Dec: they had not run on testnet. Owners: both founders.
 12. **This page: not committed and not reviewed** by the second founder as of 20 Dec 2026.
 
 ## Risks we know about
