@@ -8,7 +8,8 @@
  *
  * --outages: the operators' notes, a JSON array of { from, to, cause, kind? } with ISO times. Nothing
  * public records why an outage happened, so OD-8's causes come from here, and so does any outage neither
- * the feed nor the chain shows. The times of the others are still generated.
+ * the feed nor the chain shows. The times of the others are still generated. A note over the 2-hour limit
+ * gets its own row when the outages found do not account for it; a note outside the run's dates never counts.
  *
  * SOW D4: "Public write-up linking every transaction." Every number and every
  * hash below the narrative is generated here — from Horizon and the published
@@ -114,8 +115,9 @@ function readOutageNotes(file) {
  * @param {object} audit       live/audit.js auditLive()
  * @param {object[]} anchoring anchoringOutages()
  * @param {object[]} notes     readOutageNotes()
+ * @param {number} waiting     batches still without an anchor: how long they will have waited is not known yet
  */
-function outagesSection(audit, anchoring, notes) {
+function outagesSection(audit, anchoring, notes, waiting = 0) {
   const { continuityOf } = require('../live/audit');
   const c = audit.coverage;
   const overlaps = (a, b) => Date.parse(a.from) < Date.parse(b.to) && Date.parse(a.to) > Date.parse(b.from);
@@ -123,11 +125,29 @@ function outagesSection(audit, anchoring, notes) {
     ...c.gaps.map((g) => ({ ...g, kind: g.trailing ? 'proposer host: the run did not come back' : 'proposer host: nothing judged' })),
     ...anchoring.map((o) => ({ ...o, kind: `anchoring: ${o.batches} batch(es) waited` })),
   ];
+  const start = Date.parse(audit.run.start), judged = Date.parse(c.judged_until);
+  const { limit_s } = continuityOf([], start, judged);
+  /* a note that matches an outage found gives its cause. It is also an outage of its own when over 2 hours of it
+     lie outside the found ones already over the limit: "every outage is within" must not hide what it says */
+  const beyond = (n, outs) => {
+    let ms = 0, t = Date.parse(n.from);
+    for (const o of [...outs].sort((a, b) => Date.parse(a.from) - Date.parse(b.from))) { ms += Math.max(0, Date.parse(o.from) - t); t = Math.max(t, Date.parse(o.to)); }
+    return (ms + Math.max(0, Date.parse(n.to) - t)) / 1000;
+  };
+  const own = notes.map((n) => ({ ...n, kind: n.kind || 'from the operators\' notes', seconds: (Date.parse(n.to) - Date.parse(n.from)) / 1000 }))
+    .filter((n) => {
+      const match = found.filter((o) => overlaps(n, o));
+      return !match.length || beyond(n, match.filter((o) => o.seconds > limit_s)) > limit_s;
+    });
+  const inRun = (n) => overlaps(n, { from: audit.run.start, to: audit.run.end || c.judged_until });
+  const outside = own.filter((n) => !inRun(n));
   const rows = [
     ...found.map((o) => ({ ...o, cause: notes.filter((n) => overlaps(n, o)).map((n) => n.cause).join('; ') || null })),
-    ...notes.filter((n) => !found.some((o) => overlaps(n, o))).map((n) => ({ ...n, kind: n.kind || 'from the operators\' notes', seconds: (Date.parse(n.to) - Date.parse(n.from)) / 1000 })),
+    ...own.filter(inRun),
   ].sort((a, b) => Date.parse(a.from) - Date.parse(b.from));
-  const cont = continuityOf(rows, Date.parse(audit.run.start), Date.parse(c.judged_until));
+  /* a stretch never reaches outside what was judged, even when an outage does */
+  const clip = (t) => new Date(Math.min(Math.max(Date.parse(t), start), judged)).toISOString();
+  const cont = continuityOf(rows.map((r) => ({ ...r, from: clip(r.from), to: clip(r.to) })), start, judged);
   const effect = (r) => (r.trailing ? 'ends the run early' : r.seconds > cont.limit_s ? 'breaks the run: over 2 hours' : 'within the 2-hour limit');
   const cell = (t) => String(t).replace(/\s+/g, ' ').replace(/\|/g, '\\|');
   const unnamed = rows.filter((r) => !r.cause).length;
@@ -136,10 +156,15 @@ function outagesSection(audit, anchoring, notes) {
   /* the verdict is on the run's own length: a run over seven days is not "met" because one stretch of it lasted seven */
   const days = Math.floor((Date.parse(audit.run.end || c.judged_until) - Date.parse(audit.run.start)) / 86400e3);
   const goal = days > 7 ? `${days} consecutive days` : 'Seven consecutive days';
-  const over = rows.filter((r) => !r.trailing && r.seconds > cont.limit_s).length;
+  /* rows that overlap are one event seen twice (a gap and the anchors it delayed, two notes): counted once */
+  const breaks = rows.filter((r) => !r.trailing && r.seconds > cont.limit_s);
+  let over = 0, until = -Infinity;
+  for (const r of breaks) { if (Date.parse(r.from) >= until) over++; until = Math.max(until, Date.parse(r.to)); }
+  const seenTwice = over < breaks.length ? ` (${breaks.length} rows below, some of them overlapping)` : '';
   /* a run of seven days or less needs this only when the stretch alone would read as seven days met */
-  const broken = over && (days > 7 || cont.seven_days) ? `${over === 1 ? '1 outage is' : `${over} outages are`} over the 2-hour limit, which breaks the run. ` : '';
+  const broken = over && (days > 7 || cont.seven_days) ? `${over === 1 ? '1 outage is' : `${over} outages are`} over the 2-hour limit${seenTwice}, which breaks the run. ` : '';
   const verdict = !c.over ? `_The run is still going: this list is as of generation time._${days > 7 && broken ? ` ${broken}${stretch}` : ''}`
+    : c.complete && cont.continuous && cont.seven_days && waiting ? `**${goal}: not decided yet.** ${waiting} batch(es) still wait for an anchor. Generate this again when the reconciliation says RECONCILED.`
     : c.complete && cont.continuous && cont.seven_days ? `**${goal}: met.** ${rows.length ? 'Every outage is within the 2-hour limit.' : 'No outage.'}`
       : `**${goal}: not met.** ${broken}${stretch}`;
   return [
@@ -153,6 +178,7 @@ function outagesSection(audit, anchoring, notes) {
       ...rows.map((r) => `| ${when(r.from)} | ${when(r.to)} | ${span(r.seconds)} | ${cell(r.kind)} | ${r.cause ? cell(r.cause) : '**not recorded**'} | ${effect(r)} |`),
     ] : []),
     ...(unnamed ? ['', `**${unnamed} outage(s) have no cause recorded.** OD-8 requires one: add it to the notes passed with \`--outages\`.`] : []),
+    ...(outside.length ? ['', `Not counted, because the notes place them outside the run's dates: ${outside.map((n) => `${when(new Date(n.from).toISOString())} → ${when(new Date(n.to).toISOString())} UTC (${cell(n.cause)})`).join('; ')}.`] : []),
     '',
   ].join('\n');
 }
@@ -245,7 +271,7 @@ async function build(o) {
     auditSection(audit),
     '## Outages (OD-8)',
     '',
-    audit ? outagesSection(audit, anchoringOutages(anchoredRows, feed.batches), o.outages || []) : '_Outages: pass `--feed-dir` (a local copy of the feed) to include them._\n',
+    audit ? outagesSection(audit, anchoringOutages(anchoredRows, feed.batches), o.outages || [], s.awaiting_anchor.length) : '_Outages: pass `--feed-dir` (a local copy of the feed) to include them._\n',
     '## Every anchoring transaction',
     '',
     `Each row: the batch, the hash recomputed from the published file (equal to the value the transaction carries in \`qwatt.anchor.sha256\`), and the transaction that anchored it. Energy: _${R.INPUT_LABEL}_.`,
