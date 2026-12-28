@@ -132,9 +132,16 @@ function outagesSection(audit, anchoring, notes) {
   const cell = (t) => String(t).replace(/\s+/g, ' ').replace(/\|/g, '\\|');
   const unnamed = rows.filter((r) => !r.cause).length;
   const { from, to, seconds } = cont.longest;
-  const verdict = !c.over ? '_The run is still going: this list is as of generation time._'
-    : c.complete && cont.seven_days ? `**Seven consecutive days: met.** ${rows.length ? 'Every outage is within the 2-hour limit.' : 'No outage.'}`
-      : `**Seven consecutive days: not met.** Longest continuous stretch: ${when(from)} → ${when(to)} UTC, ${span(seconds)}.`;
+  const stretch = `Longest continuous stretch: ${when(from)} → ${when(to)} UTC, ${span(seconds)}.`;
+  /* the verdict is on the run's own length: a run over seven days is not "met" because one stretch of it lasted seven */
+  const days = Math.floor((Date.parse(audit.run.end || c.judged_until) - Date.parse(audit.run.start)) / 86400e3);
+  const goal = days > 7 ? `${days} consecutive days` : 'Seven consecutive days';
+  const over = rows.filter((r) => !r.trailing && r.seconds > cont.limit_s).length;
+  /* a run of seven days or less needs this only when the stretch alone would read as seven days met */
+  const broken = over && (days > 7 || cont.seven_days) ? `${over === 1 ? '1 outage is' : `${over} outages are`} over the 2-hour limit, which breaks the run. ` : '';
+  const verdict = !c.over ? `_The run is still going: this list is as of generation time._${days > 7 && broken ? ` ${broken}${stretch}` : ''}`
+    : c.complete && cont.continuous && cont.seven_days ? `**${goal}: met.** ${rows.length ? 'Every outage is within the 2-hour limit.' : 'No outage.'}`
+      : `**${goal}: not met.** ${broken}${stretch}`;
   return [
     `Every outage, of any length, with its times and cause. Gaps come from the audit above, anchoring outages from the chain (a batch anchored more than ${LATE_ANCHOR_S / 60} minutes after it closed), and causes, with anything neither shows, from the operators' notes. The 2-hour limit applies to each outage, not to their sum.`,
     '',
