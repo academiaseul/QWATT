@@ -1,8 +1,8 @@
 # The twelve refusals (Instaward #2, Deliverable 3)
 
 **Status (28 Dec 2026): run on Stellar testnet. 12 of 12 refused for the expected reason, 7 of 7 controls passed.** One run,
-on 28 December 2026 from 21:53:58 to 21:56 UTC (18:54 to 18:57 in Chile), made by a founder after both founders approved it in
-writing. The script was the one at commit `087997e71e97f1c507b489f264e40db4e059c6d6`.
+on 28 December 2026 from 21:53:58 to 21:56:51 UTC (18:53:58 to 18:56:51 in Chile), made by a founder after both founders
+approved it in writing. The script was the one at commit `087997e71e97f1c507b489f264e40db4e059c6d6`.
 
 | What | State |
 |---|---|
@@ -20,8 +20,8 @@ The record of the testnet run is in [`evidence/testnet/refusals/`](../evidence/t
 
 Prototype, simulated data, not audited.
 
-> **Resumen.** Los doce rechazos **se corrieron en Stellar testnet** el 28 de diciembre de 2026, de 21:53:58 a 21:56 UTC (18:54 a
-> 18:57 en Chile), con el visto bueno previo y por escrito de los dos fundadores. Resultado: 12 de 12 rechazados por el motivo
+> **Resumen.** Los doce rechazos **se corrieron en Stellar testnet** el 28 de diciembre de 2026, de 21:53:58 a 21:56:51 UTC
+> (18:53:58 a 18:56:51 en Chile), con el visto bueno previo y por escrito de los dos fundadores. Resultado: 12 de 12 rechazados por el motivo
 > esperado y 7 de 7 controles. Se enviaron 36 transacciones: 29 aceptadas, 5 que fallaron en un ledger y 2 rechazadas al
 > enviarlas, que no están en ningún ledger. El registro está en
 > [`evidence/testnet/refusals/`](../evidence/testnet/refusals/) y cualquiera puede comprobarlo, sin claves ni cuenta, con
@@ -106,17 +106,17 @@ of them with a transaction in a ledger.
 
 | # | Refusal | Reason | Links |
 |---|---|---|---|
-| RF01 | Classic payment of QWATT | `paymentUnderfunded`: the account holds no QWATT to pay with | failed transaction [`99d26d57…`](https://stellar.expert/explorer/testnet/tx/99d26d57e8731c0bd6b3da0e22af97cbadf4fb948422ea4a30b56cf29033d037), ledger 6494239 |
+| RF01 | Classic payment of QWATT | `paymentUnderfunded`: the account holds no QWATT to pay with | failed transaction on the published QWATT asset [`99d26d57…`](https://stellar.expert/explorer/testnet/tx/99d26d57e8731c0bd6b3da0e22af97cbadf4fb948422ea4a30b56cf29033d037), ledger 6494239 |
 | RF02 | Transfer through the asset contract | asset contract `#10`, balance too low | [record](../evidence/testnet/refusals/refusals.md) · [QWATT asset contract](https://stellar.expert/explorer/testnet/contract/CCDNNKEGGJDX5V3CQCYVTVO5YTRSYAMR7SMGWW6HMRH2VHUQBBH3GR5G) · [script](../ops/refusals.js) |
-| RF03 | Exchange offer of QWATT | `manageSellOfferUnderfunded`: the account holds no QWATT to offer | failed transaction [`18b3c728…`](https://stellar.expert/explorer/testnet/tx/18b3c728802e77b9eb04c614a484c1d12d2bd141acee817cdfcffd0d81284f1c), ledger 6494240 |
-| RF04 | Accrual from an unauthorized account | authorization refused | failed transaction [`e86af29a…`](https://stellar.expert/explorer/testnet/tx/e86af29aea81f87d2b343def1f444ea18a6216de8dfe313d929fd6f644b39c1a), ledger 6494261 |
+| RF03 | Exchange offer of QWATT | `manageSellOfferUnderfunded`: the account holds no QWATT to offer | failed transaction on the published QWATT asset [`18b3c728…`](https://stellar.expert/explorer/testnet/tx/18b3c728802e77b9eb04c614a484c1d12d2bd141acee817cdfcffd0d81284f1c), ledger 6494240 |
+| RF04 | Accrual from an unauthorized account | authorization refused (from the simulation; the ledger shows only `trapped`) | failed transaction on the throwaway deployment [`e86af29a…`](https://stellar.expert/explorer/testnet/tx/e86af29aea81f87d2b343def1f444ea18a6216de8dfe313d929fd6f644b39c1a), ledger 6494261 |
 | RF05 | A reused statement | `#16` DuplicateStatement | [record](../evidence/testnet/refusals/refusals.md) · [throwaway contract](https://stellar.expert/explorer/testnet/contract/CC3M6WD67U732DKTE6UZJCTMRKRQ3TGKGGBN57GRJSVVTHYAGJAOESG6) · [script](../ops/refusals.js) |
 | RF06 | A simulated batch on the live class | `#7` LevelMismatch | [record](../evidence/testnet/refusals/refusals.md) · [throwaway contract](https://stellar.expert/explorer/testnet/contract/CC3M6WD67U732DKTE6UZJCTMRKRQ3TGKGGBN57GRJSVVTHYAGJAOESG6) · [script](../ops/refusals.js) |
 | RF07 | An overlapping, stale or over-retiring range | `#13` RangeOverlap (twice), `#14` RangeGap, `#15` OverRetire | [record](../evidence/testnet/refusals/refusals.md) · [throwaway contract](https://stellar.expert/explorer/testnet/contract/CC3M6WD67U732DKTE6UZJCTMRKRQ3TGKGGBN57GRJSVVTHYAGJAOESG6) · [script](../ops/refusals.js) |
 | RF08 | A frozen site | `#4` SiteFrozen (twice) | [record](../evidence/testnet/refusals/refusals.md) · [throwaway contract](https://stellar.expert/explorer/testnet/contract/CC3M6WD67U732DKTE6UZJCTMRKRQ3TGKGGBN57GRJSVVTHYAGJAOESG6) · [script](../ops/refusals.js) |
 | RF09 | A one-key relay | `txBadAuth` | [record](../evidence/testnet/refusals/refusals.md) · [throwaway contract](https://stellar.expert/explorer/testnet/contract/CC3M6WD67U732DKTE6UZJCTMRKRQ3TGKGGBN57GRJSVVTHYAGJAOESG6) · [script](../ops/refusals.js) |
-| RF10 | An unauthorized retirement | authorization refused | failed transaction [`7decfea8…`](https://stellar.expert/explorer/testnet/tx/7decfea8276b75bd2e0360b49ac580a94f0d04829fb7dd0e65427000d8e07b18), ledger 6494262 |
-| RF11 | A mint by the locked issuer | authorization refused | failed transaction [`a28584ad…`](https://stellar.expert/explorer/testnet/tx/a28584ada96d95e10456265f4cd22a6f40aa25bf3223e4a70952ce675ffd02fa), ledger 6494263 |
+| RF10 | An unauthorized retirement | authorization refused (from the simulation; the ledger shows only `trapped`) | failed transaction on the throwaway deployment [`7decfea8…`](https://stellar.expert/explorer/testnet/tx/7decfea8276b75bd2e0360b49ac580a94f0d04829fb7dd0e65427000d8e07b18), ledger 6494262 |
+| RF11 | A mint by the locked issuer | authorization refused (from the simulation; the ledger shows only `trapped`) | failed transaction on the throwaway deployment [`a28584ad…`](https://stellar.expert/explorer/testnet/tx/a28584ada96d95e10456265f4cd22a6f40aa25bf3223e4a70952ce675ffd02fa), ledger 6494263 |
 | RF12 | A replayed sequence | `#8` SeqReplay | [record](../evidence/testnet/refusals/refusals.md) · [throwaway contract](https://stellar.expert/explorer/testnet/contract/CC3M6WD67U732DKTE6UZJCTMRKRQ3TGKGGBN57GRJSVVTHYAGJAOESG6) · [script](../ops/refusals.js) |
 
 > En RF04, RF10 y RF11 el ledger solo muestra que la llamada falló ("trapped"). El motivo, la autorización, sale de la

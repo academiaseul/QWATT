@@ -117,5 +117,5 @@ The two extensions keep the asset contracts readable on testnet until ledgers 79
 ## Not done, and next
 
 1. Flow B. The Day 30 measure asks for 3 flows; today there are 2.
-2. Planned for week 3, not started here as evidence: reconciliation v3 on this contract, the public list of statements, the batch check on `comprobar.html`, and the twelve refusals. **Update, 28 Dec:** the twelve refusals ran on testnet, 12 of 12 for the expected reason ([`REFUSALS.md`](REFUSALS.md)). The event archive is still not published.
+2. Planned for week 3, not started here as evidence: reconciliation v3 on this contract, the public list of statements, the batch check on `comprobar.html`, and the twelve refusals. **Update, 28 Dec:** the twelve refusals ran on testnet, 12 of 12 for the expected reason ([`REFUSALS.md`](REFUSALS.md)). The public list of statements has been in the repository since 27 Dec ([`statements.json`](../evidence/testnet/statements.json), with statements A and C). Reconciliation v3 of this contract and the batch check are built and wait for the event archive, which is still not published.
 3. Review of this page by the second founder.
