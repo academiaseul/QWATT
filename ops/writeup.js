@@ -152,7 +152,10 @@ function outagesSection(audit, anchoring, notes, waiting = 0) {
   const cell = (t) => String(t).replace(/\s+/g, ' ').replace(/\|/g, '\\|');
   const unnamed = rows.filter((r) => !r.cause).length;
   const { from, to, seconds } = cont.longest;
-  const stretch = `Longest continuous stretch: ${when(from)} → ${when(to)} UTC, ${span(seconds)}.`;
+  /* a last batch anchored late breaks the run after its end: "not met" beside a stretch of the whole run needs saying why */
+  const whole = Date.parse(from) <= start && audit.run.end && Date.parse(to) >= Date.parse(audit.run.end);
+  const stretch = whole ? `No outage began before the end of the run (${when(audit.run.end)} UTC): what breaks it is the end, where the last batch was anchored more than 2 hours after it closed.`
+    : `Longest continuous stretch: ${when(from)} → ${when(to)} UTC, ${span(seconds)}.`;
   /* the verdict is on the run's own length: a run over seven days is not "met" because one stretch of it lasted seven */
   const days = Math.floor((Date.parse(audit.run.end || c.judged_until) - Date.parse(audit.run.start)) / 86400e3);
   const goal = days > 7 ? `${days} consecutive days` : 'Seven consecutive days';

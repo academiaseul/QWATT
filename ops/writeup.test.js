@@ -445,6 +445,16 @@ test('OD-8: a seven-day run keeps its exact words; a last batch anchored over 2 
   assert(end.line.startsWith('**Seven consecutive days: not met.** 1 outage is over the 2-hour limit, which breaks the run. '), end.line);
 });
 
+test('OD-8: a run broken only by its last anchor says so, and never puts "not met" beside a stretch of the whole run', () => {
+  for (const [days, goal] of [[7, 'Seven'], [14, '14']]) {
+    const { line } = verdictOf(days, { anchoring: [late(days * 24, days * 24 + 3)] });
+    assert(line.startsWith(`**${goal} consecutive days: not met.** 1 outage is over the 2-hour limit, which breaks the run. No outage began before the end of the run (`), line);
+    assert(line.endsWith('the last batch was anchored more than 2 hours after it closed.') && !/Longest continuous stretch/.test(line), line);
+  }
+  const both = verdictOf(14, { anchoring: [late(50, 53), late(336, 339)] }).line;
+  assert(/not met.\*\* 2 outages/.test(both) && /Longest continuous stretch: /.test(both) && !/No outage began/.test(both), both);
+});
+
 test('OD-8: a note outside the run\'s dates neither breaks the run nor lengthens a stretch, and the text says it was not counted', () => {
   for (const days of [7, 14]) {
     const goal = days === 7 ? 'Seven' : '14';
