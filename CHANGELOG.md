@@ -6,17 +6,22 @@ What we did each week of the Instawards Chile sprints: the first started on 19 O
 
 ## Instaward #2, week 3 (28 December 2026 to 3 January 2027)
 
-*In progress. Written on Mon 28 December. All energy is simulated; Stellar testnet only.*
+*In progress. Written on Mon 28 December, updated on Tue 29 December. All energy is simulated; Stellar testnet only.*
 
 ### Summary
-The twelve refusals ran on Stellar testnet on 28 December: 12 of 12 refused for the expected reason and 7 of 7 controls passed. Deliverable 3 is not complete: the event archive is not public yet. Evidence: [docs/REFUSALS.md](docs/REFUSALS.md).
+The twelve refusals ran on Stellar testnet on 28 December: 12 of 12 refused for the expected reason and 7 of 7 controls passed. The event archive has been public since 29 December, so anyone can run reconciliation v3 and the batch check on the real contract. Deliverable 3 is not complete: the week video and post are missing. Evidence: [docs/REFUSALS.md](docs/REFUSALS.md).
 
 ### Added
 - **The twelve refusals on testnet, 28 Dec**, 21:53:58 to 21:56:51 UTC, with both founders' written approval beforehand. The run sent 36 transactions: 29 accepted, 5 failed in a ledger, and 2 refused when sent and in no ledger. Five of the twelve refusals have a failed transaction to link: RF01 [`99d26d57…`](https://stellar.expert/explorer/testnet/tx/99d26d57e8731c0bd6b3da0e22af97cbadf4fb948422ea4a30b56cf29033d037), RF03 [`18b3c728…`](https://stellar.expert/explorer/testnet/tx/18b3c728802e77b9eb04c614a484c1d12d2bd141acee817cdfcffd0d81284f1c), RF04 [`e86af29a…`](https://stellar.expert/explorer/testnet/tx/e86af29aea81f87d2b343def1f444ea18a6216de8dfe313d929fd6f644b39c1a), RF10 [`7decfea8…`](https://stellar.expert/explorer/testnet/tx/7decfea8276b75bd2e0360b49ac580a94f0d04829fb7dd0e65427000d8e07b18), RF11 [`a28584ad…`](https://stellar.expert/explorer/testnet/tx/a28584ada96d95e10456265f4cd22a6f40aa25bf3223e4a70952ce675ffd02fa). The other seven stop before a ledger.
 - **The record of the run**, in [evidence/testnet/refusals](evidence/testnet/refusals). Anyone can check it without a key: `node ops/refusals.js --check evidence/testnet/refusals/refusals.json`.
+- **The event archive is public, 29 Dec**, 12:08:25 UTC: [instaward2/events](https://github.com/academiaseul/qwatt-verifier-log/tree/main/instaward2/events). It holds every hourly window since the setup ceremony of 19 Dec, with 0 gaps: 229 windows and 138 events when it was read at 12:09 UTC. Until 29 Dec it was a local copy on the verifier host; a service now adds each new hour. Check it without a key: `node archive/event-archive.js --check <a clone of qwatt-verifier-log>/instaward2/events`.
+- **Reconciliation v3 on the real run**, 29 Dec, read from GitHub and Horizon. For most of each hour it says PENDING: eleven of the twelve lines are ok, and the other waits for the newest anchor to reach the archive. Between 12:55 and 13:01 UTC, before the next anchor, all twelve were ok and it said RECONCILED. Reproduce it: `node ops/reconcile-v3.js --config evidence/testnet/reconcile-v3/config.json`.
+
+### Changed
+- The proof page says so if the event archive is ever missing from its place, and no longer blames the batches.
 
 ### Next
-Publishing the event archive. Reconciliation v3 of this contract and the batch check on `comprobar.html` are built and wait for it.
+The week 3 video and post. The 14-day run ends on 7 January 2027 at 03:00 UTC; only after that can reconciliation v3 give a verdict on the whole run. That verdict does not measure outages: the one of 27 December (3 h 42 min, over our 2-hour limit) is in [docs/I2-DELIVERABLE-2-EVIDENCE.md](docs/I2-DELIVERABLE-2-EVIDENCE.md).
 
 ## Instaward #2, week 2 (21 to 27 December 2026)
 

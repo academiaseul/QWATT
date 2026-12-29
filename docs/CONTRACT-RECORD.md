@@ -8,7 +8,7 @@ Merging that change is the only edit the site needs.
 written on 23 Dec and names the contract `CDF2DG5BZPX2PNSJNVCAW7DZPFR6NV6WM5BKDUSY5Q5COGZBDIPDFTCF`. Since
 27 Dec it names the v3 configuration `/evidence/testnet/reconcile-v3/config.json` (step 4 below), so `reconcile.html`
 offers the published run first and `comprobar.html` step 3 uses it by default. The event archive that configuration
-points to is not published yet; until then both pages say so and give no verdict on the batches.
+points to has been public since 29 Dec 2026, so both pages can check the batches.
 
 ## Why the pages need it
 A statement file names a contract, and a reconciliation config names one too. Anyone can deploy a contract that
