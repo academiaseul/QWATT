@@ -400,6 +400,88 @@ test('OD-8: anchoring outages come from the chain: consecutive late batches are 
   assert(/breaks the run/.test(s), 'and the row says so');
 });
 
+/** The verdict line of a run of `days` days: judged to its end unless `judged` (hours) says otherwise. */
+function verdictOf(days, { anchoring = [], notes = [], gaps = [], over = true, judged = days * 24, waiting = 0 } = {}) {
+  const { outagesSection } = require('./writeup');
+  const audit = { run: { start: at(0), end: at(days * 24) }, coverage: { over, complete: over && !gaps.some((g) => g.trailing), judged_until: at(judged), gaps } };
+  const md = outagesSection(audit, anchoring, notes, waiting);
+  return { md, line: md.split('\n')[2] };
+}
+const late = (from, to) => ({ from: at(from), to: at(to), seconds: (to - from) * 3600, batches: Math.ceil(to - from) });
+
+test('OD-8: a 14-day run with one outage over 2 hours is not met, even though one stretch lasts over seven days: the verdict says so, gives the longest stretch, and never says every outage is within the limit', () => {
+  /* the outage of the instaward2 run: 27 Dec 07:00:00 to 10:42:45 UTC, 76 hours after its start */
+  const { md, line } = verdictOf(14, { anchoring: [late(76, 79 + 42.75 / 60), late(110, 111)] });
+  eq(line, '**14 consecutive days: not met.** 1 outage is over the 2-hour limit, which breaks the run. Longest continuous stretch: 2026-11-06 10:42 → 2026-11-17 03:00 UTC, 256 h 17 min.', 'the verdict');
+  assert(!/Every outage is within the 2-hour limit|days: met/.test(md), `no claim the table contradicts: ${md}`);
+  assert(/breaks the run: over 2 hours/.test(md) && /\| within the 2-hour limit \|/.test(md), `each row keeps its own effect: ${md}`);
+});
+
+test('OD-8: a long run counts every outage over the limit, also one only the operators\' notes show; exactly 2 hours is within it', () => {
+  const { line } = verdictOf(14, { anchoring: [late(76, 80)], notes: [{ from: at(200), to: at(203), cause: 'x' }] });
+  assert(line.startsWith('**14 consecutive days: not met.** 2 outages are over the 2-hour limit, which breaks the run. '), line);
+  eq(verdictOf(14, { anchoring: [late(76, 78)] }).line, '**14 consecutive days: met.** Every outage is within the 2-hour limit.', 'exactly 2 hours');
+});
+
+test('OD-8: a 14-day run that no outage broke is met as 14 days, not as seven; one that stopped early is not met', () => {
+  eq(verdictOf(14).line, '**14 consecutive days: met.** No outage.', 'no outage');
+  const tail = { from: at(300), to: at(336), seconds: 36 * 3600, trailing: true };
+  eq(verdictOf(14, { gaps: [tail], judged: 300 }).line, '**14 consecutive days: not met.** Longest continuous stretch: 2026-11-03 03:00 → 2026-11-15 15:00 UTC, 300 h 0 min.', 'stopped early');
+});
+
+test('OD-8: a 14-day run still going claims no verdict, and already says when an outage is over the limit', () => {
+  const going = '_The run is still going: this list is as of generation time._';
+  eq(verdictOf(14, { over: false, judged: 100 }).line, going, 'nothing over the limit');
+  eq(verdictOf(14, { over: false, judged: 100, anchoring: [late(76, 80)] }).line, `${going} 1 outage is over the 2-hour limit, which breaks the run. Longest continuous stretch: 2026-11-03 03:00 → 2026-11-06 07:00 UTC, 76 h 0 min.`, 'one over the limit');
+});
+
+test('OD-8: a seven-day run keeps its exact words; a last batch anchored over 2 hours after the end no longer reads as met with every outage within the limit', () => {
+  eq(verdictOf(7).line, '**Seven consecutive days: met.** No outage.', 'no outage, as in WRITEUP.md');
+  eq(verdictOf(7, { anchoring: [late(50, 51)] }).line, '**Seven consecutive days: met.** Every outage is within the 2-hour limit.', 'inside the limit');
+  eq(verdictOf(7, { anchoring: [late(50, 53)] }).line, '**Seven consecutive days: not met.** Longest continuous stretch: 2026-11-05 08:00 → 2026-11-10 03:00 UTC, 115 h 0 min.', 'over the limit');
+  eq(verdictOf(7, { over: false, judged: 100, anchoring: [late(50, 53)] }).line, '_The run is still going: this list is as of generation time._', 'still going');
+  const end = verdictOf(7, { anchoring: [late(168, 171)] });
+  assert(/breaks the run: over 2 hours/.test(end.md) && !/Every outage is within/.test(end.md), end.md);
+  assert(end.line.startsWith('**Seven consecutive days: not met.** 1 outage is over the 2-hour limit, which breaks the run. '), end.line);
+});
+
+test('OD-8: a note outside the run\'s dates neither breaks the run nor lengthens a stretch, and the text says it was not counted', () => {
+  for (const days of [7, 14]) {
+    const goal = days === 7 ? 'Seven' : '14';
+    const notes = [{ from: at(-30), to: at(-26), cause: 'early' }, { from: at(days * 24 + 10), to: at(days * 24 + 13), cause: 'after' }];
+    const { md, line } = verdictOf(days, { notes });
+    eq(line, `**${goal} consecutive days: met.** No outage.`, `${days} days`);
+    assert(!md.includes('breaks the run') && /Not counted.*\(early\); .*\(after\)\./.test(md), md);
+  }
+  const { line } = verdictOf(14, { notes: [{ from: at(-1), to: at(3), cause: 'x' }, { from: at(334), to: at(340), cause: 'y' }] });
+  assert(line.includes('not met.** 2 outages') && line.endsWith('2026-11-03 06:00 → 2026-11-17 01:00 UTC, 331 h 0 min.'), `across the edges: ${line}`);
+});
+
+test('OD-8: a note over 2 hours is not hidden by a shorter outage it matches; one that fits an outage already over the limit adds no row', () => {
+  const rowsOf = (md) => md.split('\n').filter((l) => /^\| 2026/.test(l)).length;
+  for (const days of [7, 14]) {
+    const { md, line } = verdictOf(days, { anchoring: [late(60, 60.5)], notes: [{ from: at(58), to: at(63), cause: 'x' }] });
+    assert(line.includes('not met.**') && !md.includes('Every outage is within') && rowsOf(md) === 2 && md.includes('| 5 h 0 min |'), md);
+  }
+  const near = verdictOf(14, { anchoring: [late(76, 79.7)], notes: [{ from: at(75.5), to: at(79.6), cause: 'x' }] });
+  assert(rowsOf(near.md) === 1 && near.line.includes(' 1 outage is over the 2-hour limit, which'), near.md);
+  const far = verdictOf(14, { anchoring: [late(76, 79)], notes: [{ from: at(76), to: at(86), cause: 'x' }] });
+  assert(rowsOf(far.md) === 2 && far.line.endsWith('250 h 0 min.'), far.md);
+});
+
+test('OD-8: rows that overlap are counted as one outage, and the text says so', () => {
+  const { line } = verdictOf(14, { gaps: [{ from: at(60), to: at(63), seconds: 3 * 3600 }], anchoring: [late(59.5, 63.2)] });
+  assert(line.includes('1 outage is over the 2-hour limit (2 rows below, some of them overlapping), which breaks the run.'), line);
+});
+
+test('OD-8: "met" waits for the last anchor: a batch without one may still become an outage', () => {
+  for (const days of [7, 14]) {
+    const { md, line } = verdictOf(days, { waiting: 5 });
+    assert(line.includes('not decided yet.** 5 batch(es) still wait') && !md.includes('met.**'), md);
+  }
+  assert(verdictOf(14, { waiting: 5, anchoring: [late(76, 80)] }).line.includes('not met.** 1 outage'), 'already broken stays broken');
+});
+
 (async () => {
   console.log('\nops write-up generator');
   for (const t of tests) {
