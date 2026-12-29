@@ -2,8 +2,8 @@
  * QWATT · reconcile.html, section «El contrato, contra los anclajes» — reconciliation v3 (Instaward #2)
  * ---------------------------------------------------------------------------
  * Runs assets/qwatt-reconcile3.js (the same code as ops/reconcile-v3.js) on a v3 configuration: the published
- * run (named by evidence/testnet/contract.json, first button; if its event archive is not at its URL the page
- * says so and gives no verdict), the two
+ * run (named by evidence/testnet/contract.json, first button; its event archive has been public since 29 Dec
+ * 2026, so if it is missing at its URL the verdict is BROKEN), the two
  * synthetic examples under /evidence/demo/reconcile-v3/, or a configuration URL. Read-only: the published
  * event archive and Horizon, by GET. Every value from those sources is written with textContent, never as
  * markup. The script sends nothing to QWATT and keeps nothing in browser storage.
@@ -54,6 +54,7 @@
     srcDemo: { es: 'ejemplo en este sitio', en: 'example on this site' },
     nStatements: { es: '{n} constancias', en: '{n} statements' },
     nAccruals: { es: '{n} acumulaciones · {w} anclajes esperando', en: '{n} accruals · {w} anchors waiting' },
+    nAccruals1: { es: '{n} acumulaciones · 1 anclaje esperando', en: '{n} accruals · 1 anchor waiting' },
     windows: { es: '{e} eventos · {g} brechas · ledger {a}–{b}', en: '{e} events · {g} gaps · ledger {a}–{b}' },
     noWindows: { es: 'sin ventanas todavía', en: 'no window yet' },
     noneYet: { es: 'Ninguna constancia todavía.', en: 'No statement yet.' },
@@ -63,7 +64,7 @@
     failed: { es: 'No se pudo conciliar: {m}', en: 'Could not reconcile: {m}' },
     noUrl: { es: 'Escribe la URL de una configuración v3.', en: 'Enter the URL of a v3 configuration.' },
     noEngine: { es: 'El código de conciliación no cargó; recarga la página.', en: 'The reconciliation code did not load; reload the page.' },
-    pubRun: { es: 'El primer botón concilia la corrida de Instaward #2 en Stellar testnet, con datos simulados: el contrato publicado de QWATT {c}, desplegado en la ceremonia del {d}. Si su archivo de eventos no está publicado, la página lo dice y no da ningún veredicto. Mientras la corrida esté en curso, espera PENDIENTE: el último anclaje suele llegar antes que su hora archivada. Los otros tres botones usan datos sintéticos.', en: 'The first button reconciles the Instaward #2 run on Stellar testnet, with simulated data: the published QWATT contract {c}, deployed at the ceremony of {d}. If its event archive is not published, the page says so and gives no verdict. While the run is on, expect PENDING: the newest anchor usually arrives before its hour is archived. The other three buttons use synthetic data.' },
+    pubRun: { es: 'El primer botón concilia la corrida de Instaward #2 en Stellar testnet, con datos simulados: el contrato publicado de QWATT {c}, desplegado en la ceremonia del {d}. Su archivo de eventos es público desde el 29 dic 2026: si ya no estuviera en su sitio, el veredicto sería ROTO. Mientras la corrida esté en curso, lo más común es PENDIENTE: el último anclaje suele llegar antes que su hora archivada. Unos minutos, entre una hora recién archivada y el anclaje siguiente, puede decir CONCILIADO. Los otros tres botones usan datos sintéticos.', en: 'The first button reconciles the Instaward #2 run on Stellar testnet, with simulated data: the published QWATT contract {c}, deployed at the ceremony of {d}. Its event archive has been public since 29 Dec 2026: if it were no longer in its place, the verdict would be BROKEN. While the run is on, expect PENDING most of the time: the newest anchor usually arrives before its hour is archived. For a few minutes, between a newly archived hour and the next anchor, it can say RECONCILED. The other three buttons use synthetic data.' },
     noRun: { es: 'No hay una corrida publicada que conciliar: el registro del contrato no se pudo leer o no nombra una configuración v3.', en: 'There is no published run to reconcile: the contract record could not be read or names no v3 configuration.' },
     noArchive: { es: 'Ahora no hay un archivo de eventos en {u}. No se concilió nada: esto no es CONCILIADO ni ROTO. Mientras tanto, prueba los ejemplos.', en: 'There is no event archive at {u} now. Nothing was reconciled: this is neither RECONCILED nor BROKEN. Meanwhile, try the examples.' },
     limited: { es: 'Un servidor público rechazó la lectura por ahora, casi siempre por demasiadas lecturas seguidas desde tu conexión ({m}). No es un veredicto: espera unos minutos y vuelve a intentarlo.', en: 'A public server refused the read for now, usually because of too many reads in a row from your connection ({m}). This is not a verdict: wait a few minutes and try again.' },
@@ -130,7 +131,7 @@
     rep.sites.forEach(function (s) { acc += s.accrued_wh; cl += s.closed_wh; open += s.open_wh; nAcc += s.accruals.length; waiting += s.waiting; nSt += s.statements.length; });
     ['v3Acc', 'v3Cl', 'v3Open', 'v3Win'].forEach(function (id) { $(id).setAttribute('data-src', rep.demo ? 'demo' : 'archivo'); });
     put($('v3Acc'), num(acc)); put($('v3Cl'), num(cl)); put($('v3Open'), num(open));
-    put($('v3AccS'), T.nAccruals, { n: num(nAcc), w: num(waiting) });
+    put($('v3AccS'), waiting === 1 ? T.nAccruals1 : T.nAccruals, { n: num(nAcc), w: num(waiting) });
     put($('v3ClS'), T.nStatements, { n: num(nSt) });
     var a = rep.archive;
     put($('v3Win'), { es: fmt(a.windows, 'es-CL') + ' ventanas', en: fmt(a.windows, 'en-US') + ' windows' });

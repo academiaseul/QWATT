@@ -6,17 +6,22 @@ Lo que hicimos cada semana de los sprints de Instawards Chile: el primero empez�
 
 ## Instaward #2, semana 3 (28 de diciembre de 2026 al 3 de enero de 2027)
 
-*En curso. Escrito el lunes 28 de diciembre. Toda la energía es simulada; solo Stellar testnet.*
+*En curso. Escrito el lunes 28 de diciembre, actualizado el martes 29 de diciembre. Toda la energía es simulada; solo Stellar testnet.*
 
 ### Resumen
-Los doce rechazos corrieron en Stellar testnet el 28 de diciembre: 12 de 12 rechazados por el motivo esperado y 7 de 7 controles aprobados. La Entrega 3 no está completa: el archivo de eventos aún no es público. Evidencia: [docs/REFUSALS.md](docs/REFUSALS.md).
+Los doce rechazos corrieron en Stellar testnet el 28 de diciembre: 12 de 12 rechazados por el motivo esperado y 7 de 7 controles aprobados. El archivo de eventos es público desde el 29 de diciembre: cualquiera puede correr la conciliación v3 y la comprobación de lotes sobre el contrato real. La Entrega 3 no está completa: faltan el video y la publicación de la semana. Evidencia: [docs/REFUSALS.md](docs/REFUSALS.md).
 
 ### Agregado
 - **Los doce rechazos en testnet, 28 dic**, de 21:53:58 a 21:56:51 UTC, con el visto bueno previo y por escrito de los dos fundadores. La corrida envió 36 transacciones: 29 aceptadas, 5 que fallaron en un ledger y 2 rechazadas al enviarlas, que no están en ningún ledger. Cinco de los doce rechazos tienen una transacción fallida que enlazar: RF01 [`99d26d57…`](https://stellar.expert/explorer/testnet/tx/99d26d57e8731c0bd6b3da0e22af97cbadf4fb948422ea4a30b56cf29033d037), RF03 [`18b3c728…`](https://stellar.expert/explorer/testnet/tx/18b3c728802e77b9eb04c614a484c1d12d2bd141acee817cdfcffd0d81284f1c), RF04 [`e86af29a…`](https://stellar.expert/explorer/testnet/tx/e86af29aea81f87d2b343def1f444ea18a6216de8dfe313d929fd6f644b39c1a), RF10 [`7decfea8…`](https://stellar.expert/explorer/testnet/tx/7decfea8276b75bd2e0360b49ac580a94f0d04829fb7dd0e65427000d8e07b18), RF11 [`a28584ad…`](https://stellar.expert/explorer/testnet/tx/a28584ada96d95e10456265f4cd22a6f40aa25bf3223e4a70952ce675ffd02fa). Los otros siete se detienen antes de un ledger.
 - **El registro de la corrida**, en [evidence/testnet/refusals](evidence/testnet/refusals). Cualquiera puede comprobarlo sin claves: `node ops/refusals.js --check evidence/testnet/refusals/refusals.json`.
+- **El archivo de eventos es público, 29 dic**, 12:08:25 UTC: [instaward2/events](https://github.com/academiaseul/qwatt-verifier-log/tree/main/instaward2/events). Tiene cada ventana de una hora desde la ceremonia de configuración del 19 dic, con 0 huecos: 229 ventanas y 138 eventos al leerlo a las 12:09 UTC. Hasta el 29 dic era una copia local en el equipo verificador; ahora un servicio agrega cada hora nueva. Compruébalo sin claves: `node archive/event-archive.js --check <un clon de qwatt-verifier-log>/instaward2/events`.
+- **Conciliación v3 de la corrida real**, 29 dic, leída de GitHub y Horizon. La mayor parte de cada hora dice PENDIENTE: once de las doce líneas están bien y la otra espera que el último anclaje llegue al archivo. Entre las 12:55 y las 13:01 UTC, antes del anclaje siguiente, las doce estaban bien y dijo CONCILIADO. Para reproducirla: `node ops/reconcile-v3.js --config evidence/testnet/reconcile-v3/config.json`.
+
+### Cambiado
+- Si el archivo de eventos faltara de su sitio, la página de prueba lo dice y ya no culpa a los lotes.
 
 ### Próximo
-La publicación del archivo de eventos. La conciliación v3 de este contrato y la comprobación de lotes en `comprobar.html` están construidas y dependen de él.
+El video y la publicación de la semana 3. La corrida de 14 días termina el 7 de enero de 2027 a las 03:00 UTC; recién entonces la conciliación v3 puede dar un veredicto sobre la corrida completa. Ese veredicto no mide los cortes: el del 27 de diciembre (3 h 42 min, sobre nuestro límite de 2 horas) está en [docs/I2-DELIVERABLE-2-EVIDENCE.md](docs/I2-DELIVERABLE-2-EVIDENCE.md).
 
 ## Instaward #2, semana 2 (21 al 27 de diciembre de 2026)
 

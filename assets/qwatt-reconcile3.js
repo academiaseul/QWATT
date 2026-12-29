@@ -387,7 +387,8 @@
       manifest: manifestText,
       segment: function (rel) { nFetched++; if (nFetched % 10 === 0) say('segments ' + nFetched); return ahead(rel); },
     });
-    if (headerText == null && manifestText == null) archive.problems.push('the archive was public since ' + config.archive_published + ' and is not at ' + base + ' now');
+    var gone = headerText == null && manifestText == null ? { since: config.archive_published, url: base } : null;   // public once, and now not there
+    if (gone) archive.problems.push('the archive was public since ' + config.archive_published + ' and is not at ' + base + ' now');
     var h = { accounts: {}, assets: {}, anchors: {} };
     if (config.demo) {
       say('snapshot');
@@ -423,7 +424,7 @@
       var sim = simulated[wanted[b][0]];
       sim.files[wanted[b][1]] = await get(joinUrl(sim.base, wanted[b][1] + '.json'), opt.timeoutMs);
     }
-    return { config: config, archive: archive, horizon: h, simulated: simulated, commit: pinned.commit, base: pinned.base, read_at: config.demo && config.now ? config.now : new Date().toISOString() };
+    return { config: config, archive: archive, archive_gone: gone, horizon: h, simulated: simulated, commit: pinned.commit, base: pinned.base, read_at: config.demo && config.now ? config.now : new Date().toISOString() };
   }
 
   /* == reconciling == */
@@ -682,7 +683,7 @@
 
     var checks = CHECKS.map(function (id) { return lines[id]; });
     var verdict = checks.some(function (x) { return x.state === 'broken'; }) ? 'BROKEN' : checks.some(function (x) { return x.state === 'pending'; }) ? 'PENDING' : 'RECONCILED';
-    return { verdict: verdict, checks: checks, sites: siteOut, assets: assetOut, demo: !!cfg.demo, contract: cfg.contract, read_at: input.read_at, commit: input.commit || null,
+    return { verdict: verdict, archive_gone: input.archive_gone || null, checks: checks, sites: siteOut, assets: assetOut, demo: !!cfg.demo, contract: cfg.contract, read_at: input.read_at, commit: input.commit || null,
       archive: { windows: ar.windows, events: ar.events.length, gaps: ar.gaps.length, head: ar.head, behind_s: behind, genesis_ledger: ar.header ? ar.header.genesis_ledger : null } };
   }
 

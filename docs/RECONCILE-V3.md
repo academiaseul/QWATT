@@ -4,7 +4,10 @@ Status (13 Dec 2026): **merged and deployed** to qwatt.org with PR #84 (`145dc77
 synthetic sets. Site-rule decision D-R5 approved by both founders on 13 Dec (Diego in his PR review, Jay in chat).
 
 **Update (27 Dec 2026):** the run config is written and named by the contract record (see "The published run" below).
-The event archive it points to is **not published yet**: until it is, the page gives no verdict for the real run.
+The event archive it points to was not published that day, so the page gave no verdict for the real run.
+
+**Update (29 Dec 2026):** the event archive has been **public** since 12:08:25 UTC, and the config says so (`archive_published`).
+The first verdict on the real run is PENDING, as expected while the run goes on (see "Tested and not tested").
 
 ## What it does
 `reconcile.html` gets a new section, «El contrato, contra los anclajes». In the browser it reads only public
@@ -64,7 +67,7 @@ The synthetic sets are in `evidence/demo/reconcile-v3/`. A third set, `proof/`, 
   an error with code `archive-not-published`. The page says nothing was reconciled, and shows neither RECONCILED nor
   BROKEN. (Before this change the same state read BROKEN.) An archive with only `archive.json` missing is BROKEN;
   with only `manifest.jsonl` missing it has no window yet, and is PENDING.
-- **When the archive goes public,** add `"archive_published": "<UTC date>"` to the config. From then on a missing archive
+- **Since the archive is public,** the config carries `"archive_published": "2026-12-29"` (UTC date). From then on a missing archive
   is BROKEN ("the archive was public since … and is not at … now"), not "not published".
 - **Expect PENDING while the run goes on.** The archive keeps whole one-hour windows, so the newest anchor is usually
   on Horizon before its accrual is archived. The `anchors` line then says "1 anchor … not accrued yet in the archive,
@@ -143,6 +146,14 @@ It writes `reconcile-v3-local.json` beside the rehearsal record, with the QWATT 
 refuses any other network.
 
 ## Tested and not tested
+- **Tested (29 Dec, the published archive):** the terminal script with the committed config, reading GitHub and Horizon testnet at
+  12:09 UTC (log commit `387ef9f`): PENDING, exit 3. 229 windows, 138 events, 0 gaps. Eleven lines ok, `anchors` pending with 1
+  anchor newer than the last window. Read again about once a minute from 12:46 to 13:07: PENDING; **RECONCILED** (exit 0, all twelve
+  lines, 230 windows, 139 events) in every reading from 12:55:00 to 13:01:43, after a new window was public and before the next
+  anchor; then PENDING again. In Chromium, 390 and 1280 px, ES and EN, `reconcile.html` gave the same verdicts and
+  numbers as the terminal, and `comprobar.html` matched statements A and C on the three steps. With the archive answered by
+  404, `reconcile.html` says BROKEN and why. In part of these runs the commit id came from GitHub's git refs, because the test
+  machine was refused by api.github.com. Not tested: qwatt.org after a deployment; other browsers.
 - **Tested (27 Dec, the published run):**
   - `ops/reconcile-v3.test.js`: 28 of 28. New: a missing archive is an error and never a verdict; the committed config is
     valid, on the published contract, with its batch files published by their hash; an anchor newer than the archive and one the
@@ -192,7 +203,7 @@ refuses any other network.
   - Site rules: 0 failures. Full `npm test` passes.
   - Playwright on a local server, desktop 1280 px and phone 390 px: the three buttons give CONCILIADO, ROTO
     and ROTO; ES/EN switching works; no horizontal scroll; no page errors.
-- **Not tested:**
+- **Not tested on 12 and 13 Dec** (the runs of 27 and 29 Dec above cover the first point):
   - anything on testnet: real testnet events, the testnet Horizon, the published archive on GitHub;
   - anchored sites on real data (the local run has only a simulated site, no relay services).
 - **Not checked by v3 (yet):**
@@ -206,7 +217,7 @@ refuses any other network.
    site, at `evidence/testnet/reconcile-v3/batches/<sha256>.json` (served by qwatt.org), not in
    `qwatt-verifier-log/<run>/batches/`. The files of flows A and C were published there on 23 Dec (PR #104), and
    both accruals were sent on 24 Dec 2026 ([`I2-DELIVERABLE-2-EVIDENCE.md`](I2-DELIVERABLE-2-EVIDENCE.md)). The
-   run's v3 config was written on 27 Dec ("The published run", above). The archive is still to be published.
+   run's v3 config was written on 27 Dec ("The published run", above). The archive was published on 29 Dec.
 2. Name it in `evidence/testnet/contract.json` (`ops/contract-record.js --reconcile-config`, `docs/CONTRACT-RECORD.md`).
    The page then offers it as the published run, and the proof page uses it. Done 27 Dec.
 3. Run it once from a founder's PC and record the verdict.

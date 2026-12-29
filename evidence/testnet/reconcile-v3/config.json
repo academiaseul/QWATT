@@ -3,6 +3,7 @@
  "note": "Stellar testnet, simulated data only.",
  "network_passphrase": "Test SDF Network ; September 2015",
  "archive": "https://raw.githubusercontent.com/academiaseul/qwatt-verifier-log/main/instaward2/events/",
+ "archive_published": "2026-12-29",
  "contract": "CDF2DG5BZPX2PNSJNVCAW7DZPFR6NV6WM5BKDUSY5Q5COGZBDIPDFTCF",
  "assets": [
   {

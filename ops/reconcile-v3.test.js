@@ -276,6 +276,8 @@ test('no archive at its URL is "not published": an error with its code, never a 
   /* once the config says the archive went public, the same absence is a fault */
   const c = JSON.parse(gone['config.json']); c.archive_published = '2026-12-28'; gone['config.json'] = JSON.stringify(c);
   const lost = await run(gone); eq(lost.verdict, 'BROKEN', 'public, then gone'); assert(lost.checks[0].notes.some((n) => /was public since 2026-12-28/.test(n)), lost.checks[0].notes.join());
+  eq(JSON.stringify(lost.archive_gone), JSON.stringify({ since: '2026-12-28', url: 'mem://x/events/' }), 'the report says the archive is gone, for the proof page');
+  eq((await run(filesOf())).archive_gone, null, 'an archive in its place');
   assert(R3.checkConfig({ ...c, archive_published: 'yes' }).join().includes('archive_published'), 'not a date');
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'r3-none-'));
   fs.writeFileSync(path.join(dir, 'config.json'), filesOf()['config.json']);

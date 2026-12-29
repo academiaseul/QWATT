@@ -30,7 +30,8 @@ update): a signature, a `sendTransaction` and a statement that is recorded on te
   type are read from the statement file. **Add an entry there for each new recorded statement.**
 - Step 3 uses the published v3 configuration by default (`docs/RECONCILE-V3.md`, "The published run"). A pasted published
   statement no longer runs on the example's configuration left by an earlier click.
-- The event archive is **not published yet**: until it is, step 3 says so and marks nothing as failed. Steps 1 and 2 work.
+- The event archive has been **public since 29 Dec 2026**, so step 3 runs on the real run. On 27 Dec it was not, and step 3 said so and
+  marked nothing as failed.
 - A read that fails (GitHub, Horizon or the RPC) shows "no result for now" and why, never a red cross. Red is only for a real
   mismatch.
 - Tested: `ops/comprobar.test.js` 17/17 (5 new: the list against the contract record, the statement files, the prepared
@@ -61,7 +62,7 @@ host, no new site-rule exception) and `proveStatement()` shows:
 - for each, that its anchor wrote the same batch fingerprint and running total, signed by the proposer and the
   verifier (or the stand-in pair), and the full v3 verdict of the archive.
 The example uses a synthetic archive in which the example statement is recorded (`evidence/demo/reconcile-v3/proof/`,
-made by `ops/test-fixtures/reconcile-v3.js`). The real deployment's configuration is published after the ceremony.
+made by `ops/test-fixtures/reconcile-v3.js`). The real deployment's configuration has been published since 27 Dec 2026 (see the update of 27 Dec above).
 Tested: `ops/reconcile-v3.test.js` (4 new cases: match, changed statement, wrong range/class/commitment, anchor
 mismatch, wrong signers, not archived yet, range past what was accrued), `ops/comprobar.test.js` (3 new), and a
 Chromium run against a local server (example, edited statement, another deployment's config, missing config,

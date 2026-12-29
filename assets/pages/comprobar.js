@@ -75,6 +75,8 @@
     noEngine: { es: 'El código de la conciliación v3 no cargó; recarga la página.', en: 'The reconciliation v3 code did not load; reload the page.' },
     bReading: { es: 'Leyendo el archivo de eventos y los anclajes… {w}', en: 'Reading the event archive and the anchors… {w}' },
     bNoArch: { es: '… AHORA NO HAY ARCHIVO DE EVENTOS PUBLICADO', en: '… THERE IS NO PUBLISHED EVENT ARCHIVE NOW' },
+    bGone: { es: '✗ EL ARCHIVO DE EVENTOS NO ESTÁ EN SU SITIO', en: '✗ THE EVENT ARCHIVE IS NOT IN ITS PLACE' },
+    bGoneWhy: { es: 'El archivo de eventos del contrato era público desde el {d} y ahora no está en {u}. No se comprobó ningún lote: el problema es del archivo, no de la constancia. Los pasos 1 y 2 no lo necesitan.', en: 'The contract\'s event archive was public since {d} and is not at {u} now. No batch was checked: the problem is the archive, not the statement. Steps 1 and 2 do not need it.' },
     bNoArchWhy: { es: 'Este paso necesita el archivo de eventos del contrato, y ahora no hay ninguno en {u}. No se comprobó ningún lote: esto no es un fallo de la constancia. Los pasos 1 y 2 no lo necesitan.', en: 'This step needs the contract\'s event archive, and there is none at {u} now. No batch was checked: this is not a failure of the statement. Steps 1 and 2 do not need it.' },
     bLimited: { es: 'Un servidor público rechazó la lectura por ahora, casi siempre por demasiadas lecturas seguidas desde tu conexión ({m}). No es un fallo de la constancia: espera unos minutos y vuelve a intentarlo.', en: 'A public server refused the read for now, usually because of too many reads in a row from your connection ({m}). This is not a failure of the statement: wait a few minutes and try again.' },
     wArchive: { es: 'eventos', en: 'events' },
@@ -250,6 +252,7 @@
     }).then(function (rep) {
       if (!rep || st !== asked) return;
       if (!isExample && (rep.demo || CT.judge(info, rep.contract) !== 'ok')) { out.innerHTML = verdict(false, T.cfgOther) + row(false, T.runOther, { c: String(rep.contract || '—') }); return; }
+      if (rep.archive_gone) { out.innerHTML = verdict(false, T.bGone) + row(false, T.bGoneWhy, { d: rep.archive_gone.since, u: rep.archive_gone.url }); return; }
       var p = R3.proveStatement(rep, asked.args), html = [];
       var head = p.state === 'ok' ? verdict(true, p.simulated ? T.bOkSim : T.bOk) : p.state === 'pending' ? verdict(null, T.bWait) : verdict(false, p.state === 'other-site' ? T.bOther : T.bBad);
       if (rep.demo) html.push('<p class="qp-demo">' + pair(T.demo) + '</p>');
