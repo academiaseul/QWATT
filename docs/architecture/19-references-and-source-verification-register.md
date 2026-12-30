@@ -361,13 +361,13 @@ One table per stream, in the order of the stream's own identifiers. "Cited in" g
 
 | ID | Source | Publisher | URL | Publication date (as recorded) | Verified | Retrieval status | Cited in |
 |---|---|---|---|---|---|---|---|
-| `R1:F1` | Balance Legislativo, Ley 21.719 | Biblioteca del Congreso Nacional (BCN) | <https://www.bcn.cl/balance-legislativo/detalle/ficha_LEY_21719_2024-12-13> | law 2024-12-13 | 2026-12-30 | FETCHED (through the page's data service) | 03, 11 |
+| `R1:F1` | Balance Legislativo, Ley 21.719 | Biblioteca del Congreso Nacional (BCN) | <https://www.bcn.cl/balance-legislativo/detalle/ficha_LEY_21719_2024-12-13> | law 2024-12-13 | 2026-12-30 | FETCHED (through the page's data service) | 03, 05a, 11, 13 |
 | `R1:F2` | Balance Legislativo, Ley 21.721 | BCN | <https://www.bcn.cl/api-servicios-hfc/servicio/ObtenerInformePublicadoPorUriFrontend?uri=ficha_LEY_21721_2024-12-27> | law 2024-12-27 | 2026-12-30 | FETCHED | 03 |
 | `R1:F3` | Balance Legislativo, Ley 21.804 | BCN | <https://www.bcn.cl/api-servicios-hfc/servicio/ObtenerInformePublicadoPorUriFrontend?uri=ficha_LEY_21804_2026-02-13> | law 2026-02-13 | 2026-12-30 | FETCHED | 03 |
 | `R1:F4` | Balance Legislativo, Ley 21.667 | BCN | <https://www.bcn.cl/api-servicios-hfc/servicio/ObtenerInformePublicadoPorUriFrontend?uri=ficha_LEY_21667_2024-04-30> | law 2024-04-30 | 2026-12-30 | FETCHED | 03 |
 | `R1:F5` | Ley Fácil guide on residential renewable generation | BCN | <https://www.bcn.cl/api-leyfacil/servicio/ObtenerGuiaPublicadaHTML?uri=incentivos-a-la-generacion-electrica-residencial-a-partir-de-energias-renovables-no-convencionales> | TO VERIFY | 2026-12-30 | FETCHED | 03 |
-| `R1:F6` | LGSE article files 72-2, 72-3, 72-8, 72-19, 139 bis, 147, 149, 149 bis to quinquies, 150 bis, 150 ter, 212-1, 225 (same folder) | lexifina/chile-law on GitHub; third-party mirror of BCN LeyChile idNorma 258171 | <https://raw.githubusercontent.com/lexifina/chile-law/main/otras/ley-general-servicios-electricos/art-150-bis.md> | mirror: latest in force 2026-07-31 | 2026-12-30 | FETCHED (third-party mirror) | 03, 04, 06, 06a, 08, 11, 12 |
-| `R1:F7` | Ley 19.628, current text, arts. 2, 4, 6, 12, 23 | lexifina/chile-law; mirror of BCN idNorma 141599 | <https://raw.githubusercontent.com/lexifina/chile-law/main/leyes/ley-19628/art-002.md> | mirror: latest in force 2023-05-09 | 2026-12-30 | FETCHED (third-party mirror) | 03, 04, 11 |
+| `R1:F6` | LGSE article files 72-2, 72-3, 72-8, 72-19, 139 bis, 147, 149, 149 bis to quinquies, 150 bis, 150 ter, 212-1, 225 (same folder) | lexifina/chile-law on GitHub; third-party mirror of BCN LeyChile idNorma 258171 | <https://raw.githubusercontent.com/lexifina/chile-law/main/otras/ley-general-servicios-electricos/art-150-bis.md> | mirror: latest in force 2026-07-31 | 2026-12-30 | FETCHED (third-party mirror) | 03, 04, 06, 06a, 08, 11, 12, 13 |
+| `R1:F7` | Ley 19.628, current text, arts. 2, 4, 6, 12, 23 | lexifina/chile-law; mirror of BCN idNorma 141599 | <https://raw.githubusercontent.com/lexifina/chile-law/main/leyes/ley-19628/art-002.md> | mirror: latest in force 2023-05-09 | 2026-12-30 | FETCHED (third-party mirror) | 03, 04, 05a, 11, 13 |
 | `R1:F8` | Ley 19.628 as amended by Ley 21.719, arts. 2, 7, 15 ter, 27, 28, 30, 35 | lexifina/chile-law, branch "futuro" | <https://raw.githubusercontent.com/lexifina/chile-law/futuro/leyes/ley-19628/art-035.md> | version labelled 2026-12-01, generated before Ley 21.855 | 2026-12-30 | FETCHED (third-party mirror) | 03 |
 | `R1:F9` | Index of laws and version dates (versions.json and laws.csv) | lexifina/chile-law | <https://raw.githubusercontent.com/lexifina/chile-law/main/data/versions.json> | undated | 2026-12-30 | FETCHED (third-party mirror) | 03 |
 | `R1:F10` | Ley 20.257 | legalize-dev/legalize-cl on GitHub; mirror of BCN idNorma 270212 | <https://raw.githubusercontent.com/legalize-dev/legalize-cl/main/cl/CL-270212.md> | 2008-04-01 | 2026-12-30 | FETCHED (third-party mirror) | 03, 08 |
@@ -378,7 +378,7 @@ One table per stream, in the order of the stream's own identifiers. "Cited in" g
 | `R1:F15` | Ley 21.804 | legalize-dev/legalize-cl | <https://raw.githubusercontent.com/legalize-dev/legalize-cl/main/cl/CL-1221363.md> | 2026-02-13 | 2026-12-30 | FETCHED (third-party mirror) | — |
 | `R1:F16` | Ley 20.936 | legalize-dev/legalize-cl | <https://raw.githubusercontent.com/legalize-dev/legalize-cl/main/cl/CL-1092695.md> | 2016-07-20 | 2026-12-30 | FETCHED (third-party mirror) | 03 |
 | `R1:F17` | Ley 21.719, original text (copy lacks the Agency and sanction articles) | legalize-dev/legalize-cl | <https://raw.githubusercontent.com/legalize-dev/legalize-cl/main/cl/CL-1209272.md> | 2024-12-13 | 2026-12-30 | FETCHED (third-party mirror, incomplete) | 11 |
-| `R1:F18` | Catalogue of CEN APIs | Schuchhardt/curtailment-cl on GitHub (third party) | <https://raw.githubusercontent.com/Schuchhardt/curtailment-cl/main/docs/API_CATALOGUE.md> | states checks made 2026-12-27 | 2026-12-30 | FETCHED (third party) | 03, 06, 12 |
+| `R1:F18` | Catalogue of CEN APIs | Schuchhardt/curtailment-cl on GitHub (third party) | <https://raw.githubusercontent.com/Schuchhardt/curtailment-cl/main/docs/API_CATALOGUE.md> | states checks made 2026-12-27 | 2026-12-30 | FETCHED (third party) | 03, 05, 06, 12, 13 |
 | `R1:F19` | Chile parser for the CEN SIP API | electricitymaps-contrib on GitHub (third party) | <https://raw.githubusercontent.com/electricitymaps/electricitymaps-contrib/master/electricitymap/contrib/parsers/CL.py> | undated | 2026-12-30 | FETCHED (third party) | 03, 06, 06a, 12 |
 | `R1:F20` | "Obligaciones de un PMGD ante el Coordinador" | Just Dev It, blog source on GitHub (third party) | <https://raw.githubusercontent.com/macanepa/Just-Dev-It-Landing-Page/main/blog/obligaciones-informacion-pmgd-coordinador/index.html> | 2026-12-11 | 2026-12-30 | FETCHED (third party) | 03, 06, 06a |
 | `R1:L1` | QWATT README, lines 3, 15, 36 | QWATT repository (local) | `QWATT:README.md` | working copy | 2026-12-30 | FETCHED (local file) | — |
@@ -391,7 +391,7 @@ One table per stream, in the order of the stream's own identifiers. "Cited in" g
 | `R1:S4` | News: bill sent to the Senate | Ministerio de Energía | <https://energia.gob.cl/node/23456> | 2023 (TO VERIFY) | 2026-12-30 | SNIPPET | — |
 | `R1:S5` | DS 57/2019, distributed generation for self-consumption | BCN LeyChile | <https://www.bcn.cl/leychile/navegar?idNorma=1149788> | DO 2020-09-24 | 2026-12-30 | SNIPPET | 03 |
 | `R1:S6` | Norma Técnica Netbilling 2019 | CNE | <https://www.cne.cl/wp-content/uploads/2020/08/Norma-Técnica-Netbilling-2019.pdf> | 2019 | 2026-12-30 | SNIPPET | 03 |
-| `R1:S7` | TE4 declaration procedure | ChileAtiende | <https://www.chileatiende.gob.cl/fichas/48597-declaracion-de-puesta-en-servicio-de-generadoras-residenciales-te4> | TO VERIFY | 2026-12-30 | SNIPPET | 03, 04, 06a, 08, 11 |
+| `R1:S7` | TE4 declaration procedure | ChileAtiende | <https://www.chileatiende.gob.cl/fichas/48597-declaracion-de-puesta-en-servicio-de-generadoras-residenciales-te4> | TO VERIFY | 2026-12-30 | SNIPPET | 03, 04, 06a, 08, 11, 13 |
 | `R1:S8` | SEC Resolución Exenta 29.787 | BCN LeyChile | <https://www.bcn.cl/leychile/navegar?idNorma=1211260> | DO 2025-02-20 (reported) | 2026-12-30 | SNIPPET | 03 |
 | `R1:S9` | Net billing reaches 466 MW | Reporte Minero | <https://www.reporteminero.cl/noticia/energias-limpias/2026/04/net-billing-chile-466-mw-crecimiento> | 2026-04 | 2026-12-30 | SNIPPET | 03, 04 |
 | `R1:S10` | Ruta Energética 2026–2030 (Resolución 45 exenta) | BCN LeyChile | <https://www.bcn.cl/leychile/navegar?idNorma=1225701> | DO 2026-07-02 | 2026-12-30 | SNIPPET | 03 |
@@ -405,7 +405,7 @@ One table per stream, in the order of the stream's own identifiers. "Cited in" g
 | `R1:S18` | Norma Técnica de Coordinación y Operación del SEN | CNE | <https://www.cne.cl/wp-content/uploads/2021/08/NT-de-Coordinacion-y-Operacion-del-SEN.pdf> | 2021 | 2026-12-30 | SNIPPET | 03 |
 | `R1:S19` | Uso API SIP v2.0 | CEN | <https://www.coordinador.cl/wp-content/uploads/2023/11/Uso_Api_SIP__Sistema_Informacion_Publica_-v2.0.pdf> | 2023 (TO VERIFY) | 2026-12-30 | SNIPPET | 03, 12 |
 | `R1:S20` | Press on CEN's 2025 public account | Redimin | <https://www.redimin.cl/coordinador-electrico-reporta-531-de-capacidad-ernc-y-record-de-303-conexiones-aprobadas-en-2025> | 2026-05 | 2026-12-30 | SNIPPET | 03 |
-| `R1:S21` | Guía del usuario RENOVA | CEN | <https://www.coordinador.cl/wp-content/uploads/2024/03/B43-DIN-GUA10-Guia-del-usuario-RENOVA-2023-05-18.pdf> | 2023-05-18 | 2026-12-30 | SNIPPET | 11 |
+| `R1:S21` | Guía del usuario RENOVA | CEN | <https://www.coordinador.cl/wp-content/uploads/2024/03/B43-DIN-GUA10-Guia-del-usuario-RENOVA-2023-05-18.pdf> | 2023-05-18 | 2026-12-30 | SNIPPET | 05, 11 |
 | `R1:S22` | Transición energética y el rol de RENOVA | CEN | <https://www.coordinador.cl/wp-content/uploads/2026/03/2026-03-04-TRANSICION-ENERGETICA-Y-TRAZABILIDAD-DE-LA-ENERGIA-RENOVABLE.pdf> | 2026-03-04 | 2026-12-30 | SNIPPET | — |
 | `R1:S23` | Press on RENOVA launch | Minería Chilena (MCH) | <https://www.mch.cl/coordinador-electrico-puso-en-marcha-al-registro-nacional-de-energias-renovables/> | 2021-04 | 2026-12-30 | SNIPPET | — |
 | `R1:S24` | Press on a generator certifying with I-REC and RENOVA | Reporte Minero | <https://www.reporteminero.cl/noticia/noticias/2026/06/empresas-certifican-energia-renovable-colbun-crecen-45-por-ciento-dos-anos> | 2026-06 | 2026-12-30 | SNIPPET | 08 |
@@ -420,10 +420,10 @@ One table per stream, in the order of the stream's own identifiers. "Cited in" g
 | `R1:S33` | Reglamento de la Red Nacional de Metrología | INN | <https://www.inn.cl/media/s3jhinyy/reglamento-281-rnm-2026-v-ucs.pdf> | 2026 | 2026-12-30 | SNIPPET | 03, 11 |
 | `R1:S34` | Resolution lowering the free-customer threshold | BCN LeyChile | <https://www.bcn.cl/leychile/navegar?idNorma=1209158> | DO 2024-12-09 | 2026-12-30 | SNIPPET | 03 |
 | `R1:S35` | Ley 21.833 | BCN LeyChile | <https://www.bcn.cl/leychile/navegar?idLey=21833> | 2026-07-31 | 2026-12-30 | SNIPPET | 03 |
-| `R1:S36` | Ley 21.855 | BCN LeyChile | <https://www.bcn.cl/leychile/navegar?idLey=21855> | 2026-11-23 | 2026-12-30 | SNIPPET | 03, 08, 11 |
-| `R1:S37` | Note on the postponement to October 2027 | Garrigues | <https://www.garrigues.com/es_ES/noticia/chile-aplaza-octubre-2027-entrada-vigencia-nueva-ley-proteccion-datos-personales-modifica> | 2026-11 | 2026-12-30 | SNIPPET | 03, 11 |
+| `R1:S36` | Ley 21.855 | BCN LeyChile | <https://www.bcn.cl/leychile/navegar?idLey=21855> | 2026-11-23 | 2026-12-30 | SNIPPET | 03, 05a, 08, 10, 11, 13 |
+| `R1:S37` | Note on the postponement to October 2027 | Garrigues | <https://www.garrigues.com/es_ES/noticia/chile-aplaza-octubre-2027-entrada-vigencia-nueva-ley-proteccion-datos-personales-modifica> | 2026-11 | 2026-12-30 | SNIPPET | 03, 05a, 10, 11, 13 |
 | `R1:S38` | Note on the proposal of five councillors | Garrigues | <https://www.garrigues.com/es_ES/noticia/chile-presidente-republica-propone-senado-cinco-primeros-consejeros-agencia-proteccion> | 2026-12 | 2026-12-30 | SNIPPET | 03 |
-| `R1:S39` | API portal, Medidas service documentation (link seen in F20; page not opened) | CEN | <https://portal.api.coordinador.cl/documentacion?service=medidas> | TO VERIFY | 2026-12-30 | SNIPPET | 03, 06, 12 |
+| `R1:S39` | API portal, Medidas service documentation (link seen in F20; page not opened) | CEN | <https://portal.api.coordinador.cl/documentacion?service=medidas> | TO VERIFY | 2026-12-30 | SNIPPET | 03, 05, 06, 12 |
 | `R1:S40` | INN accreditation under NCh-ISO/IEC 17025; designated laboratory for electrical quantities at Universidad de Concepción | INN documents named in a search summary | not recorded | — | 2026-12-30 | SNIPPET (source URL not recorded; TO VERIFY at INN) | 03, 04, 11 |
 | `R1:S41` | SEC charges against a distributor over meters | Emol | <https://www.emol.com/noticias/Economia/2026/09/14/1211440/sec-formula-cargo-enel.html> | 2026-09-14 | 2026-12-30 | SNIPPET | 03 |
 
@@ -535,9 +535,9 @@ One table per stream, in the order of the stream's own identifiers. "Cited in" g
 | `R3:S3` | Platform Operators | I-TRACK Foundation | <https://www.trackingstandard.org/platform-operators/> | Fees effective 1 Jan 2026 | 2026-12-30 | SNIPPET | 03a, 04, 12 |
 | `R3:S4` | Accreditation Process | I-TRACK Foundation | <https://www.trackingstandard.org/accreditation-process/> | TO VERIFY | 2026-12-30 | SNIPPET | 03a, 04 |
 | `R3:S5` | Accredited Entities | I-TRACK Foundation | <https://www.trackingstandard.org/accredited-entities/> | TO VERIFY | 2026-12-30 | SNIPPET | 03a |
-| `R3:S6` | Product Code for Electricity | I-TRACK Foundation | <https://www.trackingstandard.org/product-code/electricity/> | TO VERIFY | 2026-12-30 | SNIPPET | 03a, 04, 11, 12 |
+| `R3:S6` | Product Code for Electricity | I-TRACK Foundation | <https://www.trackingstandard.org/product-code/electricity/> | TO VERIFY | 2026-12-30 | SNIPPET | 03a, 04, 05, 11, 12 |
 | `R3:S7` | FAQ | I-TRACK Foundation | <https://www.trackingstandard.org/faq/> | TO VERIFY | 2026-12-30 | SNIPPET | 03a |
-| `R3:S8` | Issuers | I-TRACK Foundation | <https://www.trackingstandard.org/issuers/> | TO VERIFY | 2026-12-30 | SNIPPET | 03a, 04, 11 |
+| `R3:S8` | Issuers | I-TRACK Foundation | <https://www.trackingstandard.org/issuers/> | TO VERIFY | 2026-12-30 | SNIPPET | 03a, 04, 05, 11, 13 |
 | `R3:S9` | I-TRACK Foundation Newsletter 2026 Q3 | I-TRACK Foundation | <https://www.trackingstandard.org/wp-content/uploads/The-I-TRACK-Foundation-Newsletter-2026-Q3.pdf> | Q3 2026 | 2026-12-30 | SNIPPET | — |
 | `R3:S10` | Guidance on API use and Platform Accreditation (only title and date seen) | I-TRACK Foundation | <https://www.trackingstandard.org/resource/guidance-on-api-use-and-platform-accreditation/> | Updated 30 Jan 2026 | 2026-12-30 | SNIPPET | 03a, 12 |
 | `R3:S11` | Preliminary report for integration with Evident Registry (GaiaSwap) | I-TRACK Foundation | <https://www.trackingstandard.org/wp-content/uploads/GaiaSwap-Report-for-Platforms-and-Platform-Operators-Oct-2025-Public.pdf> | Oct 2025 | 2026-12-30 | SNIPPET | 03a, 08, 12 |
@@ -548,7 +548,7 @@ One table per stream, in the order of the stream's own identifiers. "Cited in" g
 | `R3:S15b` | The I-REC Standard endorses EnergyTag's Granular Certificates Scheme Standard | I-TRACK Foundation | <https://www.trackingstandard.org/the-i-rec-standard-supports-energytags-new-granual-certificates-scheme-standard/> | TO VERIFY | 2026-12-30 | SNIPPET | 03a |
 | `R3:S16` | Chile approved for I-TRACK(G) issuance | I-TRACK Foundation | <https://www.trackingstandard.org/chile-approved-for-i-trackg-issuance/> | 30 Nov 2026 | 2026-12-30 | SNIPPET | — |
 | `R3:S16b` | I-TRACK's new framework could unlock cross-border clean power trade (secondary source) | Ecohz | <https://www.ecohz.com/blog/itrak-cross-border-electricity-trade> | TO VERIFY | 2026-12-30 | SNIPPET | 03a |
-| `R3:S17` | I-REC Code for Electricity v1.13 | Evident Ev Limited (Xpansiv) | <https://www.xpansiv.com/wp-content/uploads/2026/07/Evident-I-RECCodeForElectricity-v1.13.pdf> | 12 Jun 2025 | 2026-12-30 | SNIPPET | 03, 03a, 04, 06, 08, 11, 12 |
+| `R3:S17` | I-REC Code for Electricity v1.13 | Evident Ev Limited (Xpansiv) | <https://www.xpansiv.com/wp-content/uploads/2026/07/Evident-I-RECCodeForElectricity-v1.13.pdf> | 12 Jun 2025 | 2026-12-30 | SNIPPET | 03, 03a, 04, 06, 08, 11, 12, 13 |
 | `R3:S18` | I-REC Code for Electricity v1.11 (superseded) | Evident | <https://www.trackingstandard.org/wp-content/uploads/Evident-I-RECCodeForElectricity-v1.11-2.pdf> | 10 Oct 2022 | 2026-12-30 | SNIPPET | 03a, 06, 08 |
 | `R3:S19` | SF-04 Issue Request v1.2.1 | Evident / Xpansiv | <https://www.xpansiv.com/wp-content/uploads/2026/10/SF-04-Issue-Request.pdf> | 21 Nov 2025 | 2026-12-30 | SNIPPET | 03a, 04, 06, 07, 08, 12 |
 | `R3:S20` | SF-02 Production Facility Registration v1.4.1 | Evident / Xpansiv | <https://www.xpansiv.com/wp-content/uploads/2026/10/SF-02-Production-Facility-Registration.pdf> | 21 Nov 2025 | 2026-12-30 | SNIPPET | 03a, 04, 08, 12 |
@@ -558,7 +558,7 @@ One table per stream, in the order of the stream's own identifiers. "Cited in" g
 | `R3:S24` | Fee Structure I-REC(E) 2026, v2.4 | Evident | <https://www.trackingstandard.org/wp-content/uploads/Fee-structure-2026_v2.4.pdf> | TO VERIFY | 2026-12-30 | SNIPPET | 03a |
 | `R3:S25` | Xpansiv Announces Acquisition of Evident | Xpansiv | <https://www.xpansiv.com/news/xpansiv-announces-acquisition-of-evident-to-strengthen-global-renewable-energy-markets> | Nov 2025 | 2026-12-30 | SNIPPET | 03a, 11 |
 | `R3:S26` | I-REC FAQ | Santiago Climate Exchange (SCX) | <https://www.scx.cl/web/en/faq-irec/> | TO VERIFY | 2026-12-30 | SNIPPET | 03a |
-| `R3:S27` | IREC Internacional | SCX | <https://www.scx.cl/web/en/irec-international-standard-2/> | TO VERIFY | 2026-12-30 | SNIPPET | 03a, 11 |
+| `R3:S27` | IREC Internacional | SCX | <https://www.scx.cl/web/en/irec-international-standard-2/> | TO VERIFY | 2026-12-30 | SNIPPET | 03a, 05, 11, 13 |
 | `R3:S28` | Granular Energy GC Scheme Protocol | Granular Energy (hosted by EnergyTag) | <https://energytag.org/wp-content/uploads/2026/08/260708_Granular-Energy-GC-Scheme-Protocol.pdf> | 2026 | 2026-12-30 | SNIPPET | 03a, 12 |
 | `R3:S29` | FAQ | EnergyTag | <https://energytag.org/faq/> | TO VERIFY | 2026-12-30 | SNIPPET | — |
 | `R3:S30` | Directive (EU) 2023/2413 | EUR-Lex | <https://eur-lex.europa.eu/eli/dir/2023/2413/oj/eng> | 31 Oct 2023 (per one secondary source) | 2026-12-30 | SNIPPET | 03, 03a, 11 |
@@ -724,21 +724,21 @@ One table per stream, in the order of the stream's own identifiers. "Cited in" g
 
 | ID | Source | Publisher | URL | Publication date (as recorded) | Verified | Retrieval status | Cited in |
 |---|---|---|---|---|---|---|---|
-| `R5:F1` | OCMF – Open Charge Metering Format (English) | S.A.F.E. e.V. | <https://raw.githubusercontent.com/SAFE-eV/OCMF-Open-Charge-Metering-Format/master/OCMF-en.md> | v1.4.1, 2025-01-15 | 2026-12-30 | FETCHED | 03, 03a, 06, 06a, 09 |
-| `R5:F2` | SunSpec information models (model_1, 3, 4, 8, 9, 203, 302, 701, 714) | SunSpec Alliance | <https://raw.githubusercontent.com/sunspec/models/master/json/model_203.json> | TO VERIFY | 2026-12-30 | FETCHED | 03, 03a, 06, 06a, 09 |
-| `R5:F3` | PZEM-003/017 DC communication module manual | Manufacturer not named in the document (copy in a third-party repository) | <https://raw.githubusercontent.com/vortigont/pzem-edl/main/docs/PZEM-003-Manual.pdf> | undated | 2026-12-30 | FETCHED | 02, 03a, 06, 06a |
+| `R5:F1` | OCMF – Open Charge Metering Format (English) | S.A.F.E. e.V. | <https://raw.githubusercontent.com/SAFE-eV/OCMF-Open-Charge-Metering-Format/master/OCMF-en.md> | v1.4.1, 2025-01-15 | 2026-12-30 | FETCHED | 03, 03a, 06, 06a, 09, 10 |
+| `R5:F2` | SunSpec information models (model_1, 3, 4, 8, 9, 203, 302, 701, 714) | SunSpec Alliance | <https://raw.githubusercontent.com/sunspec/models/master/json/model_203.json> | TO VERIFY | 2026-12-30 | FETCHED | 03, 03a, 06, 06a, 09, 10 |
+| `R5:F3` | PZEM-003/017 DC communication module manual | Manufacturer not named in the document (copy in a third-party repository) | <https://raw.githubusercontent.com/vortigont/pzem-edl/main/docs/PZEM-003-Manual.pdf> | undated | 2026-12-30 | FETCHED | 02, 03a, 05, 06, 06a, 10, 13 |
 | `R5:F4` | Generation upload format (help page) | M-RETS | <https://raw.githubusercontent.com/mrets/Help/master/generation_upload_format.md> | undated | 2026-12-30 | FETCHED | 03a, 06, 06a |
 | `R5:M1` | IEC 61724-1:2021 energy-meter class per monitoring class | (memory) | — | — | not verified | MEMORY | 03a |
 | `R5:M2` | Meaning of class index as percentage error limit; MID conformity modules; OIML-CS | (memory) | — | — | not verified | MEMORY | 03a, 06 |
 | `R5:M3` | German statutes behind Eichrecht and smart meter gateways; PTB time-accuracy figure | (memory) | — | — | not verified | MEMORY | 03a |
 | `R5:M4` | Clamp-CT class statements; IEC 62443 certification schemes | (memory) | — | — | not verified | MEMORY | 03a, 06 |
-| `R5:S01` | IEC 62053-21:2020 | IEC | <https://webstore.iec.ch/en/publication/28660> | 2020-06 | 2026-12-30 | SNIPPET | 03a, 06 |
-| `R5:S02` | IEC 62053-22:2020 | IEC | <https://webstore.iec.ch/en/publication/29987> | 2020 | 2026-12-30 | SNIPPET | 03, 03a, 06 |
+| `R5:S01` | IEC 62053-21:2020 | IEC | <https://webstore.iec.ch/en/publication/28660> | 2020-06 | 2026-12-30 | SNIPPET | 03a, 06, 13 |
+| `R5:S02` | IEC 62053-22:2020 | IEC | <https://webstore.iec.ch/en/publication/29987> | 2020 | 2026-12-30 | SNIPPET | 03, 03a, 06, 13 |
 | `R5:S03` | IEC 62053-23:2020 | IEC | <https://webstore.iec.ch/en/publication/29239> | 2020 | 2026-12-30 | SNIPPET | 03a |
 | `R5:S04` | IEC 62053-24:2020 | IEC | <https://webstore.iec.ch/en/publication/34533> | 2020-06 | 2026-12-30 | SNIPPET | 03a |
 | `R5:S05` | IEC 62052-11:2020 | IEC | <https://webstore.iec.ch/en/publication/28212> | 2020-06 | 2026-12-30 | SNIPPET | 03, 03a |
 | `R5:S06` | EVS-EN IEC 62052-11:2021+A11:2022 | EVS | <https://www.evs.ee/en/evs-en-iec-62052-11-2021-a11-2022-consolidated> | 2022 | 2026-12-30 | SNIPPET | 03a |
-| `R5:S07` | IEC 62053-41:2021 | IEC | <https://webstore.iec.ch/en/publication/32643> | 2021-06-15 | 2026-12-30 | SNIPPET | 03a, 06 |
+| `R5:S07` | IEC 62053-41:2021 | IEC | <https://webstore.iec.ch/en/publication/32643> | 2021-06-15 | 2026-12-30 | SNIPPET | 03a, 06, 13 |
 | `R5:S08` | IEC 62054-21:2004 | IEC | <https://webstore.iec.ch/publication/6390> | 2004 (+AMD1:2017) | 2026-12-30 | SNIPPET | — |
 | `R5:S09` | IEC 61869-1:2023 | IEC | <https://webstore.iec.ch/en/publication/34049> | 2023-06 | 2026-12-30 | SNIPPET | 03, 03a |
 | `R5:S10` | IEC 61869-2:2012 | IEC (iTeh listing) | <https://standards.iteh.ai/catalog/standards/iec/22825143-3f87-4234-a841-e778bd57dbe9/iec-61869-2-2012> | 2012 | 2026-12-30 | SNIPPET | 03, 03a, 06 |
@@ -763,17 +763,17 @@ One table per stream, in the order of the stream's own identifiers. "Cited in" g
 | `R5:S29` | Excerpts, DLMS Green Book Ed. 12 | DLMS User Association | <https://www.dlms.com/wp-content/uploads/2025/06/Excerpts-DLMS-Green-Book-Ed-12-v1.0.pdf> | 2025 | 2026-12-30 | SNIPPET | 03a, 06 |
 | `R5:S30` | IEC 62056-5-3:2023 | AFNOR listing | <https://www.boutique.afnor.org/en-gb/standard/iec-62056532023//xs144259/351847> | 2023 | 2026-12-30 | SNIPPET | 03, 03a, 06 |
 | `R5:S31` | Gurux.DLMS.Secure | Gurux | <https://www.gurux.fi/Gurux.DLMS.Secure> | TO VERIFY | 2026-12-30 | SNIPPET | 03a |
-| `R5:S32` | MODBUS/TCP Security v3.6 | Modbus Organization | <https://www.modbus.org/docs/MB-TCP-Security-v36_2021-07-30.pdf> | 2021-07-30 | 2026-12-30 | SNIPPET | 03, 03a, 06, 06a, 09 |
+| `R5:S32` | MODBUS/TCP Security v3.6 | Modbus Organization | <https://www.modbus.org/docs/MB-TCP-Security-v36_2021-07-30.pdf> | 2021-07-30 | 2026-12-30 | SNIPPET | 03, 03a, 05, 05a, 06, 06a, 09, 10 |
 | `R5:S33` | Specifications and implementation guides | Modbus Organization | <https://modbus.org/modbus-specifications> | TO VERIFY | 2026-12-30 | SNIPPET | 03a |
-| `R5:S34` | Security Protocol for Modbus Serial Link (individual draft -06) | IETF datatracker | <https://datatracker.ietf.org/doc/html/draft-liu-iotops-modbus-seriallink-sec-spec-06> | 2025-12 | 2026-12-30 | SNIPPET | 03a, 06 |
+| `R5:S34` | Security Protocol for Modbus Serial Link (individual draft -06) | IETF datatracker | <https://datatracker.ietf.org/doc/html/draft-liu-iotops-modbus-seriallink-sec-spec-06> | 2025-12 | 2026-12-30 | SNIPPET | 03a, 06, 10 |
 | `R5:S35` | Secure SunSpec Modbus: a familiar interface ready for a new reality | SunSpec Alliance | <https://sunspec.org/secure-sunspec-modbus-a-familiar-interface-ready-for-a-new-reality/> | 2026 | 2026-12-30 | SNIPPET | 03a |
 | `R5:S36` | Recommendations for Data-in-Transit Requirements for Securing DER Communications | Sandia / OSTI | <https://www.osti.gov/biblio/1813646> | TO VERIFY | 2026-12-30 | SNIPPET | 03a |
 | `R5:S37` | IEC 62351-3:2023 | IEC | <https://webstore.iec.ch/en/publication/68410> | 2023 | 2026-12-30 | SNIPPET | 03, 03a |
 | `R5:S38` | IEC TS 60870-5-7:2025 | IEC | <https://webstore.iec.ch/en/publication/87773> | 2025-03 | 2026-12-30 | SNIPPET | 03, 03a |
 | `R5:S39` | IEC 61850-7-420:2021 | IEC | <https://webstore.iec.ch/en/publication/34384> | 2021 | 2026-12-30 | SNIPPET | 03, 03a, 06 |
 | `R5:S40` | OPC UA Part 2, section 4.8 | OPC Foundation | <https://reference.opcfoundation.org/Core/Part2/4.8> | TO VERIFY | 2026-12-30 | SNIPPET | 03a, 06 |
-| `R5:S41` | IEC 62443-4-2 | IEC | <https://webstore.iec.ch/en/publication/34421> | 2019 | 2026-12-30 | SNIPPET | 03, 03a |
-| `R5:S42` | Update to ISA/IEC 62443 series (press release) | ISA | <https://www.isa.org/news-press-releases/2025/december/update-to-isa-iec-62443-series-includes-guidance-o> | 2025-12 | 2026-12-30 | SNIPPET | 03a |
+| `R5:S41` | IEC 62443-4-2 | IEC | <https://webstore.iec.ch/en/publication/34421> | 2019 | 2026-12-30 | SNIPPET | 03, 03a, 10 |
+| `R5:S42` | Update to ISA/IEC 62443 series (press release) | ISA | <https://www.isa.org/news-press-releases/2025/december/update-to-isa-iec-62443-series-includes-guidance-o> | 2025-12 | 2026-12-30 | SNIPPET | 03a, 10 |
 | `R5:S43` | NIST SP 800-82 Rev. 3 | NIST | <https://csrc.nist.gov/pubs/sp/800/82/r3/final> | 2023-09-28 | 2026-12-30 | SNIPPET | 03, 03a |
 | `R5:S44` | NIST SP 800-82 Rev. 4 (initial public draft) | NIST | <https://csrc.nist.gov/pubs/sp/800/82/r4/ipd> | 2026-09-21 | 2026-12-30 | SNIPPET | 03a |
 | `R5:S45` | NIST IR 8259A | NIST | <https://csrc.nist.gov/pubs/ir/8259/a/final> | 2020-05 | 2026-12-30 | SNIPPET | 03a |
@@ -781,8 +781,8 @@ One table per stream, in the order of the stream's own identifiers. "Cited in" g
 | `R5:S47` | IEEE 1547.3-2023 | IEEE | <https://standards.ieee.org/ieee/1547.3/10173/> | 2023-12 | 2026-12-30 | SNIPPET | 03a |
 | `R5:S48` | New edition of ISO/IEC 17025 just published | ISO | <https://www.iso.org/news/ref2250.html> | 2017 | 2026-12-30 | SNIPPET | 03, 03a, 06 |
 | `R5:S49` | ISO/IEC 17025 crosswalk, 7.8 reporting of results | NIST | <https://www.nist.gov/document/7-8-17025-crosswalk-reporting-results-20180201pdf> | 2018 | 2026-12-30 | SNIPPET | 03a |
-| `R5:S50` | LAB 5 Reporting calibration results | UKAS | <https://www.ukas.com/wp-content/uploads/2021/11/LAB-5-Reporting-Calibration-Results.pdf> | 2021 | 2026-12-30 | SNIPPET | 03a, 06, 06a |
-| `R5:S51` | Revised ILAC P10 published | ILAC | <https://ilac.org/latest_ilac_news/revised-ilac-p10-published/> | 2020 | 2026-12-30 | SNIPPET | 03, 03a, 06, 06a |
+| `R5:S50` | LAB 5 Reporting calibration results | UKAS | <https://www.ukas.com/wp-content/uploads/2021/11/LAB-5-Reporting-Calibration-Results.pdf> | 2021 | 2026-12-30 | SNIPPET | 03a, 06, 06a, 13 |
+| `R5:S51` | Revised ILAC P10 published | ILAC | <https://ilac.org/latest_ilac_news/revised-ilac-p10-published/> | 2020 | 2026-12-30 | SNIPPET | 03, 03a, 06, 06a, 13 |
 | `R5:S52` | SMA Sunny Boy manual, display section (third-party mirror) | SMA (manuals.online) | <https://manuals.online/sma/inverter/sunnu-boy-3000tl/user-manual/2a92c> | TO VERIFY | 2026-12-30 | SNIPPET | 03a, 06 |
 | `R5:S53` | Fronius Primo manual, page 21 (third-party copy) | Fronius (manualslib.fr) | <https://manualslib.fr/manual/435976/Fronius-Primo-3-0-1.html?page=21> | TO VERIFY | 2026-12-30 | SNIPPET | 03a, 06 |
 | `R5:S54` | CPUC decision text containing "Revised Table 9 - Modified CSI Metering and Monitoring Rules" (decision title not captured) | California PUC | <https://docs.cpuc.ca.gov/published/FINAL_DECISION/70716-04.htm> | TO VERIFY | 2026-12-30 | SNIPPET | 03a |
@@ -793,24 +793,24 @@ One table per stream, in the order of the stream's own identifiers. "Cited in" g
 | `R5:S59` | IQ Gateway datasheet DSH-00111-3.0 (third-party host) | Enphase | <https://signaturesolar.com/content/documents/Enphase/Gateway/IQ%20Gateway-DSH-00111-3.0-EN-US-2023-12-20.pdf> | 2023-12-20 | 2026-12-30 | SNIPPET | 03a |
 | `R5:S60` | PTB-Anforderungen 50.8 | PTB | <https://oar.ptb.de/files/download/510.20150728C.pdf> | 2014-12 | 2026-12-30 | SNIPPET | 03a |
 | `R5:S61` | Signed meter values in OCPP, v1.0 | Open Charge Alliance | <https://openchargealliance.org/wp-content/uploads/2025/05/signed_meter_values-v10-1.pdf> | 2025-02 | 2026-12-30 | SNIPPET | 03a |
-| `R5:S62` | Overview of protection profiles and technical guidelines (smart metering) | BSI | <https://www.bsi.bund.de/EN/Themen/Unternehmen-und-Organisationen/Standards-und-Zertifizierung/Smart-metering/Uebersicht-Schutzprofile-und-TR/uebersicht-schutzprofile-und-tr_node.html> | TO VERIFY | 2026-12-30 | SNIPPET | 03, 03a, 06 |
-| `R5:S63` | draft-chursin-rats-energy-attestation | IETF datatracker | <https://datatracker.ietf.org/doc/draft-chursin-rats-energy-attestation/> | -01, 2026-10 | 2026-12-30 | SNIPPET | 03, 03a |
+| `R5:S62` | Overview of protection profiles and technical guidelines (smart metering) | BSI | <https://www.bsi.bund.de/EN/Themen/Unternehmen-und-Organisationen/Standards-und-Zertifizierung/Smart-metering/Uebersicht-Schutzprofile-und-TR/uebersicht-schutzprofile-und-tr_node.html> | TO VERIFY | 2026-12-30 | SNIPPET | 03, 03a, 06, 10 |
+| `R5:S63` | draft-chursin-rats-energy-attestation | IETF datatracker | <https://datatracker.ietf.org/doc/draft-chursin-rats-energy-attestation/> | -01, 2026-10 | 2026-12-30 | SNIPPET | 03, 03a, 10 |
 | `R5:S64` | Anexo Técnico: Sistemas de Medidas para Transferencias Económicas | CNE | <https://www.cne.cl/wp-content/uploads/2019/12/SISTEMAS-DE-MEDIDAS-PARA-TRANSFERENCIAS-ECON%C3%93MICAS.pdf> | TO VERIFY (2019 path) | 2026-12-30 | SNIPPET | 03, 03a, 06 |
 | `R5:S65` | Norma Técnica de Seguridad y Calidad de Servicio, Enero 2026 | CNE | <https://www.cne.cl/wp-content/uploads/2026/02/2026.01.28_NTSyCS_RES45.pdf> | 2026-01 | 2026-12-30 | SNIPPET | — |
 | `R5:S66` | Documento Técnico "Sistemas de Medidas de Energía" | Coordinador Eléctrico Nacional | <https://medidas.coordinador.cl/public/DOCUMENTACION/NORMATIVA/Documento%20T%C3%A9cnico%20Sistema%20de%20Medidas%20de%20Energ%C3%ADa%202021.pdf> | 2021-11 | 2026-12-30 | SNIPPET | 06 |
 | `R5:S67` | ENG-09 Módulo de medida para empalmes PMGD | Enel Distribución Chile | <https://www.enel.cl/content/dam/enel-cl/es/personas/informacion-de-utilidad/trabajos-en-empalmes/documentacion-de-empalmes/ENG-09_Modulo_de_medida_para_empalmes_PMGD.pdf> | TO VERIFY | 2026-12-30 | SNIPPET | — |
 | `R5:S68` | NTCO PMGD, Febrero 2024 | CNE | <https://www.cne.cl/wp-content/uploads/2024/02/NTCO-PMGD-Febrero-2024.pdf> | 2024-02 | 2026-12-30 | SNIPPET | — |
-| `R5:S69` | Norma Técnica de Conexión y Operación de Equipamiento de Generación en Baja Tensión | CNE (SEC copy) | <https://www.sec.cl/sitio-web/wp-content/uploads/2019/09/NORMA-TECNICA-NETBILLING-2019.pdf> | 2019 | 2026-12-30 | SNIPPET | 03, 04, 06, 06a |
+| `R5:S69` | Norma Técnica de Conexión y Operación de Equipamiento de Generación en Baja Tensión | CNE (SEC copy) | <https://www.sec.cl/sitio-web/wp-content/uploads/2019/09/NORMA-TECNICA-NETBILLING-2019.pdf> | 2019 | 2026-12-30 | SNIPPET | 03, 04, 06, 06a, 13 |
 | `R5:S70` | Reglamento de generación distribuida para autoconsumo (DS 57/2019) | Ministerio de Energía (BCN Ley Chile) | <https://www.bcn.cl/leychile/navegar?idNorma=1149788> | decree dated 2019-07-11; Diario Oficial 2020-09-24 | 2026-12-30 | SNIPPET (page fetched; shell only) | — |
 | `R5:S71` | Protocolo PE N°4/13:2019 | SEC | <https://www.sec.cl/sitio-web/wp-content/uploads/2019/12/Protocolo-PE4-13-Medidores-electronicos-clase-1-y-2-para-anexo-tecnico-Vers0.pdf> | 2019 | 2026-12-30 | SNIPPET | — |
 | `R5:S72` | Protocolo PE N°4/14:2019 | SEC | <https://www.sec.cl/sitio-web/wp-content/uploads/2019/12/Protocolo-PE4-14-Medidores-electronicos-clase-0.2-y-0.5s-para-anexo-tecnico-Vers0.pdf> | 2019 | 2026-12-30 | SNIPPET | 03 |
 | `R5:S73` | Resolución 1981 Exenta, 20-NOV-2013 | SEC (BCN Ley Chile) | <https://www.bcn.cl/leychile/navegar?idNorma=1056444> | 2013-11-20 | 2026-12-30 | SNIPPET | — |
 | `R5:S74` | Decreto 327 (Reglamento de la Ley General de Servicios Eléctricos), copy | SEC | <https://www.sec.cl/transparencia/docs2017/Decreto_327_act_2017.pdf> | TO VERIFY | 2026-12-30 | SNIPPET | 03 |
 | `R5:S75` | Anexo Técnico SMMC 2024 | CNE | <https://www.cne.cl/wp-content/uploads/2024/05/Anexo-Tecnico-SMMC-2024.pdf> | 2024 | 2026-12-30 | SNIPPET | — |
-| `R5:S76` | SEC charges certification bodies (news report) | T13 | <https://www.t13.cl/noticia/reportajes-teletrece/exclusivo-cobros-fantasmas-luz-sec-ahora-acusa-certificadoras-les-da-15-dias-pa-21-9-2026> | 2026-09-21 | 2026-12-30 | SNIPPET | 03, 06a |
-| `R5:S77` | SEC formula cargo a Enel (news report) | Emol | <https://www.emol.com/noticias/Economia/2026/09/14/1211440/sec-formula-cargo-enel.html> | 2026-09-14 | 2026-12-30 | SNIPPET | 06a |
-| `R5:S78` | Comisión analiza irregularidades en medidores eléctricos | Cámara de Diputadas y Diputados | <https://www.camara.cl/cms/2026/11/26/comision-analiza-irregularidades-en-medidores-electricos/> | 2026-11-26 | 2026-12-30 | SNIPPET | 03, 06a |
-| `R5:S79` | Norm text describing INN's ILAC/IAAC status (title not captured; link between statement and this URL TO VERIFY) | BCN Ley Chile | <https://www.bcn.cl/leychile/navegar?idNorma=1164004> | TO VERIFY | 2026-12-30 | SNIPPET | 03, 06 |
+| `R5:S76` | SEC charges certification bodies (news report) | T13 | <https://www.t13.cl/noticia/reportajes-teletrece/exclusivo-cobros-fantasmas-luz-sec-ahora-acusa-certificadoras-les-da-15-dias-pa-21-9-2026> | 2026-09-21 | 2026-12-30 | SNIPPET | 03, 06a, 10 |
+| `R5:S77` | SEC formula cargo a Enel (news report) | Emol | <https://www.emol.com/noticias/Economia/2026/09/14/1211440/sec-formula-cargo-enel.html> | 2026-09-14 | 2026-12-30 | SNIPPET | 06a, 10, 13 |
+| `R5:S78` | Comisión analiza irregularidades en medidores eléctricos | Cámara de Diputadas y Diputados | <https://www.camara.cl/cms/2026/11/26/comision-analiza-irregularidades-en-medidores-electricos/> | 2026-11-26 | 2026-12-30 | SNIPPET | 03, 06a, 10, 13 |
+| `R5:S79` | Norm text describing INN's ILAC/IAAC status (title not captured; link between statement and this URL TO VERIFY) | BCN Ley Chile | <https://www.bcn.cl/leychile/navegar?idNorma=1164004> | TO VERIFY | 2026-12-30 | SNIPPET | 03, 05, 06, 13 |
 | `R5:S80` | Norm on the Red Nacional de Metrología (title not captured; link between statement and this URL TO VERIFY) | BCN Ley Chile | <https://www.bcn.cl/leychile/navegar?idNorma=1010961> | TO VERIFY | 2026-12-30 | SNIPPET | — |
 | `R5:S81` | Protocolo ME-17 (intercomparison protocol) | INN / Red Nacional de Metrología | <https://www.inn.cl/sites/default/files/metrologia/_documents/pean-2017/Protocolo-ME-17.pdf> | 2017 | 2026-12-30 | SNIPPET | — |
 | `R5:S82` | Informe Final ME-18-2 | INN / Red Nacional de Metrología | <https://www.inn.cl/sites/default/files/metrologia/_documents/pean-2018/Informe_Final_ME-18-2_2018.pdf> | 2018 | 2026-12-30 | SNIPPET | 03 |
@@ -904,38 +904,38 @@ One table per stream, in the order of the stream's own identifiers. "Cited in" g
 | ID | Source | Publisher | URL | Publication date (as recorded) | Verified | Retrieval status | Cited in |
 |---|---|---|---|---|---|---|---|
 | `R7:D1` | Software versions and protocol timeline | SDF (stellar-docs source) | DOCS`docs/networks/software-versions.mdx` | Covers Protocol 30, 2026-11-23 | 2026-12-30 | FETCHED | 02, 09 |
-| `R7:D2` | Networks (endpoints, testnet reset policy) | SDF | DOCS`docs/networks/index.mdx` | branch head; states "no more resets scheduled for 2026" | 2026-12-30 | FETCHED | 02, 09 |
-| `R7:D3` | Network settings snippets; resource limits and fees | SDF | DOCS`snippets/network-settings/as-of.mdx`, `lifetimes.mdx`, `transaction-limits.mdx`, `ledger-limits.mdx`, `sizes.mdx` ; DOCS`docs/networks/resource-limits-fees.mdx` | Mainnet read 2026-12-03; testnet 2026-11-13 | 2026-12-30 | FETCHED | 02, 09 |
-| `R7:D4` | State archival | SDF | DOCS`docs/learn/fundamentals/contract-development/storage/state-archival.mdx` | branch head | 2026-12-30 | FETCHED | 02, 09 |
-| `R7:D5` | Fees, resource limits and metering | SDF | DOCS`docs/learn/fundamentals/fees-resource-limits-metering.mdx` | branch head; "as of December 2026" | 2026-12-30 | FETCHED | 09 |
+| `R7:D2` | Networks (endpoints, testnet reset policy) | SDF | DOCS`docs/networks/index.mdx` | branch head; states "no more resets scheduled for 2026" | 2026-12-30 | FETCHED | 02, 05a, 09, 10 |
+| `R7:D3` | Network settings snippets; resource limits and fees | SDF | DOCS`snippets/network-settings/as-of.mdx`, `lifetimes.mdx`, `transaction-limits.mdx`, `ledger-limits.mdx`, `sizes.mdx` ; DOCS`docs/networks/resource-limits-fees.mdx` | Mainnet read 2026-12-03; testnet 2026-11-13 | 2026-12-30 | FETCHED | 02, 09, 10 |
+| `R7:D4` | State archival | SDF | DOCS`docs/learn/fundamentals/contract-development/storage/state-archival.mdx` | branch head | 2026-12-30 | FETCHED | 02, 09, 10 |
+| `R7:D5` | Fees, resource limits and metering | SDF | DOCS`docs/learn/fundamentals/fees-resource-limits-metering.mdx` | branch head; "as of December 2026" | 2026-12-30 | FETCHED | 09, 10 |
 | `R7:D6` | Storage strategies guide | SDF | DOCS`docs/build/guides/storage/storage-strategies.mdx` | rates at ledger 65,799,107 | 2026-12-30 | FETCHED | — |
 | `R7:D7` | Keep your contract's data alive | SDF | DOCS`docs/build/guides/archival/keep-data-alive.mdx` | branch head | 2026-12-30 | FETCHED | 09 |
-| `R7:D8` | Events (data structures) | SDF | DOCS`docs/learn/fundamentals/stellar-data-structures/events.mdx` | branch head | 2026-12-30 | FETCHED | 02, 09 |
+| `R7:D8` | Events (data structures) | SDF | DOCS`docs/learn/fundamentals/stellar-data-structures/events.mdx` | branch head | 2026-12-30 | FETCHED | 02, 09, 10 |
 | `R7:D9` | getEvents method; event ingestion guide | SDF | DOCS`docs/data/apis/rpc/api-reference/methods/getEvents.mdx` ; DOCS`docs/build/guides/events/ingest.mdx` | branch head | 2026-12-30 | FETCHED | — |
 | `R7:D10` | Stellar RPC overview, providers, data-lake integration | SDF | DOCS`docs/data/apis/rpc/index.mdx`, `docs/data/apis/rpc/providers.mdx`, `docs/data/apis/rpc/admin-guide/data-lake-integration.mdx` | branch head | 2026-12-30 | FETCHED | — |
-| `R7:D11` | Data APIs index; Horizon index and providers; data overview | SDF | DOCS`docs/data/apis/index.mdx`, `docs/data/apis/horizon/index.mdx`, `docs/data/apis/horizon/providers.mdx`, `docs/data/index.mdx` | branch head | 2026-12-30 | FETCHED | 02, 09 |
+| `R7:D11` | Data APIs index; Horizon index and providers; data overview | SDF | DOCS`docs/data/apis/index.mdx`, `docs/data/apis/horizon/index.mdx`, `docs/data/apis/horizon/providers.mdx`, `docs/data/index.mdx` | branch head | 2026-12-30 | FETCHED | 02, 05a, 09, 10 |
 | `R7:D12` | Galexie, Galexie providers, Hubble | SDF | DOCS`docs/data/indexers/build-your-own/galexie/index.mdx`, `.../galexie/providers.mdx`, `docs/data/analytics/hubble/index.mdx` | branch head | 2026-12-30 | FETCHED | — |
 | `R7:D13` | Authorization | SDF | DOCS`docs/learn/fundamentals/contract-development/authorization.mdx` | branch head | 2026-12-30 | FETCHED | — |
 | `R7:D14` | Signatures and multisig | SDF | DOCS`docs/learn/fundamentals/transactions/signatures-multisig.mdx` | branch head | 2026-12-30 | FETCHED | 02, 09 |
-| `R7:D15` | Operations and transactions; list of operations | SDF | DOCS`docs/learn/fundamentals/transactions/operations-and-transactions.mdx`, `list-of-operations.mdx` | branch head | 2026-12-30 | FETCHED | 02, 09 |
-| `R7:D16` | Accounts; ledgers | SDF | DOCS`docs/learn/fundamentals/stellar-data-structures/accounts.mdx`, `ledgers.mdx` | branch head | 2026-12-30 | FETCHED | 03a, 09 |
-| `R7:D17` | Stellar Consensus Protocol | SDF | DOCS`docs/learn/fundamentals/stellar-consensus-protocol.mdx` | branch head | 2026-12-30 | FETCHED | 09 |
+| `R7:D15` | Operations and transactions; list of operations | SDF | DOCS`docs/learn/fundamentals/transactions/operations-and-transactions.mdx`, `list-of-operations.mdx` | branch head | 2026-12-30 | FETCHED | 02, 05, 09 |
+| `R7:D16` | Accounts; ledgers | SDF | DOCS`docs/learn/fundamentals/stellar-data-structures/accounts.mdx`, `ledgers.mdx` | branch head | 2026-12-30 | FETCHED | 03a, 09, 10 |
+| `R7:D17` | Stellar Consensus Protocol | SDF | DOCS`docs/learn/fundamentals/stellar-consensus-protocol.mdx` | branch head | 2026-12-30 | FETCHED | 05a, 09, 10 |
 | `R7:D18` | Upgrading contracts | SDF | DOCS`docs/build/guides/conventions/upgrading-contracts.mdx` | branch head | 2026-12-30 | FETCHED | 09 |
 | `R7:D19` | Stellar Asset Contract | SDF | DOCS`docs/tokens/stellar-asset-contract.mdx` | branch head | 2026-12-30 | FETCHED | — |
 | `R7:D20` | Validators: overview, Tier 1, prerequisites, history archives | SDF | DOCS`docs/validators/index.mdx`, `tier-1-orgs.mdx`, `admin-guide/prerequisites.mdx`, `admin-guide/publishing-history-archives.mdx` | hardware "verified April 2024"; costs reviewed May 2026 | 2026-12-30 | FETCHED | 09 |
 | `R7:D21` | Audits of network software | SDF | DOCS`docs/networks/audits/index.mdx`, `soroban-sdk.mdx`, `stellar-core.mdx` | branch head | 2026-12-30 | FETCHED | 09 |
 | `R7:F1` | Soroban Security Audit Bank | SDF | <https://stellar.org/grants-and-funding/soroban-audit-bank> | undated: TO VERIFY | 2026-12-30 | FETCHED | 09 |
 | `R7:F2` | Addressing state archival inconsistencies (Protocol 23 bug) | SDF | <https://stellar.org/blog/developers/addressing-state-archival-inconsistencies-protocol-upgrade-vote-next-week> | October 2025 (exact date TO VERIFY) | 2026-12-30 | FETCHED | — |
-| `R7:F3` | Bell, Protocol 30 upgrade guide | SDF | <https://stellar.org/blog/developers/bell-protocol-30-upgrade-guide> | Last updated 2026-11-23 | 2026-12-30 | FETCHED | 09 |
+| `R7:F3` | Bell, Protocol 30 upgrade guide | SDF | <https://stellar.org/blog/developers/bell-protocol-30-upgrade-guide> | Last updated 2026-11-23 | 2026-12-30 | FETCHED | 05a, 09 |
 | `R7:F4` | SDF roadmap | SDF | <https://stellar.org/foundation/roadmap> | items dated 2025; page date TO VERIFY | 2026-12-30 | FETCHED | — |
 | `R7:F5` | SDF's Horizon: limiting data to 1 year | SDF | <https://stellar.org/blog/foundation-news/sdf-s-horizon-limiting-data-to-1-year> | 2024 (TO VERIFY) | 2026-12-30 | SNIPPET | — |
 | `R7:F6` | Audit Bank official rules (SCF handbook) | SDF / Stellar Community Fund | <https://stellarcommunityfund.gitbook.io/scf-handbook/supporting-programs/audit-bank/official-rules> | TO VERIFY | 2026-12-30 | SNIPPET | — |
-| `R7:M1` | SCP finality property; RFC 3161 long-term validation practice | none (not retrieved) | none | TO VERIFY | 2026-12-30 | MEMORY | 03a, 09 |
-| `R7:N1` | Horizon testnet root and oldest ledgers (live read) | SDF | <https://horizon-testnet.stellar.org/> | read 2026-12-30 01:17 UTC | 2026-12-30 | FETCHED | 09 |
+| `R7:M1` | SCP finality property; RFC 3161 long-term validation practice | none (not retrieved) | none | TO VERIFY | 2026-12-30 | MEMORY | 03a, 09, 10 |
+| `R7:N1` | Horizon testnet root and oldest ledgers (live read) | SDF | <https://horizon-testnet.stellar.org/> | read 2026-12-30 01:17 UTC | 2026-12-30 | FETCHED | 09, 10 |
 | `R7:N2` | Soroban testnet RPC: getHealth, getVersionInfo, getFeeStats, getLedgerEntries (config settings) | SDF | <https://soroban-testnet.stellar.org> | read 2026-12-30 01:24 UTC, ledger 6,514,057 | 2026-12-30 | FETCHED | 02, 09 |
 | `R7:P1` | CAP index and statuses | stellar-protocol | PROTO`core/README.md` | branch head | 2026-12-30 | FETCHED | — |
-| `R7:P2` | CAP-0062, 0066, 0071, 0076, 0077, 0078, 0083, 0085, 0088 | stellar-protocol | PROTO`core/cap-0062.md` (same pattern for the others) | CAP-71 created 2025-09-10; CAP-78 2025-12-16; CAP-88 2026-08-21; others TO VERIFY | 2026-12-30 | FETCHED | 09 |
-| `R7:P3` | Network settings proposals index; SLP-0007; SLP-0008 | stellar-protocol | PROTO`limits/README.md`, `limits/slp-0007.md`, `limits/slp-0008.md` | SLP-0007 created 2026-10-06; SLP-0008 2026-11-02 | 2026-12-30 | FETCHED | 09 |
+| `R7:P2` | CAP-0062, 0066, 0071, 0076, 0077, 0078, 0083, 0085, 0088 | stellar-protocol | PROTO`core/cap-0062.md` (same pattern for the others) | CAP-71 created 2025-09-10; CAP-78 2025-12-16; CAP-88 2026-08-21; others TO VERIFY | 2026-12-30 | FETCHED | 09, 10 |
+| `R7:P3` | Network settings proposals index; SLP-0007; SLP-0008 | stellar-protocol | PROTO`limits/README.md`, `limits/slp-0007.md`, `limits/slp-0008.md` | SLP-0007 created 2026-10-06; SLP-0008 2026-11-02 | 2026-12-30 | FETCHED | 09, 10 |
 | `R7:P4` | SEP index and statuses | stellar-protocol | PROTO`ecosystem/README.md` | branch head | 2026-12-30 | FETCHED | — |
 | `R7:P5` | SEP-0001, 0010, 0015, 0018, 0020, 0023, 0041, 0045, 0046, 0048, 0049, 0053, 0054, 0055, 0058 | stellar-protocol | PROTO`ecosystem/sep-0001.md` (same pattern for the others) | versions and dates as quoted in section 10 | 2026-12-30 | FETCHED | 02, 09 |
 | `R7:T1` | OpenTimestamps client and calendar server READMEs | OpenTimestamps project | RAW`opentimestamps/opentimestamps-client/master/README.md` ; RAW`opentimestamps/opentimestamps-server/master/README.md` | branch head; release TO VERIFY | 2026-12-30 | FETCHED | 03a, 09 |
@@ -950,9 +950,9 @@ One table per stream, in the order of the stream's own identifiers. "Cited in" g
 | `R7:T10` | Rekor v2 general availability | Sigstore blog | <https://blog.sigstore.dev/rekor-v2-ga/> | 2025-10-10 | 2026-12-30 | SNIPPET | — |
 | `R7:T11` | Ley 19.799 (documentos electrónicos, firma electrónica) | Biblioteca del Congreso Nacional de Chile | <https://www.bcn.cl/leychile/navegar?idLey=19799> | TO VERIFY (page opened but returned no text) | 2026-12-30 | SNIPPET | 03, 03a, 09, 11 |
 | `R7:X1` | Stellar XDR definitions | SDF (stellar-xdr) | RAW`stellar/stellar-xdr/curr/Stellar-transaction.x`, `Stellar-ledger.x`, `Stellar-ledger-entries.x`, `Stellar-contract-config-setting.x` | branch `curr` head | 2026-12-30 | FETCHED | 09 |
-| `R7:X2` | stellar-core source and history documentation | SDF (stellar-core) | RAW`stellar/stellar-core/master/src/herder/Herder.h`, `src/herder/HerderSCPDriver.cpp`, `docs/history.md` | branch head | 2026-12-30 | FETCHED | 03a, 09 |
+| `R7:X2` | stellar-core source and history documentation | SDF (stellar-core) | RAW`stellar/stellar-core/master/src/herder/Herder.h`, `src/herder/HerderSCPDriver.cpp`, `docs/history.md` | branch head | 2026-12-30 | FETCHED | 03a, 09, 10 |
 | `R7:X3` | Example full-validator configuration | SDF (stellar/packages) | RAW`stellar/packages/master/docs/examples/pubnet-validator-full/stellar-core.cfg` | branch head | 2026-12-30 | FETCHED | — |
-| `R7:X4` | rs-soroban-sdk manifest and README; stellar-cli manifest | SDF | RAW`stellar/rs-soroban-sdk/main/Cargo.toml`, `README.md` ; RAW`stellar/stellar-cli/main/Cargo.toml` | version 30.1.0 in both manifests | 2026-12-30 | FETCHED | 09 |
+| `R7:X4` | rs-soroban-sdk manifest and README; stellar-cli manifest | SDF | RAW`stellar/rs-soroban-sdk/main/Cargo.toml`, `README.md` ; RAW`stellar/stellar-cli/main/Cargo.toml` | version 30.1.0 in both manifests | 2026-12-30 | FETCHED | 05a, 09 |
 | `R7:X5` | Release lists: stellar-core, stellar-cli, rs-soroban-sdk | GitHub / SDF | <https://github.com/stellar/stellar-core/releases> ; <https://github.com/stellar/stellar-cli/releases> ; <https://github.com/stellar/rs-soroban-sdk/releases> | day and month shown; year TO VERIFY | 2026-12-30 | FETCHED | 09 |
 | `R7:X6` | OpenZeppelin Stellar Soroban Contracts (README, manifest, upgradeable and timelock modules) | OpenZeppelin | RAW`OpenZeppelin/stellar-contracts/main/README.md`, `Cargo.toml`, `packages/contract-utils/src/upgradeable/mod.rs`, `packages/governance/src/timelock/mod.rs` | workspace version 0.8.0 | 2026-12-30 | FETCHED | — |
 
@@ -971,7 +971,7 @@ One table per stream, in the order of the stream's own identifiers. "Cited in" g
 | `R8:S01` | Guidance on API use and Platform Accreditation (resource page) | I-TRACK Foundation | <https://www.trackingstandard.org/resource/guidance-on-api-use-and-platform-accreditation/> | updated 2026-01-30 | 2026-12-30 | SNIPPET | 03, 03a, 12 |
 | `R8:S02` | Guidance for API users and Platform Operators 2026 | I-TRACK Foundation | <https://www.trackingstandard.org/wp-content/uploads/Guidance-for-API-users-and-Platform-Operators_2026.pdf> | 2026 | 2026-12-30 | SNIPPET | 03, 03a, 04, 12 |
 | `R8:S03` | Guidance for API Integration with Evident Registry for I-REC(E) | I-TRACK Foundation | <https://www.trackingstandard.org/guidance-for-api-integration-with-evident-registry-for-i-rece/> | June 2023 | 2026-12-30 | SNIPPET | 03a, 12 |
-| `R8:S04` | Platform Operators | I-TRACK Foundation | <https://www.trackingstandard.org/platform-operators/> | fees from 2026-01-01 | 2026-12-30 | SNIPPET | 03, 03a, 04, 11, 12 |
+| `R8:S04` | Platform Operators | I-TRACK Foundation | <https://www.trackingstandard.org/platform-operators/> | fees from 2026-01-01 | 2026-12-30 | SNIPPET | 03, 03a, 04, 05, 11, 12 |
 | `R8:S05` | Accredited Entities | I-TRACK Foundation | <https://www.trackingstandard.org/accredited-entities/> | TO VERIFY | 2026-12-30 | SNIPPET | 03a |
 | `R8:S06` | The International Attribute Tracking Standard v1.1 | I-TRACK Foundation | <https://www.trackingstandard.org/wp-content/uploads/The-International-Attribute-Tracking-Standard-version1.1.pdf> | revision 2025-04-01 | 2026-12-30 | SNIPPET | 03a |
 | `R8:S06b` | The International REC Standard Foundation becomes the International Tracking Standard Foundation | I-TRACK Foundation | <https://www.trackingstandard.org/expanding-our-mandate-beyond-electricity-the-international-rec-standard-foundation-becomes-the-international-tracking-standard-foundation/> | TO VERIFY | 2026-12-30 | SNIPPET | 03a |
@@ -980,13 +980,13 @@ One table per stream, in the order of the stream's own identifiers. "Cited in" g
 | `R8:S08` | Fee Structure I-REC(E) 2026, v2.4 | I-TRACK / Evident | <https://www.trackingstandard.org/wp-content/uploads/Fee-structure-2026_v2.4.pdf> | 2026, exact date TO VERIFY | 2026-12-30 | SNIPPET | 03a, 12 |
 | `R8:S08c` | The I-REC Standard's Default Issuer, GCC, has updated their fee structure | I-TRACK Foundation | <https://www.trackingstandard.org/the-i-rec-standards-default-issuer-gcc-has-updated-their-fee-structure> | TO VERIFY | 2026-12-30 | SNIPPET | 04 |
 | `R8:S09` | Fee Structure I-TRACK(E)/I-REC(E) 2027, v1.3 | Xpansiv | <https://www.xpansiv.com/wp-content/uploads/2026/10/Fee-structure-2027_v1.3.pdf> | 2026-10 or 2026-11 (two update dates seen) | 2026-12-30 | SNIPPET | 03a, 12 |
-| `R8:S10` | Country Assessment Report, Republic of Chile, v2.0 | I-TRACK Foundation | <https://www.trackingstandard.org/wp-content/uploads/ITSF_CountryAssessmentReport_Chile_2026_PUBLIC.pdf> | March 2026 | 2026-12-30 | SNIPPET | 03, 08, 12 |
+| `R8:S10` | Country Assessment Report, Republic of Chile, v2.0 | I-TRACK Foundation | <https://www.trackingstandard.org/wp-content/uploads/ITSF_CountryAssessmentReport_Chile_2026_PUBLIC.pdf> | March 2026 | 2026-12-30 | SNIPPET | 03, 08, 10, 12 |
 | `R8:S10b` | Country Assessment Report, India | I-TRACK Foundation | <https://www.trackingstandard.org/wp-content/uploads/ITSF_CountryAssessmentReport_India_2026_PUBLIC.pdf> | 2025-11-28 | 2026-12-30 | SNIPPET | — |
 | `R8:S12` | SF-02: Production Facility Registration | Evident (hosted by Xpansiv) | <https://www.xpansiv.com/wp-content/uploads/2026/10/SF-02-Production-Facility-Registration.pdf> | TO VERIFY | 2026-12-30 | SNIPPET | 03, 03a, 08, 12 |
 | `R8:S12b` | SF-02 v1.3 (issuer-hosted copy) | Evident / EGAT | <https://ppa.egat.co.th/pub/irec-issuer/document/SF-02-ProductionFacilityRegistration-v1.3.pdf> | 2023-09-07 | 2026-12-30 | SNIPPET | 08, 12 |
 | `R8:S13` | SF-04: Issue Request v1.2.1 | Evident (hosted by Xpansiv) | <https://www.xpansiv.com/wp-content/uploads/2026/10/SF-04-Issue-Request.pdf> | TO VERIFY | 2026-12-30 | SNIPPET | 03, 03a, 08, 12 |
-| `R8:S14` | Registry User Guide UG-03: Registrant v4.0.2 | Evident | <https://evident.app/pdfs/UG-03-Registrant-EV.4.0.2.pdf> | TO VERIFY | 2026-12-30 | SNIPPET | 03a, 08, 12 |
-| `R8:S15` | Registry User Guide UG-04: Participant v4.0.0 | Evident (hosted by Xpansiv) | <https://www.xpansiv.com/wp-content/uploads/2026/07/UG-04-Participant-EV.4.0.0.pdf> | TO VERIFY | 2026-12-30 | SNIPPET | 03a, 08, 12 |
+| `R8:S14` | Registry User Guide UG-03: Registrant v4.0.2 | Evident | <https://evident.app/pdfs/UG-03-Registrant-EV.4.0.2.pdf> | TO VERIFY | 2026-12-30 | SNIPPET | 03a, 08, 12, 13 |
+| `R8:S15` | Registry User Guide UG-04: Participant v4.0.0 | Evident (hosted by Xpansiv) | <https://www.xpansiv.com/wp-content/uploads/2026/07/UG-04-Participant-EV.4.0.0.pdf> | TO VERIFY | 2026-12-30 | SNIPPET | 03a, 08, 10, 12 |
 | `R8:S16` | Standard Terms and Conditions, Participant (STC-EVIDENT-P2025) | Evident (hosted by Xpansiv) | <https://www.xpansiv.com/wp-content/uploads/2026/07/STC-Participant_STC-EVIDENT-P2025_v1_Final.pdf> | 2025, exact date TO VERIFY | 2026-12-30 | SNIPPET | 03, 03a |
 | `R8:S17` | Report for Platforms and Platform Operators: Cero Trade (public version) | I-TRACK Foundation | <https://www.trackingstandard.org/wp-content/uploads/PublicCero-Trade_-Report-for-Platforms-and-Platform-Operators_version-2025_v2.docx.pdf> | 2025 | 2026-12-30 | SNIPPET | 04, 09 |
 | `R8:S18` | Cero Trade approved as first Latin American I-REC platform operator | S&P Global | <https://www.spglobal.com/energy/en/news-research/latest-news/energy-transition/080525-cero-trade-approved-as-first-latin-american-i-rec-platform-operator> | 2025-08-05 | 2026-12-30 | SNIPPET | 03, 03a, 04, 09 |

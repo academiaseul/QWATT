@@ -14,7 +14,7 @@ This document specifies Layer 13 of the founders' brief (§7): how QWATT will ex
 
 Statements are of three kinds. **Implemented today**: repository facts, cited `QWATT:path:line` or `soroban:path:line`. **Research found**: external facts with a register citation and an evidence level: **F** fetched and read (a public repository copy or third-party mirror), **S** search-result snippet (snippet-level, TO VERIFY), **M** from memory (from memory, TO VERIFY). **Proposed**: design, none of which exists in code. Proposed rules are written with "will" or "must"; a table cell under a heading marked (proposed) describes behaviour to be built, not behaviour that exists.
 
-The primary sites of I-TRACK, Xpansiv, SCX, the Coordinador, AIB, EnergyTag and PJM EIS could not be opened. Unless marked F, every external fact below is snippet-level and TO VERIFY at its primary source. External text is quoted only where it was fetched. Open points are labelled `TV12-nn` (§9.3); doc 17 assigns the register identifiers. Docs 05a, 09 and 13 to 19 were not available at review and are cited by topic, without section numbers.
+The primary sites of I-TRACK, Xpansiv, SCX, the Coordinador, AIB, EnergyTag and PJM EIS could not be opened. Unless marked F, every external fact below is snippet-level and TO VERIFY at its primary source. External text is quoted only where it was fetched. Open points are labelled `TV12-nn` (§9.3); doc 17 assigns the register identifiers. Where another document is cited by topic only: the physical schema of the records defined here is doc 05a §4.5 and §4.6, the evidence log and the evidence package are doc 09 §5.6 and §9.4, and the pilot walk-through of the manual workflow is doc 13 §1.3. Docs 14 to 19 are cited by number only.
 
 ## 1. Position
 
@@ -90,7 +90,7 @@ CEN's public operating data is a related source, not a registry: a public inform
 
 ### 3.1 Components
 
-Registry interoperability will be one module of the modular monolith (ADR-002): one port, `RegistryPort`, and three adapter types, with state in PostgreSQL (ADR-003). Every file received from outside will be stored as a raw evidence object under object lock (ADR-004) and logged in the evidence log (doc 09).
+Registry interoperability will be one module of the modular monolith (ADR-002): one port, `RegistryPort`, and three adapter types, with state in PostgreSQL (ADR-003). Every file received from outside will be stored as a raw evidence object under object lock (ADR-004) and logged in the evidence log (doc 09 §5.6).
 
 ```mermaid
 flowchart LR
@@ -154,7 +154,7 @@ Specification, not code. Every operation will return one envelope: submission id
 
 Operations will be asynchronous: the first return carries a deadline, and later outcomes arrive through confirmation intake (§4.2) or P-10. For P-2, P-4, P-5 and P-11 only `HANDED_OVER` and `UNKNOWN` can be returned without an accepted external confirmation.
 
-P-3 will cover the registry's own conditions only: technology, commissioning date, capacity, grouping limits, exclusion of storage discharge (storage devices are reported as not registrable as production facilities [R3:S17]), the scheme choice and the claim status of §7. Its result feeds `certificate_eligibility` (doc 08 A.4), which records the rule-set version. With the `manual` adapter it is a checklist completed against a versioned rule set; the Issuer's device approval is the external confirmation. While a descriptor entry it depends on is unconfirmed (§3.4), P-3 must return `UNDETERMINED`.
+P-3 will cover the registry's own conditions only: technology, commissioning date, capacity, grouping limits, exclusion of storage discharge (storage devices are reported as not registrable as production facilities [R3:S17]), the scheme choice and the claim status of §7. Its result feeds `certificate_eligibility` (doc 08 §A.4), which records the rule-set version. With the `manual` adapter it is a checklist completed against a versioned rule set; the Issuer's device approval is the external confirmation. While a descriptor entry it depends on is unconfirmed (§3.4), P-3 must return `UNDETERMINED`.
 
 The brief's four cross-cutting items map as follows. Error handling: every outcome carries a `reason_code` of §8.1. Delayed responses: a deadline per operation (§4.3), retry and back-off (§5.4), and expiry into `UNKNOWN` (§5.5). Duplicate submission protection: the key column above, the delivery key, claim key and range exclusion of §5.3, and the claim status of §7. Registry outages: `UNAVAILABLE` and `SOURCE_DOWN`, handled in §8.2.
 
@@ -177,7 +177,7 @@ Each registry will have a versioned capability descriptor. Every entry carries i
 | Entry | Content | Used by |
 |---|---|---|
 | Adapter and operations | Adapter type per operation; accepted confirmation kinds; whether the registry offers a verification route for each kind | §3.3; C-9 |
-| `denomination_wh`, `increment_wh` | The scheme's unit (1,000,000 where it is 1 MWh) and the smallest quantity it issues | Doc 08 B.6; TV12-04 |
+| `denomination_wh`, `increment_wh` | The scheme's unit (1,000,000 where it is 1 MWh) and the smallest quantity it issues | Doc 08 §B.6; TV12-04 |
 | `tail_rule` | `EARLIER_PERIOD_TAIL_ACCEPTED`, `FRACTION_ACCEPTED`, `NEITHER` or `UNKNOWN` | Rule 3 below |
 | Period rule | Longest period, calendar alignment, local-time convention, whether periods of one device may overlap | §6.4; C-6 |
 | Deadline rule | Dates, and whether they bind the request or the issuance | §4.4; TL-6 |
@@ -187,11 +187,11 @@ Each registry will have a versioned capability descriptor. Every entry carries i
 
 1. An entry at level S or M must not enable a `file` or `api` adapter.
 2. `increment_wh`, `tail_rule`, the period rule and the deadline rule must be confirmed in writing by the Issuer before the first handover. Until then P-3 must return `UNDETERMINED` and no pack will be handed over.
-3. `tail_rule` decides what a whole-MWh candidate may contain; doc 08 B.2 makes it a parameter of this descriptor. With `EARLIER_PERIOD_TAIL_ACCEPTED`, a candidate may include up to 999,999 Wh produced before its declared period, shown as `tail_in_wh`. With `FRACTION_ACCEPTED`, that energy could be requested in the period it was produced; whether candidates then cease to be whole MWh is doc 08's decision (TV08-06). With `NEITHER`, a request may hold only whole MWh produced inside its period: the remainder of every period stays uncertified under that scheme, a measurement point that approves less than 1 MWh in a period can request nothing for it, and the lowest-free-positions rule needs a disposition for tails never requested, which is left to docs 06 and 08.
+3. `tail_rule` decides what a whole-MWh candidate may contain; doc 08 §B.2 makes it a parameter of this descriptor. With `EARLIER_PERIOD_TAIL_ACCEPTED`, a candidate may include up to 999,999 Wh produced before its declared period, shown as `tail_in_wh`. With `FRACTION_ACCEPTED`, that energy could be requested in the period it was produced; whether candidates then cease to be whole MWh is doc 08's decision (TV08-06). With `NEITHER`, a request may hold only whole MWh produced inside its period: the remainder of every period stays uncertified under that scheme, a measurement point that approves less than 1 MWh in a period can request nothing for it, and the lowest-free-positions rule needs a disposition for tails never requested, which is left to docs 06 and 08.
 
 A request is reported to cover at most one calendar month, and periods of one device not to overlap (§2, REG-1; snippet-level, TO VERIFY). With the increment, those rules decide whether a small site can request any certificate at all, so this is the first question for the Issuer (TV12-04).
 
-Five records are proposed, with prefixes that doc 05a must confirm (TV12-20):
+Five records are proposed. Doc 05a §4.1 and §4.6 adopt their prefixes unchanged (TV12-20):
 
 - registry binding `rbind_`: one measurement point, or a group of them, linked to one external device identifier in one registry, with validity dates; status `DECLARED`, `REGISTERED`, `EXPIRED`, `WITHDRAWN`. In one registry a measurement point must be in at most one binding that is not `EXPIRED` or `WITHDRAWN`, and so must an external device identifier;
 - registry submission `rsub_`: one operation handed to an adapter, with its keys (§5.3), deadline and outcome; status `PREPARED`, `HANDED_OVER`, `ACKNOWLEDGED`, `REFERRED`, `CONFIRMED`, `REJECTED`, `WITHDRAWN`, `UNKNOWN`;
@@ -203,7 +203,7 @@ For a group binding one submission will carry one CTR per member measurement poi
 
 ## 4. Manual reconciliation workflow (proposed)
 
-Roles are those of §1.3. Transition numbers X-nn are those of doc 08 B.4.
+Roles are those of §1.3. Transition numbers X-nn are those of doc 08 §B.4.
 
 ### 4.1 Issuance support, step by step
 
@@ -265,7 +265,7 @@ sequenceDiagram
 
 ### 4.2 Checks on a confirmation
 
-The system will make checks C-1 to C-3 at upload. C-4 to C-9 are made by the checker, a `technical_verifier` who did not upload the document (doc 08 B.4; doc 11 §3).
+The system will make checks C-1 to C-3 at upload. C-4 to C-9 are made by the checker, a `technical_verifier` who did not upload the document (doc 08 §B.4; doc 11 §3).
 
 - C-1: the file must be stored byte-exact as a raw evidence object and its `sha256` logged in the site's evidence log before any field is read.
 - C-2: uploader, role, declared source and upload time must be recorded.
@@ -273,11 +273,11 @@ The system will make checks C-1 to C-3 at upload. C-4 to C-9 are made by the che
 - C-4: registry and external device identifier must match the binding.
 - C-5: the document date must not precede the handover. Confirmations will be applied in order of document date: a document older than the last accepted one will be kept, may fill a gap in the history, and must never move the CTR backward.
 - C-6: the production period must equal the candidate's.
-- C-7: the quantity must equal the candidate's. A smaller quantity needs a split first (doc 08 B.2); a larger one is a conflict (§5.6). Neither is ever an edit.
+- C-7: the quantity must equal the candidate's. A smaller quantity needs a split first (doc 08 §B.2); a larger one is a conflict (§5.6). Neither is ever an edit.
 - C-8: the certificate identifiers must overlap those of no other CTR. The member CTRs of one group submission are the only exception (§3.4).
 - C-9: where the registry offers a verification route (reported for REG-1 Redemption Statements: QR code and verification key), the checker must use it and record the result.
 
-The result will be recorded as `confirmation_check` (doc 08 B.6): `REGISTRY_ROUTE_VERIFIED`; `SECOND_PERSON_CHECKED` where the registry offers no route for that kind of document; `UNVERIFIED` where a route exists and could not be used. A document that the route refutes is not accepted: it sets `CONFLICT` and opens a QWATT dispute.
+The result will be recorded as `confirmation_check` (doc 08 §B.6): `REGISTRY_ROUTE_VERIFIED`; `SECOND_PERSON_CHECKED` where the registry offers no route for that kind of document; `UNVERIFIED` where a route exists and could not be used. A document that the route refutes is not accepted: it sets `CONFLICT` and opens a QWATT dispute.
 
 QWATT cannot authenticate an uploaded document (doc 11 §9.3, OC-15): a second reader catches a misread figure, not a forged file. A CTR moved by `manual_upload` must show that label wherever its state is displayed. The checker will prefer a registry-generated file to a screen capture and may ask for the registry's original notification message; whether a registry offers a read-only delegated user is TV12-05. An upload that shows a password, an API key or a session identifier will be quarantined and the account holder asked to change the credential.
 
@@ -293,7 +293,7 @@ All limits are proposals; none comes from a scheme rule. Business days are busin
 | TL-4 | Age of the last accepted confirmation for certificates in a disclosed account (CTR at `ISSUED`, `ACTIVE`, `RESERVED`, `SUSPENDED` or `DISPUTED`); then `UNKNOWN` | 45 days | One monthly cycle of 31 days, 7 for the export (TL-1), 4 for a second check that spans a weekend (TL-7), 3 spare |
 | TL-5 | Reconciliation cadence | Monthly; also before each handover and before any statement citing an external state | None |
 | TL-6 | Latest handover before a scheme deadline | 45 calendar days before | 7 days to lodge (TL-1) and 30 for a decision (TL-2) leave 8 to correct and lodge again after one rejection. The Production Auditor's time is not included. This assumes the deadline binds the request date; if it binds the issuance, 75 days are needed (TV12-08) |
-| TL-7 | Second check; first response to a conflict | 2 business days | A conflict still open after 30 calendar days opens a QWATT dispute and the hold `QWATT_DISPUTE_OPEN` (doc 08 B.5; doc 11 §9.2). It never sets the state `DISPUTED` |
+| TL-7 | Second check; first response to a conflict | 2 business days | A conflict still open after 30 calendar days opens a QWATT dispute and the hold `QWATT_DISPUTE_OPEN` (doc 08 §B.5; doc 11 §9.2). It never sets the state `DISPUTED` |
 
 Age will be counted from the as-of time printed on the document, or from the upload time where none is printed; the confirmation records which was used. TL-4 does not apply to final states or to certificates that left the account (§5.5).
 
@@ -301,7 +301,7 @@ Age will be counted from the as-of time printed on the document, or from the upl
 
 I-REC(E) is reported to apply a rolling Residual Mix Deadline, set by the Foundation Board and open to change: issue requests for January to June production by 31 May of the following year, for July to December by 30 September (snippet-level, TO VERIFY). The research streams attributed the dates to the Registrant user guide [R8:S14] [R3:S21]. The fact-checks reproduced them only from I-TRACK and issuer pages that are not in the source register, where they appear as issuer cut-offs tied to that deadline, and not from the guide or the Code (TV12-23). An Issuer may set a tighter window, and whether the dates bind the request or the issuance was not established (TV12-08).
 
-Evidence for a half-year must therefore be exportable well before those dates. TL-6 will enforce a margin, and once a deadline has passed the energy is `INELIGIBLE` for that scheme (doc 08 A.6). Two internal clocks can consume the margin: the dispute procedure can hold a lot for up to 87 business days, about 122 calendar days before public holidays (doc 11 §9.2), and a correction after handover means a new pack. The warning `registry.deadline_at_risk` (§8.1) will go to the operator and the registrant in both cases.
+Evidence for a half-year must therefore be exportable well before those dates. TL-6 will enforce a margin, and once a deadline has passed the energy is `INELIGIBLE` for that scheme (doc 08 §A.6). Two internal clocks can consume the margin: the dispute procedure can hold a lot for up to 87 business days, about 122 calendar days before public holidays (doc 11 §9.2), and a correction after handover means a new pack. The warning `registry.deadline_at_risk` (§8.1) will go to the operator and the registrant in both cases.
 
 ### 4.5 Periodic reconciliation
 
@@ -323,9 +323,9 @@ Registry reconciliation will compare bindings, submissions and CTRs with what a 
 | `MISSING_IN_QWATT` | The registry shows a request or certificate for a bound device that QWATT never handed over |
 | `MISMATCH` | Device, period, quantity or identifiers differ, or the holder or status differs in a way no transition of §5.1 explains |
 
-`MISSING_IN_QWATT` is how a request lodged directly by the registrant becomes visible (doc 08 C.3, DC-05): the period's claim status (§7.2) will be set from the export and any candidate for it blocked.
+`MISSING_IN_QWATT` is how a request lodged directly by the registrant becomes visible (doc 08 §C.3, DC-05): the period's claim status (§7.2) will be set from the export and any candidate for it blocked.
 
-Limits. The account holder chooses the account and the export, so a run shows only what was disclosed, and QWATT cannot prove that an export is complete (doc 08 C.4). A run is true only at the export's as-of time.
+Limits. The account holder chooses the account and the export, so a run shows only what was disclosed, and QWATT cannot prove that an export is complete (doc 08 §C.4). A run is true only at the export's as-of time.
 
 ```mermaid
 sequenceDiagram
@@ -363,7 +363,7 @@ sequenceDiagram
 
 ### 5.1 External confirmations drive CTR states
 
-Doc 08 B.4 owns the transition table; this mapping names the document that triggers each row. States from `ISSUED` onward must be entered only on an accepted external confirmation.
+Doc 08 §B.4 owns the transition table; this mapping names the document that triggers each row. States from `ISSUED` onward must be entered only on an accepted external confirmation.
 
 | Confirmation kind and typical document | Effect |
 |---|---|
@@ -381,26 +381,26 @@ Doc 08 B.4 owns the transition table; this mapping names the document that trigg
 | `REGISTRY_CORRECTION` | CTR to `CORRECTED`, with a successor record at `ISSUED` (X-19) |
 | `CANCELLATION`: certificates voided, withdrawn or expired unused | CTR to `CANCELLED` (X-20) |
 
-`WITHDRAWAL_ACKNOWLEDGEMENT`, `RESERVATION_RELEASE`, `REINSTATEMENT` and `DISPUTE_NOTICE` are the four kinds that doc 08 B.5 adds.
+`WITHDRAWAL_ACKNOWLEDGEMENT`, `RESERVATION_RELEASE`, `REINSTATEMENT` and `DISPUTE_NOTICE` are the four kinds that doc 08 §B.5 adds.
 
-Out-of-order documents. A document can arrive before the one that precedes it: a Redemption Statement for a CTR still at `ISSUED`, or a transfer record before any holding statement. Doc 08 has no row for these (X-14 starts from `ACTIVE`, `RESERVED` or `TRANSFERRED`). The intake must not skip a state by assumption. The later document will be stored and checked, the CTR keeps its state, and its sync status becomes `CONFLICT` with the hold `SYNC_CONFLICT`, so that no allocation rests on the stale state (doc 07 §8.4) while the account holder is asked for the missing document. A proposal for doc 08 (TV12-21): one document may evidence two transitions where it states both facts itself, applied in order and logged separately. An issuance confirmation that names the account holding the certificates would evidence X-07 and X-09; a Redemption Statement that names the redeeming account, X-09 and X-14.
+Out-of-order documents. A document can arrive before the one that precedes it: a Redemption Statement for a CTR still at `ISSUED`, or a transfer record before any holding statement. Doc 08 §B.4 has no single row for these (X-14 starts from `ACTIVE`, `RESERVED` or `TRANSFERRED`); its rule R-1 governs them. The intake must not skip a state by assumption. The later document will be stored and checked, the CTR keeps its state, and its sync status becomes `CONFLICT` with the hold `SYNC_CONFLICT`, so that no allocation rests on the stale state (doc 07 §8.4) while the account holder is asked for the missing document. Doc 08 §B.4 (R-1) adopts the proposal made here: one document may evidence two transitions where it states both facts itself, applied in order and logged separately. An issuance confirmation that names the account holding the certificates evidences X-07 and X-09; a Redemption Statement that names the redeeming account, X-09 and X-14.
 
 After a transfer out of the account, QWATT will be able to mirror later states only if the new holder supplies confirmations; otherwise the CTR will stay `TRANSFERRED` and later status will be shown as not observed.
 
 ### 5.2 Outbox
 
-A CTR change that needs an external action, its outbox row and its evidence-log event will be written in one PostgreSQL transaction (doc 08 B.4). A dispatcher will deliver each row to the adapter as a task for a person, a file placed for handover, or a call. Delivery is at least once; the keys of §5.3 make repeats harmless. No registry call will be made inside a database transaction.
+A CTR change that needs an external action, its outbox row and its evidence-log event will be written in one PostgreSQL transaction (doc 08 §B.4). A dispatcher will deliver each row to the adapter as a task for a person, a file placed for handover, or a call. Delivery is at least once; the keys of §5.3 make repeats harmless. No registry call will be made inside a database transaction.
 
 Inbound is symmetric. The uploaded object will be written to object storage first, under its content identifier, so that a repeat is harmless and an orphan object changes nothing. The `xconf_` record, the checker's signature, the CTR transition and the log event are then committed together. A confirmation without an accepted check moves nothing.
 
 ### 5.3 Idempotency
 
-Two keys, both domain-separated SHA-256 over canonical bytes as the spine defines.
+Two keys, both domain-separated SHA-256 over canonical bytes as doc 09 §5.2 defines.
 
 - **Delivery key**: `"QWATT/registry-delivery/v1"`, then registry, operation, submission identifier and payload hash. A repeated delivery will be recognised and dropped.
-- **Claim key**: `"QWATT/registry-claim/v1"`, then the measurement point and the ordered list of its AGC ranges `[start_wh, end_wh)` in the candidate: one range normally, several where other positions intervene (doc 08 B.2). It identifies one set of positions and is stored on the CTR and on the submission.
+- **Claim key**: `"QWATT/registry-claim/v1"`, then the measurement point and the ordered list of its AGC ranges `[start_wh, end_wh)` in the candidate: one range normally, several where other positions intervene (doc 08 §B.2). It identifies one set of positions and is stored on the CTR and on the submission.
 
-A hash is equal only for identical input, so the claim key by itself catches an identical resubmission and nothing else: a range shifted by one Wh has another key. The existing threat model records the same limit for statement hashes (`soroban:docs/THREAT-MODEL.md:39-40`). The control must therefore be a range exclusion constraint: for one measurement point, no position may lie in two live CTRs, in any registry (doc 08 B.2, CL-1). It belongs in the one position-claim relation that doc 07 §8.4 also needs and doc 05a owns. In addition, a claim key may have at most one submission that is not `REJECTED` or `WITHDRAWN`. "Claim key free" in doc 08 X-05 means that both conditions hold. The key leaves out the payload hash and the registry so that the same energy cannot be handed over again in a different file or to a different scheme. Positions are released only as doc 08 X-08 and X-20 provide.
+A hash is equal only for identical input, so the claim key by itself catches an identical resubmission and nothing else: a range shifted by one Wh has another key. The existing threat model records the same limit for statement hashes (`soroban:docs/THREAT-MODEL.md:39-40`). The control must therefore be a range exclusion constraint: for one measurement point, no position may lie in two live CTRs, in any registry (doc 08 §B.2, CL-1). It belongs in the one position-claim relation that doc 07 §8.4 also needs and doc 05a §4.5 specifies (`position_claim`). In addition, a claim key may have at most one submission that is not `REJECTED` or `WITHDRAWN`. "Claim key free" in doc 08 X-05 means that both conditions hold. The key leaves out the payload hash and the registry so that the same energy cannot be handed over again in a different file or to a different scheme. Positions are released only as doc 08 X-08 and X-20 provide.
 
 ### 5.4 Retry and back-off
 
@@ -410,7 +410,7 @@ A hash is equal only for identical input, so the claim key by itself catches an 
 
 ### 5.5 Timeouts and the UNKNOWN status
 
-Each CTR will carry an external sync status, separate from its state and from its holds (doc 08 B.5):
+Each CTR will carry an external sync status, separate from its state and from its holds (doc 08 §B.5):
 
 - `NOT_APPLICABLE`: no external submission yet.
 - `PENDING`: a submission was handed over and its time limit has not passed.
@@ -418,19 +418,19 @@ Each CTR will carry an external sync status, separate from its state and from it
 - `UNKNOWN`: a time limit passed without a confirmation, the registry could not be read, or the last confirmation is no longer fresh. It sets the hold `SYNC_UNKNOWN`.
 - `CONFLICT`: a confirmation was read and contradicts the mirror, or shows a later state that the mirror cannot yet reach (§5.1). It sets the hold `SYNC_CONFLICT`.
 
-Freshness depends on the state. For certificates in a disclosed account (`ISSUED`, `ACTIVE`, `RESERVED`, `SUSPENDED`, `DISPUTED`) the latest confirmation must be inside TL-4. A final state (`RETIRED`, `CANCELLED`, `CORRECTED`) does not age: the confirmation that closed it stays valid unless a later document contradicts it. A CTR at `TRANSFERRED` whose new holder supplies nothing stays `IN_SYNC` as to the transfer, and its later status is shown as not observed. Without this rule every redeemed certificate would turn `UNKNOWN` 45 days after redemption and drop out of the totals of doc 08 B.7 (L-3).
+Freshness depends on the state. For certificates in a disclosed account (`ISSUED`, `ACTIVE`, `RESERVED`, `SUSPENDED`, `DISPUTED`) the latest confirmation must be inside TL-4. A final state (`RETIRED`, `CANCELLED`, `CORRECTED`) does not age: the confirmation that closed it stays valid unless a later document contradicts it. A CTR at `TRANSFERRED` whose new holder supplies nothing stays `IN_SYNC` as to the transfer, and its later status is shown as not observed. Without this rule every redeemed certificate would turn `UNKNOWN` 45 days after redemption and drop out of the totals of doc 08 §B.7 (L-3).
 
 `UNKNOWN` means "could not be read"; `CONFLICT` means "was read and disagrees". The existing tools draw the same line between `SOURCE_DOWN` and BROKEN, and state that silence is never health (`QWATT:ops/outside-check.js:20`).
 
-`UNKNOWN` must fail closed (ADR-017; doc 08 C.7):
+`UNKNOWN` must fail closed (ADR-017; doc 08 §C.7):
 
-1. The lots of the same binding and period will count as `certificate_eligibility = UNDETERMINED` for any further candidate (doc 08 A.6, IC-01); no new handover will be made for that binding and period, in any registry.
+1. The lots of the same binding and period will count as `certificate_eligibility = UNDETERMINED` for any further candidate (doc 08 §A.6, IC-01); no new handover will be made for that binding and period, in any registry.
 2. No statement, package or page will show an external state for the CTR other than "external status unknown since" with the time.
 3. No allocation or matching result will rely on the external certificate: doc 07 §8.4 suspends a certificate-backed allocation while its CTR carries a hold.
 4. The `platform_operator`, the registrant and the attribute owner will be alerted and the event logged. The CTR keeps its state: the request or certificate is outside QWATT's control.
 5. Only an accepted external confirmation leaves `UNKNOWN` or `CONFLICT`. No timer, operator override or assumption restores `IN_SYNC`.
 
-`CONFLICT` has the effects of rules 1, 3 and 4; the mirrored state stays visible, marked as in conflict. The sync status of a CTR is distinct from the claim status of a device or period (§7.2), which has its own `UNKNOWN` and its own way out (doc 08 C.7).
+`CONFLICT` has the effects of rules 1, 3 and 4; the mirrored state stays visible, marked as in conflict. The sync status of a CTR is distinct from the claim status of a device or period (§7.2), which has its own `UNKNOWN` and its own way out (doc 08 §C.7).
 
 ### 5.6 Conflicts
 
@@ -438,13 +438,13 @@ Freshness depends on the state. For certificates in a disclosed account (`ISSUED
 |---|---|---|
 | Existence, identifier, quantity, period, holder and status of a certificate; device registration; issuance decision | The registry and the Issuer | The CTR follows after the second check; the earlier value stays in history |
 | Readings, intervals, lots, hashes, signatures, validation results | QWATT | Never altered to match a registry; a change needs the supersession procedure of doc 06 §5.8 |
-| Who owns the attribute | Contracts and declarations (doc 08 A.3) | Neither QWATT nor the mirror decides; a conflict opens a dispute |
+| Who owns the attribute | Contracts and declarations (doc 08 §A.3) | Neither QWATT nor the mirror decides; a conflict opens a dispute |
 | Whether the energy was claimed in another scheme | Each scheme, for itself | Claim status records what was declared and checked; unknown fails closed |
 
 Cases, with doc 08's treatment:
 
-- The registry issues less than requested. The CTR will be split (doc 08 B.2): the issued part moves to `ISSUED` (X-07), and the rest stays `PENDING_EXTERNAL_ISSUANCE` until an X-08 document releases it. The evidence is unchanged.
-- The registry issues more than requested. QWATT positions must never be extended to fit. `external_quantity` will record the figure as printed, the CTR keeps its state with `CONFLICT`, and the registrant is told so that it can raise the matter with the Issuer. Doc 08 has no transition for this case (TV12-21).
+- The registry issues less than requested. The CTR will be split (doc 08 §B.2): the issued part moves to `ISSUED` (X-07), and the rest stays `PENDING_EXTERNAL_ISSUANCE` until an X-08 document releases it. The evidence is unchanged.
+- The registry issues more than requested. QWATT positions must never be extended to fit. `external_quantity` will record the figure as printed, the CTR keeps its state with `CONFLICT`, and the registrant is told so that it can raise the matter with the Issuer. Doc 08 §B.4 (R-2) states the same rule: no transition applies, and the conflict ends only on a registry document whose quantity equals the positions or on a registry correction (X-19).
 - A read export shows nothing for a CTR at `ISSUED` or later, or a different device, period or quantity: X-17.
 - The registry later corrects or cancels a certificate: X-19 or X-20. Any QWATT statement citing the earlier state will be flagged.
 - A QWATT correction after handover (doc 06 §5.9) changes no external state. It will set the hold `LOT_SUPERSEDED`, and the registrant and the attribute owner decide what to tell the Issuer.
@@ -465,7 +465,7 @@ Of these fields the repositories hold only a nameplate gate parameter (`QWATT:pr
 | Meter identifiers; per installation in a group, meter identifier and type; sample metering evidence under Code v1.11 [R8:S12] [R3:S20] [R2:S52] | `dev_` make, model, serial; `mp_` type; a sample of the hourly export (§6.3) | S |
 | Meter calibration report for non-settlement metering [R8:S14] | Calibration record (doc 06 §3.9, tier T3) | S |
 | Single-line diagram of every point of generation and consumption behind the common connection [R8:S07] | Document object; measurement-point topology (doc 06 §3.5) | S |
-| Public funding ever received [R8:S12] | `site_` declaration field (doc 08 A.5, E-08) | S |
+| Public funding ever received [R8:S12] | `site_` declaration field (doc 08 §A.5, E-08) | S |
 | Expected form of volume evidence; on-site consumers; other schemes the facility is registered under [R8:M1] | Evidence class (§6.2); `LOAD` measurement points; device claim status (§7) | M (from memory, TO VERIFY) |
 | Production Group template (SF-02B); reported limits of 50 facilities and 5 MW in total, one technology, one country or issuer region; Issuers are reported as not required to support groups. The fact-checks did not settle whether both limits stand in v1.13 [R2:S51] [R3:S17] [R3:S20] (TV12-13) | `rbind_` with group scope and member list | S |
 | Chile, on-site device serving one customer: sales invoices and customer contract [R2:S62] | Document objects, private | S |
@@ -479,7 +479,7 @@ The dossier holds personal and commercially sensitive documents. It will stay in
 | Registered device identifier; for a group, facility names and meter identifiers matching the registration [R3:S19] | `rbind_` external identifier and member list | S |
 | Production period, as a start date and an end date [R3:S21] | CTR `period_start`, `period_end` in UTC, half-open, with the local rendering (§6.4); form convention TV12-03 | S |
 | Requested quantity in MWh, a field reported to take up to six decimals [R8:S13] [R3:S19] | Candidate quantity in Wh as a six-decimal string (§6.4) | S |
-| Evidence class and supporting files [R8:S13] | `evidence_class` (below); CSV exports; evidence package reference (doc 09) | S |
+| Evidence class and supporting files [R8:S13] | `evidence_class` (below); CSV exports; evidence package reference (doc 09 §9.4) | S |
 | Production Auditor section [R8:S13] | `decl_` auditor declaration, signed by the external `independent_auditor` | S |
 | Issuing Declaration (SF-04A) with every request [R8:S14]; in Chile an Annex C is reported to accompany the issue form [R2:S62] | `decl_` issuing declaration, signed by the registrant | S |
 | Chile: a declaration with each request that the electricity has not been and will not be submitted under another attribute tracking system [R8:S10] [R2:S44] | `decl_` no-double-registration declaration, per period (§7) | S |
@@ -491,23 +491,23 @@ The dossier holds personal and commercially sensitive documents. It will stay in
 | Inverter-reported values (T1) | `DEVICE_REPORTED` | None; acceptance alone is not expected (TV12-02) |
 | Invoices or transfer documents | `VOLUME_TRANSFER_DOCUMENT` | Measured volume transfer documentation |
 
-The Issuer, not QWATT, decides the class under which a file is accepted. QWATT's own floor applies first (doc 08 A.6): T3, or T2 with the Issuer's written acceptance for that device. T0 and T1 will never be exported for submission, and storage discharge will never be exported as production.
+The Issuer, not QWATT, decides the class under which a file is accepted. QWATT's own floor applies first (doc 08 §A.6): T3, or T2 with the Issuer's written acceptance for that device. T0 and T1 will never be exported for submission, and storage discharge will never be exported as production.
 
 Declarations:
 
 | Declaration | Reported form | Signer | Renewal | QWATT's part |
 |---|---|---|---|---|
 | Registrant's declaration | SF-02A [R8:S12] | Registrant | With each device registration, reported valid five years in Chile [R2:S62] (snippet-level, TO VERIFY) | Draft values from the dossier |
-| Owner's declaration | SF-02C; Annex D in Chile [R8:S12] [R2:S62] | Plant owner, where it is not the registrant | As above | Draft values; doc 08 A.5, E-13 |
+| Owner's declaration | SF-02C; Annex D in Chile [R8:S12] [R2:S62] | Plant owner, where it is not the registrant | As above | Draft values; doc 08 §A.5, E-13 |
 | Issuing declaration | SF-04A [R8:S14] | Registrant | Every request | Period and quantity from the candidate |
-| No-double-registration declaration | Chile, with each request; wording not read [R8:S10] [R2:S44] (TV12-09) | Registrant; in QWATT also the `attribute_owner` for the period (doc 08 A.5, E-07) | Every production period, before handover | Blocks the handover if absent (§7.3); basis of `period_claim_status` |
-| Auditor declaration | Production Auditor section of SF-04: the auditor is reported to sign that it has no material reason to doubt the evidence [R8:S13] | An external `independent_auditor`, never a founder (doc 11 §6.1, SOD-02). In some cases the settlement system operator is reported to be deemed the Production Auditor [R2:S51] [R2:S52] | Every request where one is required (TV12-02) | Gives the auditor the evidence package and offline verifier (doc 09), both CSV files, and the calibration and commissioning records |
+| No-double-registration declaration | Chile, with each request; wording not read [R8:S10] [R2:S44] (TV12-09) | Registrant; in QWATT also the `attribute_owner` for the period (doc 08 §A.5, E-07) | Every production period, before handover | Blocks the handover if absent (§7.3); basis of `period_claim_status` |
+| Auditor declaration | Production Auditor section of SF-04: the auditor is reported to sign that it has no material reason to doubt the evidence [R8:S13] | An external `independent_auditor`, never a founder (doc 11 §6.1, SOD-02). In some cases the settlement system operator is reported to be deemed the Production Auditor [R2:S51] [R2:S52] | Every request where one is required (TV12-02) | Gives the auditor the evidence package and offline verifier (doc 09 §9.2, §9.4), both CSV files, and the calibration and commissioning records |
 
-QWATT will store each signed declaration as a `decl_` record with its hash, signer, key, scope and validity. It will not write the legal wording, which the scheme's forms fix, and it will sign for nobody: each signer holds its own key (doc 11 §4). A declaration is evidence of what was asserted and when, not of its truth (doc 08 C.3).
+QWATT will store each signed declaration as a `decl_` record with its hash, signer, key, scope and validity. It will not write the legal wording, which the scheme's forms fix, and it will sign for nobody: each signer holds its own key (doc 11 §4). A declaration is evidence of what was asserted and when, not of its truth (doc 08 §C.3).
 
 ### 6.3 Export formats
 
-Common rules: comma-separated; UTF-8 without a byte-order mark; LF line ends; one header row; a field quoted where it contains a comma or a quote; decimal point; no thousands separator; no text field beginning with `=`, `+`, `-` or `@`; UTC instants as RFC 3339 with `Z`; half-open periods `[start, end)`. A sidecar manifest will carry the layout version, row count, column totals, the file's `sha256`, the `record_class` and the notices of doc 08 B.7 (L-1, L-2, L-5).
+Common rules: comma-separated; UTF-8 without a byte-order mark; LF line ends; one header row; a field quoted where it contains a comma or a quote; decimal point; no thousands separator; no text field beginning with `=`, `+`, `-` or `@`; UTC instants as RFC 3339 with `Z`; half-open periods `[start, end)`. A sidecar manifest will carry the layout version, row count, column totals, the file's `sha256`, the `record_class` and the notices of doc 08 §B.7 (L-1, L-2, L-5).
 
 `qwatt-production-period` v1, one row per candidate: `layout_version`, `record_class`, `ctr_id`, `registry_ref`, `external_device_id`, `site_id`, `measurement_point_id`, `measurement_point_type`, `period_start_utc`, `period_end_utc`, `site_time_zone`, `tzdata_version`, `period_start_local`, `period_end_local`, `evidence_start_utc`, `evidence_end_utc`, `agc_ranges_wh`, `quantity_wh`, `quantity_mwh`, `tail_in_wh`, `evidence_class`, `measurement_tier`, `review_status`, `package_id`, `package_sha256`, `declaration_ids`, `claim_status`, `claim_status_as_of`.
 
@@ -534,7 +534,7 @@ The `file` adapter will derive registry layouts from these two files. The only l
 
 - MWh is an export unit only. `quantity_mwh` is `quantity_wh` divided by 1,000,000, written with exactly six decimals and computed on integers: 1,234,567 Wh becomes `1.234567`, and 3,000,000 Wh becomes `3.000000`. The sixth decimal is 1 Wh, QWATT's lot resolution and the contract's (`soroban:README.md:64-66`). `quantity_wh` is authoritative: if the two columns disagree after a file has passed through other software, the file must be generated again.
 - Spreadsheet software can change the form of numbers and dates when it opens a CSV, depending on its regional settings. This is a risk to test on the registrant's own software before the first handover, not a researched fact. The manifest totals make a silent change detectable.
-- An issuance candidate takes whole MWh from the AGC position (spine rule), so its `quantity_mwh` ends in `.000000`; the remainder stays as the free tail of the counter. The descriptor's `increment_wh` and `tail_rule` (§3.4) say whether the registry accepts this (TV12-04).
+- An issuance candidate takes whole MWh from the AGC position (doc 08 §B.2), so its `quantity_mwh` ends in `.000000`; the remainder stays as the free tail of the counter. The descriptor's `increment_wh` and `tail_rule` (§3.4) say whether the registry accepts this (TV12-04).
 - Local dates will be derived from UTC with the stored zone and tzdata version. Where the site's zone changes its offset, a local day has 23 or 25 hours, so an hourly file in local time must be generated from UTC hours and checked for completeness. A period bound that a form states as a local date must be converted once, by the system, and shown in both forms. I-REC(E) core records are reported as time-stamped in UTC [R3:S17]; the convention of the form's date fields is TV12-03.
 
 ## 7. Duplicate submission protection and cross-registry status (proposed)
@@ -547,13 +547,13 @@ The `file` adapter will derive registry layouts from these two files. The only l
 | The same energy handed over twice by QWATT | Range exclusion over positions, with the claim key as its label (§5.3). REG-1's reported rule against overlapping periods is a second barrier outside QWATT's control | Complete within QWATT for requests that pass through it. A request the registrant lodges directly is seen only at the next reconciliation (§4.5) |
 | The same energy submitted to two schemes, one outside QWATT's view | Declarations, public checks where they exist, fail-closed status | Partial; QWATT cannot prevent it |
 
-Cross-registry prevention needs cooperation between registries (doc 08 C.4). The controls found in practice are declarations, contracts, issuer checks, registry-to-registry agreements and residual-mix accounting [R8:S07] [R8:S10] [R8:F1] [R8:S56]. In Chile registrants are reported to choose between I-REC(E) and RENOVA for the same generation, by signed declaration, with penalties in the Issuer's adherence agreement; no technical interlock was found (snippet-level, TO VERIFY) [R8:S10] [R2:S44].
+Cross-registry prevention needs cooperation between registries (doc 08 §C.4). The controls found in practice are declarations, contracts, issuer checks, registry-to-registry agreements and residual-mix accounting [R8:S07] [R8:S10] [R8:F1] [R8:S56]. In Chile registrants are reported to choose between I-REC(E) and RENOVA for the same generation, by signed declaration, with penalties in the Issuer's adherence agreement; no technical interlock was found (snippet-level, TO VERIFY) [R8:S10] [R2:S44].
 
 ### 7.2 Claim-status fields
 
 `device_claim_status` will be a set per binding scope (measurement point or group): the schemes the device is registered in, or `NONE_DECLARED`, or `UNKNOWN`.
 
-`period_claim_status` will be held for each measurement point on the site's generation basis (doc 08 A.5, E-12) as half-open UTC ranges, so that any window can be tested; a window not wholly covered by a current basis reads `UNKNOWN`. Each range holds one or more of these values, `NONE_DECLARED` only alone:
+`period_claim_status` will be held for each measurement point on the site's generation basis (doc 08 §A.5, E-12) as half-open UTC ranges, so that any window can be tested; a window not wholly covered by a current basis reads `UNKNOWN`. Each range holds one or more of these values, `NONE_DECLARED` only alone:
 
 - `NONE_DECLARED`: a current declaration states the period is claimed under no scheme.
 - `IREC_E`, `RENOVA`: requested, issued or traced under that scheme.
@@ -562,19 +562,19 @@ Cross-registry prevention needs cooperation between registries (doc 08 C.4). The
 - `CARBON_PROJECT`; `CONTRACTUAL_CLAIM` (attributes conveyed to a buyer by contract without a certificate).
 - `UNKNOWN`: no current basis.
 
-Each value carries its basis (a declaration, an external confirmation or a recorded registry check), an as-of time and a valid-until time. An expired basis reads as `UNKNOWN`. More than one value on a range is how a detected double claim is recorded; doc 08 C.3 (DC-06) still describes one value per period and must be aligned (TV12-21).
+Each value carries its basis (a declaration, an external confirmation or a recorded registry check), an as-of time and a valid-until time. An expired basis reads as `UNKNOWN`. More than one value on a range is how a detected double claim is recorded; doc 08 §C.3 (DC-06) uses the same definition.
 
 A claim known for another measurement point of the same site will be recorded against every generation-basis point of that site for the same period, because it concerns part of the same generation: a distributor's certificate for injections at `POC_EXPORT` (art. 149 quáter) overlaps what `GEN_AC` measured. It then blocks the whole period. That is conservative; QWATT proposes no rule for certifying only the self-consumed share (TV12-12).
 
 ### 7.3 Rules
 
-1. `UNKNOWN` at device or period level must set `certificate_eligibility = UNDETERMINED`, treated as ineligible (doc 08 A.6, IC-01, and C.7): no candidate, no handover.
-2. A period with any value other than `NONE_DECLARED` must not be handed to a different scheme (doc 08 A.6, IC-02).
+1. `UNKNOWN` at device or period level must set `certificate_eligibility = UNDETERMINED`, treated as ineligible (doc 08 §A.6, IC-01, and C.7): no candidate, no handover.
+2. A period with any value other than `NONE_DECLARED` must not be handed to a different scheme (doc 08 §A.6, IC-02).
 3. A device registered in two schemes will be accepted only where both allow it and the periods are disjoint. The granularity of the reported choice between I-REC(E) and RENOVA is TV12-10.
 4. The no-double-registration declaration must be renewed for every period before handover.
 5. Claim status must be evaluated again inside the handover transaction (X-05), which also records the target scheme's value for the period, so that two handovers of one period to two schemes cannot both commit. After X-08 that value is removed, and rule 4 applies again before any new handover.
-6. Once Wh are in a CTR at `PENDING_EXTERNAL_ISSUANCE` or later, any evidence statement about them must cite the CTR and name the external scheme (doc 08 B.7, L-6).
-7. The I-REC Code is reported to bar issuance where another certificate or similar instrument exists for the same unit of electricity [R8:S07]. Whether a QWATT evidence statement, an anchor or a unit of the testnet contract would count as one, or as another attribute tracking system under the Chile declaration, depends on wording nobody read (TV12-09). Until that is answered, no `retire` call on the testnet contract will be made for a period that is in an issuance candidate or handed to an external scheme (doc 08 B.8).
+6. Once Wh are in a CTR at `PENDING_EXTERNAL_ISSUANCE` or later, any evidence statement about them must cite the CTR and name the external scheme (doc 08 §B.7, L-6).
+7. The I-REC Code is reported to bar issuance where another certificate or similar instrument exists for the same unit of electricity [R8:S07]. Whether a QWATT evidence statement, an anchor or a unit of the testnet contract would count as one, or as another attribute tracking system under the Chile declaration, depends on wording nobody read (TV12-09). Until that is answered, no `retire` call on the testnet contract will be made for a period that is in an issuance candidate or handed to an external scheme (doc 08 §B.8).
 
 ### 7.4 What public registry data can show
 
@@ -647,10 +647,10 @@ Fees are as reported, with their level. No engagement has started on any row. Th
 
 | Integration | Agreements | Roles | Accreditation or approval | Fees as reported | Open points first |
 |---|---|---|---|---|---|
-| REG-1, manual support of a registrant | Service agreement between QWATT and the site owner, covering a warranty, a duty to notify direct requests, an audit right and consent to share account exports (doc 08 D.2, TV08-17); the registrant's contract with the Issuer and its annexes [R2:S62] | Registrant: the site owner or its appointee. A Production Auditor where evidence is not settlement data, engaged by the registrant | None for QWATT. The device needs the Issuer's approval | To the registrant, per the Issuer's FAQ headed as 2024 rates: registration EUR 300 below 1 MW, EUR 500 from 1 to below 3 MW, EUR 1,000 from 3 MW; issuance EUR 0.025 per MWh, EUR 0.035 for self-consumption [R2:S62] (S; not reproduced by the fact-check, TO VERIFY). A Production Auditor's fee was not found | TV12-01 to TV12-04, TV12-06, TV12-08, TV12-09 |
-| REG-1, mirror of redemptions | The participant's consent to share statements | Participant: the buyer or attribute owner | None for QWATT | To the participant: account opening EUR 500, EUR 2,000 a year, redemption EUR 0.06 per MWh [R2:S53] [R2:S79] (S; memo version TO VERIFY) | TV12-06, TV12-07, TV12-14 |
+| REG-1, manual support of a registrant | Service agreement between QWATT and the site owner, covering a warranty, a duty to notify direct requests, an audit right and consent to share account exports (doc 08 §D.2, TV08-17); the registrant's contract with the Issuer and its annexes [R2:S62] | Registrant: the site owner or its appointee. A Production Auditor where evidence is not settlement data, engaged by the registrant | None for QWATT. The device needs the Issuer's approval | To the registrant, per the Issuer's FAQ headed as 2024 rates: registration EUR 300 below 1 MW, EUR 500 from 1 to below 3 MW, EUR 1,000 from 3 MW; issuance EUR 0.025 per MWh, EUR 0.035 for self-consumption [R2:S62] (S; not reproduced by the fact-check, TO VERIFY). A Production Auditor's fee was not found | TV12-01 to TV12-04, TV12-06, TV12-08, TV12-09 |
+| REG-1, mirror of redemptions | The participant's consent to share statements | Participant: the buyer or attribute owner | None for QWATT | To the participant: account opening EUR 500, EUR 2,000 a year, redemption EUR 0.06 per MWh [R2:S53] [R2:S79] (S; reported, not reproduced, memo version TO VERIFY) | TV12-06, TV12-07, TV12-14 |
 | REG-1, API for a registry user's own account | API terms with the Registry Operator; written delegation from the account holder; one key per function | The account holder | Reported as available without Platform Operator accreditation [R8:S02] [R8:S03] (S; TO VERIFY in the 2026 guidance) | Not established. API charges and 2027 figures reported by one stream [R8:S08] [R8:S09] were not reproduced by the fact-check, and no figure is given here | TV12-05 |
-| I-TRACK Platform Operator | Preliminary Report Form; Platform Operator Accreditation Agreement | A platform offered to other users; downstream of issuance, by inference from the role definition | Accreditation by I-TRACK, reviewed periodically and revocable; described as confirming compliance, not endorsing quality [R8:S04] | EUR 15,000 in year one, EUR 5,000 a year after, from 1 January 2026 [R8:S04] [R3:S3] (S) | TV12-15 |
+| I-TRACK Platform Operator | Preliminary Report Form; Platform Operator Accreditation Agreement | A platform offered to other users; downstream of issuance, by inference from the role definition | Accreditation by I-TRACK, reviewed periodically and revocable; described as confirming compliance, not endorsing quality [R8:S04] | Reported: EUR 15,000 in year one, EUR 5,000 a year after, from 1 January 2026 [R8:S04] [R3:S3] (S; reported, not read at the source, TO VERIFY) | TV12-15 |
 | I-TRACK Verification Label | Unknown | Labelling Authority | Foundation Board approval, not accreditation [R8:S19b]. The first approved label is reported to be REDEX's, for devices under 250 kW [R8:S19] [R8:S19c] | Unknown | TV12-15 |
 | REG-2 and REG-3, claim-status mirror | The site owner's consent to share its records | None found for a third party | None available | REG-2 reported free to users [R8:S36] [R2:S7] (S) | TV12-10 to TV12-12 |
 | CEN public data | Terms of the public API | Key holder | None known | Unknown | TV12-17 |
@@ -698,10 +698,10 @@ Only row IO-01 exists in code. Phases are proposals; doc 16 prevails. IO-04 is p
 | TV12-17 | CEN public data: licence, key eligibility for parties that are not coordinated entities, redistribution | CEN |
 | TV12-18 | Lawful basis and retention for dossier documents containing personal data | Chilean counsel |
 | TV12-19 | Format of certificate identifiers: enumerable ranges or opaque references; how a partial transfer or redemption splits them | Registry user guides; registry helpdesk; any registrant |
-| TV12-20 | The prefixes `rbind_`, `rsub_`, `xconf_`, `decl_`, `rrec_`, the external sync status and the range exclusion constraint are not in the study's shared lists: adopt, rename or replace | Doc 05a; founders at the doc 15 revision |
-| TV12-21 | May one registry document evidence two transitions when documents arrive out of order (§5.1)? Which transition applies when a registry issues more than was requested (§5.6)? Does doc 08 adopt a set of claim values per period, held on the generation-basis points (§7.2)? | Doc 08; founders at the doc 15 revision |
-| TV12-22 | Display names: `platform_operator` reads like the I-TRACK role Platform Operator, and RECONCILED, PENDING and BROKEN would name two different reports | Docs 05 and 11; founders |
+| TV12-20 | Settled in Version 1: doc 05a §4.1, §4.5 and §4.6 adopt the prefixes `rbind_`, `rsub_`, `xconf_`, `decl_`, `rrec_`, the external sync status (`external_sync_status`) and the range exclusion constraint (`position_claim`) unchanged. Remaining: whether doc 15 keeps them | Founders at the doc 15 revision |
+| TV12-21 | Settled in Version 1 by doc 08: §B.4 rule R-1 (one document may evidence two transitions where it states both facts), §B.4 rule R-2 (a quantity above the request moves nothing and sets `CONFLICT`), and §C.3 DC-06 (a set of claim values per generation-basis point and range). Remaining: review of these rules | Docs 14 and 15 |
+| TV12-22 | Display names. `platform_operator` reads like the I-TRACK role Platform Operator: the identifier stays, and prose writes "QWATT as platform operator" and "I-TRACK Platform Operator (an accredited role QWATT does not hold)" (doc 11 §2); a different display name is open. RECONCILED, PENDING and BROKEN name two different reports (contract against anchors today; the registry reconciliation run of §4.5, which doc 05 §9 shows as a separate entity), and `RECONCILED` is also an interval state (doc 06 §5.2): distinct display titles are open | Founders at the doc 15 revision |
 | TV12-23 | The I-TRACK and issuer pages on which the fact-checks found the Residual Mix Deadline are in no source register: read them and add them | Doc 19; I-TRACK; SCX |
-| TV12-24 | One wording for the Issuer's reported fees across docs 03, 03a, 04, 12 and 13: this document gives them as reported and not reproduced; doc 03a asks for no figure until the Issuer confirms one | Founders at the doc 15 revision; SCX for the figures |
+| TV12-24 | The Issuer's actual fees for Chile. The wording is settled for the document set: a reported fee figure is quoted only as "reported, not reproduced, TO VERIFY" and is used in no cost reasoning (docs 03, 03a, 04 and 12 follow this; doc 13 §10.2 lists costs to obtain as quotes and gives no figure) | SCX for the figures |
 | TV12-25 | Phases of IO-04 (Phase 1) and of the paper walk-through (Phase 3) | Doc 16; founders |
 | TV12-26 | Only if Phase 8 considers other markets: the unknown cells of REG-5 to REG-7 in §2 (account-holder APIs and exports, evidence and statement formats, the GATS API consent terms) | PJM EIS; AIB and the national issuing bodies; EnergyTag and its accredited issuers |

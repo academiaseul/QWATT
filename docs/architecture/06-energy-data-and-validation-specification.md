@@ -206,7 +206,7 @@ Device profile. The existing register map (`QWATT:ingest/maps/pzem-017.json:1-23
 | Quality-code map | Device, vendor or SCADA quality codes mapped to `status` | `DQ-022` |
 | Reset behaviour | Whether the register can be reset, by which command, and any scheduled reset | `DQ-011` |
 
-Device event record. Identity read-backs, firmware reads, status words, tamper inputs, parameter read-backs, clock sets and time-source changes are not energy readings and have no place in `qwatt.reading`. The gateway will write them as device events in the same signed spool, and the platform will store them in the evidence log. Specification sketch of the record, `qwatt.device_event` v1.0.0: `site_id`, `device_id`, `event_type` (`identity_readback`, `firmware_readback`, `parameter_readback`, `status_word`, `tamper_input`, `clock_set`, `time_source_change`, `bus_error`, `commissioning`, `seal_change`, `replacement`), `observed_at`, `value` (object, per type), `sequence`, `source`, `signature`, `raw_ref`. Events entered by a person (seal change, commissioning, replacement) carry that person's signature and document hashes. Doc 06a's rules `DQ-018`, `DQ-020`, `DQ-021` and `DQ-032` take these records as input; doc 05a owns the table and doc 09 the log entry.
+Device event record. Identity read-backs, firmware reads, status words, tamper inputs, parameter read-backs, clock sets and time-source changes are not energy readings and have no place in `qwatt.reading`. The gateway will write them as device events in the same signed spool, and the platform will store them in the evidence log. Specification sketch of the record, `qwatt.device_event` v1.0.0: `site_id`, `device_id`, `event_type` (`identity_readback`, `firmware_readback`, `parameter_readback`, `status_word`, `tamper_input`, `clock_set`, `time_source_change`, `bus_error`, `commissioning`, `seal_change`, `replacement`), `observed_at`, `value` (object, per type), `sequence`, `source`, `signature`, `raw_ref`. Events entered by a person (seal change, commissioning, replacement) carry that person's signature and document hashes. Doc 06a's rules `DQ-018`, `DQ-020`, `DQ-021` and `DQ-032` take these records as input; doc 05a §4.2 owns the table and doc 09 §5.6 the log entry.
 
 ### 3.9 What each tier requires
 
@@ -252,7 +252,7 @@ Devices the repository names:
 | Reference cell | `QWATT:docs/VERIFICATION-MODEL.md:51` | None | Irradiance proxy; plausibility only |
 | Raspberry Pi 4 gateway with its own key | `QWATT:piloto.html:235`, `QWATT:piloto.html:239` | None of its own | Signs what it read; where its key is a file on the device, anyone with access to the device can copy it. In the German smart-meter-gateway scheme the gateway has a separate security module and is itself a certified part of the measuring system [R5:S62] (snippet-level, TO VERIFY): a different trust level (inference) |
 
-Assessment. The planned kit is the hard case of diagram (ii): a 48 V hybrid inverter with a 9.6 kWh battery, an AC charger and a 500 V MPPT input (`QWATT:piloto.html:227-228`; DC coupling is inferred from the 48 V battery port), set not to export in its first phase (`QWATT:piloto.html:310`). As planned it reaches T1, matching the page's own statement that the pilot would move from A0 to A1 (`QWATT:piloto.html:113`). T2 needs item 1 as a DC meter at the PV input; whether a class-declared DC meter rated for a string voltage of up to 500 V can be bought in Chile is TO VERIFY (suppliers). With no export the distributor records no injection, so T4 is out of reach in that phase. A first site with a PV-only inverter would need only a direct-connected AC meter. The choice belongs to doc 13 and the founders. Two consequences follow for other documents: doc 08 sets a floor of T3 for certificate eligibility (T2 only with the Issuer's recorded acceptance; doc 08, A.6), so as planned no pilot energy would be assessed certificate-eligible; and if the pilot home belongs to a founder, the owner's declaration does not raise the authorization level (doc 11, COI-02). `ENV-A` and `ENV-B` are T0: a replayed dataset is T0 whatever instrument produced it.
+Assessment. The planned kit is the hard case of diagram (ii): a 48 V hybrid inverter with a 9.6 kWh battery, an AC charger and a 500 V MPPT input (`QWATT:piloto.html:227-228`; DC coupling is inferred from the 48 V battery port), set not to export in its first phase (`QWATT:piloto.html:310`). As planned it reaches T1, matching the page's own statement that the pilot would move from A0 to A1 (`QWATT:piloto.html:113`). T2 needs item 1 as a DC meter at the PV input; whether a class-declared DC meter rated for a string voltage of up to 500 V can be bought in Chile is TO VERIFY (suppliers). With no export the distributor records no injection, so T4 is out of reach in that phase. A first site with a PV-only inverter would need only a direct-connected AC meter. The choice belongs to doc 13 and the founders. Two consequences follow for other documents: doc 08 sets a floor of T3 for certificate eligibility (T2 only with the Issuer's recorded acceptance; doc 08 §A.6), so as planned no pilot energy would be assessed certificate-eligible; and if the pilot home belongs to a founder, the owner's declaration does not raise the authorization level (doc 11, COI-02). `ENV-A` and `ENV-B` are T0: a replayed dataset is T0 whatever instrument produced it.
 
 ## 4. Layer 2 — Ingestion
 
@@ -266,7 +266,7 @@ Every method ends in the same seven steps:
 4. Validate against `qwatt.reading` v2.0.0 (4.7). Failure gives `REJECTED_SCHEMA`.
 5. Check that the sender is bound to the site and device, and verify signatures. Failure gives `REJECTED_AUTH`.
 6. Compute the idempotency key (4.9). A known key with identical content gives `DUPLICATE`.
-7. Store the reading as `ACCEPTED`, write the evidence-log event (doc 09) and return a receipt naming reading IDs and the raw object ID.
+7. Store the reading as `ACCEPTED`, write the evidence-log event (doc 09 §5.6) and return a receipt naming reading IDs and the raw object ID.
 
 Each reading is handled atomically, so a request can be resent whole. Today `POST /samples` applies a body sample by sample, and a request refused part-way stays partly applied (`QWATT:ingest/adapters/http.js:95-106`). Transport never raises a tier: the tier comes from the source device and its evidence (3.9), and each method has a ceiling. Doc 05a specifies endpoints and credentials.
 
@@ -280,7 +280,7 @@ Each reading is handled atomically, so a request can be resent whole. Today `POS
 | Modbus RTU | RS-485 serial, direct or through a protocol converter, as the repository recommends (`QWATT:ingest/README.md:111-114`) | None; serial-link security exists only as an individual Internet-Draft [R5:S34] (snippet-level, TO VERIFY). Short sealed cable, single master | As Modbus TCP | A frame failing its checksum fails the read, as today (`QWATT:ingest/adapters/modbus.js:128`), and is counted | As Modbus TCP |
 | CSV upload | HTTPS upload by a logged-in user | Session of a `data_provider`, `meter_operator` or `site_owner` | File hash, then per-row keys | The whole file is validated first; all rows are accepted or none. A declared zone or offset is mandatory; today a bare timestamp is read in the host's zone (`QWATT:ingest/adapters/csv.js:51-56`) | T0 for datasets; T1 for site files; T2 only for a meter operator's export bracketed by register reads (5.4) |
 | SFTP | File drop over SSH | Public key per provider; isolated folder | As CSV | Upload under a temporary name, rename when complete; unparseable files are set aside and reported | As CSV |
-| Manufacturer API | HTTPS pull by a QWATT connector | Credentials delegated by the site owner, kept in the secret store (doc 05a) | Key from device, channel, vendor timestamp and value | Rate limits respected; back-fill by cursor; a value the vendor later changes becomes a new reading flagged for `DQ-023` | T1 |
+| Manufacturer API | HTTPS pull by a QWATT connector | Credentials delegated by the site owner, kept in the secret store (doc 05a §11.4) | Key from device, channel, vendor timestamp and value | Rate limits respected; back-fill by cursor; a value the vendor later changes becomes a new reading flagged for `DQ-023` | T1 |
 | SCADA export | File by CSV upload or SFTP, with a tag-mapping template | As the carrying method | As CSV | Quality codes mapped to `status`; unmapped tags rejected | T1; the source's tier only under the rule of 3.4 |
 | Offline gateway | Local signed spool, sent later by REST or MQTT | Gateway key | Segment chain and per-reading keys | 4.3 | That of the source |
 
@@ -309,6 +309,8 @@ Gateway key revocation. Doc 11 (KR-1, KR-2) fixes the principle: a time written 
 4. Recovery of the quantity does not rest on the revoked key. After the meter operator has enrolled a new key on site, inspected the seals and read back the device identity, the first register reading under the new key gives the whole register difference since the last unaffected reading as one coarse interval (5.4, N-3). That interval is quarantined until a `technical_verifier` has the site-visit record and a second or third source for the period; it is then assessed on its evidence like any other.
 5. The rejected or held detail may be attached to that interval as an annex showing the distribution in time, labelled as unauthenticated. It never changes the total and gives no hourly resolution for matching (doc 07).
 6. For a device without an energy register there is no step 4: the energy of the held period stays outside every lot unless the held readings are admitted after review under doc 11's rule, at T1.
+
+Routine rotation of a gateway key (not a revocation). Under doc 09 §7.2 a signature counts only if its anchor point lies inside the key's validity window, and the anchor point of a spooled segment is that of its delivery. The rotation procedure will therefore drain the spool first: the gateway delivers every segment and receives the receipts before the rotation event is signed (doc 05a §7.2). A segment signed with the earlier key that still arrives after the rotation is stored as raw evidence and is not accepted on that signature (RS-15); the quantity is then recovered from the register as in step 4. This answers doc 06a TV06a-21 for Version 1.
 
 Late data and approved lots:
 
@@ -354,7 +356,7 @@ A reading is one observation from one device channel. All 28 keys are always pre
 
 A gateway signature covers the domain-separated hash of the canonical reading without `signature` and `received_at`. A device signature is verified over the raw bytes named by `raw_ref`, in the device's own format; one open metering format signs each record with ECDSA on curve P-256 by default [R5:F1] (fetched). No device planned for the pilot signs its own data.
 
-`signature` holds one signature: the device's where the device signs, otherwise the gateway's. A device-signed reading forwarded through the gateway is still covered by the gateway's signature on the spool segment, which is the raw evidence object (4.8). The per-reading gateway signature exists so that one reading can be checked in an evidence package without the whole segment (doc 09).
+`signature` holds one signature: the device's where the device signs, otherwise the gateway's. A device-signed reading forwarded through the gateway is still covered by the gateway's signature on the spool segment, which is the raw evidence object (4.8). The per-reading gateway signature exists so that one reading can be checked in an evidence package without the whole segment (doc 09 §9.4).
 
 The reading does not carry the role of its channel (primary or secondary, 3.2), the tier or any judgement: those belong to the site configuration version and to the interval. Two integers never appear in the same reading: a meter that reports a register and a power value in one poll yields two readings from two channels with the same `observed_at` and adjacent byte ranges of the same raw object.
 
@@ -572,7 +574,7 @@ These are schema and binding constraints, identified `RS-01` to `RS-15`. Doc 06a
 | RS-02 | `site_id`, `device_id` and `measurement_point_id` exist and were bound to each other at the reading time | `REJECTED_AUTH` |
 | RS-03 | `meter_serial` and `firmware_version` equal the registry | accepted, flagged for `DQ-020`, `DQ-021` |
 | RS-04 | Exactly one of `register_mwh`, `energy_mwh`, `power_mw` is set, the one `measurement_type` names; interval bounds are set only for `energy_interval` | `REJECTED_SCHEMA` |
-| RS-05 | Every JSON number is an integer within the safe range (2^53 − 1); `register_mwh` is a digit string of at most 19 digits; no JSON float appears anywhere | `REJECTED_SCHEMA` |
+| RS-05 | Every JSON number is an integer within the safe range (2^53 − 1); `register_mwh` is a digit string of at most 19 digits and of value no greater than 9,223,372,036,854,775,807 (the bound of the 64-bit column in doc 05a §4.3); no JSON float appears anywhere | `REJECTED_SCHEMA` |
 | RS-06 | The integer equals `reported_value` scaled by `reported_unit`, computed in decimal arithmetic. Where the result is a whole number of mWh or mW it must match exactly. Where the source is finer than 1 mWh or 1 mW (a float register, a file with many decimals), the integer must equal the result under the one rounding rule the device profile declares: truncation toward zero for a cumulative register, so that the stored register never runs ahead of the device, and round-half-to-even for interval and power values. A finer value with no declared rule is refused, never rounded ad hoc. Truncating a register changes any register difference by less than 1 mWh, and the error does not accumulate | `REJECTED_SCHEMA` |
 | RS-07 | `reported_unit` equals the unit in the device profile; it is never guessed from magnitude | `REJECTED_SCHEMA` (`DQ-004`) |
 | RS-08 | Timestamps are UTC with `Z`; a source time without a declared offset or zone is refused | `REJECTED_SCHEMA` (`DQ-006`) |
@@ -590,7 +592,7 @@ These are schema and binding constraints, identified `RS-01` to `RS-15`. Doc 06a
 - Its identifier is `sha256:` followed by the SHA-256 of its bytes, with no domain-separation tag, so any standard tool reproduces it. This is a deliberate exception to the rule that new hashes are domain-separated: the bytes are not QWATT's to frame. Doc 09 §5.2 records the same exception. It is written before parsing to private object storage with versioning and object lock (ADR-004, ADR-020), and is never modified.
 - Parsing is repeatable, not unique. If a device profile is later found wrong, the raw objects are parsed again under the corrected profile into new readings; the earlier readings stay, and where a lot was approved on them 5.8 applies. The stored bytes are what allows this.
 - `raw_ref` binds a reading to the exact byte range it was parsed from, and RS-14 makes the binding testable: anyone holding the object, the adapter version and the profile recomputes the reading, then the interval, then the lot energy. Today a script that re-derives interval energy from published samples exists but runs on no host (doc 02, EX-11).
-- A public evidence package carries the hashes of raw objects, not the objects, wherever they hold personal or commercial data (doc 09).
+- A public evidence package carries neither a raw object nor its plain hash wherever the object holds personal or commercial data: it carries a salted commitment to the object, opened by disclosing the object and its salt (doc 09 §5.2, §9.4).
 
 ### 4.9 Idempotent ingestion and replay protection
 
@@ -600,7 +602,7 @@ The idempotency key of a reading is
 SHA-256("QWATT/reading-key/v2" || 0x00 || canonical([device_id, measurement_point_id, measurement_type, source.channel, interval_start, reading_time, value]))
 ```
 
-where `reading_time` is `interval_end`, else `device_ts`, else `observed_at`; `interval_start` is `null` except for interval values, so that two device intervals of different length ending at the same instant do not share a key; and `value` is the one quantity that RS-04 requires. This is the spine's key (device, channel, device timestamp, register value) made explicit. The key identifies an observation. It does not include `sequence`, `status`, firmware or signature, so the same observation delivered twice with different metadata is detected as a conflict and not stored as two observations.
+where `reading_time` is `interval_end`, else `device_ts`, else `observed_at`; `interval_start` is `null` except for interval values, so that two device intervals of different length ending at the same instant do not share a key; and `value` is the one quantity that RS-04 requires. This is the study's baseline key (device, channel, device timestamp, register value) made explicit. The key identifies an observation. It does not include `sequence`, `status`, firmware or signature, so the same observation delivered twice with different metadata is detected as a conflict and not stored as two observations.
 
 - **Idempotency key.** Computed by the platform; a client may send it, and it must match.
 - **Same key, same content.** `DUPLICATE`. The reply returns the first receipt; nothing changes.
@@ -651,7 +653,7 @@ A v1.1.0 record converts to one version 2 interval per meter, so the existing co
 | Raw readings | Raw evidence object; reading `RECEIVED` | 4.8 |
 | Normalised readings | Reading `ACCEPTED`, in canonical units and UTC; interval `NORMALIZED` | 5.4 |
 | Validated intervals | Interval `VALIDATED` | doc 06a |
-| Quarantined intervals | Interval `QUARANTINED`; it never enters a lot | doc 06a, 5.3 |
+| Quarantined intervals | Interval `QUARANTINED`; it never enters a lot | doc 06a §5.3 |
 | Reconciled generation | Interval `RECONCILED` | 5.5 |
 | Approved energy lots | Lot `APPROVED`, a range on the AGC | 5.6 |
 | Corrected energy lots | Correcting lot `APPROVED`; earlier lot `SUPERSEDED` | 5.8 |
@@ -660,7 +662,7 @@ A v1.1.0 record converts to one version 2 interval per meter, so the existing co
 
 ### 5.2 Energy approval state machine
 
-State names are those of the spine. Labels are the transition IDs of 5.3.
+State names are those fixed for the study. Labels are the transition IDs of 5.3.
 
 ```mermaid
 stateDiagram-v2
@@ -707,7 +709,7 @@ stateDiagram-v2
     Lot --> Eligibility: E-1
 ```
 
-The spine gives an interval no way back from `VALIDATED` or `RECONCILED`. Two mechanisms replace a backward edge.
+The fixed state list gives an interval no way back from `VALIDATED` or `RECONCILED`. Two mechanisms replace a backward edge.
 
 - **Versions.** A changed value is a new interval version that starts again at `NORMALIZED`; the earlier version keeps its state and gains a `superseded_by` attribute. At most one version per measurement point, channel and slot is current.
 - **Holds.** A hold is an attribute on an interval or a lot, set and lifted by logged events. It changes no state and blocks the next step. A hold is never lifted by the person whose act caused it.
@@ -724,7 +726,7 @@ A lot is **live** while it is `PENDING_APPROVAL`, `APPROVED` or `DISPUTED`. A `D
 
 ### 5.3 Transition tables
 
-Every transition writes one event to the site's evidence log (doc 09): event type, object content ID, states before and after, actor key ID and signature, rule-set version, inputs hash, time. "Service" is the platform service acting for `platform_operator` under a service key.
+Every transition writes one event to the site's evidence log (doc 09 §5.6): event type, object content ID, states before and after, actor key ID and signature, rule-set version, inputs hash, time. "Service" is the platform service acting for `platform_operator` under a service key.
 
 | ID | From | To | Trigger | Actor role | Guard | Evidence | Audit record |
 |---|---|---|---|---|---|---|---|
@@ -741,7 +743,7 @@ Every transition writes one event to the site's evidence log (doc 09): event typ
 | I-6 | `QUARANTINED` | `REJECTED` | Manual decision | `platform_operator` proposes; `technical_verifier` signs | Reason recorded | Same | `interval.rejected` |
 | I-7 | `VALIDATED` | `RECONCILED` | Reconciliation run | Service; `technical_verifier` for an exception | Checks of 5.5 pass, or an exception is signed; no hold on the interval | Reconciliation report naming basis, tolerance set and path independence (3.4) | `interval.reconciled` |
 | L-1 | — | `DRAFT` | Period closed, settling window elapsed | Service or `platform_operator` | Every included interval is the current version, `RECONCILED`, from the primary channel of one generation measurement point, without a hold | Interval list with versions, energy sum, and a completeness report listing every slot of the period as included, quarantined, rejected, on hold or missing | `lot.drafted` |
-| L-2 | `DRAFT` | `PENDING_APPROVAL` | Proposer signs | `platform_operator` | No hold or open dispute; no slot of the draft is in another live lot (5.2) | Proposer's signature | `lot.proposed` |
+| L-2 | `DRAFT` | `PENDING_APPROVAL` | Proposer signs | `platform_operator` | No hold or open dispute; no slot of the draft is in another live lot (5.2). For a correcting lot (L-7, 5.8) the one lot it supersedes is excepted, and a lot has at most one pending correcting lot (doc 05a §4.5, LS-1 to LS-3) | Proposer's signature | `lot.proposed` |
 | L-3 | `PENDING_APPROVAL` | `APPROVED` | Required signatures complete | `technical_verifier`; `site_owner` and `independent_auditor` for higher levels | Recomputation equals the proposal; tier evidence valid; signers distinct as the level requires (5.11); the guards of L-1 and L-2 still hold at the moment of approval; the counter update of 5.6 is made in the same transaction under a lock on that AGC | Signatures, recomputation report | `lot.approved`, with the AGC range and the AGC values before and after |
 | L-4 | `PENDING_APPROVAL` | `REJECTED` | Verifier refuses | `technical_verifier` | Reason recorded | Reason, signature | `lot.rejected` |
 | L-5 | `APPROVED` | `DISPUTED` | Dispute opened | A role holder with standing over the lot (5.12); `platform_operator` where a rule obliges it (4.3) | `disp_…` complete | Dispute record | `lot.disputed` |
@@ -754,7 +756,7 @@ A dispute upheld is L-6 followed in the same transaction by L-7 or L-8. A re-ass
 
 Three properties follow from the guards and will be tested as invariants:
 
-1. **No slot in two live lots.** L-2 and L-3 test it, and the store enforces it with an exclusion constraint on measurement point and slot over live lots (doc 05a), so two proposals racing for the same slot cannot both succeed.
+1. **No slot in two live lots.** L-2 and L-3 test it, and the store enforces it with an exclusion constraint on measurement point and slot over live lots (doc 05a §4.5), so two proposals racing for the same slot cannot both succeed.
 2. **One approval at a time per counter.** L-3, L-7 and L-8 change an AGC; each runs in one serialisable transaction that locks that counter, so two approvals cannot be given the same head. This is the control for concurrent approval requests; it needs no ledger.
 3. **An approved lot never contains a slot whose current version it does not name without a visible mark.** When that happens the lot carries `CORRECTION_PENDING` from the same transaction that created the newer version (5.2), until L-7 replaces it.
 
@@ -836,11 +838,11 @@ backed_wh' = backed_wh − w_S + n
 - Invariant: after every approval `backed_wh` equals `floor(net_mwh / 1000)`. Proof: `backed_wh' = (backed_wh − w_S) + floor(((net_mwh − E_S) − 1000 × (backed_wh − w_S) + E) / 1000) = floor((net_mwh − E_S + E) / 1000)`, because a whole number of thousands can be moved inside the floor. `r0` is what the other live lots have left unbacked. Without a supersession it is the residual below 1 Wh, between 0 and 999 mWh, and it reaches this lot as in the contract (`soroban:contracts/qwatt-issuance/src/lib.rs:354`). When a lot is superseded `r0` also absorbs the rounding the superseded lot had taken, so it can be negative or exceed 999: in example 2 it is 666, −224 and 1,321.
 - The lot records `r0`. The counter position after its k-th interval is `start_wh + floor((r0 + e_1 + … + e_k) / 1000)`, never below `start_wh`; doc 07 derives hourly slices from these positions.
 - `floor` rounds toward minus infinity. If `n` is negative, which needs a correction that leaves almost no energy together with a negative `r0`, the lot gets an empty range and `−n` free positions of that AGC, lowest first, become `void`; if fewer are free, the shortfall is a deficit handled as in 5.8, step 6. A withdrawal (L-8) makes the lot's positions `void` and subtracts its energy and its positions from `net_mwh` and `backed_wh`; the invariant can then be off by one until the next approval, whose formula restores it.
-- Uniqueness: `(measurement_point_id, start_wh, end_wh)` is unique among non-empty ranges, which cannot overlap because each starts at the head. A lot without energy has an empty range and is identified by `lot_seq`. No slot belongs to two approved, non-superseded lots of one measurement point: this is how the spine's rule against overlap in production time is read, since two lots overlap in time exactly when they share a slot. A coarse interval counts as every slot it spans.
-- Every position has one disposition: `free`, `claimed` by one record, `carried`, `reserved` or `void` (5.8). The claiming record is a live certificate tracking record (doc 08, B.2) or a non-reversed `ATTRIBUTE_ASSIGNED` allocation record (doc 07 §8.4); both kinds are held in one position-claim relation with one exclusion constraint on measurement point and range (doc 05a), so a matching run and the cutting of a candidate cannot take the same position. A claimed position on a superseded lot's range is not counted in `backed_wh`; a `carried` or `reserved` position stands behind it. "Claimed" here means only this disposition; it is not the claim status across schemes of doc 12, nor the existing contract's consumed range.
+- Uniqueness: `(measurement_point_id, start_wh, end_wh)` is unique among non-empty ranges, which cannot overlap because each starts at the head. A lot without energy has an empty range and is identified by `lot_seq`. No slot belongs to two approved, non-superseded lots of one measurement point: this is how the study's rule against overlap in production time is read, since two lots overlap in time exactly when they share a slot. A coarse interval counts as every slot it spans.
+- Every position has one disposition: `free`, `claimed` by one record, `carried`, `reserved` or `void` (5.8). The claiming record is a live certificate tracking record (doc 08 §B.2) or a non-reversed `ATTRIBUTE_ASSIGNED` allocation record (doc 07 §8.4); both kinds are held in one position-claim relation with one exclusion constraint on measurement point and range (doc 05a §4.5), so a matching run and the cutting of a candidate cannot take the same position. A claimed position on a superseded lot's range is not counted in `backed_wh`; a `carried` or `reserved` position stands behind it. "Claimed" here means only this disposition; it is not the claim status across schemes of doc 12, nor the existing contract's consumed range.
 - An issuance candidate takes the lowest free positions of eligible lots, in a whole number of MWh. What remains, less than 1 MWh, is not an object: it is the free tail of the counter.
 - Counters are stored as 64-bit integers. The existing JavaScript path accepts only safe integers (`QWATT:protocol/evidence.js:38`): 2^53 − 1 mWh is about 9 TWh, which a 100 MW plant at full output would pass in roughly ten years. In canonical documents the cumulative quantities in mWh (`net_mwh`, `register_mwh`) therefore travel as digit strings (doc 09, C-5); positions in Wh, interval energies and lot energies stay JSON integers.
-- Consumption points (`LOAD`, `POC_IMPORT`) follow the same path as far as `RECONCILED`. This document defines no approved object for consumption. Doc 07 specifies a consumption record set and a consumption counter with its own evidence tier (spine §17, item 12); its name, life cycle and owner are for doc 15 to settle (TV06-18).
+- Consumption points (`LOAD`, `POC_IMPORT`) follow the same path as far as `RECONCILED`. This document defines no approved object for consumption. Doc 07 specifies a consumption record set and a consumption counter with its own evidence tier (doc 07 §8.2); its name, life cycle and owner are for doc 15 to settle (TV06-18).
 
 ### 5.7 Worked example 1: accumulation and whole-MWh candidates
 
@@ -856,7 +858,7 @@ Illustrative numbers: a site producing 1.0 to 1.4 MWh a day, daily lots, a candi
 - Fractions accumulate without loss. Lot 2 is 1,301,001 Wh long although its own intervals sum to 1,301,000.455 Wh: it absorbs the 0.890 Wh left by day 1 and leaves 0.345 Wh. The four ranges total 4,933,445 Wh, which is `floor(4,933,445,000 / 1000)`.
 - Candidates are whole MWh. K2 covers the last 234,567 Wh of Lot 1 and the first 765,433 Wh of Lot 2, so its production period spans both days.
 - The residual is carried without overlap. After day 4 the free tail is `[4000000, 4933445)`, 0.933445 MWh. It belongs to no candidate and cannot be claimed twice, because the next candidate can only start at position 4,000,000.
-- Registry rules may limit this. An I-REC(E) issue request is reported to cover a production period that should not span more than one calendar month unless data are only available that way, with periods for one device not overlapping [R3:S17] [R3:S21] (snippet-level, TO VERIFY). A whole-MWh candidate cut by counter position can therefore contain up to 999,999 Wh produced before its declared period; doc 08 records that quantity on the CTR as `tail_in_wh`. Whether the Issuer accepts such an earlier-period tail, a fractional volume, or neither is not known (TV06-02). One North American registry's procedures issue whole certificates and roll a fractional remainder over to the next month of generation [R8:F1] (fetched); that is a precedent for a carried remainder, not evidence about I-REC(E). Whole-MWh candidates remain the Version 1 rule (spine §17, item 11); denomination, smallest increment and tail rule are parameters of the registry adapter (doc 12 §3.4).
+- Registry rules may limit this. An I-REC(E) issue request is reported to cover a production period that should not span more than one calendar month unless data are only available that way, with periods for one device not overlapping [R3:S17] [R3:S21] (snippet-level, TO VERIFY). A whole-MWh candidate cut by counter position can therefore contain up to 999,999 Wh produced before its declared period; doc 08 records that quantity on the CTR as `tail_in_wh`. Whether the Issuer accepts such an earlier-period tail, a fractional volume, or neither is not known (TV06-02). One North American registry's procedures issue whole certificates and roll a fractional remainder over to the next month of generation [R8:F1] (fetched); that is a precedent for a carried remainder, not evidence about I-REC(E). Whole-MWh candidates remain the Version 1 rule (doc 08 §B.2); denomination, smallest increment and tail rule are parameters of the registry adapter (doc 12 §3.4).
 
 ### 5.8 Corrections
 
@@ -869,7 +871,7 @@ Illustrative numbers: a site producing 1.0 to 1.4 MWh a day, daily lots, a candi
 7. Resolving a deficit. Three outcomes are possible, each a logged event: (a) the claim is reduced, because an allocation is reversed, a candidate not yet filed is re-cut, or an external confirmation shows the certificate volume cancelled or reduced; the uncovered claimed positions become `void` and the `reserved` positions `free`; (b) an external confirmation shows that the registry accepts later production against the earlier certificate; the `reserved` positions become `carried` for it; (c) neither is established; the positions stay `reserved` and the CTR keeps its hold. QWATT never chooses (b) by itself.
 8. Release. When a claim on a closed range ends (a candidate abandoned before filing, an allocation record reversed by doc 07's correcting run, a CTR closed without external issuance), its positions on the closed range become `void`, and the `carried` and `reserved` positions that stood behind it become `free` in the same transaction.
 9. Not a correction. Slots that were in no lot (late intervals, released quarantine) form a new lot.
-10. Downstream. Statements (doc 09), allocations and calculations (doc 07) and CTRs (doc 08) that reference the superseded lot are flagged for re-derivation; a CTR receives the hold `LOT_SUPERSEDED` and keeps its state (doc 08, B.5). Tier and eligibility are assessed again for the correcting lot: a correcting lot at a lower tier, or one no longer eligible, backs existing claims in quantity only, and the affected records show it.
+10. Downstream. Statements (doc 09 §5.1), allocations and calculations (doc 07) and CTRs (doc 08) that reference the superseded lot are flagged for re-derivation; a CTR receives the hold `LOT_SUPERSEDED` and keeps its state (doc 08 §B.5). Tier and eligibility are assessed again for the correcting lot: a correcting lot at a lower tier, or one no longer eligible, backs existing claims in quantity only, and the affected records show it.
 11. Chains. A correcting lot can itself be corrected; the rules apply unchanged, with `carried` and `reserved` positions treated as claimed by the record they stand behind.
 
 What the mechanism does and does not do. It keeps three facts true at once: no approved lot is ever edited; no counter position is ever given to two records; and after any sequence of corrections the positions held by live lots equal the corrected energy, floored to the watt-hour. It does not make an external certificate right again: after a downward correction the registry still shows the volume it issued, and only the registry can change that (5.9).
@@ -922,25 +924,25 @@ A lot's authorization level is computed from its valid signatures, never asserte
 | AS-3 Quarantine release (I-5, I-6) | `platform_operator` proposes; `technical_verifier` decides | The evidence the rule names in doc 06a | Proposer's and verifier's personal keys, two different persons; the verifier did not supply the data. Between the two founders the result is labelled internally reviewed | The evidence addresses the cause; no other rule is open; any cap the rule sets on released energy is respected | Evidence missing or inconclusive; statistical detectors never release by themselves | `interval.released` or `interval.rejected`; the original decisions stay | 5.12 |
 | AS-4 Reconciliation (I-7) | Service; `technical_verifier` for exceptions | Second-source intervals; reference data as raw evidence; tolerance set | Service key on the report; verifier's key on an exception | RC-1 to RC-4 | Tolerance exceeded without an accepted explanation | `reconciliation.report`, `interval.reconciled` | 5.12; the provider of reference data may be asked to confirm |
 | AS-5 Lot proposal (L-1, L-2) | `platform_operator` as proposer | Interval list with versions, energy sum, tier evidence | Proposer's personal key | Guards of L-1 and L-2 | A guard fails | `lot.drafted`, `lot.proposed` | Objections go to the verifier before approval |
-| AS-6 Lot approval (L-3, L-4) | `technical_verifier`; `site_owner` and `independent_auditor` for higher levels | The proposal; the verifier's own recomputation from raw evidence | Those of the level sought, each with a personal key | Recomputed `energy_mwh` equals the proposal exactly; tier evidence valid for the whole period | Mismatch, lapsed evidence, open hold | `lot.approved` with range, levels and signatures; anchored through the checkpoint (doc 09) | 5.12 |
+| AS-6 Lot approval (L-3, L-4) | `technical_verifier`; `site_owner` and `independent_auditor` for higher levels | The proposal; the verifier's own recomputation from raw evidence | Those of the level sought, each with a personal key | Recomputed `energy_mwh` equals the proposal exactly; tier evidence valid for the whole period | Mismatch, lapsed evidence, open hold | `lot.approved` with range, levels and signatures; anchored through the checkpoint (doc 09 §5.6) | 5.12 |
 | AS-7 Correction or withdrawal (L-7, L-8) | As AS-5 and AS-6 | `corr_…` with cause, evidence, interval versions | As AS-6, at least the level of the superseded lot | Rules of 5.8 | Correction unsupported by evidence; withdrawal of a referenced lot | `correction.recorded`, `lot.superseded`, `lot.withdrawn` | 5.12; external holders are notified where a CTR is affected |
 | AS-8 Attribute eligibility (E-1) | Assessor of doc 08; `attribute_owner` declares | Lot; ownership documents | Assessor's key; owner's signed declaration | Doc 08; conditions of 5.10 | Fail closed | `lot.eligibility_assessed` | Doc 08 |
 | AS-9 Certificate eligibility (E-1) | Assessor of doc 08; the `certificate_issuer` decides externally | Lot; scheme rules; registration evidence | Assessor's key; no QWATT signature binds the issuer | Docs 08 and 12; conditions of 5.10 | Fail closed | Same | Doc 08; the issuer's own procedure |
 
-The signatures that authorise an anchor attest that the anchor was authorised, not that the data are accurate (spine §9).
+The signatures that authorise an anchor attest that the anchor was authorised, not that the data are accurate (doc 09 §5.5).
 
 ### 5.12 Dispute procedure
 
 Stages, handlers and time limits are those of doc 11 §9.2. For the energy objects of this document:
 
 1. Opening. A role holder with standing over the object may open a dispute (`disp_…`) against a reading rejection, an interval decision, a reconciliation result or a lot; a report from a `public_observer`, or a filing without standing, is logged and changes no state before triage (doc 11 §9.2). The operator must open one itself where a rule obliges it (4.3). The record carries the object ID, grounds, evidence by hash, requested outcome and the claimant's signature.
-2. Effect. A disputed lot is `DISPUTED` (L-5). No new statement, allocation or candidate may reference it; existing references are flagged, and a linked CTR receives the hold `QWATT_DISPUTE_OPEN` without a change of state (doc 08, B.5). A dispute about a reading or an interval puts the hold `DISPUTE_OPEN` on the affected slots.
+2. Effect. A disputed lot is `DISPUTED` (L-5). No new statement, allocation or candidate may reference it; existing references are flagged, and a linked CTR receives the hold `QWATT_DISPUTE_OPEN` without a change of state (doc 08 §B.5). A dispute about a reading or an interval puts the hold `DISPUTE_OPEN` on the affected slots.
 3. Handler. Someone who signed neither the disputed proposal nor its approval. With two founders nobody may qualify; the dispute then waits for an outside reviewer, as it does wherever doc 11 makes the external stage mandatory. No such reviewer is engaged, so until one is, such a dispute stays open.
 4. Outcome. Rejected: L-6, the lot returns to `APPROVED`. Upheld: L-6 followed by a correction (5.8) or a withdrawal. Reasons are signed, every step is an evidence-log event, and a dispute is never deleted.
 
 ## 6. Status table
 
-Status classes are those of the spine. "Tested" always names its input: no row rests on a physical meter.
+Status classes are the eight fixed for the study. "Tested" always names its input: no row rests on a physical meter.
 
 | Capability | Status | Phase |
 |---|---|---|

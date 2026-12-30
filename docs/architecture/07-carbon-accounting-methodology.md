@@ -57,7 +57,7 @@ flowchart LR
 
 ### 1.4 Reading the external facts
 
-Of the study's 666 registered sources, 530 were seen only as search-result snippets, 118 were fetched and 18 are from memory. The GHG Protocol, ISO, IEC, Coordinador, CNE, Diario Oficial, EnergyTag, I-TRACK and AIB sites could not be opened. Here an external fact is snippet-level unless marked "fetched" or "from memory"; first uses carry the label. No external number in this document is verified.
+Of the study's 666 registered sources, 531 were seen only as search-result snippets, 117 were fetched and 18 are from memory. The GHG Protocol, ISO, IEC, Coordinador, CNE, Diario Oficial, EnergyTag, I-TRACK and AIB sites could not be opened. Here an external fact is snippet-level unless marked "fetched" or "from memory"; first uses carry the label. No external number in this document is verified.
 
 ## 2. Definitions that must not be blurred
 
@@ -491,7 +491,7 @@ Proposed procedure:
 2. The reviewer, a second person in the role `technical_verifier` who did not draft the record, transcribes value, unit, period and basis from the artefact independently, without seeing the draft's values. Any difference blocks approval. A founder may take this role only for a record the other founder proposed.
 3. Checks: unit and basis read from the source text; GWP set read or marked `not_stated`; licence terms read and hashed; valid uses derived by SUB-4.
 4. Both sign, and the status event `APPROVED` (or `REJECTED`) is appended to the evidence log.
-5. Review status follows the spine: `internally reviewed` when both are founders; `externally reviewed (non-accredited)` when an outside greenhouse-gas practitioner reviews. QWATT must never label a factor version `verified by accredited body` on its own declaration.
+5. Review status takes the study's fixed values (doc 11 §6.1): `internally reviewed` when both are founders; `externally reviewed (non-accredited)` when an outside greenhouse-gas practitioner reviews. QWATT must never label a factor version `verified by accredited body` on its own declaration.
 6. A newer approved version will set the old one to `SUPERSEDED`, and the registry will list the calculation runs that used it for re-running. A version whose source proves invalid is `WITHDRAWN`.
 
 ### 6.4 Licensed data that cannot be redistributed
@@ -542,7 +542,7 @@ Run time and operator will be recorded beside the record and will not be part of
 
 Proposed procedure, for use once the engine and the offline verifier exist:
 
-1. Verify the evidence package: manifest, signatures, inclusion proofs (doc 09).
+1. Verify the evidence package: manifest, signatures, inclusion proofs (doc 09 §9.5).
 2. Read the calculation-run record, take each input from the package by content hash and recompute the hashes.
 3. For each factor version, check the record hash, the source document hash against the artefact (included where the licence allows, otherwise obtained from the publisher) and the signed status events at run time.
 4. Check the use matrix: the factor type is permitted for the use and any condition is recorded.
@@ -584,7 +584,7 @@ C_h(c) = floor( (q0 + K_m) / 1000 ) − floor( (q0 + K_(j−1)) / 1000 )        
 `S` is the lot's start on the AGC. `r0` is the residual below 1 Wh that the lot records, in mWh (doc 06 §5.6); it can be negative after a correction, hence the lower bound `S`. `e_i` are the lot's interval energies in mWh, in time order. `K_k` is the cumulative mWh of a consumption record set after its interval `k`, and `q0` the residual below 1 Wh carried from the consumer's previous set.
 
 - **HQ-1.** Hour quantities are built from the UTC bounds of intervals, never from batches: a batch closes on a count of intervals, not on the clock hour (1.2).
-- **HQ-2.** Interval bounds lie on the slot grid of doc 06 §5.4, so a 5-minute or 15-minute interval lies inside one hour. A coarse interval that crosses an hour boundary (doc 06 §5.4, N-3) has no hourly resolution. Its positions belong to no hour slice and are allocatable only in a month or year that contains the whole interval. On the consumption side the hours it touches receive no `HOUR` allocation, and its energy stays in the period's consumption, shown as "without hourly resolution".
+- **HQ-2.** Interval bounds lie on the slot grid of doc 06 §5.4, so a 5-minute or 15-minute interval lies inside one hour. A coarse interval that crosses an hour boundary (doc 06 §5.4, N-3) has no hourly resolution; doc 06a §6.3 (`DQ-028`) sets the flag `CROSSES_HOUR` on it, and the engine reads that flag. Its positions belong to no hour slice and are allocatable only in a month or year that contains the whole interval. On the consumption side the hours it touches receive no `HOUR` allocation, and its energy stays in the period's consumption, shown as "without hourly resolution".
 - **HQ-3.** An hour may hold slices of several lots of one measurement point, for example a late lot or a correcting lot. Each slice is allocated on its own range. Slices for a month or a year are defined in the same way, with that unit in place of the hour.
 - **HQ-4.** The hour slices of a lot and the positions of its intervals that cross an hour boundary partition the lot's range. Their quantities sum exactly to its length.
 
@@ -636,7 +636,7 @@ One record will allocate one sub-range `[start_wh, end_wh)` of a generator's AGC
 
 `backing_status` is `CONFIRMED` for a `CERT_BACKED` record whose CTR is `RETIRED` with `beneficiary_org` equal to the record's consumer, `PROVISIONAL` for any other `CERT_BACKED` record, and absent for `ATTRIBUTE_ASSIGNED`. Because suspension is computed, no interval exists in which the allocations of a disputed lot still count, and a rejected dispute restores them without a write. A suspended record keeps its range (AL-1) and its share of the consumer's consumption (AL-3); it is left out of every matched total and shown apart.
 
-Constraint sketch, as specification only; doc 05a owns the schema.
+Constraint sketch, as specification only; doc 05a §4.7 owns the schema.
 
 ```sql
 -- Specification sketch, not production code. Needs the btree_gist extension.
@@ -677,7 +677,7 @@ CREATE TABLE consumption_unit_balance (
 | AL-3 | For each consumer measurement point, non-reversed records never exceed consumption: the `HOUR` records of an hour against that hour; the `HOUR` and `MONTH` records of a month against that month; all records of a year against that year | The balance rows of 8.4, written in the same transaction; the verifier |
 | AL-4 | Source and consumer share the policy's market boundary | The engine; the verifier |
 | AL-5 | A position claimed by a live CTR is allocated only on the `CERT_BACKED` basis and only to that CTR's intended or confirmed beneficiary. A position under a non-reversed `ATTRIBUTE_ASSIGNED` record cannot enter an issuance candidate (doc 08, CL-1 and IC-15) | The position-claim relation of 8.4, shared with doc 08 |
-| AL-6 | Records are never deleted or edited. The only change is a reversal, once, by a signed event. Suspension is computed, not written (8.4) | Database permissions and a trigger; the evidence log (doc 09) |
+| AL-6 | Records are never deleted or edited. The only change is a reversal, once, by a signed event. Suspension is computed, not written (8.4) | Database permissions and a trigger; the evidence log (doc 09 §5.6) |
 | AL-7 | Only positions whose disposition allows it are allocated (doc 06 §5.6): `free` for `ATTRIBUTE_ASSIGNED`; claimed by the named CTR, or `carried` for it, for `CERT_BACKED`. A position that is `reserved`, `void` or `carried` for another claim is never allocated | The position-claim relation; the verifier |
 
 Only the matching engine's database role will be allowed to insert, and each run must write inside one serializable transaction. A serialization failure or a constraint violation rolls the whole run back. The failure is then recorded, in a separate transaction, as a run with status `FAILED` (7.1), and the run is repeated from freshly loaded inputs.
@@ -799,11 +799,11 @@ flowchart TD
 Doc 06 §5.8 gives a correcting lot a fresh range at the head of the AGC and closes the range of the lot it supersedes. The ledger will follow these rules:
 
 1. **Suspension without a write.** From the moment a lot is `DISPUTED` or `SUPERSEDED`, or its `attribute_eligibility` is no longer `ELIGIBLE`, its allocation records read as `SUSPENDED` (8.4). No new record may reference the lot (doc 06 §5.12). A rejected dispute or a restored assessment returns the records to `ACTIVE`. A run may reverse suspended records to free the consumer's consumption for other sources. A lot that an allocation record has referenced cannot be withdrawn (doc 06 §5.3, L-8).
-2. **Positions held for the correcting run.** An `ATTRIBUTE_ASSIGNED` record is a claim on its positions in the sense of doc 06 §5.6. On supersession those positions stay claimed in the closed range, and the same number of positions at the start of the correcting lot are `carried`. They are not `free`, so no other consumer and no issuance candidate can take them before the correcting run. Doc 06 must count allocation records among the claiming records for this to hold (10.4).
-3. **Correcting run.** In one serializable transaction the run (a) reverses every record on the superseded range; (b) releases the claims of the reversed `ATTRIBUTE_ASSIGNED` records, so that their closed positions become `void` and the same number of `carried` positions of the correcting lot become `free`, a release doc 06 does not yet define (10.4); (c) builds the hour slices of the correcting lot and repeats the affected matching units under the original policy and order; (d) records a new run that supersedes the earlier one and cites the correction (`corr_…`, DQ-023).
+2. **Positions held for the correcting run.** An `ATTRIBUTE_ASSIGNED` record is a claim on its positions in the sense of doc 06 §5.6. On supersession those positions stay claimed in the closed range, and the positions at the same offsets in the correcting lot are `carried` (doc 06 §5.8, item 5). They are not `free`, so no other consumer and no issuance candidate can take them before the correcting run. Doc 06 §5.6 counts allocation records among the claiming records, which this rule needs.
+3. **Correcting run.** In one serializable transaction the run (a) reverses every record on the superseded range; (b) releases the claims of the reversed `ATTRIBUTE_ASSIGNED` records, so that their closed positions become `void` and the same number of `carried` positions of the correcting lot become `free`, the release that doc 06 §5.8, item 8 defines; (c) builds the hour slices of the correcting lot and repeats the affected matching units under the original policy and order; (d) records a new run that supersedes the earlier one and cites the correction (`corr_…`, DQ-023).
 4. **Certificate-backed records.** Their CTR carries the hold `LOT_SUPERSEDED` (doc 08), which blocks new allocations. They are reversed in step 3 and allocated again, on the positions `carried` for that CTR, only once the hold is lifted. Until then the quantity is unmatched. A record whose CTR was closed and replaced (doc 08, closure reasons `SPLIT` and `SUPERSEDED_BY_CORRECTION`) is suspended in the same way; a run reverses it and allocates its positions again under the replacing CTR.
 5. **Quantities after a correction.** If a corrected hour holds less energy than was allocated, the matched quantity falls and unmatched consumption rises. Nothing is made up from another hour. Extra energy is surplus until a run allocates it.
-6. **Hour identity.** Doc 06 places `carried` positions at the start of the correcting lot, whatever hours the claims stood in. An `HOUR` record can therefore lose its hour to a carried claim although that hour's energy did not change. The correcting run must report each such case. Whether the carry should keep the order of the claims is a question for doc 06 (10.4).
+6. **Hour identity.** Doc 06 §5.8 (item 5) places each `carried` position at the same offset in the correcting lot as its claim held in the closed range, so the carry keeps the order of the claims and, as far as the energy of earlier intervals is unchanged, their hour. Where a correction changes the energy of an earlier interval, the offsets shift against the hours, and an `HOUR` record can then lose its hour to a carried claim although that hour's energy did not change. The correcting run must report each such case.
 7. **Records used in statements.** A record that an evidence statement has marked as claimed may be reversed only through a correction, and the statement is superseded with a reference to it.
 8. **Corrected consumption.** A superseding consumption record set suspends the records computed from the earlier set (8.4). A new run reverses them, rebuilds the balance rows from the new set and allocates again.
 
@@ -873,7 +873,7 @@ Proposed rules for every output of both engines:
 | Calculation runs for 3.1, 3.3 to 3.5, 3.7 and 3.8 | `Proposed` | Consumption data; Phase 4 |
 | Market-based calculation, 3.2 | `Requires external integration` | External confirmations from a registry or issuer (docs 08 and 12) |
 | Avoided-emission estimate, 3.6 | `Proposed`, disabled by default | A licensed marginal factor; a founders' decision |
-| Matching engine and allocation ledger | `Proposed` | Lots with `r0` and position dispositions (doc 06); eligibility and CTR holds (doc 08); the position-claim relation (doc 05a); the points of 10.4 |
+| Matching engine and allocation ledger | `Proposed` | Lots with `r0` and position dispositions (doc 06 §5.6); eligibility and CTR holds (doc 08 §B.5); the position-claim relation (doc 05a §4.5); the points of 10.4 |
 | Consumption data ingestion | `Requires external integration` | The consumer's or distributor's metering data, with consent; an approved consumption object (10.4) |
 | Granular certificates from a recognised scheme | `Requires independent accreditation` and `Requires regulatory or registry authorization` | An accredited GC issuer and the certificate registry. Not planned for QWATT |
 | Verified greenhouse-gas statement using QWATT outputs | `Requires independent accreditation` | A verification body engaged by the reporting company. Outside QWATT |
@@ -905,16 +905,16 @@ Each row is an open question with the party who can answer it. Doc 17 assigns th
 
 ### 10.4 Dependencies on other documents
 
-The design of sections 6 to 8 holds only if these points are settled where they belong.
+The design of sections 6 to 8 holds only if these points are settled where they belong. The rows marked "Settled" were checked against the Version 1 text of the document named; the others remain open.
 
 | Document | What this document needs from it |
 |---|---|
-| Doc 05a | The exclusion constraint and the range check of 8.4. The spine states the Layer 10 constraint per generation hour; AL-1 applies it to AGC ranges, which covers hours, months and years. Also the position-claim relation shared by CTRs and `ATTRIBUTE_ASSIGNED` records (AL-5, AL-7), the balance rows of AL-3, the database role and trigger of AL-6, and event names for a reversal and for closing a period |
-| Doc 06 | Allocation records counted among the records that claim positions (5.6, 5.8); the release of `carried` positions when a claim on a closed range ends; whether the carry keeps the order of the claims (8.11, rule 6). The lot's `r0`, which 5.6 records at the study date. `LOAD` and `POC_IMPORT` intervals taken to `RECONCILED` with the flags CS-1 needs |
-| Doc 08 | CL-1 and IC-15 mirror AL-5. The CTR holds, closure and `beneficiary_org` are suspension conditions in 8.4, so a change to them changes this document. No candidate may take positions `carried` for a correcting run |
-| Doc 09 | Integers above 2^53 − 1 carried as digit strings in the canonical profile (7.2). The tags `QWATT/emission-factor/v1`, `QWATT/emission-factor-commitment/v1`, `QWATT/calculation-run/v1`, `QWATT/allocation/v1` and `QWATT/consumption-record-set/v1`. Which log carries ledger events. Public packages without consumption interval values (7.3). A name other than `allocation` for the existing statement type (1.2) |
+| Doc 05a | The exclusion constraint and the range check of 8.4. The study's baseline states the Layer 10 constraint per generation hour; AL-1 applies it to AGC ranges, which covers hours, months and years. Also the position-claim relation shared by CTRs and `ATTRIBUTE_ASSIGNED` records (AL-5, AL-7), the balance rows of AL-3, the database role and trigger of AL-6, and event names for a reversal and for closing a period. Settled: doc 05a §4.5 (`position_claim`), §4.7 (`allocation` and the balance rows, with AL-1 and AL-2 adopted unchanged), §4.5 (role `qwatt_matching`) and §6.2 (`allocation.reversed`, `matching.period_closed`) |
+| Doc 06 | Allocation records counted among the records that claim positions (5.6, 5.8); the release of `carried` positions when a claim on a closed range ends; whether the carry keeps the order of the claims (8.11, rule 6). The lot's `r0`, which 5.6 records at the study date. `LOAD` and `POC_IMPORT` intervals taken to `RECONCILED` with the flags CS-1 needs. Settled: doc 06 §5.6 (claiming records, `r0`, consumption points to `RECONCILED`) and §5.8, items 5 and 8 (the carry keeps the order of the claims; release of `carried` positions) |
+| Doc 08 | CL-1 and IC-15 mirror AL-5. The CTR holds, closure and `beneficiary_org` are suspension conditions in 8.4, so a change to them changes this document. No candidate may take positions `carried` for a correcting run. Settled: doc 08 §B.2 (candidate selection never takes `carried`, `reserved` or `void` positions; CL-1) and §A.6 (IC-15) |
+| Doc 09 | Integers above 2^53 − 1 carried as digit strings in the canonical profile (7.2). The tags `QWATT/emission-factor/v1`, `QWATT/emission-factor-commitment/v1`, `QWATT/calculation-run/v1`, `QWATT/allocation/v1` and `QWATT/consumption-record-set/v1`. Which log carries ledger events. Public packages without consumption interval values (7.3). A name other than `allocation` for the existing statement type (1.2). Settled: doc 09 §5.1 (digit strings, C-5; statement type `unit_split`), §5.2 (the five tags), §5.6 (ledger events go to the log of the generation site whose positions they claim) and §9.4 (no consumption interval values in a public package) |
 | Docs 02 and 18 | `QWATT:docs/VERIFICATION-MODEL.md:206-207` and `QWATT:docs/VERIFICATION-MODEL.md:191` carry wording that section 10 excludes (ADR-024) |
-| Doc 13 | A pilot consumer with interval data on a named consumption basis; a generation basis point on the AC side if on-site matching is to be shown (8.3) |
+| Doc 13 | A pilot consumer with interval data on a named consumption basis; a generation basis point on the AC side if on-site matching is to be shown (8.3). Doc 13 §5.8 names the site itself as pilot consumer and commits to one monthly location-based calculation on the basis `GRID_IMPORT` from billed import; interval consumption data remain an open point there |
 | Doc 15 | Name, life cycle and owner of the consumption record set and its counter (8.2) |
 | Doc 17 | Identifiers for the questions of 10.3; the founders' decisions named in 3.6 and in guardrail 9 |
 | Doc 19 | Register entries for the texts of the GHG Protocol Corporate Standard and Scope 3 Standard, and for the IPCC data archive used in 4.8 |

@@ -32,8 +32,8 @@ The live site `https://www.qwatt.org` could not be opened. Repository statements
 
 | Status | Meaning | All streams | R1 | R2 | R6 | R8 |
 |---|---|---|---|---|---|---|
-| Fetched | Opened and read: official page, local repository file, third-party mirror or third-party repository | 118 | 22 | 11 | 11 | 7 |
-| Snippet | Seen only in search-result text | 530 | 41 | 80 | 61 | 94 |
+| Fetched | Opened and read: official page, local repository file, third-party mirror or third-party repository | 117 | 22 | 11 | 11 | 7 |
+| Snippet | Seen only in search-result text | 531 | 41 | 80 | 61 | 94 |
 | Memory | Recalled by the researcher, not retrieved | 18 | 2 | 1 | 4 | 1 |
 | Total | | 666 | 65 | 92 | 76 | 102 |
 
@@ -196,7 +196,7 @@ Reading across both tables (inference): in every scheme that creates a recognise
 
 ## 3. Part A: what the research found
 
-Each block uses the spine's nine fields under short labels: **Purpose**; **Geography**; **Status** (current status and version); **Mandatory?**; **Direct?** (applies to QWATT directly?); **Body?** (requires an accredited or authorised organization?); **Attributes?** (creates market-recognized environmental attributes?); **Implement** (technical requirements QWATT should implement, always a proposal); **Enacted / proposed**.
+Each block uses the study's nine fixed fields under short labels: **Purpose**; **Geography**; **Status** (current status and version); **Mandatory?**; **Direct?** (applies to QWATT directly?); **Body?** (requires an accredited or authorised organization?); **Attributes?** (creates market-recognized environmental attributes?); **Implement** (technical requirements QWATT should implement, always a proposal); **Enacted / proposed**.
 
 ### 3.1 Chilean electricity market structure (context, not a framework)
 

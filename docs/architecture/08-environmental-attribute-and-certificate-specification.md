@@ -10,7 +10,7 @@
 
 ## 0. Scope and reading rules
 
-This document specifies Layers 6, 7 and 8 of the founders' brief (§7): attribute ownership and eligibility (Part A), the certificate tracking record or CTR (Part B) and double counting (Part C). Doc 06 owns lots, the approved generation counter (AGC) and corrections; doc 07 allocations; doc 09 evidence statements and packages; doc 11 permissions and disputes; doc 12 registry adapters and manual workflows. Docs 05, 05a, 09, 10 and 13 were not in the folder when this document was reviewed and are referenced by topic. `DQ-nnn` are doc 06a's validation rules: DQ-002 (§4.2), DQ-019 (§5.7), DQ-023 (§5.11), DQ-024 (§5.12), DQ-025 (§5.13) and DQ-029 (§6.4).
+This document specifies Layers 6, 7 and 8 of the founders' brief (§7): attribute ownership and eligibility (Part A), the certificate tracking record or CTR (Part B) and double counting (Part C). Doc 06 owns lots, the approved generation counter (AGC) and corrections; doc 07 allocations; doc 09 evidence statements and packages; doc 11 permissions and disputes; doc 12 registry adapters and manual workflows. Where another document is cited by topic only: the physical schema of the objects defined here is doc 05a §4.5 and §4.6; the evidence log, statements and packages are doc 09 §5.6, §5.1 and §9.4; the decision on the existing contract is doc 09 §4.2; the pilot consequences are doc 13 §1.3 and §5.1. `DQ-nnn` are doc 06a's validation rules: DQ-002 (§4.2), DQ-019 (§5.6), DQ-023 (§5.10), DQ-024 (§5.11), DQ-025 (§5.12) and DQ-029 (§6.4).
 
 Three kinds of statement are kept apart. **Implemented today**: repository facts, cited `QWATT:path:line` or `soroban:path:line`. **Research found**: external facts with a register citation. **Proposed**: design, none of which exists in code; a rule stated in the present tense is a requirement on a future build.
 
@@ -18,7 +18,7 @@ Evidence levels. The primary sites of I-TRACK, the registry operator, SCX, the C
 
 QWATT holds no recognition, accreditation or authority to issue recognised certificates, and has started no engagement with any registry, issuer or auditor.
 
-Vocabulary. "Claimed" has three uses that must not be merged: the disposition of an AGC position (doc 06 §5.6), the range consumed by the testnet contract (C.1), and claim status across schemes (doc 12 §7.2). The tail of B.2 is not doc 06's `carried` disposition. Identifiers introduced here (`elig_`, E-nn, IC-nn, CL-n, X-nn, R-n, N-n, L-n, the holds, `tail_in_wh`, `request_root`, the closure reasons) are outside the study's shared lists until doc 05a confirms them (TV08-19).
+Vocabulary. "Claimed" has three uses that must not be merged: the disposition of an AGC position (doc 06 §5.6), the range consumed by the testnet contract (C.1), and claim status across schemes (doc 12 §7.2). The tail of B.2 is not doc 06's `carried` disposition. Identifiers introduced here (`elig_`, E-nn, IC-nn, CL-n, X-nn, R-n, N-n, L-n, the holds, `tail_in_wh`, `request_root`, the closure reasons) were introduced by this document; doc 05a §4.1, §4.5 and §4.6 carry them in the physical schema (TV08-19).
 
 ## Part A · Layer 6: ownership and eligibility
 
@@ -121,7 +121,7 @@ E-01 to E-11 are the brief's eleven items; E-12 to E-14 are needed by A.6. Docum
 
 **Stated minimum tier.** QWATT's floor for `certificate_eligibility` is **T3**; T4 satisfies it. T2 is accepted only where the Issuer has confirmed in writing, for that device, that it accepts the metering arrangement; T0 and T1 never. A higher scheme minimum prevails. The floor is QWATT's proposal, not a scheme requirement. It follows the reported I-REC(E) position: settlement metering data for grid-connected plants, or other independent evidence of similar or greater quality, with a calibration report for non-settlement metering (snippet-level, TO VERIFY) [R3:S17] [R8:S14] [R8:S24]; the Issuer's actual minimum is TV08-05. Reaching the tier is necessary and not sufficient: the scheme's independent-evidence route must also be in place (E-14, IC-17). For `attribute_eligibility` the minimum is T1: T0 is synthetic.
 
-Consequence for the pilot. The planned kit reaches T1 (doc 06 §3.10). As planned, no pilot energy would be certificate-eligible, whatever the ownership documents say. Doc 13 must state this (TV08-20).
+Consequence for the pilot. The planned kit reaches T1 (doc 06 §3.10). As planned, no pilot energy would be certificate-eligible, whatever the ownership documents say. Doc 13 §1.3 and §5.1 state this for each site configuration (TV08-20).
 
 A lot, or the part of it concerned, must not be `ELIGIBLE` for certification while any condition below holds. "Cleared by" names the only way out.
 
@@ -299,7 +299,7 @@ X marks a value copied from an external confirmation as printed and never edited
 |9 Registry reference|`registry`; `descriptor_version`; `submission_ids[]`; `confirmation_ids[]`; `external_certificate_ids`; `holder_account`; `as_of`|The registry and its descriptor version (doc 12 §3.4); submissions and confirmations; the registry's certificate identifiers and the holder account (X); the date of the latest accepted confirmation|
 |10 Beneficiary|`intended_beneficiary_org`; `beneficiary_as_printed`; `beneficiary_org`|An intention before redemption is internal and labelled so. A beneficiary exists only at `RETIRED`, copied from the redemption statement (X). `beneficiary_org` links it to a QWATT organisation once a second person confirms the match|
 |11 Retirement purpose|`purpose_as_printed`; `purpose_class`; `reporting_period`; `redemption_statement_ref`|Purpose and reporting period (X). `purpose_class` is QWATT's reading: `VOLUNTARY_CLAIM`, `SUPPLIER_DISCLOSURE`, `COMPLIANCE`, `STORAGE_LOSSES`, `OTHER`, `NOT_STATED`. QWATT never alters a purpose|
-|12 Supporting evidence|`package_id`, `package_sha256`; `pack_hash`; `statement_ids[]`; `declaration_ids[]`; `tier`; `authorization_level`|The evidence package (doc 09), the issuance support pack, evidence statements and declarations. `tier` is the lowest tier among the lots|
+|12 Supporting evidence|`package_id`, `package_sha256`; `pack_hash`; `statement_ids[]`; `declaration_ids[]`; `tier`; `authorization_level`|The evidence package (doc 09 §9.4), the issuance support pack, evidence statements and declarations. `tier` is the lowest tier among the lots|
 |13 Verification status|`review_status`; `confirmation_channel`; `confirmation_check`; `external_sync_status`; `holds[]`|Review status of the underlying evidence, in the study's four values; channel of the latest confirmation (`manual_upload`, `file_import`, `registry_api`); its check (`REGISTRY_ROUTE_VERIFIED`, `SECOND_PERSON_CHECKED`, `UNVERIFIED`); external sync status (doc 12 §5.5); holds (B.5). None says an accredited body verified anything unless `review_status` does|
 
 ### B.7 Internal evidence statements and recognised certificates (proposed)
@@ -354,11 +354,11 @@ The repository's disclaimers are explicit (`soroban:README.md:9-10`; `soroban:do
     |Event `Retired`; counter `retirements`|Range-claimed event; count of claimed ranges|
     |"QWATT unit", "1 QWATT = 1 MWh"|Not used. Quantities are Wh, with MWh as a display unit|
     |Statement field `issued`|`recorded_on` (item 6)|
-    |Statement type `allocation`|A name doc 09 chooses; "allocation" is kept for doc 07's ledger|
+    |Statement type `allocation`|`unit_split` (doc 09 §5.1); "allocation" is kept for doc 07's ledger|
 
 4. Contract records never appear in a CTR view, a certificate mirror or a registrant's export. Elsewhere they carry: "testnet mechanism; not a certificate; conveys no environmental attribute".
-5. Renaming needs a new deployment: the contract has no upgrade function (`soroban:docs/THREAT-MODEL.md:47`) and a new deployment starts empty (`soroban:docs/TOKEN-POLICY.md:101-102`). If doc 09 keeps the mechanism, the redesign should rename it (for example `range-register`, `mark_claimed`, `RangeClaimed`) and drop the asset and its unit. If doc 09 retires it, V1 loses nothing it uses.
-6. The V1 evidence statement schema (doc 09) should use `recorded_on` in place of `issued`, and keep "allocation" for doc 07's ledger.
+5. Renaming needs a new deployment: the contract has no upgrade function (`soroban:docs/THREAT-MODEL.md:47`) and a new deployment starts empty (`soroban:docs/TOKEN-POLICY.md:101-102`). Doc 09 §4.2 decides: the contract stays in Version 1 as a frozen testnet experiment under the labels above, is neither redesigned nor renamed, and is decommissioned at its end condition. A redesign, which is not part of Version 1, should rename it (for example `range-register`, `mark_claimed`, `RangeClaimed`) and drop the asset and its unit. When it is decommissioned, V1 loses nothing it uses.
+6. The V1 evidence statement schema uses `recorded_on` in place of `issued`, renames the statement type `allocation` to `unit_split`, and keeps "allocation" for doc 07's ledger (doc 09 §5.1).
 7. Legacy assets leave public surfaces (ADR-024).
 
 ## Part C · Layer 8: double counting
@@ -400,14 +400,14 @@ The rule shows that a write-time range check works on simulated input on testnet
 
 ### C.3 Controls at four levels, and residual risk
 
-All database controls are proposed. Of the cryptographic controls, interval and batch hashing, hash-chained batches and testnet anchoring exist today, on simulated input (doc 02 §2, §4); device signatures, the per-site evidence log and checkpoints are proposed (doc 09). The contract's rule of C.1 is the only uniqueness control that exists.
+All database controls are proposed. Of the cryptographic controls, interval and batch hashing, hash-chained batches and testnet anchoring exist today, on simulated input (doc 02 §2, §4); device signatures, the per-site evidence log and checkpoints are proposed (doc 09 §5.6). The contract's rule of C.1 is the only uniqueness control that exists.
 
 |ID|Database|Cryptographic evidence|Registry interoperability|Legal and contractual governance|Residual risk|
 |---|---|---|---|---|---|
 |DC-01|Idempotency key per reading; duplicates and replays flagged (DQ-002, DQ-019); energy from differences of the cumulative register (ADR-006), so a repeated reading adds zero; one authoritative source per quantity (doc 06 §3.1)|Raw payload stored by content identifier before processing; device signature and sequence|None: registries do not see readings|Data-provider terms name the authoritative source|Low within QWATT. Two devices on the same energy: DC-04|
 |DC-02|One non-superseded interval per measurement point and slot; the AGC advances only at lot approval, in one transaction (doc 06 §5.6); re-reads are corrections (DQ-023)|Interval and batch content identifiers; the log keeps every version|None|Published method and rule versions (doc 11 §9.1)|Low within QWATT|
 |DC-03|No slot in two non-superseded lots of one measurement point; periods in UTC, half-open; CL-2 and CL-3 as one exclusion constraint on measurement point and declared period|The lot hash covers positions and time bounds|I-REC(E) reportedly refuses overlapping production periods for one device [R3:S19] [R3:S21]|The registrant's declaration with each request, reported as form SF-04A [R8:S14]|Low within QWATT. Local-time conversion on registry forms is manual (doc 12 §6.4)|
-|DC-04|Unique key on measurement point, `start_wh`, `end_wh`; lots start at the AGC head (ADR-007); supersession in one transaction (ADR-008); one generation basis per site (E-12); a device channel bound to one measurement point at a time (doc 06 §3.2) and a device serial number to one site|Hash-chained log and anchored checkpoints make a later insertion evident (doc 09)|The scheme's device registration lists meter identifiers [R3:S20] [R8:S12]|The site owner declares the installation is registered once; third-party commissioning (doc 11 §9.3, OC-02)|Medium. One plant under two identities with separate meters is found only by inspection|
+|DC-04|Unique key on measurement point, `start_wh`, `end_wh`; lots start at the AGC head (ADR-007); supersession in one transaction (ADR-008); one generation basis per site (E-12); a device channel bound to one measurement point at a time (doc 06 §3.2) and a device serial number to one site|Hash-chained log and anchored checkpoints make a later insertion evident (doc 09 §5.6)|The scheme's device registration lists meter identifiers [R3:S20] [R8:S12]|The site owner declares the installation is registered once; third-party commissioning (doc 11 §9.3, OC-02)|Medium. One plant under two identities with separate meters is found only by inspection|
 |DC-05|CL-1 as a range exclusion constraint: a position lies in at most one live CTR. The claim key labels the set of positions and admits one open submission; by itself it catches only an identical resubmission (doc 12 §5.3)|Pack hash and signed handover record|Issuer review and the registry's period rule; reconciliation shows a request QWATT never handed over (doc 12 §4.5)|Service agreement: requests for registered devices go through the recorded workflow or are notified|Low through QWATT. A direct request by the registrant is seen only at the next reconciliation|
 |DC-06|`period_claim_status`: a set of values per generation-basis point and UTC range (doc 12 §7.2). Any value but `NONE_DECLARED` blocks every other scheme (IC-02); two scheme values on one range record a detected double claim; `UNKNOWN` fails closed (C.7). The target scheme's value is written inside the handover transaction (X-05), so two handovers of one period to two schemes cannot both commit|Signed, dated declarations: evidence of what was declared and when, not of its truth|Exports from every account the owner discloses; public data where it exists. No registry-to-registry link was found for Chile [R8:S10]|The scheme's declaration and penalties, as reported [R8:S10]; warranty, duty to notify and audit right in QWATT's service agreement (TV08-17)|High, and not removable by QWATT (C.4)|
 |DC-07|Statement reference and certificate identifiers unique across CTRs; `RETIRED` is final as to use (R-3); a statement for part of a CTR needs a split first; allocation exclusion and one beneficiary per CTR (doc 07 §8.5, AL-1, AL-5)|Statement stored by hash; a repeated hash changes nothing (doc 12 §4.2, C-3)|Redemption statements are generated by the registry and reported verifiable by code and key [R8:S15]|The buyer declares single use per reporting period|Low for the certificate. A forged upload stays labelled unverified; one statement used in two programmes is outside QWATT's view|
@@ -418,7 +418,7 @@ All database controls are proposed. Of the cryptographic controls, interval and 
 
 These controls prevent double counting within QWATT only.
 
-Where the database controls must sit. The uniqueness rules above are constraints of the database, not checks in application code: a check made by two transactions on two tables leaves a race between a matching run and the creation of a candidate (doc 07 §8.4). Two relations carry them. The sketch is specification for doc 05a, which owns the schema.
+Where the database controls must sit. The uniqueness rules above are constraints of the database, not checks in application code: a check made by two transactions on two tables leaves a race between a matching run and the creation of a candidate (doc 07 §8.4). Two relations carry them. The sketch is specification for doc 05a §4.5, which owns the schema.
 
 ```sql
 -- Specification sketch, not production code. Needs the btree_gist extension.
@@ -444,7 +444,7 @@ CREATE TABLE ctr_period (
 );
 ```
 
-A candidate, its position claims and its evidence-log event will be written in one serializable transaction; a constraint violation rolls the whole write back. The offline verifier (doc 09) will re-check both exclusions from a package, so the claim does not rest on trust in the database operator. The constraints say nothing about any other registry.
+A candidate, its position claims and its evidence-log event will be written in one serializable transaction; a constraint violation rolls the whole write back. The offline verifier (doc 09 §9.2) will re-check both exclusions from a package, so the claim does not rest on trust in the database operator. The constraints say nothing about any other registry.
 
 ### C.4 Is absolute cross-registry prevention possible without registry cooperation?
 
@@ -555,7 +555,7 @@ Phases are proposals; doc 16 prevails.
 |EA-11|Absolute cross-registry prevention|Not achievable by QWATT (C.4); `Requires regulatory or registry authorization` between the registries themselves|None|
 |EA-12|Declaration wording, service-agreement clauses, treatment of leases and ESCO contracts|`To verify` (counsel)|0 and 3|
 |EA-13|Review of assessments or CTRs by an accredited body|`Requires independent accreditation` of that body; none engaged|5 and 7|
-|EA-14|Contract vocabulary: labels now; renaming only by a new deployment (B.8)|`Proposed`|1; decision in doc 09|
+|EA-14|Contract vocabulary: labels now; renaming only by a new deployment (B.8)|`Proposed`|1; decision in doc 09 §4.2|
 
 ### D.2 TO VERIFY
 
@@ -579,8 +579,8 @@ Phases are proposals; doc 16 prevails.
 |TV08-16|Wording of the two Scope 2 quality criteria cited from memory in C.3 (DC-08, DC-10)|The published Scope 2 Guidance|
 |TV08-17|Validity periods proposed in A.4; the 30-day limit of X-21; text of declarations and of the service agreement (warranty, notice, audit right)|Founders; counsel|
 |TV08-18|Does the Issuer for Chile support Production Groups, within what limits, and how is one issuance for a group identified? Should the whole-MWh cut apply to the sum of a group submission? (TV12-13)|SCX; I-TRACK; founders at the doc 15 revision|
-|TV08-19|Identifiers and objects outside the study's shared lists: `elig_`, the holds, `tail_in_wh`, `request_root`, the closure reasons, four confirmation kinds, the relations `position_claim` and `ctr_period`; those adopted from doc 12 (`rbind_`, `rsub_`, `xconf_`, `decl_`, external sync status, the two claim-status fields). One glossary term for each of the three uses of "claimed" (TV12-20)|Doc 05a; the glossary of doc 15|
-|TV08-20|The pilot as planned reaches T1, so no pilot energy would be certificate-eligible (A.6). The pilot plan must say so and name what a T3 site would need|Doc 13; founders|
-|TV08-21|Does the testnet contract stay, in redesigned and renamed form, or is it retired (B.8)? Until then: no live-class site and no `retire` call for a period handed to a scheme|Doc 09; founders|
+|TV08-19|Identifiers and objects outside the study's shared lists: `elig_`, the holds, `tail_in_wh`, `request_root`, the closure reasons, four confirmation kinds, the relations `position_claim` and `ctr_period`; those adopted from doc 12 (`rbind_`, `rsub_`, `xconf_`, `decl_`, external sync status, the two claim-status fields). Settled in Version 1: doc 05a §4.1, §4.5 and §4.6 carry all of them. Remaining: one glossary term for each of the three uses of "claimed" (TV12-20)|The glossary of doc 15|
+|TV08-20|The pilot as planned reaches T1, so no pilot energy would be certificate-eligible (A.6). Settled in the plan: doc 13 §1.3 and §5.1 say so and name what a T3 site would need. Remaining: the founders' choice of site type (study FD-03)|Founders|
+|TV08-21|Does the testnet contract stay, in redesigned and renamed form, or is it decommissioned (B.8)? Doc 09 §4.2 recommends keeping it as a frozen testnet experiment, neither redesigned nor renamed, and decommissioning it at its end condition; the founders decide. Throughout: no live-class site and no `retire` call for a period handed to a scheme|Founders|
 |TV08-22|Doc 02 classes Layers 7 and 8 at layer level; D.1 classes fourteen capabilities. One register must reconcile the two granularities|Doc 16|
 |TV08-23|Does the rule that states from `ISSUED` onward need an external document stand for `CANCELLED` before issuance and for `DISPUTED`, as B.4 and B.5 apply it? Does a `GEN_DC` basis stay certificate-ineligible until the scheme's position is known (IC-14)?|Docs 14 and 15|

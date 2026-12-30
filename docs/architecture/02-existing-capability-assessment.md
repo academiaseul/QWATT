@@ -160,7 +160,7 @@ Input codes: SIM simulator or synthetic samples · VEC hand-written vectors · F
 | EX-11 | Recomputing interval energy from published raw samples | Partially implemented | `QWATT:live/rederive.js:7-8`, `:24` | SIM | "It runs on no host and nothing in the pipeline imports it." |
 | | **Batching and hashing** | | | | |
 | EX-12 | Hourly batch: twelve judged intervals, `prev_hash` chain, cumulative mWh | Implemented and tested | `QWATT:protocol/batch.schema.json:8`; `QWATT:batch/assemble.js:217-269`; scale run: 720 batches | SIM, PUB | Chain validity also depends on the verifier's refusal log (`QWATT:batch/verify.js:213-217`). |
-| EX-13 | Canonical JSON and SHA-256 batch hash | Implemented and tested | `QWATT:protocol/evidence.js:31-54`, `:137-140` | VEC | Four canonicalisers exist; three are permissive copies (`QWATT:ingest/lib/normalize.js:239-244`). |
+| EX-13 | Canonical JSON and SHA-256 batch hash | Implemented and tested | `QWATT:protocol/evidence.js:31-54`, `:137-140` | VEC | Four canonicalisers exist on the batch path; three are permissive copies (`QWATT:ingest/lib/normalize.js:239-244`). Counting also the statement canonicalisers, the reconciliation copy and the generated browser bundles, doc 09 §2.3 (EL-03) lists seven hand-written definitions in the two repositories and two generated bundles; "four" in this study means the batch path. |
 | EX-14 | Merkle roots over intervals and raw samples | Implemented and tested | `QWATT:protocol/evidence.js:65-81`, `:101-109` | SIM | No domain separation and no inclusion-proof function. Statements use a different tree rule. |
 | EX-15 | Batch verifier `verifyBatch` (21 failure codes) and CLI | Implemented and tested | `QWATT:batch/verify.js:179-302`; study run on a sample feed: OK | SIM | — |
 | | **Anchoring and multi-party authorization** | | | | |
@@ -544,7 +544,7 @@ Result: 7 covered, 6 partial, 12 absent. † marks behaviour observed in the scr
 | DQ-007 | Daylight saving transitions | Avoided inside by UTC; the input boundary is untested | Absent |
 | DQ-008 | Impossible power levels | G1 on interval energy; no limit per sample | Covered |
 | DQ-009 | Negative generation | Negative `mwh` refused, but the builder clamps negative samples to zero first † | Partial |
-| DQ-010 | Solar generation at night | G2 solar elevation | Covered |
+| DQ-010 | Solar generation at night | G2 solar elevation. Doc 06a §4.10 reports, by its own computation, that the solar-position function behind G2 omits one term of the equation of time and departs by up to about 2° near the horizon on some dates; the pinned cases and the simulator, which uses the same function, cannot show it. Not re-checked for this assessment: TO VERIFY by comparison with an ephemeris (doc 06a TV06a-20) | Covered, with that reservation |
 | DQ-011 | Meter resets | Negative counter delta clamped to zero, untested † | Partial |
 | DQ-012 | Counter rollover | — | Absent |
 | DQ-013 | Stuck readings | Constant values accepted † | Absent |
@@ -559,7 +559,7 @@ Result: 7 covered, 6 partial, 12 absent. † marks behaviour observed in the scr
 | DQ-022 | Estimated readings | — | Absent |
 | DQ-023 | Retroactive corrections | No correction path; later tampering is detected | Absent |
 | DQ-024 | Battery-related double counting | — | Absent |
-| DQ-025 | Grid electricity classified as renewable | A grid meter appears only in the August model (`QWATT:docs/VERIFICATION-MODEL.md:50`) | Absent |
+| DQ-025 | Grid electricity classified as renewable generation | A grid meter appears only in the August model (`QWATT:docs/VERIFICATION-MODEL.md:50`) | Absent |
 
 ## 11. Reusable components
 
