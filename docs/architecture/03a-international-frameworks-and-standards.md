@@ -7,6 +7,7 @@
 | Study date | 2026-12-30 |
 | Basis | QWATT `78e8e3c`, qwatt-soroban `bfedf5f` |
 | Supersession | Not applicable (research document). Open items go to doc 17; sources to doc 19. |
+| Authorship | Drafted by an AI system on the founders' brief. Words such as "researcher", "reviewer", "auditor", "architect" and "study team" name runs of it. Not reviewed by any person outside QWATT (`README.md`, section 1). |
 
 ## 1. How to read this document
 

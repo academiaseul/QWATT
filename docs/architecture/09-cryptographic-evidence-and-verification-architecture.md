@@ -7,6 +7,8 @@
 | Study date | 2026-12-30 |
 | Basis | QWATT `78e8e3c`, qwatt-soroban `bfedf5f` |
 | Supersession | Reviewed in doc 14 and revised in doc 15. Where they differ, doc 15 prevails. |
+| Version 2 disposition | Normative for log, checkpoint, package and verifier, reduced by doc 15 CH-11 and CH-12: daily checkpoint, second anchor, ledger anchor only by criterion. Contract retired; third signer and portal dropped. See doc 15. |
+| Authorship | Drafted by an AI system on the founders' brief. Words such as "researcher", "reviewer", "auditor", "architect" and "study team" name runs of it. Not reviewed by any person outside QWATT (`README.md`, section 1). |
 
 This document owns Layer 5 (cryptographic evidence) and Layer 11 (independent verification) of the founders' brief (§7). Section 2 evaluates what exists; sections 3 and 4 compare three architectures and recommend one; sections 5 to 9 are proposed design, and nothing in them exists unless section 10 says so.
 

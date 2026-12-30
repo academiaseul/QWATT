@@ -7,6 +7,8 @@
 | Study date | 2026-12-30 |
 | Basis | QWATT `78e8e3c`, qwatt-soroban `bfedf5f` |
 | Supersession | Reviewed in doc 14 and revised in doc 15. Where they differ, doc 15 prevails. |
+| Version 2 disposition | Normative for register-difference energy, integer accounting and tiers T0 to T3 as amended by doc 15 CH-07. Tier T4, hybrid sites and counter-range lots are withdrawn or deferred. See doc 15. |
+| Authorship | Drafted by an AI system on the founders' brief. Words such as "researcher", "reviewer", "auditor", "architect" and "study team" name runs of it. Not reviewed by any person outside QWATT (`README.md`, section 1). |
 
 ## 1. Scope and reading rules
 

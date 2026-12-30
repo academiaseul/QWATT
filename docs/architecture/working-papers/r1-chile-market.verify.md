@@ -32,7 +32,7 @@ Prepared 2026-12-30 (UTC). File checked: `study-workspace/findings/r1-chile-mark
 
 **Evidence kept.** `study-workspace/findings/r1-verify-evidence/` holds my fetched copies and `websearch_results_log.txt`, which records every search and fetch with the output as returned. SHA-256 of the second LGSE mirror copy `CL-258171.md` (530,694 bytes): `c6a24785d818efad7733f72688a6c8d006b7d80366bf5850803cd3a50b9785c1`.
 
-**Deviation to report.** During the work a download folder and a 757-byte helper script were created in the scratchpad root, outside `findings/`. The folder was moved to `findings/r1-verify-evidence/` and the script was deleted. Nothing else was written outside `findings/`.
+**Deviation to report.** During the work a download folder and a 757-byte helper script were created in the root of the study workspace, outside `findings/`. The folder was moved to `findings/r1-verify-evidence/` and the script was deleted. Nothing else was written outside `findings/`.
 
 ## 3. Verification table
 

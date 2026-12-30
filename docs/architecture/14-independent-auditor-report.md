@@ -2,11 +2,12 @@
 
 | | |
 |---|---|
-| Document type | Audit |
+| Document type | Auditor-role review of Version 1 (internal; not an external audit) |
 | Status | Draft for founder review. Not implemented unless a row says so. |
 | Study date | 2026-12-30 |
 | Basis | QWATT `78e8e3c`, qwatt-soroban `bfedf5f` |
 | Supersession | Reviews Version 1 (docs 02 to 13, and doc 19 where it bears on them). Doc 15 (Version 2) had not been written at the date of this report and is to answer it. Doc 15 does not revise this report: where it does not act on a finding, the finding stands. |
+| Authorship | Drafted by an AI system on the founders' brief. Words such as "researcher", "reviewer", "auditor", "architect" and "study team" name runs of it. Not reviewed by any person outside QWATT (`README.md`, section 1). |
 
 ## 0. Nature of this review
 

@@ -7,6 +7,8 @@
 | Study date | 2026-12-30 |
 | Basis | QWATT `78e8e3c`, qwatt-soroban `bfedf5f` |
 | Supersession | Reviewed in doc 14 and revised in doc 15. Where they differ, doc 15 prevails. |
+| Version 2 disposition | Section 1 records today's state. Doc 15 §8 reduces the rest: six roles, five keys or three, no third signer, no label raised by a signature. See doc 15. |
+| Authorship | Drafted by an AI system on the founders' brief. Words such as "researcher", "reviewer", "auditor", "architect" and "study team" name runs of it. Not reviewed by any person outside QWATT (`README.md`, section 1). |
 
 This document owns Layer 12: roles, permissions, RACI, separation of duties and key custody. Section 1 states what exists today, with repository evidence. Sections 2 to 10 are proposed; nothing in them exists unless a Status cell says so. External sources marked fetched were read; those marked third-party mirror were read in an unofficial copy; every other source was seen only as a search-result snippet. All except the fetched ones are TO VERIFY at the primary source (doc 19). Enforcement mechanics are in doc 05a (authentication, technical authorization) and doc 09 (signatures, rotation); transition guards are in doc 06 §5.3 and §5.11 and in doc 08 §B.4; threats are in doc 10. Where a permission here and a guard there differ, the stricter one applies until doc 15 settles it.
 

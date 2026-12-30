@@ -7,6 +7,7 @@
 | Study date | 2026-12-30 |
 | Basis | QWATT `78e8e3c`, qwatt-soroban `bfedf5f` |
 | Supersession | Not applicable. Research document; doc 03a is Part B. |
+| Authorship | Drafted by an AI system on the founders' brief. Words such as "researcher", "reviewer", "auditor", "architect" and "study team" name runs of it. Not reviewed by any person outside QWATT (`README.md`, section 1). |
 
 Scope: the Chile and Latin America list of the brief's §5, the method and limits of all the research, and a summary matrix of every framework in docs 03 and 03a. This is research, not legal advice. QWATT holds no regulatory recognition, accreditation or authority to issue recognised certificates.
 
@@ -45,12 +46,12 @@ A second pass, instructed to find errors, checked each research file. It selecte
 
 | Verdict | Rule | R1 | R2 | R6 | R8 | All eight streams |
 |---|---|---|---|---|---|---|
-| CONFIRMED | An official or first-party source, or a local file, was opened and supports the claim | 2 | 1 | 4 | 5 | 58 |
+| CONFIRMED | The check reproduced the claim. The rule was that an official or first-party source, or a local file, was opened and supports the claim; the limits below give the exceptions | 2 | 1 | 4 | 5 | 58 |
 | CORRECTED | The evidence contradicts the claim or shows it incomplete or out of date | 5 | 6 | 5 | 3 | 41 |
 | UNVERIFIABLE | Only mirrors, search summaries or third parties agree, or nothing was found | 13 | 13 | 11 | 12 | 83 |
 | REFUTED | Shown false | 0 | 0 | 0 | 0 | 0 |
 
-Limits. A claim reproduced in a second search summary stays UNVERIFIABLE. R5 used a looser rule: 22 of its 27 confirmations are such reproductions. The shared search budget ran out during the check (in R8, 19 queries ran and more than 40 were refused), so "not reproduced" often means "not searched". A correction that rests on a search summary must itself be read at the source.
+Limits. Under the rule, a claim reproduced only in a second search summary stays UNVERIFIABLE. The rule was not applied uniformly. R5 used a looser rule: 22 of its 27 confirmations are such reproductions. One of the four R6 confirmations (the identity of a resolution, not its content) also rests on a search summary. Counted from the retrieval status recorded for each check, 35 of the 58 confirmations name an opened text and 23 rest on search summaries only (doc 19 §4.1); an opened text was not always the publisher's own. An unchecked snippet-level statement should be assumed unreliable until it is read at the source. The shared search budget ran out during the check (in R8, 19 queries ran and more than 40 were refused), so "not reproduced" often means "not searched". A correction that rests on a search summary must itself be read at the source.
 
 What the check changed in Part A. Every row is applied in this document.
 
@@ -80,7 +81,7 @@ Points on which the checks disagree with each other or with a research file. Non
 | I-REC(E) registration fee for Chile | R8 gave USD 117.70, not shown to be a Chilean fee; R2 gave EUR 300 below 1 MW, not reproduced | No cost conclusion is drawn; VA-15 |
 | Current-transformer class in the transfer-metering annex | The R5 check saw a class 0,2 % core requirement in an extract; the R1 check found no instrument-transformer class | §3.7; VA-05 |
 | Date of the I-TRACK Standard v1.1 | 1 April 2025 seen by the R3 check; not seen by the R2 check, which notes that v1.0 is dated 1 April 2021 | Doc 03a §2.1 |
-| Meaning of CONFIRMED | Seven checks required an opened source; the R5 check also counted reproductions in search text | The total of 58 overstates what was read |
+| Meaning of CONFIRMED | Seven checks required an opened source, with one exception in R6; the R5 check also counted reproductions in search text | The total of 58 overstates what was read: 35 confirmations name an opened text (doc 19 §4.1) |
 
 ### 1.4 How to read citations
 

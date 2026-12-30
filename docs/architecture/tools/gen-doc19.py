@@ -44,7 +44,9 @@ def status_class(st):
 
 
 def esc(t):
-    return str(t).replace('|', '\\|').replace('\n', ' ').strip()
+    # Stellar Core Advancement Proposals are written in the four-digit form of the Stellar documentation (CAP-0062),
+    # which also keeps them apart from the capability series CAP-nn of doc 16.
+    return re.sub(r'\bCAP-(\d{2})\b', r'CAP-00\1', str(t)).replace('|', '\\|').replace('\n', ' ').strip()
 
 
 def url_cell(u):
@@ -212,6 +214,7 @@ w('| Status | Draft for founder review. Not implemented unless a row says so. |'
 w('| Study date | 2026-12-30 |')
 w('| Basis | QWATT `78e8e3c`, qwatt-soroban `bfedf5f` |')
 w('| Supersession | Not applicable (register). The tables in sections 2, 4 and 5 are generated from the study\'s source register and fact-check tables; see section 1.4. |')
+w('| Authorship | Drafted by an AI system on the founders\' brief. Words such as "researcher", "reviewer", "auditor", "architect" and "study team" name runs of it. Not reviewed by any person outside QWATT (`README.md`, section 1). |')
 w('')
 w('## 1. How to read this register')
 w('')

@@ -7,6 +7,8 @@
 | Study date | 2026-12-30 |
 | Basis | QWATT `78e8e3c`, qwatt-soroban `bfedf5f` |
 | Supersession | Reviewed in doc 14 and revised in doc 15. Where they differ, doc 15 prevails. |
+| Version 2 disposition | Sixteen-module server, its schema, HTTP interface and sign-in stack are withdrawn or deferred. Doc 15 §5.4 defines the build: five modules, 19 tables, a command-line tool. See doc 15. |
+| Authorship | Drafted by an AI system on the founders' brief. Words such as "researcher", "reviewer", "auditor", "architect" and "study team" name runs of it. Not reviewed by any person outside QWATT (`README.md`, section 1). |
 
 ## 1. Scope, reading rules and scale assumptions
 

@@ -7,6 +7,8 @@
 | Study date | 2026-12-30 |
 | Basis | QWATT `78e8e3c`, qwatt-soroban `bfedf5f` |
 | Supersession | Reviewed in doc 14 and revised in doc 15. Where they differ, doc 15 prevails. |
+| Version 2 disposition | No method is computed before EG-8 (doc 15 CH-16). The location-based method keeps its definition on grid import. Matching and the factor registry are deferred; five outputs are withdrawn. See doc 15. |
+| Authorship | Drafted by an AI system on the founders' brief. Words such as "researcher", "reviewer", "auditor", "architect" and "study team" name runs of it. Not reviewed by any person outside QWATT (`README.md`, section 1). |
 
 ## 1. Purpose, scope and position
 

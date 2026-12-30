@@ -7,6 +7,8 @@
 | Study date | 2026-12-30 |
 | Basis | QWATT `78e8e3c`, qwatt-soroban `bfedf5f` |
 | Supersession | Reviewed in doc 14 and revised in docs 15 and 16. Where they differ, doc 15 prevails. |
+| Version 2 disposition | ENV-A and ENV-B methods remain, reduced to the core. The ENV-C plan, pass rule, gates and schedule are replaced by doc 15 §7 and §10. A founder-owned site is excluded. See doc 15. |
+| Authorship | Drafted by an AI system on the founders' brief. Words such as "researcher", "reviewer", "auditor", "architect" and "study team" name runs of it. Not reviewed by any person outside QWATT (`README.md`, section 1). |
 
 ## 0. Reading rules
 

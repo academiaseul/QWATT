@@ -7,6 +7,8 @@
 | Study date | 2026-12-30 |
 | Basis | QWATT `78e8e3c`, qwatt-soroban `bfedf5f` |
 | Supersession | Reviewed in doc 14 and revised in doc 15. Where they differ, doc 15 prevails. |
+| Version 2 disposition | Threats to kept elements remain valid. Threats to deferred elements lapse with them. Doc 15 §12.1 re-ranks residual risk; an outside security test is deferred behind EG-7. See doc 15. |
+| Authorship | Drafted by an AI system on the founders' brief. Words such as "researcher", "reviewer", "auditor", "architect" and "study team" name runs of it. Not reviewed by any person outside QWATT (`README.md`, section 1). |
 
 This document states who could attack the proposed Version 1 system, what they would gain, which controls of docs 06 to 09, 11 and 12 answer each attack, and what remains after those controls. It is written from the attacker's side. It is a design review by the study's authors, not a security assessment: the proposed system does not exist, so none of its controls has been tested, and no outside party has reviewed this text.
 
