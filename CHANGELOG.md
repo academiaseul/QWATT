@@ -19,6 +19,7 @@ The twelve refusals ran on Stellar testnet on 28 December: 12 of 12 refused for 
 
 ### Changed
 - The proof page says so if the event archive is ever missing from its place, and no longer blames the batches.
+- The footer of every page names our sponsor, Sainz Intec, with a link to its site.
 
 ### Next
 The week 3 video and post. The 14-day run ends on 7 January 2027 at 03:00 UTC; only after that can reconciliation v3 give a verdict on the whole run. That verdict does not measure outages: the one of 27 December (3 h 42 min, over our 2-hour limit) is in [docs/I2-DELIVERABLE-2-EVIDENCE.md](docs/I2-DELIVERABLE-2-EVIDENCE.md).
