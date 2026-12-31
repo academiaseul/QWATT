@@ -1,5 +1,53 @@
 {
-  "about": "The fourteen rules active at the start and the rules deferred (doc 15 section 5.4, CH-15). id, subject and decides_from are doc 15 verbatim. Classes, severities and Version 1 defaults come from the rule cards of doc 06a; which classes can be evaluated on the pilot (one meter register read by one gateway, measurement point at the inverter's AC output) and every amendment are proposals of the specification. A parameter status is 'sourced', 'engineering default' or 'placeholder' (doc 15 CH-15): a placeholder may not decide, so a rule whose finding rests on one records and does not decide. A Version 1 default that doc 15 does not itself call an engineering default enters as a placeholder, with one exception: a default on which a deciding outcome rests that doc 15 section 5.4 dates from the first day (k_ac_ppm and hard_factor of DQ-017; max_coarse_s) enters as an engineering default, as a proposal, because a placeholder may not decide. The founders, with the adviser, confirm, change or raise each value by a release of the parameter file. 'device profile' marks a fact of the device, not a tunable value. Severities: INFO and WARN open no hold and reject nothing; a deciding QUARANTINE opens a hold; a deciding REJECT makes the subject REJECTED. Outcomes: PASS, FIRED, SKIPPED, NOT_APPLICABLE, INSUFFICIENT_DATA.",
+  "about": "Definition file of the Version 2 specification, first draft: the source of the tables of section 12 of doc 20. This string describes the file and states no rule. The member engine and, in each rule, the members terms and provisions_not_carried, the reasons of classes_not_carried and, in each class, subject_kind, predicate, outcome, reason_code, source, proposal, awaits and span are normative and printed in no table (doc 20, section 1, item 9, and section 12.1); every other field is rendered.",
+  "engine": {
+    "status": "Every statement of this member is a proposal of the specification unless it cites doc 15 or doc 06a. Nothing in it is built.",
+    "notation": [
+      "Names. entity.column is a column of the entity table (section 30). segment.x is a member of the segment of section 9; a reading r of it has r.read_at (t), r.count (count, read as an integer), r.channel (ch) and r.position. P.x is the value of parameter x in the parameter file in force at the position of the run. step and modulus are step_mwh and register_modulus, read as an integer, of the device profile (section 8) in force (section 14) at that position for the device of the reading or, for an interval version, for the meter of its measurement point. mp is the measurement point of the subject and slot_s its slot_s; a reading and a segment take the measurement point of the device read. A reading in state REJECTED_SCHEMA has no read time and no count for a predicate, a term or a span: it is not meant by the first or the last reading of a segment, by pred or succ, or by a stored reading.",
+      "Arithmetic. Integers without overflow, in mWh, mW, s, ppm and millidegrees. \"/\" is floor division and its operands are never negative. secs(t) is the number of seconds of time t since 1970-01-01T00:00:00Z. abs, min, max and mod have their usual meaning on non-negative operands. A comparison with a null operand has no value: the predicate says whether the class is then not evaluated or does not hold. A class that needs step, modulus or poll_period_s is not evaluated where no profile is in force for the device.",
+      "Position. Every run has a position, the seq of the log entry that causes it (runs). \"Stored\" means present after a replay of the log up to and including that entry.",
+      "Order of readings. chain(r) is the triple (seq of the first segment_receipt entry of the gateway that sent the segment of r, raw_object.sequence of that segment, r.position), compared in that order. pred(r) is the stored reading of the same device and channel, in state ACCEPTED, with the greatest chain below chain(r); succ(r) the one with the least chain above it. gap(a, b) = max(0, secs(b.read_at) - secs(a.read_at)).",
+      "Limit. limit_mw = measurement_point.ac_rating_mw * P.k_ac_ppm / 1000000. cap(x) = limit_mw * x / 3600 is in mWh for x seconds. A class that uses limit_mw or cap rests on k_ac_ppm.",
+      "Interval. For an interval version v: s = secs(v.slot_start); dt_s = v.slot_count * slot_s; e = s + dt_s; E = v.energy_mwh. E is fixed when v is formed, on the rows stored at that position. It is null exactly where a stored meter reading r with chain(v.start_reading) < chain(r) <= chain(v.end_reading) satisfies the predicate of a class of DQ-011, or where the count at v.end_reading is below that at v.start_reading and, at that position, stages 2 to 5 do not run or P.k_ac_ppm or P.max_coarse_s is null. Otherwise, c being the count at v.end_reading minus the count at v.start_reading, E = c * step, or (c + modulus) * step where c is negative. A reading for which VALUE_CONFLICT of DQ-002 holds, and the reading it conflicts with, are boundary readings of no interval version.",
+      "Hold span. The span over read times is taken for the earliest, t1, and the latest, t2: the half-open span of whole slots from floor((secs(t1) - 1) / slot_s) * slot_s to (floor((secs(t2) + poll_period_s) / slot_s) + 1) * slot_s, poll_period_s being that of the profile of the meter. It holds every slot a reading at t1 or t2 can bound under the boundary rule of section 11, and the slots between. A class of severity QUARANTINE without a member span holds the slots of its interval version. A class of DQ-003 on a reading of channel inverter, and a class of DQ-020 that holds only for an inverter of sources, hold the slots of the measurement point like any other: a proposal stricter than doc 06a section 2.3, item 5, under which a finding on the second source removes that source from the comparison and quarantines no interval of the meter (SP-22)."
+    ],
+    "class_order": [
+      "For a subject, the classes of the rule whose subject_kind names the kind of the subject are tried in the order of the array. The first whose predicate holds is the decision: its class, outcome, severity and reason_code. No later class is tried or recorded, and only the recorded class changes a state or opens a hold (section 12.1).",
+      "Each array holds the higher severity first, so the class recorded has the highest severity that holds (doc 06a section 2.3, item 1). Two entries may carry one class name with different severities.",
+      "A predicate that is not evaluated does not hold. If no class holds, the outcome is INSUFFICIENT_DATA with reason code dq.<rule number>.insufficient_data where at least one class of that subject kind was not evaluated (\"Not evaluated is not passed\", doc 06a section 2.3, item 8), and otherwise PASS with reason code dq.<rule number>.pass. In both, class and severity are null. No class gives NOT_APPLICABLE.",
+      "SKIPPED, decides, the limit on NIGHT and HARD and the suffix param.placeholder are as section 12.1 states them. A decision rests on a parameter P.x if the predicate of its class names P.x, or names a term whose definition, in the terms of its rule or in engine.notation, names it; a term or the predicate of another class named there is followed in the same way. It also rests on settle_s if the class is of kind day. A PASS of DQ-015 rests on every parameter the classes of its subject kind rest on. Class IDLE of DQ-010 has outcome PASS and is no fired class."
+    ],
+    "runs": [
+      "A rule runs in a segment run or in a day run, and at no other entry. A stored decision is never replaced: after a later release a rule judges only subjects that have no decision of that rule (\"Nothing will be retroactive\", doc 06a section 2.4).",
+      "Stages 2 to 5 run at a position if a release entry is stored and, in ENV-C, the latest one is in force (section 12.1). The files that entry names are the files in force.",
+      "Segment run. Position: the segment_receipt entry of the segment. Order: (a) DQ-027 on the segment; (b) DQ-026 on the segment and, unless it is refused, on each element of readings in order of position, each then leaving RECEIVED (section 10, step 6); (c) DQ-020 on the segment; (d) where stages 2 to 5 run, DQ-005 on the segment, then for each reading in order of position DQ-002, DQ-003 and, on channel meter, DQ-011 and DQ-012, of which the last three judge only a reading that is ACCEPTED: a DUPLICATE reading is no subject of theirs; (e) module energy forms the interval versions the stored readings give (section 11), in ascending slot_start, and where stages 2 to 5 run each is judged as it becomes NORMALIZED by DQ-001, DQ-028, DQ-009, DQ-010, DQ-017 and DQ-015, in that order.",
+      "After a deciding REJECT on a subject every later rule of the run that has it as a subject records SKIPPED on it (section 12.1), a rule of the same stage included: a proposal, since doc 06a section 2.2, item 1, has every rule of a stage run. The elements of readings of a segment refused by DQ-026, rejected by BINDING or held by CHAIN are subjects of no rule. A reading that DQ-026 made REJECTED_SCHEMA is, where stages 2 to 5 run, a subject of DQ-002 and DQ-003 and, where its ch is meter, of DQ-011 and DQ-012: each records SKIPPED on it.",
+      "Door. The predicate of class EXACT of DQ-002 is the test of step 6 of section 10: it is applied at every segment run, whether stages 2 to 5 run or not, and the reading is then DUPLICATE. The decision of DQ-002 is written when stage 2 runs. VALUE_CONFLICT is no door check: the reading is ACCEPTED.",
+      "Catch-up. In (d) and (e), before the subjects of this run, every stored subject that lacks a decision of a rule of that step of which it is a subject is taken in turn: in (d) the segments first, by the seq of the receipt entry, then the readings, by that seq and then position; in (e) the NORMALIZED interval versions, by slot_start and then version. The rules of the step that have no decision on the subject judge it in the order of the step, before the next subject is taken, on the rows stored at the position of this run. A subject that carries a deciding REJECT of an earlier run records SKIPPED, as in that run.",
+      "End of the run for an interval version judged: with no deciding QUARANTINE or REJECT it becomes VALIDATED, and then RECONCILED if the decision of DQ-015 is a deciding PASS (section 31).",
+      "Day run. Position: a checkpoint entry (section 19), whose record names a day X. Where stages 2 to 5 run, for each measurement point, in ascending mp_ident, and each UTC day D from the day of the lowest slot_start of its stored interval versions up to X minus n days, n = (P.settle_s + 86399) / 86400, in ascending D: DQ-001, DQ-002 and DQ-015, in that order, judge the subject of kind day if it has no decision of the rule. This is the moment a day is judged: on the rows stored at that entry, which hold everything received up to the end of day X. With P.settle_s null no day is judged."
+    ],
+    "window": [
+      "The record-only window (doc 15 CH-15; section 12.1, item 1) covers class OFFSET_WARN of DQ-005 and every decision of DQ-010 and DQ-015, PASS and INSUFFICIENT_DATA included. ENV-A and ENV-B have no window.",
+      "W_end, for a measurement point of ENV-C, is 00:00:00Z of the day d0 plus constants.record_only_days days. d0 is the day of the stored device_event entry of lowest seq with occasion commissioning on a device of the site of the point: the day of the checkpoint that covers that entry (section 19). W_end has no value while no such entry is stored or no stored checkpoint entry covers it.",
+      "The time that places a decision is the time of its subject, not the position of the run: slot_start of an interval version; 00:00:00Z of a day; the t of the first reading of a segment. For a decision the window covers, decides is false if W_end has no value, if the subject has no time, or if secs(that time) < secs(W_end). A reading taken inside the window and delivered late therefore stays record-only.",
+      "Every decision of DQ-010 also has decides false while solar_function of the rule-set file in force is null: doc 15 section 5.4 has the rule decide \"only once the solar function has been checked (TV15-10)\"."
+    ],
+    "files": [
+      "Each of the three files of a release is one QCJ-2 object (section 6.1), stored as a raw object of kind file. Its bytes are exactly the canonical bytes: a file that strict parsing and serialising again do not reproduce is refused at the start, and no release entry is written.",
+      "A release record names each by its raw identifier (raw:sha256: and the SHA-256 of those bytes, with no tag: section 6.2) in rule_set, parameters and criteria. A package carries each at files/<hex> (section 25.2). No file names itself or another of the three.",
+      "Rule-set file, exactly four members. schema: qwatt.rule_set. v: 1. definition: the raw identifier of the bytes of rules.json whose classes and engine member the engine applies; it must be the file that format.txt lists for the log (section 25.1), otherwise the release is not in force. solar_function: null while no function is pinned (TV15-10); the text that names a pinned one is NOT STATED (the founders, doc 16 BL-042).",
+      "Parameter file, exactly three members. schema: qwatt.parameters. v: 1. parameters: an object with exactly one member for each row of the Parameters table of section 12.3, named as its Parameter column. Each is an object of exactly three members: status (sourced, engineering default or placeholder); value, an integer in the unit of the row, or null, which only a placeholder may have; basis, the raw identifier of the document a sourced value was taken from, otherwise null.",
+      "Criteria file: one QCJ-2 object with schema (qwatt.criteria) and v (1). It is to hold, as integers in ppm, f_ppm_max, r0_ppm_min and r0_ppm_max (doc 15 CH-07 item 8). Its other members (the ceilings of PC-3 and PC-6, the limits of the load test) and so its byte form are NOT STATED (the adviser with the founders, before commissioning). What the engine does where P.f_ppm or P.r0_ppm lies outside them is NOT STATED (the adviser with the founders; SP-21)."
+    ],
+    "not_stated": [
+      "The members of the inputs object of each rule, and so inputs_hash and the bytes of a decision file (the founders, next draft; SP-03).",
+      "Whether a segment rejected by BINDING or refused by DQ-026 takes the sequence it names in the lookup of class CHAIN (the founders, next draft; SP-13).",
+      "Whether a segment refused by DQ-026 has a segment_receipt entry, and so a run and a rule_decision (section 10; the founders, next draft; SP-13).",
+      "What the door does with an envelope whose env, payload_type or role is not that of section 6.4 for the segment: class SIGNATURE of DQ-027 tests the signature, payload_hash and purpose only (the founders, next draft; SP-13).",
+      "The reason of the hold, RULE_QUARANTINE or LATE_FINDING, and the number of holds, where the span of a class covers a slot whose interval version is already VALIDATED or RECONCILED; and the state an interval version takes when it is formed in a slot that an OPEN hold of a reading or a segment covers (section 13; the founders, next draft; SP-22)."
+    ]
+  },
   "rules": [
     {
       "id": "DQ-001",
@@ -13,49 +61,65 @@
           "default": "259200",
           "unit": "s",
           "status": "placeholder",
-          "awaits_bench_test": false
-        },
-        {
-          "name": "max_missing_ppm",
-          "default": "30000",
-          "unit": "ppm",
-          "status": "placeholder",
           "awaits_bench_test": false,
-          "note": "Not used on the pilot: PC-3 of the criteria file counts the share of slots without a valid boundary reading"
+          "note": "Also fixes when a day is judged (section 12.1)"
         }
       ],
+      "terms": "v is the interval version judged; D the UTC day judged, for measurement point mp. The classes of kind day are evaluated at the day run (engine.runs) and rest on settle_s, which fixes that run.",
       "classes": [
         {
-          "class": "SLOT_MISSING",
-          "severity": "WARN",
-          "evaluable_on_pilot": true
+          "class": "COARSE",
+          "subject_kind": "interval",
+          "predicate": "v.slot_count > 1. No input can be null.",
+          "outcome": "FIRED",
+          "severity": "INFO",
+          "reason_code": "dq.001.coarse",
+          "source": "doc 06a section 4.1, fields 4 and 6. Proposal: judged when the version is formed, not after settle_s",
+          "proposal": true
         },
         {
-          "class": "COARSE",
-          "severity": "INFO",
-          "evaluable_on_pilot": true
+          "class": "SLOT_MISSING",
+          "subject_kind": "day",
+          "predicate": "An integer x exists with x mod slot_s = 0, secs(D) <= x < secs(D) + 86400 and x >= g0, such that no stored interval_version of mp with current = true has s <= x < e. g0 is the lowest s of any stored interval_version of mp. A day before the day of g0 is no subject, so no input is null.",
+          "outcome": "FIRED",
+          "severity": "WARN",
+          "reason_code": "dq.001.slot_missing",
+          "source": "doc 06a section 4.1, fields 4 and 6. Proposal: the grid starts at the first interval version, the card has \"from commissioning\"; judged at the day run",
+          "proposal": true,
+          "awaits": "settle_s is a placeholder: the founders with the adviser (SP-17)"
         },
         {
           "class": "SEQUENCE_GAP",
+          "subject_kind": "day",
+          "predicate": "For a gateway whose stored segments name a device of mp in sources: two stored segments x and y, each with at least one reading, have y.sequence - x.sequence > 1, no stored segment of that gateway has a sequence between the two, secs(tx) < secs(D) + 86400 and secs(ty) >= secs(D), tx being the t of the last reading of x and ty the t of the first reading of y; or the lowest stored sequence of that gateway is above 1 and D is the day of the first reading of that segment. A segment for which a class of DQ-027 other than KEY_RETIRED holds counts as not stored.",
+          "outcome": "FIRED",
           "severity": "WARN",
-          "evaluable_on_pilot": true
-        },
+          "reason_code": "dq.001.sequence_gap",
+          "source": "doc 06a section 4.1, fields 4 and 6; doc 20 section 10, step 3. Proposal: the gap is placed on the days its read times span",
+          "proposal": true,
+          "awaits": "settle_s is a placeholder: the founders with the adviser (SP-17)"
+        }
+      ],
+      "classes_not_carried": [
         {
           "class": "AVAILABILITY",
-          "severity": "WARN",
-          "evaluable_on_pilot": false
+          "reason": "A share of missing time over a moving 12 months under a parameter max_missing_ppm: the pilot lasts at most 26 weeks, the parameter table has no such parameter, and the share of slots without a valid boundary reading is pilot criterion PC-3 of the criteria file"
+        }
+      ],
+      "provisions_not_carried": [
+        {
+          "provision": "INFO inside a declared outage",
+          "reason": "Field 6 of the card lowers SLOT_MISSING and SEQUENCE_GAP to INFO inside a declared outage: Version 2 has no record of a declared outage"
         }
       ],
       "outcome": "Changes no quantity and quarantines nothing. A missing slot is never filled by interpolation. A sequence range still missing when the spool retention has passed is recorded by the checkpoint run as a spool gap",
-      "decides_from": "First day",
-      "reason_code": "dq.001.<class in lower case>",
-      "proposal": true
+      "decides_from": "First day"
     },
     {
       "id": "DQ-002",
       "subject": "Duplicate readings",
       "stage": 2,
-      "subject_kind": "reading",
+      "subject_kind": "reading, day",
       "inputs": "Device, channel, read time and count of each reading; the segment sequence",
       "parameters": [
         {
@@ -66,37 +130,52 @@
           "awaits_bench_test": false
         }
       ],
+      "terms": "r is the reading judged; it is not REJECTED_SCHEMA or REJECTED_AUTH. q is before r if the receipt entry of its segment has a lower seq, or the segment is the same and q.position < r.position. D is the UTC day judged.",
       "classes": [
         {
-          "class": "EXACT",
-          "severity": "INFO",
-          "evaluable_on_pilot": true
+          "class": "VALUE_CONFLICT",
+          "subject_kind": "reading",
+          "predicate": "A stored reading q before r exists, in state ACCEPTED or DUPLICATE, with q.device = r.device, q.channel = r.channel, secs(q.read_at) = secs(r.read_at) and q.count != r.count, and the predicate of EXACT does not hold for r. No input can be null.",
+          "outcome": "FIRED",
+          "severity": "WARN",
+          "reason_code": "dq.002.value_conflict",
+          "source": "doc 06a section 4.2, fields 4 and 6 (the case of a register: WARN; QUARANTINE is for interval values and power samples, which Version 2 does not admit); doc 06 section 4.9. Proposal: the finding is recorded on the later reading, where the card has it on the coarse interval; a reading that the predicate of EXACT makes DUPLICATE records EXACT",
+          "proposal": true
         },
         {
-          "class": "VALUE_CONFLICT",
-          "severity": "QUARANTINE",
-          "evaluable_on_pilot": true
+          "class": "EXACT",
+          "subject_kind": "reading",
+          "predicate": "A stored reading q exists, in another segment whose receipt entry has a lower seq, in state ACCEPTED or DUPLICATE, with q.device = r.device, q.channel = r.channel, secs(q.read_at) = secs(r.read_at) and q.count = r.count. No input can be null.",
+          "outcome": "FIRED",
+          "severity": "INFO",
+          "reason_code": "dq.002.exact",
+          "source": "doc 06a section 4.2, fields 4 and 6. Proposal of doc 20 section 10: the key is device, channel and read time, and the earlier reading lies in another segment",
+          "proposal": true
         },
         {
           "class": "RATE",
+          "subject_kind": "day",
+          "predicate": "For channel meter or for channel inverter: k * 1000000 > n * P.dup_rate_ppm, n being the number of stored readings of the devices of mp on that channel with secs(D) <= secs(read_at) < secs(D) + 86400 in state ACCEPTED or DUPLICATE, and k the number of those in state DUPLICATE. Not evaluated while P.dup_rate_ppm is null.",
+          "outcome": "FIRED",
           "severity": "WARN",
-          "evaluable_on_pilot": true
-        },
+          "reason_code": "dq.002.rate",
+          "source": "doc 06a section 4.2, fields 4 and 6 (\"per channel over 24 h\"). Proposal: the 24 hours are the UTC day and the subject is the day, since a duplicate reading must record EXACT to become DUPLICATE",
+          "proposal": true,
+          "awaits": "dup_rate_ppm and settle_s are placeholders: the founders with the adviser (SP-17)"
+        }
+      ],
+      "classes_not_carried": [
         {
           "class": "KEY_CONFLICT",
-          "severity": "QUARANTINE",
-          "evaluable_on_pilot": false
+          "reason": "Needs the flag key_conflict of the idempotency key and content hash of doc 06 section 4.3: a Version 2 reading has neither, and the same device, channel and read time with another count is VALUE_CONFLICT"
         },
         {
           "class": "TWIN_SERIES",
-          "severity": "QUARANTINE",
-          "evaluable_on_pilot": false
+          "reason": "Compares two measurement points of one site under parameters twin_slots and twin_steps: the pilot has one measurement point and the parameter table has neither parameter"
         }
       ],
       "outcome": "EXACT: the reading is DUPLICATE. VALUE_CONFLICT (same device, channel and read time, another count): neither value bounds a slot; the slots on both sides merge into one coarse interval between the nearest undisputed readings",
-      "decides_from": "First day",
-      "reason_code": "dq.002.<class in lower case>",
-      "proposal": true
+      "decides_from": "First day"
     },
     {
       "id": "DQ-003",
@@ -105,27 +184,49 @@
       "subject_kind": "reading",
       "inputs": "Per channel: position in the segment chain, read time, count",
       "parameters": [],
+      "terms": "r is an ACCEPTED reading; p = pred(r) and n = succ(r) (engine.notation), either of which may be absent; a comparison with an absent reading is false. back_s is the larger of secs(p.read_at) - secs(r.read_at) and secs(r.read_at) - secs(n.read_at), a term with an absent reading counting as 0, and 0 if neither is positive. slot_s is that of the measurement point of the device.",
       "classes": [
         {
-          "class": "TIME_REGRESSION",
-          "severity": "WARN or QUARANTINE",
-          "evaluable_on_pilot": true
+          "class": "REGISTER_ORDER",
+          "subject_kind": "reading",
+          "predicate": "(secs(p.read_at) > secs(r.read_at) and r.count > p.count) or (secs(n.read_at) < secs(r.read_at) and n.count > r.count).",
+          "outcome": "FIRED",
+          "severity": "QUARANTINE",
+          "reason_code": "dq.003.register_order",
+          "source": "doc 06a section 4.3, fields 4 and 6. Proposal: the sequence of the card is the chain order, and a reading is compared with its two neighbours in it",
+          "proposal": true,
+          "span": "span over the read times of r and of each neighbour for which the test holds"
         },
+        {
+          "class": "TIME_REGRESSION",
+          "subject_kind": "reading",
+          "predicate": "back_s >= slot_s.",
+          "outcome": "FIRED",
+          "severity": "QUARANTINE",
+          "reason_code": "dq.003.time_regression",
+          "source": "doc 06a section 4.3, fields 4 and 6. Proposal: as REGISTER_ORDER",
+          "proposal": true,
+          "span": "span over the read times of r and of each neighbour whose read time regresses against r"
+        },
+        {
+          "class": "TIME_REGRESSION",
+          "subject_kind": "reading",
+          "predicate": "0 < back_s < slot_s.",
+          "outcome": "FIRED",
+          "severity": "WARN",
+          "reason_code": "dq.003.time_regression",
+          "source": "doc 06a section 4.3, fields 4 and 6. Proposal: as REGISTER_ORDER",
+          "proposal": true
+        }
+      ],
+      "classes_not_carried": [
         {
           "class": "SEQ_REGRESSION",
-          "severity": "QUARANTINE",
-          "evaluable_on_pilot": true
-        },
-        {
-          "class": "REGISTER_ORDER",
-          "severity": "QUARANTINE",
-          "evaluable_on_pilot": true
+          "reason": "Needs a sequence number on the reading: a Version 2 reading has none. The sequence of its segment is judged by class CHAIN of DQ-027, and a segment with a lower sequence that fills a gap is admitted (doc 20 section 10, step 3)"
         }
       ],
       "outcome": "QUARANTINE of the slots between the two read times and of every slot either reading bounds. TIME_REGRESSION of less than one slot with no REGISTER_ORDER is WARN",
-      "decides_from": "First day",
-      "reason_code": "dq.003.<class in lower case>",
-      "proposal": true
+      "decides_from": "First day"
     },
     {
       "id": "DQ-005",
@@ -158,37 +259,64 @@
           "awaits_bench_test": false
         }
       ],
+      "terms": "The subject is a segment. Its header carries the estimate of the gateway about itself: the meter has no clock (doc 15 CH-07 item 7).",
       "classes": [
         {
           "class": "OFFSET_MAX",
+          "subject_kind": "segment",
+          "predicate": "abs(segment.clock.offset_s) > P.drift_max_s. Not evaluated while P.drift_max_s is null.",
+          "outcome": "FIRED",
           "severity": "QUARANTINE",
-          "evaluable_on_pilot": true
+          "reason_code": "dq.005.offset_max",
+          "source": "doc 06a section 4.5, fields 4 and 6, as doc 15 CH-07 item 7 amends them: the limit is 60 s on a 300 s slot, and the rule sees the gateway only. Proposal of doc 20 section 12.2: the offset tested is clock.offset_s, the estimate of the gateway about its own clock, where the card tests a device clock against the gateway (SP-19)",
+          "proposal": true,
+          "span": "span over the t of the first and of the last reading of the segment; a segment without a reading opens no hold"
         },
         {
           "class": "OFFSET_WARN",
+          "subject_kind": "segment",
+          "predicate": "abs(segment.clock.offset_s) > P.drift_warn_s. Not evaluated while P.drift_warn_s is null.",
+          "outcome": "FIRED",
           "severity": "WARN",
-          "evaluable_on_pilot": true
+          "reason_code": "dq.005.offset_warn",
+          "source": "doc 06a section 4.5, fields 4 and 6; doc 15 section 5.4 (the warning band decides after 30 days). Proposal: the offset tested, as OFFSET_MAX",
+          "proposal": true,
+          "awaits": "drift_warn_s has no value: the founders with the adviser (SP-19; PC-4)"
         },
         {
           "class": "UNSYNCHRONISED",
+          "subject_kind": "segment",
+          "predicate": "The segment has a reading and secs(t of its last reading) - secs(segment.clock.synchronised_at) > P.sync_age_max_s. Does not hold for a segment without a reading. Not evaluated while P.sync_age_max_s is null.",
+          "outcome": "FIRED",
           "severity": "WARN",
-          "evaluable_on_pilot": true
-        },
+          "reason_code": "dq.005.unsynchronised",
+          "source": "doc 06a section 4.5, fields 4 and 6. Proposal: the card reads a clock_status the gateway reports; the engine computes it from the two header fields",
+          "proposal": true,
+          "awaits": "sync_age_max_s is a placeholder: the founders with the adviser (SP-17). The values of clock.source are NOT STATED and no class reads it"
+        }
+      ],
+      "classes_not_carried": [
         {
           "class": "RATE",
-          "severity": "WARN",
-          "evaluable_on_pilot": false
+          "reason": "Needs the offset of a device clock at reads a day apart, clock-set events and a parameter rate_max_ppm: Version 2 has one estimate of the gateway per segment and none of the three"
         },
         {
           "class": "STEP",
-          "severity": "QUARANTINE",
-          "evaluable_on_pilot": false
+          "reason": "Needs the offset of a device clock at consecutive reads, clock-set events and a parameter step_tol_s: as RATE"
+        }
+      ],
+      "provisions_not_carried": [
+        {
+          "provision": "Tier cap T1 on UNSYNCHRONISED",
+          "reason": "Field 6 of the card: no rule decision caps a tier in Version 2 (doc 20 section 15)"
+        },
+        {
+          "provision": "NOT_APPLICABLE without a device clock",
+          "reason": "Field 6 of the card: doc 15 CH-07 item 7 applies the test to the gateway instead"
         }
       ],
       "outcome": "OFFSET_MAX is applied to the gateway's own estimated offset: QUARANTINE of the slots bounded by readings of the segment. The two indicators of CH-07 item 7 are recorded and decide nothing",
-      "decides_from": "The outer limit from the first day; the warning band after 30 days",
-      "reason_code": "dq.005.<class in lower case>",
-      "proposal": true
+      "decides_from": "The outer limit from the first day; the warning band after 30 days"
     },
     {
       "id": "DQ-009",
@@ -197,17 +325,49 @@
       "subject_kind": "interval",
       "inputs": "energy_mwh of the interval version",
       "parameters": [],
+      "terms": "v is the interval version judged; E as engine.notation.",
       "classes": [
         {
           "class": "NEGATIVE_INTERVAL",
+          "subject_kind": "interval",
+          "predicate": "E < 0. Not evaluated while E is null. The constraint of interval_version refuses such a row: the class is a second guard.",
+          "outcome": "FIRED",
           "severity": "QUARANTINE",
-          "evaluable_on_pilot": true
+          "reason_code": "dq.009.negative_interval",
+          "source": "Proposal of doc 20 on doc 15 section 5.4 (\"A register difference must not be negative, and clamping is removed\"). The class of this name in doc 06a section 4.9 sums negative power samples",
+          "proposal": true
+        }
+      ],
+      "classes_not_carried": [
+        {
+          "class": "STANDBY",
+          "reason": "Judges a power sample: Version 2 admits register reads only"
+        },
+        {
+          "class": "NEGATIVE_POWER",
+          "reason": "Judges a power sample: as STANDBY"
+        },
+        {
+          "class": "NEGATIVE_ENERGY",
+          "reason": "Judges an interval value sent by the device: Version 2 admits no such reading"
+        },
+        {
+          "class": "REVERSED_POLARITY",
+          "reason": "Compares the negative and positive parts of a day of a signed channel under a parameter mirror_ppm: a register count is unsigned"
+        },
+        {
+          "class": "CLAMP_SUSPECTED",
+          "reason": "Looks for negative samples on a signed channel over n_nights nights: as REVERSED_POLARITY"
+        }
+      ],
+      "provisions_not_carried": [
+        {
+          "provision": "NEGATIVE_INTERVAL in the form of the card",
+          "reason": "Sums the negative power samples of an interval: as STANDBY. The name is kept for the new text"
         }
       ],
       "outcome": "New text of the specification: the card of doc 06a judges power samples and interval values, which Version 2 does not admit. A negative register difference is classified by DQ-011 or DQ-012 and is never clamped and never stored; this rule fires if an interval version carries a negative energy all the same",
-      "decides_from": "First day",
-      "reason_code": "dq.009.<class in lower case>",
-      "proposal": true
+      "decides_from": "First day"
     },
     {
       "id": "DQ-010",
@@ -260,116 +420,189 @@
           "awaits_bench_test": false
         }
       ],
+      "terms": "v is the interval version judged; s, e, dt_s, E, step as engine.notation. el(x) is the integer, in millidegrees, stored for the instant of x seconds among the hashed inputs of the decision (section 12.1): round(1000 * elevation of the sun in degrees at site.lat_mdeg, site.lon_mdeg and that instant) under a function that is not pinned; a verifier reads it and does not recompute it. The instants stored are s + k * slot_s for k = 0 to v.slot_count, and s + dt_s / 2. el_max is the highest of them. floor = max(measurement_point.ac_rating_mw * dt_s * P.night_tol_ppm / 3600000000, P.night_steps * step). band = P.el_guard + P.el_acc. L = P.el_night - band. No class is evaluated while E or one of the six parameters is null.",
       "classes": [
         {
           "class": "NIGHT",
-          "severity": "QUARANTINE; REJECT once the function is pinned with its accuracy bound",
-          "evaluable_on_pilot": true
-        },
-        {
-          "class": "GUARD_BAND",
+          "subject_kind": "interval",
+          "predicate": "E > floor and el_max < L.",
+          "outcome": "FIRED",
           "severity": "QUARANTINE",
-          "evaluable_on_pilot": true
+          "reason_code": "dq.010.night",
+          "source": "doc 06a section 4.10, fields 4 and 6 (QUARANTINE until a function is pinned with its accuracy bound). Proposal: ac_rating_mw stands in the floor for dc_nameplate_mw, for which Version 2 has no column",
+          "proposal": true,
+          "awaits": "The solar function and its accuracy bound: the founders pin and check one (TV15-10; doc 16 BL-042; SP-20). The six parameters are placeholders (SP-17). step: the bench read (doc 16 BL-032)",
+          "note": "REJECT once the function is pinned with its accuracy bound"
         },
         {
           "class": "NIGHT_SPAN",
+          "subject_kind": "interval",
+          "predicate": "v.slot_count > 1, E > floor and, for some k from 0 to v.slot_count - 1, el(s + k * slot_s) < L and el(s + (k + 1) * slot_s) < L.",
+          "outcome": "FIRED",
           "severity": "QUARANTINE",
-          "evaluable_on_pilot": true
+          "reason_code": "dq.010.night_span",
+          "source": "doc 06a section 4.10, fields 4 and 6. Proposal: a slot lies wholly below L if both its boundaries do; the floor as NIGHT",
+          "proposal": true,
+          "awaits": "The solar function and its accuracy bound: the founders pin and check one (TV15-10; doc 16 BL-042; SP-20). The six parameters are placeholders (SP-17). step: the bench read (doc 16 BL-032)"
         },
         {
           "class": "NIGHT_SUM",
+          "subject_kind": "interval",
+          "predicate": "el_max < L and sum > max(P.night_cap_steps * step, floor1). floor1 is floor with slot_s in place of dt_s. sum is E plus the energy_mwh of the stored current interval versions w of mp that precede v without a break (each ends where the next starts, the last where v starts), taken backwards from v for as long as w.energy_mwh is not null and the el_max of w, from the inputs of the stored DQ-010 decision of w, is below L; a w without such a decision ends it.",
+          "outcome": "FIRED",
           "severity": "QUARANTINE",
-          "evaluable_on_pilot": true
+          "reason_code": "dq.010.night_sum",
+          "source": "doc 06a section 4.10, fields 4 and 6. Proposal: \"one night\" is the unbroken run of night intervals that ends with v; the floor as NIGHT",
+          "proposal": true,
+          "awaits": "The solar function and its accuracy bound: the founders pin and check one (TV15-10; doc 16 BL-042; SP-20). The six parameters are placeholders (SP-17). step: the bench read (doc 16 BL-032)"
         },
         {
-          "class": "WRONG_POINT",
+          "class": "GUARD_BAND",
+          "subject_kind": "interval",
+          "predicate": "E > floor and el_max < P.el_night + band.",
+          "outcome": "FIRED",
           "severity": "QUARANTINE",
-          "evaluable_on_pilot": false
+          "reason_code": "dq.010.guard_band",
+          "source": "doc 06a section 4.10, fields 4 and 6. Proposal: the floor as NIGHT",
+          "proposal": true,
+          "awaits": "The solar function and its accuracy bound: the founders pin and check one (TV15-10; doc 16 BL-042; SP-20). The six parameters are placeholders (SP-17). step: the bench read (doc 16 BL-032)"
+        },
+        {
+          "class": "IDLE",
+          "subject_kind": "interval",
+          "predicate": "E <= floor.",
+          "outcome": "PASS",
+          "severity": null,
+          "reason_code": "dq.010.idle",
+          "source": "doc 06a section 4.10, field 4 (IDLE is a PASS). Proposal: the floor as NIGHT",
+          "proposal": true,
+          "awaits": "The solar function and its accuracy bound: the founders pin and check one (TV15-10; doc 16 BL-042; SP-20). The six parameters are placeholders (SP-17). step: the bench read (doc 16 BL-032)"
+        }
+      ],
+      "classes_not_carried": [
+        {
+          "class": "WRONG_POINT",
+          "reason": "Needs the point code and whether storage sits on the DC side of the inverter: Version 2 has one measurement point, the AC output of the inverter, no column for either, and no battery on the pilot site (doc 15 section 5.4)"
         }
       ],
       "outcome": "Records and does not decide until both conditions of its last column hold",
-      "decides_from": "After 30 days, and only once the solar function has been checked (TV15-10)",
-      "reason_code": "dq.010.<class in lower case>",
-      "proposal": true
+      "decides_from": "After 30 days, and only once the solar function has been checked (TV15-10)"
     },
     {
       "id": "DQ-011",
       "subject": "Meter resets",
       "stage": 3,
       "subject_kind": "reading",
-      "inputs": "Consecutive counts of the meter channel; ac_rating_mw; step and modulus of the device profile; device events",
+      "inputs": "Consecutive counts of the meter channel; ac_rating_mw; step and modulus of the device profile",
       "parameters": [],
+      "terms": "r is an ACCEPTED reading of channel meter; p = pred(r); q = pred(p) (engine.notation). fall(a, b): b.count < a.count and the predicate of class ROLLOVER of DQ-012 does not hold for b. tol(a, b) = cap(gap(a, b)) + 2 * step. A class does not hold where a reading it names is absent. Every class rests on k_ac_ppm, and through ROLLOVER on max_coarse_s. No class is evaluated while P.k_ac_ppm or P.max_coarse_s is null.",
       "classes": [
         {
-          "class": "TRANSIENT",
-          "severity": "QUARANTINE",
-          "evaluable_on_pilot": true
-        },
-        {
           "class": "RESET_TO_ZERO",
+          "subject_kind": "reading",
+          "predicate": "fall(p, r) and r.count * step <= tol(p, r).",
+          "outcome": "FIRED",
           "severity": "QUARANTINE",
-          "evaluable_on_pilot": true
+          "reason_code": "dq.011.reset_to_zero",
+          "source": "doc 06a section 4.11, fields 4 and 6; doc 15 section 5.4 (\"A register that falls must stop lot formation\"). Proposal: readings in time order are taken in chain order",
+          "proposal": true,
+          "awaits": "The values of the device profile (step_mwh, register_modulus, poll_period_s): the bench read (doc 16 BL-032). k_ac_ppm is an engineering default, not fitted: the fit of doc 06a section 5.4 (SP-17)",
+          "span": "span over the read times of p and r"
         },
         {
           "class": "UNRELATED_VALUE",
+          "subject_kind": "reading",
+          "predicate": "fall(p, r) and r.count * step > tol(p, r).",
+          "outcome": "FIRED",
           "severity": "QUARANTINE",
-          "evaluable_on_pilot": true
+          "reason_code": "dq.011.unrelated_value",
+          "source": "doc 06a section 4.11, fields 4 and 6. Proposal: as RESET_TO_ZERO",
+          "proposal": true,
+          "awaits": "The values of the device profile (step_mwh, register_modulus, poll_period_s): the bench read (doc 16 BL-032). k_ac_ppm is an engineering default, not fitted: the fit of doc 06a section 5.4 (SP-17)",
+          "span": "span over the read times of p and r"
         },
         {
-          "class": "SCHEDULED_RESET",
+          "class": "TRANSIENT",
+          "subject_kind": "reading",
+          "predicate": "fall(q, p), r.count >= q.count and (r.count - q.count) * step <= tol(q, r).",
+          "outcome": "FIRED",
           "severity": "QUARANTINE",
-          "evaluable_on_pilot": false
+          "reason_code": "dq.011.transient",
+          "source": "doc 06a section 4.11, fields 4 and 6. Proposal: the class is recorded on the reading that returns, the next after the one that fell, which keeps its own class",
+          "proposal": true,
+          "awaits": "The values of the device profile (step_mwh, register_modulus, poll_period_s): the bench read (doc 16 BL-032). k_ac_ppm is an engineering default, not fitted: the fit of doc 06a section 5.4 (SP-17)",
+          "span": "span over the read times of q and r"
+        }
+      ],
+      "classes_not_carried": [
+        {
+          "class": "SCHEDULED_RESET",
+          "reason": "Needs a reset schedule declared in the device profile: the profile of doc 20 section 8 has no such member"
+        }
+      ],
+      "provisions_not_carried": [
+        {
+          "provision": "Tier cap T1 after a regression",
+          "reason": "Field 6 of the card: no rule decision caps a tier in Version 2 (doc 20 section 15)"
         }
       ],
       "outcome": "The energy of the affected interval is undefined (null) until the hold is resolved. While the hold is OPEN no lot of the measurement point whose period ends after the regression may be proposed",
-      "decides_from": "First day",
-      "reason_code": "dq.011.<class in lower case>",
-      "proposal": true
+      "decides_from": "First day"
     },
     {
       "id": "DQ-012",
       "subject": "Counter rollover",
       "stage": 3,
       "subject_kind": "reading",
-      "inputs": "Consecutive counts of the meter channel; modulus and width of the device profile; ac_rating_mw",
-      "parameters": [
-        {
-          "name": "register_modulus",
-          "default": "device profile",
-          "unit": "count",
-          "status": "measured on the bench",
-          "awaits_bench_test": true
-        },
-        {
-          "name": "max_coarse_s",
-          "default": "3600",
-          "unit": "s",
-          "status": "engineering default",
-          "awaits_bench_test": false,
-          "note": "As in DQ-028"
-        }
-      ],
+      "inputs": "Consecutive counts of the meter channel; step and modulus of the device profile; ac_rating_mw",
+      "parameters": [],
+      "terms": "r is an ACCEPTED reading of channel meter; p = pred(r) (engine.notation). wrapped = (r.count - p.count + modulus) * step. A class that names p does not hold where p is absent. ROLLOVER and NOT_PLAUSIBLE rest on k_ac_ppm and max_coarse_s.",
       "classes": [
         {
-          "class": "ROLLOVER",
-          "severity": "INFO",
-          "evaluable_on_pilot": true
+          "class": "ABOVE_MODULUS",
+          "subject_kind": "reading",
+          "predicate": "r.count >= modulus.",
+          "outcome": "FIRED",
+          "severity": "QUARANTINE",
+          "reason_code": "dq.012.above_modulus",
+          "source": "doc 06a section 4.12, fields 4 and 6. Proposal: the hold covers the slots of the reading, where the card quarantines the channel (member span)",
+          "proposal": true,
+          "awaits": "The values of the device profile (step_mwh, register_modulus, poll_period_s): the bench read (doc 16 BL-032)",
+          "span": "span over the read time of r. The card quarantines the channel; a hold needs an end, so every later reading at or above the modulus opens its own (proposal)"
         },
         {
-          "class": "ABOVE_MODULUS",
-          "severity": "QUARANTINE",
-          "evaluable_on_pilot": true
+          "class": "ROLLOVER",
+          "subject_kind": "reading",
+          "predicate": "r.count < p.count < modulus, wrapped <= cap(gap(p, r)) + 2 * step, gap(p, r) <= P.max_coarse_s and, where a stored reading z of the same device with chain(z) < chain(r) has a decision of DQ-012 with class ROLLOVER, for the z of greatest chain: gap(z, r) * limit_mw >= modulus * step * 3600. Not evaluated while P.max_coarse_s or P.k_ac_ppm is null.",
+          "outcome": "FIRED",
+          "severity": "INFO",
+          "reason_code": "dq.012.rollover",
+          "source": "doc 06a section 4.12, fields 4 and 6; doc 15 section 5.4 (told apart from a reset by the device profile). Proposal: readings in time order are taken in chain order; p must lie below the modulus, which the card leaves to ABOVE_MODULUS",
+          "proposal": true,
+          "awaits": "The values of the device profile (step_mwh, register_modulus, poll_period_s): the bench read (doc 16 BL-032). k_ac_ppm is an engineering default, not fitted: the fit of doc 06a section 5.4 (SP-17)"
         },
         {
           "class": "NOT_PLAUSIBLE",
-          "severity": "handled as DQ-011",
-          "evaluable_on_pilot": true
+          "subject_kind": "reading",
+          "predicate": "r.count < p.count and the predicate of ROLLOVER does not hold.",
+          "outcome": "FIRED",
+          "severity": "INFO",
+          "reason_code": "dq.012.not_plausible",
+          "source": "doc 06a section 4.12, fields 4 and 6 (\"handled as DQ-011\"). Proposal: this decision is INFO and the decision of DQ-011 on the same reading carries the QUARANTINE",
+          "proposal": true,
+          "awaits": "The values of the device profile (step_mwh, register_modulus, poll_period_s): the bench read (doc 16 BL-032). k_ac_ppm is an engineering default, not fitted: the fit of doc 06a section 5.4 (SP-17)",
+          "note": "handled as DQ-011"
+        }
+      ],
+      "classes_not_carried": [],
+      "provisions_not_carried": [
+        {
+          "provision": "Modulus not declared",
+          "reason": "The card sends a fall to DQ-011 where the profile declares no modulus: register_modulus is a required member of the profile (doc 20 section 8)"
         }
       ],
       "outcome": "ROLLOVER: the interval proceeds with the wrapped difference. The tested fact is the modulus; the register width is recorded beside it and is not used to infer it",
-      "decides_from": "First day",
-      "reason_code": "dq.012.<class in lower case>",
-      "proposal": true
+      "decides_from": "First day"
     },
     {
       "id": "DQ-015",
@@ -410,42 +643,70 @@
           "note": "Fitted on the first 30 days; a fit outside the acceptance window of the criteria file is a finding, not a new baseline"
         }
       ],
+      "terms": "v is the interval version judged; s, e, dt_s as engine.notation. A = E. B is the energy of the inverter over [s, e), formed as section 11 forms E, from the ACCEPTED readings of channel inverter of the inverter of mp and its profile: throughout the definition of B, step, modulus and poll_period_s are those of that profile. B is null where one of the two boundaries has no such reading under the boundary rule. Otherwise, c being the end count minus the start count: B = c * step if c >= 0; if c < 0, w = (c + modulus) * step, and B = w if w <= cap(dt_s) + 2 * step, else null. d = max(P.deadband_mw * dt_s / 3600, step of the meter + step of the inverter). D is the UTC day judged. Mode same_point only.",
       "classes": [
         {
           "class": "DIVERGE",
+          "subject_kind": "interval",
+          "predicate": "abs(A - B) > max(P.f_ppm * max(A, B) / 1000000, d). Not evaluated while A, B, P.f_ppm or P.deadband_mw is null.",
+          "outcome": "FIRED",
           "severity": "QUARANTINE",
-          "evaluable_on_pilot": true
-        },
-        {
-          "class": "DAY_BAND",
-          "severity": "QUARANTINE, as the hold RECONCILIATION_FAILED on the UTC day",
-          "evaluable_on_pilot": true
+          "reason_code": "dq.015.diverge",
+          "source": "doc 06a section 5.2, fields 4 and 6; doc 15 section 5.4 and section 5.8 (d includes one register step of each source). Proposal: how B is formed, and its wrap. The hour rule of the card is not carried (provisions_not_carried)",
+          "proposal": true,
+          "awaits": "f_ppm, deadband_mw, day_band_ppm and r0_ppm are placeholders; r0_ppm is fitted on the first 30 days of ENV-C. The ceiling of f_ppm and the window of r0_ppm: the adviser, in the criteria file (doc 15 CH-07 item 8; SP-21). step of both devices: the bench read (doc 16 BL-032)"
         },
         {
           "class": "NO_SECOND_SOURCE",
+          "subject_kind": "interval",
+          "predicate": "B is null.",
+          "outcome": "FIRED",
           "severity": "WARN",
-          "evaluable_on_pilot": true
+          "reason_code": "dq.015.no_second_source",
+          "source": "doc 06a section 5.2, fields 4 and 6. Proposal: when B is null",
+          "proposal": true,
+          "awaits": "f_ppm, deadband_mw, day_band_ppm and r0_ppm are placeholders; r0_ppm is fitted on the first 30 days of ENV-C. The ceiling of f_ppm and the window of r0_ppm: the adviser, in the criteria file (doc 15 CH-07 item 8; SP-21). step of both devices: the bench read (doc 16 BL-032)"
         },
         {
-          "class": "AC_NO_DC",
+          "class": "DAY_BAND",
+          "subject_kind": "day",
+          "predicate": "abs(sb * 1000000 - P.r0_ppm * sa) > P.day_band_ppm * sa, sa and sb being the sums of A and of B over the stored current interval versions of mp with secs(D) <= s, e <= secs(D) + 86400 and neither A nor B null. Not evaluated while P.r0_ppm or P.day_band_ppm is null or no interval version qualifies.",
+          "outcome": "FIRED",
           "severity": "QUARANTINE",
-          "evaluable_on_pilot": false
+          "reason_code": "dq.015.day_band",
+          "source": "doc 06a section 5.2, fields 4 and 6; section 2.3, item 4. Proposal of doc 20: the day is the UTC day, the card has the local day (SP-21); judged at the day run",
+          "proposal": true,
+          "awaits": "f_ppm, deadband_mw, day_band_ppm and r0_ppm are placeholders; r0_ppm is fitted on the first 30 days of ENV-C. The ceiling of f_ppm and the window of r0_ppm: the adviser, in the criteria file (doc 15 CH-07 item 8; SP-21). step of both devices: the bench read (doc 16 BL-032)",
+          "span": "the UTC day D; the hold has reason RECONCILIATION_FAILED",
+          "note": "as the hold RECONCILIATION_FAILED on the UTC day"
+        }
+      ],
+      "classes_not_carried": [
+        {
+          "class": "AC_NO_DC",
+          "reason": "Mode dc_ac: needs a second source on the DC side. The inverter register of the pilot is read at the same point as the meter"
         },
         {
           "class": "AC_OVER",
-          "severity": "QUARANTINE",
-          "evaluable_on_pilot": false
+          "reason": "Mode dc_ac, with a parameter hi_ppm: as AC_NO_DC"
         },
         {
           "class": "EFF_FLOOR",
-          "severity": "QUARANTINE",
-          "evaluable_on_pilot": false
+          "reason": "Mode dc_ac, with a parameter lo_ppm: as AC_NO_DC"
+        }
+      ],
+      "provisions_not_carried": [
+        {
+          "provision": "WARN where the UTC hour passes",
+          "reason": "Field 4 of the card lowers a slot failure to WARN if the test passes on the sums of its UTC hour: the later slots of the hour do not exist when the interval is judged. DIVERGE is therefore stricter than the card; the adviser with the founders may restore it (SP-21)"
+        },
+        {
+          "provision": "Tier cap T1 on NO_SECOND_SOURCE",
+          "reason": "Field 6 of the card: no rule decision caps a tier in Version 2 (doc 20 section 15)"
         }
       ],
       "outcome": "Pass condition abs(A - B) <= max(f * max(A, B), d). A deciding PASS moves the interval to RECONCILED. Never REJECT: the rule does not show which source is wrong. The day is the UTC day",
-      "decides_from": "After 30 days",
-      "reason_code": "dq.015.<class in lower case>",
-      "proposal": true
+      "decides_from": "After 30 days"
     },
     {
       "id": "DQ-017",
@@ -460,7 +721,7 @@
           "unit": "ppm",
           "status": "engineering default",
           "awaits_bench_test": false,
-          "note": "Proposal: not a placeholder, because the rule decides from the first day"
+          "note": "Proposal (section 12.1). Basis: doc 06a section 5.4, \"for meter error\"; not fitted. Also read by DQ-011, DQ-012 and DQ-020"
         },
         {
           "name": "hard_factor",
@@ -468,54 +729,98 @@
           "unit": "ratio",
           "status": "engineering default",
           "awaits_bench_test": false,
-          "note": "Proposal: not a placeholder, because the rule decides from the first day"
+          "note": "Proposal, as k_ac_ppm. Basis: doc 06a section 5.4, \"a design choice\"; not fitted"
         }
       ],
+      "terms": "v is the interval version judged; dt_s, E, step, limit_mw as engine.notation. No class is evaluated while E is null.",
       "classes": [
         {
-          "class": "SOFT",
+          "class": "HARD",
+          "subject_kind": "interval",
+          "predicate": "3600 * E > P.hard_factor * measurement_point.ac_rating_mw * dt_s. Not evaluated while P.hard_factor is null.",
+          "outcome": "FIRED",
           "severity": "QUARANTINE",
-          "evaluable_on_pilot": true
+          "reason_code": "dq.017.hard",
+          "source": "doc 06a section 5.4, fields 4 and 6 (2 * max(dc_nameplate_mw, ac_rating_mw); REJECT). Proposal of doc 20 section 12.1: the factor is the parameter hard_factor, ac_rating_mw stands alone because Version 2 has no column dc_nameplate_mw, and the class is limited to QUARANTINE until the fit",
+          "proposal": true,
+          "awaits": "hard_factor and k_ac_ppm are engineering defaults, not fitted: the fit of doc 06a section 5.4 (SP-17)",
+          "note": "REJECT once k_ac_ppm and hard_factor are fitted (section 12.1)"
         },
         {
-          "class": "HARD",
-          "severity": "REJECT",
-          "evaluable_on_pilot": true
+          "class": "SOFT",
+          "subject_kind": "interval",
+          "predicate": "3600 * (E - step) > limit_mw * dt_s. Not evaluated while P.k_ac_ppm is null.",
+          "outcome": "FIRED",
+          "severity": "QUARANTINE",
+          "reason_code": "dq.017.soft",
+          "source": "doc 06a section 5.4, fields 4 and 6 (branch GEN_AC). Proposal: limit_mw without the DC term, for the same reason as HARD",
+          "proposal": true,
+          "awaits": "The values of the device profile (step_mwh, register_modulus, poll_period_s): the bench read (doc 16 BL-032). k_ac_ppm is an engineering default, not fitted: the fit of doc 06a section 5.4 (SP-17)"
         }
       ],
-      "outcome": "SOFT: energy above the rating times k_ac over the span. HARD: above twice that bound",
-      "decides_from": "First day",
-      "reason_code": "dq.017.<class in lower case>",
-      "proposal": true
+      "classes_not_carried": [],
+      "provisions_not_carried": [
+        {
+          "provision": "limit_mw of GEN_DC and POC_EXPORT",
+          "reason": "Need dc_nameplate_mw with k_dc_ppm, or export_limit_mw with k_x_ppm: Version 2 has one measurement point, the AC output of the inverter, and none of the four"
+        }
+      ],
+      "outcome": "SOFT: energy above the rating times k_ac over the span. HARD: above hard_factor times the rating over the span",
+      "decides_from": "First day"
     },
     {
       "id": "DQ-020",
       "subject": "Unauthorized device substitution",
       "stage": 1,
       "subject_kind": "segment",
-      "inputs": "Serial number and profile identifier in the sources of every segment; the device row; replacement events in the log; consecutive counts",
+      "inputs": "Serial number and profile identifier in the sources of every segment; the serial and profile in force for the device (section 14); replacement events in the log; consecutive counts",
       "parameters": [],
+      "terms": "The subject is a segment. x is an element of segment.sources and dev the stored device row with device_ident = x.device. trim(t) is t without leading and trailing U+0020. r1 is the reading of the segment with the lowest position on the channel of dev (meter for a meter, inverter for an inverter) that is not REJECTED_SCHEMA; r0 is the stored ACCEPTED reading of dev on that channel with the greatest chain below chain(r1).",
       "classes": [
         {
           "class": "IDENTITY_MISMATCH",
+          "subject_kind": "segment",
+          "predicate": "For some x: no stored device row has device_ident = x.device; or trim(x.serial) != trim(dev.serial) and no stored device_event of type replacement on dev, whose entry has a lower seq than the run, names in replaced_by a device w with trim(x.serial) = trim(w.serial).",
+          "outcome": "FIRED",
           "severity": "QUARANTINE",
-          "evaluable_on_pilot": true
+          "reason_code": "dq.020.identity_mismatch",
+          "source": "doc 06a section 5.7, fields 4 and 6; doc 15 section 5.4 (\"The serial number is read back in every session\"). Proposal: the serial number alone is compared, Version 2 reads back no manufacturer or model. The hold starts at the first reading of the segment, where the card starts the window in doubt at the last matching read-back",
+          "proposal": true,
+          "span": "span over the t of the first and of the last reading of the segment"
         },
         {
           "class": "PROFILE_MISMATCH",
+          "subject_kind": "segment",
+          "predicate": "For some x with a stored dev: x.profile != the profile in force for dev at the position of the run (section 14).",
+          "outcome": "FIRED",
           "severity": "QUARANTINE",
-          "evaluable_on_pilot": true
+          "reason_code": "dq.020.profile_mismatch",
+          "source": "doc 06a section 5.7, fields 4 and 6. Proposal of doc 20 sections 8 and 9: the raw identifier of the profile stands for register_map_hash. The hold starts at the first reading of the segment, where the card starts the window in doubt at the last matching read-back",
+          "proposal": true,
+          "span": "span over the t of the first and of the last reading of the segment"
         },
         {
           "class": "REGISTER_JUMP",
+          "subject_kind": "segment",
+          "predicate": "For some x: r1 and r0 exist and (r1.count - r0.count) * step > cap(gap(r0, r1)) + step. Not evaluated at a position where stages 2 to 5 do not run, or while P.k_ac_ppm is null: the class reads that parameter.",
+          "outcome": "FIRED",
           "severity": "QUARANTINE",
-          "evaluable_on_pilot": true
+          "reason_code": "dq.020.register_jump",
+          "source": "doc 06a section 5.7, fields 4 and 6. Proposal: B0 and B1 are the last accepted reading before the segment and its first reading; the class reads k_ac_ppm, the one parameter stage 1 reads",
+          "proposal": true,
+          "awaits": "The values of the device profile (step_mwh, register_modulus, poll_period_s): the bench read (doc 16 BL-032). k_ac_ppm is an engineering default, not fitted: the fit of doc 06a section 5.4 (SP-17)",
+          "span": "span over the read time of r0 and the t of the last reading of the segment"
+        }
+      ],
+      "classes_not_carried": [],
+      "provisions_not_carried": [
+        {
+          "provision": "No readable identity",
+          "reason": "Field 6 of the card (INFO, tier cap T1): every segment carries the serial number read back, and no rule decision caps a tier in Version 2"
         }
       ],
       "outcome": "QUARANTINE from the first affected segment; the readings stay ACCEPTED. Passes if a replacement event entered the log before the first reading of the new device. Plain Modbus has no authentication: an emulator on the bus can answer with any serial number (doc 06 section 3.8)",
-      "decides_from": "First day",
-      "reason_code": "dq.020.<class in lower case>",
-      "proposal": true
+      "decides_from": "First day"
     },
     {
       "id": "DQ-026",
@@ -524,37 +829,68 @@
       "subject_kind": "segment, reading",
       "inputs": "The stored raw object; the segment and reading schemas; the canonical form",
       "parameters": [],
+      "terms": "The stored request body is judged against section 6.1 (rules by number), section 3 (text forms) and section 9 (members). Each breach has one subject: the reading at a position where the breach is not of class FORM and lies wholly inside that element of readings; otherwise the segment, which is then refused. A class holds for a subject where a breach of the class has that subject. A decision of this rule reads no parameter.",
       "classes": [
         {
           "class": "FORM",
+          "subject_kind": "segment",
+          "predicate": "The body is not QCJ-2 text under rules 1 to 5 and 9, or serialising again what strict parsing read gives other bytes (rule 13): invalid UTF-8, whitespace between tokens, a member name that is ill-formed, repeated or out of order, a number that is not an integer of rule 5, an escape that rule 7 does not write. A breach of rule 6, 7, 8, 10 or 11 in a value that can be read is no breach of this class: the classes after it judge it.",
+          "outcome": "FIRED",
           "severity": "REJECT",
-          "evaluable_on_pilot": true
-        },
-        {
-          "class": "SCHEMA",
-          "severity": "REJECT",
-          "evaluable_on_pilot": true
+          "reason_code": "dq.026.form",
+          "source": "Proposal of doc 20 (section 6.1, section 9, section 10 step 5): doc 06a section 6.1 reports constraints RS-01 to RS-14 of a reading format that is not kept, and the class names are new",
+          "proposal": true
         },
         {
           "class": "REPERTOIRE",
+          "subject_kind": "segment, reading",
+          "predicate": "A string holds a character outside U+0020 to U+007E (rule 7).",
+          "outcome": "FIRED",
           "severity": "REJECT",
-          "evaluable_on_pilot": true
+          "reason_code": "dq.026.repertoire",
+          "source": "Proposal of doc 20 (section 6.1, section 9, section 10 step 5): doc 06a section 6.1 reports constraints RS-01 to RS-14 of a reading format that is not kept, and the class names are new",
+          "proposal": true
         },
         {
           "class": "TIME_FORM",
+          "subject_kind": "segment, reading",
+          "predicate": "clock.synchronised_at (subject segment) or t (subject reading) is a string that is not in the time form of section 3 or is not a valid instant (rule 10): a time without Z, an impossible date, hour 24 and second 60 included.",
+          "outcome": "FIRED",
           "severity": "REJECT",
-          "evaluable_on_pilot": true
+          "reason_code": "dq.026.time_form",
+          "source": "Proposal of doc 20 (section 6.1, section 9, section 10 step 5): doc 06a section 6.1 reports constraints RS-01 to RS-14 of a reading format that is not kept, and the class names are new; doc 15 section 5.4 (\"includes the refusal of a time without UTC offset\")",
+          "proposal": true
         },
         {
           "class": "COUNT_FORM",
+          "subject_kind": "reading",
+          "predicate": "count is a string that does not match ^(0|[1-9][0-9]{0,18})$ or is above 9223372036854775807 (rule 6).",
+          "outcome": "FIRED",
           "severity": "REJECT",
-          "evaluable_on_pilot": true
+          "reason_code": "dq.026.count_form",
+          "source": "Proposal of doc 20 (section 6.1, section 9, section 10 step 5): doc 06a section 6.1 reports constraints RS-01 to RS-14 of a reading format that is not kept, and the class names are new",
+          "proposal": true
+        },
+        {
+          "class": "SCHEMA",
+          "subject_kind": "segment, reading",
+          "predicate": "Any other breach of the closed schema of section 9 (rule 8): a member missing or unknown, a value of another type or form, schema other than qwatt.segment, v other than 1, env not one of the three, sequence below 1, ch other than meter or inverter.",
+          "outcome": "FIRED",
+          "severity": "REJECT",
+          "reason_code": "dq.026.schema",
+          "source": "Proposal of doc 20 (section 6.1, section 9, section 10 step 5): doc 06a section 6.1 reports constraints RS-01 to RS-14 of a reading format that is not kept, and the class names are new",
+          "proposal": true
+        }
+      ],
+      "classes_not_carried": [],
+      "provisions_not_carried": [
+        {
+          "provision": "RS-04, RS-06, RS-07, RS-09, RS-11, RS-12, RS-14",
+          "reason": "Constraints of doc 06 section 4.7 on members a Version 2 reading does not have: measurement type, reported unit and scaling, interval bounds, time zone, synthetic status, raw_ref"
         }
       ],
       "outcome": "Order at the door: authenticate (DQ-027), store, parse (this rule). A failure in the segment header refuses the segment; a failure in one reading makes that reading REJECTED_SCHEMA. TIME_FORM includes the refusal of a time without UTC offset. Class names are new: the constraint list of doc 06 belongs to a reading format that is not kept",
-      "decides_from": "First day",
-      "reason_code": "dq.026.<class in lower case>",
-      "proposal": true
+      "decides_from": "First day"
     },
     {
       "id": "DQ-027",
@@ -563,37 +899,83 @@
       "subject_kind": "segment",
       "inputs": "The envelope of the segment; key records and key events by log position; the sequence number and previous-segment hash of the header",
       "parameters": [],
+      "terms": "The subject is the segment of a request. Its envelope is that of section 6.4, and k is the stored key_record with public_key equal to the member key of the envelope. n is the seq of the segment_receipt entry of the run. A request refused under SIGNATURE or UNKNOWN_KEY has no such entry and no rule_decision (section 10): the two classes name the refusal in the operational log. A body equal byte for byte to a stored one causes no run (section 10, step 2). A decision of this rule reads no parameter.",
       "classes": [
         {
           "class": "SIGNATURE",
+          "subject_kind": "segment",
+          "predicate": "No segment object and envelope can be read from the request; or the envelope fails the acceptance rule of section 6.3; or its payload_hash is not the segment hash; or its purpose is not origin.",
+          "outcome": "FIRED",
           "severity": "REJECT",
-          "evaluable_on_pilot": true
+          "reason_code": "dq.027.signature",
+          "source": "doc 06a section 6.2, fields 4 and 6 (RS-15); doc 15 section 5.8 (\"logged by hash and size only\"). Proposal of doc 20 section 10, step 1: the test is on the envelope of the segment",
+          "proposal": true
         },
         {
           "class": "UNKNOWN_KEY",
+          "subject_kind": "segment",
+          "predicate": "k is absent or k.class is not gateway.",
+          "outcome": "FIRED",
           "severity": "REJECT",
-          "evaluable_on_pilot": true
+          "reason_code": "dq.027.unknown_key",
+          "source": "doc 06a section 6.2, field 4 (RS-15: a registered key). Proposal of doc 20 section 10, step 1: a retired key is still known",
+          "proposal": true
         },
         {
           "class": "BINDING",
+          "subject_kind": "segment",
+          "predicate": "k.device != segment.device or k.env != segment.env.",
+          "outcome": "FIRED",
           "severity": "REJECT",
-          "evaluable_on_pilot": true
+          "reason_code": "dq.027.binding",
+          "source": "doc 06a section 6.2, fields 4 and 6 (RS-02, RS-15: a key bound to this gateway). Proposal of doc 20 section 31: the binding tested is device and environment",
+          "proposal": true
         },
         {
           "class": "CHAIN",
-          "severity": "REJECT",
-          "evaluable_on_pilot": true
+          "subject_kind": "segment",
+          "predicate": "Another stored raw_object of kind segment has the device and sequence of the segment and another object_hash; or the one with sequence - 1 is stored and segment.previous is not its object_hash; or the one with sequence + 1 is stored and its previous is not the segment hash; or sequence = 1 and previous is not 64 zeros. In this lookup a stored segment whose decision of DQ-027 has class CHAIN counts as not stored, as step 7 of the verifier sets the conflicting ones aside.",
+          "outcome": "FIRED",
+          "severity": "QUARANTINE",
+          "reason_code": "dq.027.chain",
+          "source": "doc 06a section 6.2, field 4 (\"number and previous-segment hash continue the held chain\"). Proposal of doc 20 section 10, step 3: a conflicting segment is kept and held, and a segment after a gap is stored",
+          "proposal": true,
+          "span": "span over the t of the first and of the last reading of the segment, which forms no reading; hold reason RULE_QUARANTINE"
         },
         {
           "class": "KEY_RETIRED",
-          "severity": "QUARANTINE, as the hold KEY_REVOKED",
-          "evaluable_on_pilot": true
+          "subject_kind": "segment",
+          "predicate": "k.valid_to_entry is not null and the seq of that entry is below n.",
+          "outcome": "FIRED",
+          "severity": "QUARANTINE",
+          "reason_code": "dq.027.key_retired",
+          "source": "doc 15 section 5.8 (a segment received after the key event entered the log \"is held for two-person review\"); doc 20 section 10. Proposal of doc 20 section 10: the same for a key retired by an exposure, where the card has the readings REJECTED_AUTH; the readings are ACCEPTED under the hold",
+          "proposal": true,
+          "span": "span over the t of the first and of the last reading of the segment; hold reason KEY_REVOKED; the readings are ACCEPTED",
+          "note": "as the hold KEY_REVOKED"
         }
       ],
-      "outcome": "SIGNATURE, UNKNOWN_KEY and CHAIN (a sequence already stored, or a previous that differs from the hash of the stored neighbour): the request is refused and logged by hash and size only; nothing is stored. BINDING: readings REJECTED_AUTH. KEY_RETIRED: a segment received after the key event that retires its key is held for two-person review. No freshness window and no challenge: a spooled segment is accepted whatever its age if the chain verifies",
-      "decides_from": "First day",
-      "reason_code": "dq.027.<class in lower case>",
-      "proposal": true
+      "classes_not_carried": [],
+      "provisions_not_carried": [
+        {
+          "provision": "Transport freshness and nonce",
+          "reason": "The card refuses a request outside a window fresh_s or with a used nonce: Version 2 has no freshness window and no challenge, a spooled segment is accepted whatever its age if the chain verifies"
+        },
+        {
+          "provision": "Suspended key",
+          "reason": "The card tests a key state at received_at: a Version 2 key is enrolled or retired, and log order decides, not a clock"
+        },
+        {
+          "provision": "Signature of the device over raw bytes",
+          "reason": "No reading has its own signature (doc 20 section 9)"
+        },
+        {
+          "provision": "Absent signature where none is required",
+          "reason": "Field 6 of the card (INFO, tier cap T1): every segment is signed"
+        }
+      ],
+      "outcome": "SIGNATURE and UNKNOWN_KEY: the request is refused and logged by hash and size only; nothing is stored. CHAIN (a sequence already stored, or a previous that differs from the hash of the stored neighbour): the body is stored as evidence and held (section 10, step 3). BINDING: readings REJECTED_AUTH. KEY_RETIRED: a segment received after the key event that retires its key is held for two-person review. No freshness window and no challenge: a spooled segment is accepted whatever its age if the chain verifies",
+      "decides_from": "First day"
     },
     {
       "id": "DQ-028",
@@ -608,72 +990,49 @@
           "unit": "s",
           "status": "engineering default",
           "awaits_bench_test": false,
-          "note": "Proposal: not a placeholder, because the rule decides from the first day"
+          "note": "Proposal, as k_ac_ppm. Basis: the Version 1 default of doc 06a; not fitted. Also read by DQ-012 and by the lot guards"
         }
       ],
+      "terms": "v is the interval version judged; dt_s as engine.notation.",
       "classes": [
         {
           "class": "COARSE_TOO_LONG",
+          "subject_kind": "interval",
+          "predicate": "v.slot_count > 1 and dt_s > P.max_coarse_s. Not evaluated while P.max_coarse_s is null.",
+          "outcome": "FIRED",
           "severity": "WARN",
-          "evaluable_on_pilot": true
-        },
+          "reason_code": "dq.028.coarse_too_long",
+          "source": "doc 06a section 6.3, fields 4 and 6",
+          "awaits": "max_coarse_s is an engineering default, not fitted (SP-17)"
+        }
+      ],
+      "classes_not_carried": [
         {
           "class": "CROSSES_HOUR",
-          "severity": "INFO",
-          "evaluable_on_pilot": false
+          "reason": "Sets a flag that only rule HQ-2 of doc 07 reads: Version 2 has no column for it and defines no hourly quantity"
         },
         {
           "class": "BOUNDARY_SKEW",
-          "severity": "WARN",
-          "evaluable_on_pilot": false
+          "reason": "Overtaken by the boundary rule of doc 15 CH-07 item 6: a boundary without a read inside one poll period is a gap; the parameter table has no max_skew_s"
         },
         {
           "class": "OVERLAP",
-          "severity": "QUARANTINE",
-          "evaluable_on_pilot": false
+          "reason": "Judges interval values sent by the device: Version 2 admits register reads only, and current coarse intervals do not overlap by constraint"
         },
         {
           "class": "PARTIAL_COVERAGE",
-          "severity": "QUARANTINE",
-          "evaluable_on_pilot": false
+          "reason": "Judges the coverage of an interval by power samples: Version 2 admits register reads only"
         }
       ],
       "outcome": "A coarse interval longer than max_coarse_s, or one that crosses the end of a lot period, enters no lot. BOUNDARY_SKEW is overtaken by the boundary rule: a boundary without a read inside one poll period is a gap",
-      "decides_from": "First day",
-      "reason_code": "dq.028.<class in lower case>",
-      "proposal": true
+      "decides_from": "First day"
     }
   ],
   "deferred": [
     {
-      "rules": "DQ-004, DQ-006, DQ-007, DQ-008, DQ-016",
-      "reason": "Not evaluable or not needed on one register read in UTC by one gateway",
-      "gate": "EG-6"
-    },
-    {
-      "rules": "DQ-013, DQ-014, DQ-018, DQ-019, DQ-030",
-      "reason": "Thresholds have no basis before pilot data. Replay is limited meanwhile by the spool sequence under DQ-002 and DQ-027",
-      "gate": "EG-6"
-    },
-    {
-      "rules": "DQ-021, DQ-029, DQ-032",
-      "reason": "Device events are recorded, and a person reads them at lot approval. The calibration and commissioning conditions of T3 are checked once per lot by the tier rule of CH-07, not per interval",
-      "gate": "EG-6"
-    },
-    {
-      "rules": "DQ-022, DQ-023, DQ-031",
-      "reason": "Estimated or substituted readings are not admitted, the only energy method admitted is the difference of the profiled register, and corrections are superseding lots",
-      "gate": "EG-6"
-    },
-    {
-      "rules": "DQ-024, DQ-025",
-      "reason": "No battery and no hybrid inverter on the pilot site",
-      "gate": "EG-6, then a decision on a second site type"
-    },
-    {
-      "rules": "SA-001 to SA-005",
-      "reason": "Need an irradiance source or a history that does not exist",
-      "gate": "EG-6"
+      "rules": "DQ-004, DQ-006, DQ-007, DQ-008, DQ-013, DQ-014, DQ-016, DQ-018, DQ-019, DQ-021 to DQ-025, DQ-029 to DQ-032; SA-001 to SA-005",
+      "reason": "As doc 15 section 5.4, row by row",
+      "gate": "EG-6; for DQ-024 and DQ-025 then a decision on a second site type"
     }
   ]
 }

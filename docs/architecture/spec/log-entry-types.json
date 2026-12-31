@@ -1,18 +1,17 @@
 {
-  "about": "The fourteen log entry types of doc 15 section 5.7; the names are doc 15 verbatim. Machine names, signers and payload fields are proposals of the specification. An entry body holds seq, type, the salted commitment to the hash of one record (doc 15 CH-03) and the hashes of the envelopes over the record hash; payload_fields are the members of the record. Types: a field named like a column of entities.json has the type of that column; a reference is written as the ident of a party, site, measurement point or device, as the public key of a key, as the raw identifier of a document or file, and as the object hash of a segment, lot, checkpoint, manifest or record; a field ending in _seq and a count are integers. A field without a value is present as null and never left out. A label (operator-attested, operator-recorded, cross-attested) is derived and is never a record field. No record carries a host clock value: the day of an entry is the day of the checkpoint that covers it. A time a person states is named claimed.",
+  "about": "Definition file of the Version 2 specification, first draft: the source of the table of section 19 of doc 20. This string describes the file and states no rule; every other field is rendered in that table.",
   "types": [
     {
       "name": "enrolment",
       "machine_name": "enrolment",
-      "records": "A party, a site, a measurement point or a device comes into existence, with its documents",
+      "records": "A party, a site, a measurement point or a device comes into existence, with its documents; or a party's address or functions change (section 18)",
       "signed_by": "One personal key (purpose record)",
       "written_by": "enrol",
       "payload_fields": [
         "entity (party, site, measurement_point, device)",
         "row (its columns by name, without enrol_entry)",
         "documents"
-      ],
-      "proposal": true
+      ]
     },
     {
       "name": "device event",
@@ -33,15 +32,18 @@
         "ref_uncertainty_ppm",
         "class_limit_ppm",
         "valid_until",
-        "result"
-      ],
-      "proposal": true
+        "result",
+        "firmware",
+        "image_hash",
+        "profile",
+        "replaced_by"
+      ]
     },
     {
       "name": "key event",
       "machine_name": "key_event",
       "records": "A key is enrolled or rotated; a rotation retires the old key. Kind exposure and kind succession are typed exceptions",
-      "signed_by": "Two personal keys (purposes key_event and approve). For a lost or exposed personal key: the key of the other founder and the replacement key, which this entry enrols (a reading of doc 15 section 5.4). The first two entries of a log enrol the two personal keys, each signed by both; they count only as trust roots the user supplies",
+      "signed_by": "Two personal keys (purposes key_event and approve). A key may sign the event that rotates it, never the one that records its loss or exposure. For a lost or exposed personal key: the key of the other founder and the replacement key, which this entry enrols (a reading of doc 15 section 5.4; section 16 limits the replacement). Entries 1 and 2: section 19",
       "written_by": "record key event",
       "payload_fields": [
         "kind (enrol, rotate, exposure, succession)",
@@ -57,8 +59,7 @@
         "old_last_ledger",
         "new_account",
         "reason"
-      ],
-      "proposal": true
+      ]
     },
     {
       "name": "rule-set or parameter release",
@@ -72,13 +73,12 @@
         "rule_set",
         "parameters",
         "criteria"
-      ],
-      "proposal": true
+      ]
     },
     {
       "name": "segment receipt",
       "machine_name": "segment_receipt",
-      "records": "A spool segment was stored",
+      "records": "A spool segment was stored: one that forms readings, or one kept as evidence because it conflicts with a stored sequence",
       "signed_by": "None. The gateway's envelope (purpose origin) is in the stored body; envelopes is empty",
       "written_by": "Module ingest",
       "payload_fields": [
@@ -90,15 +90,14 @@
         "key",
         "reading_count",
         "result (stored, held)"
-      ],
-      "proposal": true
+      ]
     },
     {
       "name": "hold opened",
       "machine_name": "hold_opened",
       "records": "A span may not enter a lot",
       "signed_by": "None: opening only blocks",
-      "written_by": "A rule run, module ingest, import attachment for a challenge, the creation of a newer interval version under an approved lot, or resolve hold where a rejection touches an approved lot",
+      "written_by": "A rule run, module ingest, import attachment for a challenge, or an act that touches an approved lot (section 13)",
       "payload_fields": [
         "measurement_point",
         "span_start",
@@ -108,8 +107,7 @@
         "opened_by",
         "inputs_hash (of the rule decision)",
         "document"
-      ],
-      "proposal": true
+      ]
     },
     {
       "name": "hold resolved",
@@ -123,8 +121,7 @@
         "cause",
         "evidence",
         "lot_approved_seq"
-      ],
-      "proposal": true
+      ]
     },
     {
       "name": "lot approved",
@@ -136,8 +133,7 @@
         "lot",
         "measurement_point",
         "lot_sequence"
-      ],
-      "proposal": true
+      ]
     },
     {
       "name": "lot superseded",
@@ -150,14 +146,13 @@
         "superseding_lot",
         "reason (energy, tier)",
         "lot_approved_seq"
-      ],
-      "proposal": true
+      ]
     },
     {
       "name": "declaration recorded",
       "machine_name": "declaration_recorded",
       "records": "An outside party's signed document was received, or a founder checked a holder's receipt",
-      "signed_by": "One personal key (purpose record). The party signs its own document in the form counsel confirms at EG-3",
+      "signed_by": "One personal key (purpose record). A holder's receipt is recorded once by each founder",
       "written_by": "record declaration",
       "payload_fields": [
         "document",
@@ -167,9 +162,9 @@
         "period_end",
         "receipt_number",
         "received_from_address",
-        "files (criteria_approval: the raw identifiers of the files approved)"
-      ],
-      "proposal": true
+        "host_lines (holder_receipt: equal or differ)",
+        "files (criteria_approval: the raw identifiers of the files approved; review_opinion on a load test: the document of that event)"
+      ]
     },
     {
       "name": "package built",
@@ -183,8 +178,7 @@
         "period_start",
         "period_end",
         "recipient"
-      ],
-      "proposal": true
+      ]
     },
     {
       "name": "checkpoint",
@@ -196,8 +190,7 @@
         "day",
         "number",
         "checkpoint"
-      ],
-      "proposal": true
+      ]
     },
     {
       "name": "restore record",
@@ -211,8 +204,7 @@
         "head_before",
         "head_after",
         "last_checkpoint_day"
-      ],
-      "proposal": true
+      ]
     },
     {
       "name": "exception record",
@@ -221,7 +213,7 @@
       "signed_by": "None: the checkpoint run writes it",
       "written_by": "run checkpoint",
       "payload_fields": [
-        "kind (missed_anchor, spool_gap)",
+        "kind (missed-anchor, spool-gap)",
         "day",
         "missing (checkpoint, second-anchor-proof, holder-delivery)",
         "device",
@@ -230,8 +222,7 @@
         "first_slot",
         "last_slot",
         "slot_count"
-      ],
-      "proposal": true
+      ]
     }
   ]
 }

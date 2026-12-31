@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| What this folder is | An early-stage architecture and feasibility study for QWATT, written to the founders' brief: an assessment of what exists, regulatory and standards research, a Version 1 reference architecture, an adversarial review of it, and a reduced Version 2. A first draft of the Version 2 specification (doc 20) was added on 2026-12-31, after the study closed |
+| What this folder is | An early-stage architecture and feasibility study for QWATT, written to the founders' brief: an assessment of what exists, regulatory and standards research, a Version 1 reference architecture, an adversarial review of it, and a reduced Version 2. A first draft of the Version 2 specification (doc 20) and an auditor-role reading of it (doc 20a) were added on 2026-12-31, after the study closed |
 | Authorship | Drafted by an AI system on the founders' brief. Not reviewed by any person outside QWATT (section 1, item 2) |
 | Status | Draft for founder review. Nothing in this folder is implemented unless a document says so, row by row |
 | Study date | 2026-12-30 |
@@ -30,7 +30,7 @@ These limits apply to every document in the folder. The documents repeat them wh
 | 20 minutes | Doc 01 |
 | 1 hour | Doc 01; doc 14 §0, §2 and §8; doc 15 §2 (Version 2 on one page), §13 (what changed after the review of Version 2) and Annex A (the review's reading of Version 2) |
 | To decide what to do next | Doc 16 (what to build, in order), doc 17 (what must be answered first, and by whom), doc 18 (the decisions and their status) |
-| To start the build of Version 2 | Doc 15 §2, then doc 20 (the specification, first draft) for the formats, the rules and the verifier's steps, and doc 16 for the order of work |
+| To start the build of Version 2 | Doc 15 §2, then doc 20 (the specification, first draft) for the formats, the rules and the verifier's steps, read together with doc 20a §7 (what the draft is and is not suitable for), and doc 16 for the order of work |
 | To check a statement about the existing code | Doc 02, which cites `path:line` in the two repositories |
 | To check a statement about a law, a scheme or a standard | Doc 19 §5 for the source and how it was retrieved; then the publisher |
 
@@ -62,7 +62,8 @@ The brief lists nineteen deliverables. They are numbered 01 to 19 as in the brie
 | 17 | [Open questions and unresolved dependencies](17-open-questions-and-unresolved-dependencies.md) | Questions, founder decisions, external dependencies, the `TO VERIFY` register | Register |
 | 18 | [Architecture decision records](18-architecture-decision-records.md) | Every decision of the study, with status and what would reverse it | Decision records |
 | 19 | [References and source verification register](19-references-and-source-verification-register.md) | Every source, how it was retrieved, which claims were re-checked and with what result | Generated register |
-| 20 | [Version 2 specification, first draft](20-version-2-specification.md) | What the Version 2 build must do, object by object: the cryptographic profile, readings and intervals, the fourteen rules, lots, the evidence log, checkpoints and anchors, the package, the verifier's steps and outputs, the data model and the commands. Its nine reference tables are generated from the definition files in `spec/` | Specification draft. Proposal, unsigned. Not one of the nineteen deliverables: added on 2026-12-31 because doc 15 CH-20 proposes it and doc 16 lists it as BL-033 |
+| 20 | [Version 2 specification, first draft](20-version-2-specification.md) | What the Version 2 build must do, object by object: the cryptographic profile, readings and intervals, the fourteen rules, lots, the evidence log, checkpoints and anchors, the package, the verifier's steps and outputs, the data model and the commands. Its nine reference tables are generated from the definition files in `spec/`; the class predicates of the rules are in `spec/rules.json` and are not printed in the document | Specification draft. Proposal, unsigned. Not one of the nineteen deliverables: added on 2026-12-31 because doc 15 CH-20 proposes it and doc 16 lists it as BL-033 |
+| 20a | [Auditor-role reading of the specification draft](20a-auditor-reading-of-the-specification.md) | Sixty-three findings on doc 20, the response to each, a second reading, and five conclusions on what the draft may be used for | Internal adversarial reading, not an external audit. Dated record |
 
 ```mermaid
 flowchart TD
@@ -80,6 +81,7 @@ flowchart TD
     D01["01 Executive summary"]
     D19["19 Source register<br/>(generated)"]
     D20["20 Specification draft<br/>(added after the study)"]
+    D20a["20a Auditor-role reading<br/>of the draft"]
 
     B --> D02
     B --> R
@@ -99,6 +101,7 @@ flowchart TD
     D15 --> D18
     D15 --> D20
     D16 --> D20
+    D20 --> D20a
     D16 --> D01
     D17 --> D01
     D18 --> D01
@@ -118,7 +121,8 @@ Rules for reading the two together:
 3. A part of Version 1 that doc 15 removes should not be built. Doc 18 records the decision.
 4. Each Version 1 design document carries a "Version 2 disposition" row in its header that points to the relevant part of doc 15.
 5. Docs 02, 03, 03a and 04 are assessment, research and analysis. Version 2 does not replace them; doc 14 lists what is weak in them.
-6. Doc 20 is a first draft of the one maintained specification that doc 15 CH-20 proposes. It is a proposal like every other design here. Until both founders adopt it, doc 15 sections 1 to 13 prevail where the two differ. Docs 01 and 15 to 18 were closed before it was written and were not edited: where they say that the specification is not written, they describe the state on the study date. The review has not read doc 20, so its last reading (doc 15 §A.7), including the weakness it keeps partly closed for want of a specification, stands as written. The draft is not complete enough to build everything from: its section 29 lists what no test vector can yet be written for (among them rule decisions and lots, until the rule predicates and the form of the rule, parameter and criteria files are fixed), its section 23 leaves the form of the first notice to the trust-root holder unstated, and its section 38 lists the open points with who decides each. A default stated there is not a decision.
+6. Doc 20 is a first draft of the one maintained specification that doc 15 CH-20 proposes. It is a proposal like every other design here. Until both founders adopt it, doc 15 sections 1 to 13 prevail where the two differ. Docs 01 and 15 to 18 were closed before it was written and were not edited: where they say that the specification is not written, they describe the state on the study date.
+7. Doc 20a records an auditor-role reading of doc 20, made on 2026-12-31 in separate passes of the same AI system. The first reading made 63 findings (2 Critical, 24 High, 30 Medium, 7 Low). The response accepted 30 in full and 33 in part and amended doc 20 and the definition files. The second reading held 27 findings closed in design, 35 partly closed and 1 open, and recorded seven contradictions that the amendments introduced and that are design decisions, not slips (doc 20a §6). Its conclusions (doc 20a §7): the draft is suitable with conditions as the text the founders read and decide on, and as the basis for building the cryptographic profile; it is not suitable as the basis for the sealed vector set, for building the five modules, or as the specification of a physical pilot. Doc 14 and doc 15 Annex A were not reopened, and none of their findings, counts or conclusions changed. Doc 20 §38 lists the open points of the draft with who decides each; a default stated there is not a decision.
 
 ## 5. Conventions
 
@@ -150,7 +154,7 @@ Rules for reading the two together:
 |---|---|
 | [`working-papers/`](working-papers/README.md) | The research notes of the eight research streams, their fact-check files, and the consolidated source register `sources.json` from which doc 19 is generated. Unedited. Also the result file of the live-site comparison (section 7). Not part of the nineteen deliverables |
 | [`tools/`](tools/README.md) | Small scripts that check citations, cross-references, identifiers and wording in these documents and regenerate doc 19, and the two scripts of the comparisons in section 7. Documentation tooling only; the repository's test suite does not run them |
-| `spec/` | Eight JSON definition files (entities, state sets, rules, log entry types, typed exceptions, verdicts, commands, constants) from which `tools/gen-spec-tables.py` generates the tables of doc 20. Each item that doc 15 does not fix is marked as a proposal there. No code reads these files yet |
+| `spec/` | Eight JSON definition files (entities, state sets, rules, log entry types, typed exceptions, verdicts, commands, constants) from which `tools/gen-spec-tables.py` generates the tables of doc 20. `rules.json` also holds the class predicates of the fourteen rules, which no table prints; 42 of the 43 classes are proposals that no person has checked (doc 20a §5). No code reads these files, and as they stand none can: types and constraints are sentences (doc 20 §1) |
 
 The first two folders exist so that a reader can trace and re-check the study. Either can be removed without affecting the numbered documents, except that doc 19 and the tables of doc 20 can then no longer be regenerated. The third is part of doc 20.
 
@@ -161,13 +165,13 @@ The checks below were run over the files of this folder on 2026-12-31, after doc
 <!-- checks:start -->
 | Check | Result |
 |---|---|
-| Documents | 23 numbered files, 565,887 words |
-| Citations (`tools/cite-check.mjs`) | 23 files checked; 0 citation keys that are not in the source register |
-| Cross-references (`tools/xref-check.mjs`) | 3,040 references of the form `doc NN §x` checked; 0 unresolved |
+| Documents | 24 numbered files, 575,831 words |
+| Citations (`tools/cite-check.mjs`) | 24 files checked; 0 citation keys that are not in the source register |
+| Cross-references (`tools/xref-check.mjs`) | 3,070 references of the form `doc NN §x` checked; 0 unresolved |
 | Identifiers (`tools/id-check.mjs`) | AF 90; ADR 36; BL 88; CAP 91; OQ 89; FD 21; DEP 21; T 37; DQ 32; SA 5; CH 20; EG 9 defined; 0 uses of an undefined identifier |
-| Mermaid diagrams (rendered with mermaid-cli) | 57 diagrams; 0 failures |
+| Mermaid diagrams (rendered with mermaid-cli) | 54 diagrams; 0 failures |
 | Wording linter (`tools/lint-claims.mjs`) | 11 candidate lines, each read: lists of statements that must not be made, quotations of repository or source text, and descriptions of external schemes |
-| Generated tables of doc 20 (`tools/gen-spec-tables.py --check --all`) | 9 tables equal to the definition files in `spec/`; doc 20 has 28,184 words against the limit of 30,000 (doc 15 CH-20) |
+| Generated tables of doc 20 (`tools/gen-spec-tables.py --check --all`) | 9 tables equal to the definition files in `spec/`; doc 20 has 29,743 words against the limit of 30,000 (doc 15 CH-20), not counting the rule predicates in `spec/rules.json` |
 <!-- checks:end -->
 
 Four checks were also run on the existing system, read-only: three on 2026-12-30 on separate copies at the basis commit, and one on 2026-12-31 against the live site. Doc 02 §1, §5, §6 and §9 record them.
@@ -188,6 +192,6 @@ Four checks were also run on the existing system, read-only: three on 2026-12-30
 5. It did not write production code, change the website, send a transaction, or deploy anything.
 6. It did not read the hosting record of the live website or render a page in a browser. It compared the files served on 2026-12-31 with the basis commit (doc 02 §9); for the first gate the comparison is repeated after the public corrections are deployed (doc 15 §10).
 7. It did not have its conclusions reviewed by anyone outside QWATT.
-8. It did not submit doc 20 to the review of doc 14 and doc 15 Annex A. Doc 20 was read by separate passes of the same AI system for consistency with doc 15, with the standards it borrows from and with the existing code, and corrected; that is an editorial check, and no finding, count or suitability conclusion of the review was changed by it.
+8. It did not reopen doc 14 or doc 15 Annex A for doc 20. Doc 20 was read in the auditor's role by separate passes of the same AI system (doc 20a); that reading is internal, no person outside QWATT has read doc 20, and nobody has executed a rule predicate, a vector or a verifier step of it.
 
 Each of these is a step that the founders, and people they engage, have to take. Docs 16 and 17 say in what order.

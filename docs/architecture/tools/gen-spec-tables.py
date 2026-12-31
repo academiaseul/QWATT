@@ -107,10 +107,14 @@ def gen_rules(d):
     out += ['', 'Classes. The reason code is `dq.<rule number>.<class in lower case>`.', '']
     rows = []
     for r in d['rules']:
-        on = '; '.join('%s: %s' % (code(c['class']), c['severity']) for c in r['classes'] if c['evaluable_on_pilot'])
-        off = ', '.join(code(c['class']) for c in r['classes'] if not c['evaluable_on_pilot'])
+        # Names, severities and notes only: predicate, source and the other class members are not printed.
+        two = ',' in r['subject_kind']
+        on = '; '.join('%s%s: %s%s' % (code(c['class']), ' (%s)' % c['subject_kind'] if two else '',
+                                       c['severity'] or c['outcome'], ' (%s)' % c['note'] if c.get('note') else '')
+                       for c in r['classes'])
+        off = ', '.join(code(c['class']) for c in r['classes_not_carried'])
         rows.append((r['id'], on, off))
-    out += table(('Rule', 'Class and severity, evaluable on the pilot', 'Not evaluable on the pilot'), rows)
+    out += table(('Rule', 'Class and severity, in the order tried', 'Not carried'), rows)
     out += ['', 'Parameters.', '']
     rows = []
     for r in d['rules']:

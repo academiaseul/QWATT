@@ -1,10 +1,10 @@
 {
-  "about": "The thirteen commands of the operator command-line tool (doc 15 section 5.4). Command names and which commands need no personal signature are doc 15 verbatim; the command-line spelling, the number of signatures and the entities written are proposals of the specification. 'one' means the personal key of the founder who runs the command; 'two' means a second founder adds an envelope to the same record before it enters the log.",
+  "about": "Definition file of the Version 2 specification, first draft: the source of the table of section 32 of doc 20. This string describes the file and states no rule; every other field is rendered in that table.",
   "commands": [
     {
       "name": "enrol",
       "cli": "qwatt enrol",
-      "does": "Enrols a party, a site, a measurement point or a device, with its documents",
+      "does": "Enrols a party, a site, a measurement point or a device, with its documents. Run again for a party, it records a changed address or changed functions",
       "personal_signature": "one",
       "entities_written": [
         "party",
@@ -14,8 +14,7 @@
         "signature_envelope",
         "log_entry"
       ],
-      "log_entry_type": "enrolment",
-      "proposal": true
+      "log_entry_type": "enrolment"
     },
     {
       "name": "record device event",
@@ -27,8 +26,7 @@
         "signature_envelope",
         "log_entry"
       ],
-      "log_entry_type": "device event",
-      "proposal": true
+      "log_entry_type": "device event"
     },
     {
       "name": "import attachment",
@@ -40,8 +38,7 @@
         "hold",
         "log_entry"
       ],
-      "log_entry_type": "none; hold opened for a challenge",
-      "proposal": true
+      "log_entry_type": "none; hold opened for a challenge"
     },
     {
       "name": "list holds",
@@ -49,8 +46,7 @@
       "does": "Lists holds with reason, span, rule decision and status",
       "personal_signature": "none",
       "entities_written": [],
-      "log_entry_type": "none",
-      "proposal": true
+      "log_entry_type": "none"
     },
     {
       "name": "resolve hold",
@@ -63,8 +59,7 @@
         "signature_envelope",
         "log_entry"
       ],
-      "log_entry_type": "hold resolved; hold opened for CORRECTION_PENDING",
-      "proposal": true
+      "log_entry_type": "hold resolved; hold opened for CORRECTION_PENDING"
     },
     {
       "name": "propose lot",
@@ -76,8 +71,7 @@
         "lot_slot",
         "signature_envelope"
       ],
-      "log_entry_type": "none; the proposal enters the log with the approval",
-      "proposal": true
+      "log_entry_type": "none; the proposal enters the log with the approval"
     },
     {
       "name": "approve lot",
@@ -92,8 +86,7 @@
         "signature_envelope",
         "log_entry"
       ],
-      "log_entry_type": "lot approved; lot superseded; hold resolved for CORRECTION_PENDING; none for a rejection",
-      "proposal": true
+      "log_entry_type": "lot approved; lot superseded; hold resolved for CORRECTION_PENDING; none for a rejection"
     },
     {
       "name": "correct lot",
@@ -105,8 +98,7 @@
         "lot_slot",
         "signature_envelope"
       ],
-      "log_entry_type": "none; enters the log with the approval",
-      "proposal": true
+      "log_entry_type": "none; enters the log with the approval"
     },
     {
       "name": "record declaration",
@@ -119,34 +111,31 @@
         "signature_envelope",
         "log_entry"
       ],
-      "log_entry_type": "declaration recorded",
-      "proposal": true
+      "log_entry_type": "declaration recorded"
     },
     {
       "name": "build package",
       "cli": "qwatt build-package",
-      "does": "Builds the confidential or the public variant for a period and a recipient, runs the verifier on it and signs the manifest",
+      "does": "Builds the confidential or the public variant up to the latest agreed checkpoint, for a period and a recipient, runs the verifier on it and signs the manifest",
       "personal_signature": "one",
       "entities_written": [
         "package",
         "signature_envelope",
         "log_entry"
       ],
-      "log_entry_type": "package built",
-      "proposal": true
+      "log_entry_type": "package built"
     },
     {
       "name": "run checkpoint",
       "cli": "qwatt checkpoint",
-      "does": "Daily: writes the due exception records, closes the day, obtains the agreement of host 2, publishes, requests the anchors, upgrades earlier proofs and sends the line to the holder",
+      "does": "The daily run of section 20. With an option, only upgrades incomplete proofs (section 21)",
       "personal_signature": "none",
       "entities_written": [
         "checkpoint",
         "raw_object",
         "log_entry"
       ],
-      "log_entry_type": "checkpoint; exception record",
-      "proposal": true
+      "log_entry_type": "checkpoint; exception record"
     },
     {
       "name": "record key event",
@@ -158,20 +147,18 @@
         "signature_envelope",
         "log_entry"
       ],
-      "log_entry_type": "key event",
-      "proposal": true
+      "log_entry_type": "key event"
     },
     {
       "name": "record restore",
       "cli": "qwatt restore-record",
-      "does": "Records a restore: the backup used, the segments ingested again and the log head before and after",
+      "does": "Records a restore (section 33)",
       "personal_signature": "two",
       "entities_written": [
         "signature_envelope",
         "log_entry"
       ],
-      "log_entry_type": "restore record",
-      "proposal": true
+      "log_entry_type": "restore record"
     }
   ]
 }

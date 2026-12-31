@@ -1,13 +1,13 @@
 {
-  "about": "Constants of the Version 2 specification. status is one of: 'fixed by doc 15' (a count or a rule of the design; it includes what doc 15 keeps by reference, namely doc 18 ADR-012, which doc 15 section 11 lists as standing 'subject to reading the RFCs at EG-1', and the parts of docs 06 and 09 that doc 15 section 5.6 names normative; the source column says which), 'engineering default' and 'placeholder' (the parameter statuses of doc 15 CH-15; a placeholder may not decide), 'measured on the bench' (no value until BL-032), 'proposal' (a choice of the specification), 'NOT STATED' (no document gives it; the note says who can decide). Values of rule parameters are in rules.json; the counts doc 15 fixes (modules, tables, commands, entry types and so on) are properties of the other definition files and are not repeated here; exit codes are in verdicts.json.",
+  "about": "Definition file of the Version 2 specification, first draft: the source of the table of section 7 of doc 20. This string describes the file and states no rule; every other field is rendered in that table.",
   "constants": [
     {
       "name": "slot_s",
       "value": "300",
       "unit": "s",
-      "source": "doc 15 CH-07 item 7 (as an example); doc 06 section 5.4 N-1",
-      "status": "NOT STATED",
-      "note": "300 s is the only slot length doc 15 uses. The value for ENV-C is a field of the measurement point; the founders decide after the bench read, with the adviser"
+      "source": "doc 15 CH-07 item 7, as an example",
+      "status": "placeholder",
+      "note": "A field of the measurement point. The founders decide the value for ENV-C after the bench read, with the adviser"
     },
     {
       "name": "poll_period_max_s",
@@ -15,86 +15,15 @@
       "unit": "s",
       "source": "doc 15 CH-07 item 6",
       "status": "engineering default",
-      "note": "A required field of the device profile; never more than one tenth of the slot. Awaits the bench read"
-    },
-    {
-      "name": "boundary_window",
-      "value": "1",
-      "unit": "poll period",
-      "source": "doc 15 CH-07 item 6",
-      "status": "fixed by doc 15",
-      "note": "A slot boundary takes the last read at or before it within one poll period; otherwise the boundary is a gap"
-    },
-    {
-      "name": "boundary_test_offset_s",
-      "value": "2",
-      "unit": "s",
-      "source": "doc 15 CH-07 item 6",
-      "status": "fixed by doc 15",
-      "note": "Unit tests place reads 2 s before and 2 s after a boundary"
-    },
-    {
-      "name": "clock_limit_s",
-      "value": "60",
-      "unit": "s",
-      "source": "doc 15 CH-07 item 7",
-      "status": "engineering default",
-      "note": "On a 300 s slot: one fifth of the slot. Read by the specification as the outer limit of DQ-005. Parameter drift_max_s of DQ-005"
+      "note": "A required field of the device profile; never more than one tenth of the slot. The bench read (BL-032) may change it"
     },
     {
       "name": "record_only_days",
       "value": "30",
       "unit": "UTC days",
       "source": "doc 15 CH-15 and section 5.4",
-      "status": "fixed by doc 15",
-      "note": "First 30 days of ENV-C. Counted, as a proposal, from the UTC day of the log entry of the commissioning device event"
-    },
-    {
-      "name": "energy_unit",
-      "value": "1",
-      "unit": "mWh",
-      "source": "doc 15 CH-14; doc 18 ADR-005",
-      "status": "fixed by doc 15",
-      "note": "Intervals and lots are integer milliwatt-hours"
-    },
-    {
-      "name": "register_max",
-      "value": "9223372036854775807",
-      "unit": "count",
-      "source": "doc 06 section 4.7 RS-05",
-      "status": "fixed by doc 15",
-      "note": "A register value is stored as a 64-bit integer (doc 15 section 5.8); the bound is that of doc 06, RS-05"
-    },
-    {
-      "name": "step_mwh",
-      "value": "none",
-      "unit": "mWh per count",
-      "source": "doc 15 CH-07 item 10 and section 5.8",
-      "status": "measured on the bench",
-      "note": "Device profile fact. Must be a whole number of mWh (proposal)"
-    },
-    {
-      "name": "register_modulus",
-      "value": "none",
-      "unit": "count",
-      "source": "doc 15 CH-07 item 10 and section 5.8",
-      "status": "measured on the bench",
-      "note": "Device profile fact, recorded beside the register width"
-    },
-    {
-      "name": "bench_read_weeks",
-      "value": "2",
-      "unit": "weeks",
-      "source": "doc 15 CH-07 item 10 and section 13.3",
-      "status": "fixed by doc 15",
-      "note": "At least two weeks, four with the fallback window; at least 1,000 register steps"
-    },
-    {
-      "name": "checkpoints_per_day",
-      "value": "1",
-      "unit": "per UTC day",
-      "source": "doc 15 CH-11",
-      "status": "fixed by doc 15"
+      "status": "engineering default",
+      "note": "Nothing is fitted. Counted, as a proposal, from the UTC day of the log entry of the commissioning device event"
     },
     {
       "name": "anchoring_hour",
@@ -110,56 +39,23 @@
       "unit": "h",
       "source": "doc 15 section 6.2",
       "status": "engineering default",
-      "note": "From the end of the UTC day of the checkpoint; fixed in the signed criterion"
-    },
-    {
-      "name": "holder_arrival_max_h",
-      "value": "48",
-      "unit": "h",
-      "source": "doc 15 CH-11 (30 hours at the default hour)",
-      "status": "proposal",
-      "note": "With no miss recorded, a checkpoint hash reaches the holder at most 48 h after the start of the UTC day whose entries it covers; about 30 h at anchoring hour 6",
-      "proposal": true
-    },
-    {
-      "name": "spike_window_days",
-      "value": "14",
-      "unit": "UTC days",
-      "source": "doc 15 section 6.2",
-      "status": "fixed by doc 15",
-      "note": "First 14 consecutive UTC days of the bench read; the fallback is tried once on the next 14"
+      "note": "From the end of the UTC day of the checkpoint. The verifier reads it here; the signed criterion must state the same number"
     },
     {
       "name": "receipt_interval",
       "value": "1",
       "unit": "week",
       "source": "doc 15 CH-11 item 5",
-      "status": "NOT STATED",
-      "note": "Weekly in doc 15 CH-11 item 5; doc 15 Annex A.7, point 5, keeps the interval open (TV16-15): the founders and the holder decide in the holder's terms at EG-5 (b)"
-    },
-    {
-      "name": "ledger_tx_per_day",
-      "value": "1",
-      "unit": "transaction",
-      "source": "doc 15 section 6.2",
-      "status": "fixed by doc 15",
-      "note": "Only where the ledger anchor is kept: one manage_data operation, base fee 1,000 stroops, 0.0365 XLM a year"
-    },
-    {
-      "name": "account_signers",
-      "value": "2",
-      "unit": "signers of weight 1",
-      "source": "doc 15 CH-12",
-      "status": "fixed by doc 15",
-      "note": "Only where the ledger anchor is kept: all thresholds 2, master weight 0"
+      "status": "placeholder",
+      "note": "Doc 15 Annex A.7, point 5, keeps the interval open (TV16-15): the founders and the holder decide at EG-5 (b)"
     },
     {
       "name": "spool_retention_days",
       "value": "30",
       "unit": "days",
       "source": "doc 15 CH-17 and section 5.8",
-      "status": "fixed by doc 15",
-      "note": "At least 30 days of reads"
+      "status": "engineering default",
+      "note": "At least 30 days of reads. The verifier reads it here (step 7)"
     },
     {
       "name": "storage_lock_days",
@@ -170,194 +66,12 @@
       "note": "At most 90. Awaits counsel at EG-3"
     },
     {
-      "name": "keys",
-      "value": "5",
-      "unit": "keys",
-      "source": "doc 15 CH-12",
-      "status": "fixed by doc 15",
-      "note": "The keys of ENV-C; 3 if the ledger anchor is dropped at EG-4. A spare personal key is undecided (TV15-12)"
-    },
-    {
       "name": "load_test_ratio",
       "value": "3",
       "unit": "ratio",
       "source": "doc 15 CH-07 item 9",
-      "status": "fixed by doc 15",
-      "note": "A reference qualifies if its stated uncertainty is at most one third of the class limit of the meter"
-    },
-    {
-      "name": "pc3_ceiling",
-      "value": "5",
-      "unit": "%",
-      "source": "doc 15 section 7 PC-3",
-      "status": "placeholder",
-      "note": "The adviser sets it in the criteria file"
-    },
-    {
-      "name": "specification_max_words",
-      "value": "30000",
-      "unit": "words",
-      "source": "doc 15 CH-20",
-      "status": "fixed by doc 15",
-      "note": "Counted as whitespace-separated words of the Markdown file, generated tables included (proposal)"
-    },
-    {
-      "name": "hash_function",
-      "value": "SHA-256",
-      "unit": "",
-      "source": "doc 18 ADR-012; doc 09 section 5.2",
-      "status": "fixed by doc 15",
-      "note": "Subject to the reading of the texts at EG-1 (c)"
-    },
-    {
-      "name": "signature_algorithm",
-      "value": "Ed25519",
-      "unit": "",
-      "source": "doc 18 ADR-012; RFC 8032 section 5.1",
-      "status": "fixed by doc 15",
-      "note": "The pure variant, no context, no pre-hash (proposal). Subject to TV15-12"
-    },
-    {
-      "name": "canonical_profile",
-      "value": "QCJ-2",
-      "unit": "",
-      "source": "doc 15 CH-13; doc 09 section 5.1",
-      "status": "proposal",
-      "note": "QCJ-1 of doc 09 with the restricted repertoire; a new name because the behaviour changes",
-      "proposal": true
-    },
-    {
-      "name": "merkle_rule",
-      "value": "MT-1",
-      "unit": "",
-      "source": "doc 09 section 5.3; RFC 6962 section 2.1",
-      "status": "fixed by doc 15",
-      "note": "Leaf SHA-256(0x00 || value), node SHA-256(0x01 || left || right). Subject to the reading at EG-1 (c)"
-    },
-    {
-      "name": "repertoire",
-      "value": "U+0020 to U+007E",
-      "unit": "",
-      "source": "doc 15 CH-13",
-      "status": "proposal",
-      "note": "Every string inside a hashed object",
-      "proposal": true
-    },
-    {
-      "name": "raw_id_prefix",
-      "value": "raw:sha256:",
-      "unit": "",
-      "source": "doc 15 CH-13",
-      "status": "proposal",
-      "note": "The separate prefix is in the identifier text, so that a standard tool reproduces the hash of a file",
-      "proposal": true
-    },
-    {
-      "name": "tag_signature",
-      "value": "QWATT/signature/v1",
-      "unit": "",
-      "source": "doc 09 section 5.4",
-      "status": "proposal",
-      "note": "Each tag is followed by one zero byte",
-      "proposal": true
-    },
-    {
-      "name": "tag_envelope",
-      "value": "QWATT/envelope/v1",
-      "unit": "",
-      "source": "doc 09 section 5.2",
-      "status": "proposal",
-      "proposal": true
-    },
-    {
-      "name": "tag_record",
-      "value": "QWATT/record/v1",
-      "unit": "",
-      "source": "specification",
-      "status": "proposal",
-      "proposal": true
-    },
-    {
-      "name": "tag_commit",
-      "value": "QWATT/commit/v1",
-      "unit": "",
-      "source": "doc 15 CH-03; doc 09 section 5.2",
-      "status": "proposal",
-      "note": "Salted commitment to a record hash; salt of 32 random bytes",
-      "proposal": true
-    },
-    {
-      "name": "tag_log_entry",
-      "value": "QWATT/log-entry/v1",
-      "unit": "",
-      "source": "doc 09 section 5.2",
-      "status": "proposal",
-      "proposal": true
-    },
-    {
-      "name": "tag_log_link",
-      "value": "QWATT/log-link/v1",
-      "unit": "",
-      "source": "doc 09 section 5.2",
-      "status": "proposal",
-      "proposal": true
-    },
-    {
-      "name": "tag_checkpoint",
-      "value": "QWATT/checkpoint/v1",
-      "unit": "",
-      "source": "doc 09 section 5.2",
-      "status": "proposal",
-      "proposal": true
-    },
-    {
-      "name": "tag_segment",
-      "value": "QWATT/segment/v1",
-      "unit": "",
-      "source": "specification",
-      "status": "proposal",
-      "proposal": true
-    },
-    {
-      "name": "tag_interval",
-      "value": "QWATT/interval/v1",
-      "unit": "",
-      "source": "specification",
-      "status": "proposal",
-      "proposal": true
-    },
-    {
-      "name": "tag_rule_inputs",
-      "value": "QWATT/rule-inputs/v1",
-      "unit": "",
-      "source": "doc 09 section 5.2",
-      "status": "proposal",
-      "proposal": true
-    },
-    {
-      "name": "tag_lot",
-      "value": "QWATT/lot/v1",
-      "unit": "",
-      "source": "specification",
-      "status": "proposal",
-      "proposal": true
-    },
-    {
-      "name": "tag_manifest",
-      "value": "QWATT/manifest/v1",
-      "unit": "",
-      "source": "specification",
-      "status": "proposal",
-      "proposal": true
-    },
-    {
-      "name": "exit_not_started",
-      "value": "2",
-      "unit": "exit code",
-      "source": "doc 09 section 9.5 (Version 1 verifier)",
-      "status": "proposal",
-      "note": "The run could not start; no verdict",
-      "proposal": true
+      "status": "engineering default",
+      "note": "No text was read for it. A reference qualifies if its stated uncertainty is at most one third of the class limit of the meter"
     }
   ]
 }

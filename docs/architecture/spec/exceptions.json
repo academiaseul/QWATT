@@ -1,9 +1,8 @@
 {
-  "about": "The five typed exceptions of doc 15 section 5.4 and CH-11 item 6. name, records and the signer rule are those of doc 15, with its references written out; the log entry type, the command, the output lines and the verdict effect are proposals of the specification. A package that contains any of them is at best CONSISTENT_WITH_EXCEPTIONS. None permits changing or removing an entry, a checkpoint or an approved lot, or makes an earlier signature invalid. No party outside QWATT co-signs an exception. After the last line the verifier prints: EXCEPTIONS total=<n> missed-anchor=<n> spool-gap=<n> key-exposure=<n> restore=<n> account-succession=<n>",
+  "about": "Definition file of the Version 2 specification, first draft: the source of the table of section 24 of doc 20. This string describes the file and states no rule; every other field is rendered in that table.",
   "exceptions": [
     {
       "name": "Missed anchor",
-      "machine_name": "missed-anchor",
       "records": "The days without a checkpoint, without a complete second-anchor proof inside the delay of section 21 (doc 15 section 6.2), or not delivered to the holder (doc 15 CH-11, item 5)",
       "signed_by": "The checkpoint run. No signature",
       "log_entry_type": "exception record",
@@ -11,60 +10,47 @@
       "holder_notified": "Before the next checkpoint (doc 15 section 5.4), by the line QWATT-EXCEPTION 1 <name as in the output line> <hash of the record>",
       "permits": "The hash is sent again; a later checkpoint covers the entries",
       "verifier_output": "EXCEPTION missed-anchor entry=<n> day=<YYYY-MM-DD> missing=<checkpoint|second-anchor-proof|holder-delivery> covered-by=<YYYY-MM-DD|none>",
-      "verdict_effect": "covered-by=none: at best INCOMPLETE",
-      "proposal": true
+      "verdict_effect": "covered-by=none: at best INCOMPLETE"
     },
     {
       "name": "Spool gap",
-      "machine_name": "spool-gap",
       "records": "The sequence range the gateway never delivered",
       "signed_by": "The checkpoint run. No signature",
       "log_entry_type": "exception record",
       "command": "run checkpoint",
-      "holder_notified": "Before the next checkpoint (doc 15 section 5.4), by the line QWATT-EXCEPTION 1 <name as in the output line> <hash of the record>",
       "permits": "Nothing. The slots stay gaps; no reading is estimated",
       "verifier_output": "EXCEPTION spool-gap entry=<n> device=<device id> sequence=<first>..<last> slots=<start of first slot>..<start of last slot> slot-count=<n> state=gap",
-      "verdict_effect": "None beyond the exception itself",
-      "proposal": true
+      "verdict_effect": "None beyond the exception itself"
     },
     {
       "name": "Key exposure",
-      "machine_name": "key-exposure",
       "records": "The key and the claimed time of exposure. Proposal: also the cause, exposed or lost",
-      "signed_by": "Both personal keys. Where the key lost or exposed is a personal key, the key of the other founder and the replacement key",
+      "signed_by": "As the row key event of section 19",
       "log_entry_type": "key event",
       "command": "record key event",
-      "holder_notified": "Before the next checkpoint (doc 15 section 5.4), by the line QWATT-EXCEPTION 1 <name as in the output line> <hash of the record>",
-      "permits": "The replacement key is valid from this entry on. No lot is approved before both founders have recorded a receipt of the holder that lists the notice from both host addresses",
+      "permits": "The replacement key is valid from this entry on, within the first stop of section 16",
       "verifier_output": "EXCEPTION key-exposure entry=<n> key=<key id> class=<personal|gateway> cause=<exposed|lost> claimed-time=<time> holder-receipt=<time|not-supplied> acts-after-claimed-time=<n> ; then one line per act: SIGNED-AFTER-CLAIMED-TIME entry=<n> type=<log entry type> checkpoint-day=<YYYY-MM-DD>",
-      "verdict_effect": "holder-receipt=not-supplied: at best INCOMPLETE",
-      "proposal": true
+      "verdict_effect": "holder-receipt=not-supplied: at best INCOMPLETE"
     },
     {
       "name": "Restore",
-      "machine_name": "restore",
       "records": "The backup used, the segments ingested again, the log head before and after",
       "signed_by": "Both personal keys",
       "log_entry_type": "restore record",
       "command": "record restore",
-      "holder_notified": "Before the next checkpoint (doc 15 section 5.4), by the line QWATT-EXCEPTION 1 <name as in the output line> <hash of the record>",
       "permits": "The restored database is used",
       "verifier_output": "EXCEPTION restore entry=<n> backup=<hash of the backup> segments-reingested=<n> head-before=<hash> head-after=<hash> last-checkpoint=<YYYY-MM-DD> head-match=<yes|no>",
-      "verdict_effect": "head-match=no: FAILED",
-      "proposal": true
+      "verdict_effect": "head-match=no: FAILED"
     },
     {
       "name": "Account succession",
-      "machine_name": "account-succession",
       "records": "Old and new account, the closed validity range, the reason",
       "signed_by": "Both personal keys",
       "log_entry_type": "key event",
       "command": "record key event",
-      "holder_notified": "Before the next checkpoint (doc 15 section 5.4), by the line QWATT-EXCEPTION 1 <name as in the output line> <hash of the record>",
       "permits": "Anchors from the new account are accepted where the user supplies it as a trust root. Only where the ledger anchor is kept",
       "verifier_output": "EXCEPTION account-succession entry=<n> number=<k>/<total> old-account=<id> old-valid=<first ledger>..<last ledger> new-account=<id> new-account-is-supplied-trust-root=<yes|no> reason=<text to the end of the line>",
-      "verdict_effect": "new-account-is-supplied-trust-root=no: at best INCOMPLETE",
-      "proposal": true
+      "verdict_effect": "new-account-is-supplied-trust-root=no: at best INCOMPLETE"
     }
   ]
 }

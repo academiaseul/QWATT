@@ -983,8 +983,8 @@ One table per stream, in the order of the stream's own identifiers. "Cited in" g
 | `R7:T4` | Rekor README; rekor-tiles README | Sigstore | RAW`sigstore/rekor/main/README.md` ; RAW`sigstore/rekor-tiles/main/README.md` | branch head | 2026-12-30 | FETCHED | 09 |
 | `R7:T5` | Sigstore timestamp-authority README | Sigstore | RAW`sigstore/timestamp-authority/main/README.md` | branch head | 2026-12-30 | FETCHED | 09 |
 | `R7:T6` | C2SP tlog-witness, tlog-checkpoint, tlog-tiles | C2SP | RAW`C2SP/C2SP/main/tlog-witness.md`, `tlog-checkpoint.md`, `tlog-tiles.md` | editor's copies, branch head | 2026-12-30 | FETCHED | 09 |
-| `R7:T7` | RFC 3161 Time-Stamp Protocol | IETF | <https://datatracker.ietf.org/doc/rfc3161/> ; <https://rfc-editor.org/info/rfc3161> | August 2001 | 2026-12-30 | SNIPPET | 03, 03a, 09, 15, 16, 17, 18 |
-| `R7:T8` | RFC 9162 Certificate Transparency Version 2.0 | IETF | <https://rfc-editor.org/info/rfc9162> | December 2021 | 2026-12-30 | SNIPPET | 03a, 09 |
+| `R7:T7` | RFC 3161 Time-Stamp Protocol | IETF | <https://datatracker.ietf.org/doc/rfc3161/> ; <https://rfc-editor.org/info/rfc3161> | August 2001 | 2026-12-30 | SNIPPET | 03, 03a, 09, 15, 16, 17, 18, 20 |
+| `R7:T8` | RFC 9162 Certificate Transparency Version 2.0 | IETF | <https://rfc-editor.org/info/rfc9162> | December 2021 | 2026-12-30 | SNIPPET | 03a, 09, 20 |
 | `R7:T9` | RFC 9943 SCITT architecture; RFC 10103 | IETF | <https://datatracker.ietf.org/doc/html/rfc9943> ; <https://www.rfc-editor.org/rfc/rfc10103.pdf> | June 2026; December 2026 | 2026-12-30 | SNIPPET | — |
 | `R7:T10` | Rekor v2 general availability | Sigstore blog | <https://blog.sigstore.dev/rekor-v2-ga/> | 2025-10-10 | 2026-12-30 | SNIPPET | — |
 | `R7:T11` | Ley 19.799 (documentos electrónicos, firma electrónica) | Biblioteca del Congreso Nacional de Chile | <https://www.bcn.cl/leychile/navegar?idLey=19799> | TO VERIFY (page opened but returned no text) | 2026-12-30 | SNIPPET | 03, 03a, 09, 11, 15, 16, 17, 18 |
