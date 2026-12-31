@@ -14,7 +14,7 @@
 The founders' brief (§4) asks which of five operating models QWATT should adopt, on ten criteria, without assuming that issuing certificates is the answer. This document answers for Chile, the first market.
 
 - **Repositories.** Read on disk at the basis commits; cited as `QWATT:path:line` and `soroban:path:line`. Testnet records are the team's own.
-- **Website.** Reviewed from repository source at `78e8e3c`. The live site `https://www.qwatt.org` could not be opened; whether production serves that commit is TO VERIFY (founders).
+- **Website.** Reviewed from repository source at `78e8e3c`. The live site `https://www.qwatt.org` could not be opened on the study date. On 2026-12-31 the files it served were compared with that commit and had its content (doc 02 §9); which commit the hosting service built from is TO VERIFY (founders).
 - **Research.** Streams r1 to r8, each fact-checked: 666 registered sources, 531 seen only as search-result snippets, 117 fetched, 18 from memory (doc 19; the register file also holds eight note entries that are not sources). The primary sites of I-TRACK, GHG Protocol, ISO, IEC, the Coordinador, CNE, SEC, the Diario Oficial, EnergyTag and AIB could not be opened.
 
 "Fetched" means the text was read, sometimes from a third-party mirror. Every other external fact is snippet-level and TO VERIFY at its primary source; the qualifier appears on first use or at the head of the table or paragraph. "[inference]" marks the authors' reasoning. Sources are quoted only where fetched.

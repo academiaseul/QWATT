@@ -18,7 +18,7 @@ This document specifies Layer 1 (physical measurement), Layer 2 (ingestion and t
 - **Research** facts are cited `[R<n>:<ID>]`. Publishers' sites (IEC, ISO, CNE, SEC, Coordinador, I-TRACK) could not be opened. A fact seen only as a search snippet carries "(snippet-level, TO VERIFY)" on first use; one from memory carries "(from memory, TO VERIFY)". No clause number or error-limit table of a standard was retrieved.
 - Everything else in sections 3 to 5 is **proposed**. Rules are written with "will" or "must", or in the present tense of a specification ("a lot is …"); neither form means the thing exists. Section 6 says what exists. Schemas, JSON and formulas are specification, not code.
 
-No physical meter has been read by QWATT (`QWATT:ingest/README.md:115-116`); nothing here has been tested on hardware. `piloto.html` was read from the repository at commit `78e8e3c`; whether the live site serves that commit is TO VERIFY (founders). Tiers T0 to T4 replace the repository's levels A0 to A4 (`QWATT:docs/VERIFICATION-MODEL.md:185-191`; ADR-015).
+No physical meter has been read by QWATT (`QWATT:ingest/README.md:115-116`); nothing here has been tested on hardware. `piloto.html` was read from the repository at commit `78e8e3c`. On 2026-12-31 the live site served it with the content of that commit (doc 02 §9); which commit the hosting service built from is TO VERIFY (founders). Tiers T0 to T4 replace the repository's levels A0 to A4 (`QWATT:docs/VERIFICATION-MODEL.md:185-191`; ADR-015).
 
 ## 2. What exists today
 

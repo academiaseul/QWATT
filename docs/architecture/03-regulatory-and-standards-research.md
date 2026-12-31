@@ -27,7 +27,7 @@ Sections 1 to 4 report what the research found. Repository statements carry a `Q
 | Not done | No Coordinador API was called, no RENOVA or I-REC registry account was opened and no body named here was contacted |
 | Not researched | Topics outside the brief's list that still bear on QWATT in Chile: financial-market law as it may apply to the legacy testnet assets and the public token and revenue wording that doc 02 records (VA-25); consumer-protection and advertising rules on environmental claims (VA-25); the decree that fixes Chile's official time (VA-26); tax treatment. Nothing in this document is a finding on any of them |
 
-The live site `https://www.qwatt.org` could not be opened. Repository statements describe commit `78e8e3c`; whether production serves it is TO VERIFY (founders).
+The live site `https://www.qwatt.org` could not be opened on the study date. Repository statements describe commit `78e8e3c`. On 2026-12-31 the files served by the live site were compared with that commit and had its content (doc 02 §9); which commit the hosting service built from is TO VERIFY (founders).
 
 ### 1.2 Retrieval statuses and counts
 

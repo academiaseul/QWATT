@@ -455,7 +455,7 @@ Each open question is marked TO VERIFY and is written so that it has a definite 
 | OQ-59 | Ledger sequence-number rule and finality | EG-1 (c); EG-4 where the ledger anchor is kept |
 | OQ-60 | Second anchor | EG-1 (b) (the criterion); EG-4 (the spike) |
 | OQ-63 | Hardware-key signing of the envelope | The command-line tool of the core build; EG-5 (b) |
-| OQ-64 | Deployed commit of the public site | EG-1 (a); any enquiry to an outside party other than counsel |
+| OQ-64 | Deployed commit of the public site. Answered for content on 2026-12-31; the hosting record and the repeat after the corrections are open | EG-1 (a); any enquiry to an outside party other than counsel |
 | OQ-65 | Checks on existing work that are still not run | EG-4 |
 | OQ-69 | Administrator rights and branch protection | EG-1 (b); the fix-first work |
 | OQ-70 | Accounts of the AI assistant on each host | Any further run of the existing services; EG-1 (b) |
@@ -1150,7 +1150,7 @@ The table has 22 open questions and the settled OQ-88. Most of these are answere
 | Field | Entry |
 |---|---|
 | Question | TO VERIFY: Could an evidence record or package be treated in Chile as a regulated instrument or an offer; does any licence or authorisation apply to a provider of generation evidence; what is the legal relevance of the energy-denominated testnet units and of the `stellar.toml` declaration; do financial-market, consumer-protection or advertising rules bear on the legacy wording, the deployed public sentences or environmental claims by sellers and buyers? |
-| Why it matters | Questions 1 and 2 of the six that counsel's opinion answers (EG-3; CH-06). The audit asked that the opinion also cover the deployed public wording; the amended second question names it together with the legacy units (doc 15 §13.1). Counsel has not been consulted: this is one of the two checks of AF-41 that remain (doc 15 §A.7). |
+| Why it matters | Questions 1 and 2 of the six that counsel's opinion answers (EG-3; CH-06). The audit asked that the opinion also cover the deployed public wording; the amended second question names it together with the legacy units (doc 15 §13.1). Counsel has not been consulted: of the four checks of AF-41 this is the one that has not been run (doc 15 §3). |
 | Found by the study | Not researched: no search was made and no source is in the register (doc 03 §1.1). The frameworks reviewed show no licence requirement, which is not a finding of absence. |
 | Who can answer | Chilean counsel (DEP-09); the regulators counsel names. |
 | How to resolve | Scope the opinion as CH-06 words it; hand counsel doc 02 §8 and §9 and the deployed pages (BL-059). |
@@ -1309,11 +1309,11 @@ The table has 22 open questions and the settled OQ-88. Most of these are answere
 
 | Field | Entry |
 |---|---|
-| Question | TO VERIFY: Does production serve exactly the basis commit `78e8e3c`; does the deployed `stellar.toml` equal the repository copy; are the corrections of doc 15 §9.2 deployed? |
-| Why it matters | Every statement of the study about the public site was made from repository source (doc 14 §10, Q-13). It is one of the two checks of AF-41 that remain; the finding is partly answered (doc 15 §A.7). |
-| Found by the study | The live site could not be opened from the study environment. |
+| Question | TO VERIFY: Does production serve exactly the basis commit `78e8e3c`; does the deployed `stellar.toml` equal the repository copy; are the corrections of doc 15 §9.2 deployed? The first two parts were answered for content on 2026-12-31 (doc 02 §9). Open: which commit the hosting service built from, and the third part. |
+| Why it matters | Every statement of the study about the public site was made from repository source (doc 14 §10, Q-13). At the last reading it was one of the two checks of AF-41 that remained (doc 15 §A.7). The study's editor ran it on 2026-12-31; the finding stays partly answered, because counsel is not consulted (OQ-52). |
+| Found by the study | The live site could not be opened from the study environment on the study date. On 2026-12-31 the founders allowed access, and the study's editor compared the files served at `https://qwatt.org` with those of `78e8e3c`, read-only. Of the 209 files that a deployment of the commit would serve, 208 were served with the commit's content, `stellar.toml` among them, none with a different content, and `package.json` answered 404 (doc 02 §9). The corrections of doc 15 §9.2 were therefore not deployed on that day. The hosting record was not read, and no page was rendered in a browser. |
 | Who can answer | The founders, from the hosting deployment record; any reader, by comparing pages with the repository. |
-| How to resolve | Record the deployed commit and compare (EG-1 (a); BL-010). |
+| How to resolve | Record the deployed commit from the hosting record. After the corrections are deployed, repeat the comparison against the commit that carries them (EG-1 (a); BL-010). |
 | Blocks | EG-1 (a), and with it any enquiry to an outside party other than counsel. |
 | Priority | Blocks engineering now |
 | Merges | VA-24, TV02-01, TV04-01, TV05-01, TV05a-17, TV06-14, TV09-21, TV13-21, TV15-01, doc 14 §10 Q-13 |
@@ -1323,7 +1323,7 @@ The table has 22 open questions and the settled OQ-88. Most of these are answere
 | Field | Entry |
 |---|---|
 | Question | TO VERIFY: Do the committed dataset files equal a fresh conversion of the 30 source files; what caused the 306 `plausibility.energy_power` refusals on the public dataset; does `npm test` pass on a clean clone with no dependency installed by hand, as CI runs it? |
-| Why it matters | The replay of a named historical dataset is evidence of EG-4, and the refusals bear on rule DQ-016, which is deferred. Two of the four checks that AF-41 asks for were run on 2026-12-30 by the study's editor and are closed (section 7.19): the complete `npm test` chain on a full-history clone at `78e8e3c` under Node v24.14.1, exit 0 (doc 02 §5); and all 168 published batches of the seven-day run against their replayed twins, with no field other than `clock_skew_s` differing in 1,986 intervals (doc 02 §6). Both are the project's own checks, not an outside party's. The other two remain: the live site (OQ-64) and counsel on the legacy assets (OQ-52). AF-41 is partly answered (doc 15 §A.7). |
+| Why it matters | The replay of a named historical dataset is evidence of EG-4, and the refusals bear on rule DQ-016, which is deferred. Three of the four checks that AF-41 asks for were run by the study's editor. Two were run on 2026-12-30 and are closed (section 7.19): the complete `npm test` chain on a full-history clone at `78e8e3c` under Node v24.14.1, exit 0 (doc 02 §5); and all 168 published batches of the seven-day run against their replayed twins, with no field other than `clock_skew_s` differing in 1,986 intervals (doc 02 §6). Both are the project's own checks, not an outside party's. The third, the live site against the basis commit, was run on 2026-12-31 and is the study's own as well (OQ-64; doc 02 §9). The fourth remains: counsel on the legacy assets (OQ-52). AF-41 is partly answered (doc 15 §A.7). |
 | Found by the study | The conversion was not repeated and the cause of the refusals was not examined. The suite passed after the dependencies of `relay` and `anchor` were installed from their lock files, so making `npm test` on a clean clone equal to CI is still a fix to make (doc 15 §A.6, AF-41; CH-13). |
 | Who can answer | Anyone, with the source files named in the provenance record; the founders. |
 | How to resolve | Run the conversion and compare hashes; re-run the dataset with coverage logged; make the clean-clone run equal to CI (BL-008), which is the one fix-first item that may start at once. |
@@ -1737,7 +1737,7 @@ Doc 15 §12.1 ranks the risks that remain even if every assumption holds. The fi
 
 ## 6. Primary sources to open first
 
-These are the documents whose text the study could not read and on which a decision or a gate depends. They are ordered by the weight of the decision that waits for them. The host column uses the names of doc 19 §2.2, which records what could not be opened; this register adds no address. Rows 1 to 10 are the reading list of EG-1 (c). The amended list includes Ley 19.628 and the scheme's registrant and participant terms, which the auditor's first reading found missing (doc 15 §13.1). Rows 11 and 12 are owed for EG-1 (b) and EG-1 (a) and are not texts to be read at a publisher. The carbon texts are rows 19 and 20: doc 15 moved them from EG-1 to EG-8, with the Corporate Standard added, because no emission calculation is built before that gate (CH-16).
+These are the documents whose text the study could not read and on which a decision or a gate depends. They are ordered by the weight of the decision that waits for them. The host column uses the names of doc 19 §2.2, which records what could not be opened; this register adds no address. Rows 1 to 10 are the reading list of EG-1 (c). The amended list includes Ley 19.628 and the scheme's registrant and participant terms, which the auditor's first reading found missing (doc 15 §13.1). Rows 11 and 12 are owed for EG-1 (b) and EG-1 (a) and are not texts to be read at a publisher; row 12 was reached on 2026-12-31 and stays for what remains of it. The carbon texts are rows 19 and 20: doc 15 moved them from EG-1 to EG-8, with the Corporate Standard added, because no emission calculation is built before that gate (CH-16).
 
 | No. | Document | Publisher's host | Register entry and status | Decision or gate that waits | Question to answer when opened | Open questions |
 |---|---|---|---|---|---|---|
@@ -1752,7 +1752,7 @@ These are the documents whose text the study could not read and on which a decis
 | 9 | The ledger's sequence-number and transaction-source rules | The ledger publisher's developer documentation. No register entry for these pages | Not in the register | The completeness check of CH-11 where the ledger anchor is kept; the trial of EG-4 | Does a gap in the anchoring account's sequence always show a missing transaction, including the two cases the validity rule now names (CH-11)? | OQ-59 |
 | 10 | The low-voltage generation connection norm and the SEC instruction on declarations | `cne.cl`, `sec.cl` | [R5:S69] [R1:S7] (snippet-level, TO VERIFY) | EG-5 (a) (installer's agreement, meter purchase); the two installer sentences of the pilot page (TV15-15) | Does an added meter need a declaration, by which installer class, and must the meter model be certified? | OQ-30, OQ-31 |
 | 11 | The funding programme's statements of work and award terms | Not public. Held by the founders | Not available to the study | EG-1 (b): the funder row, due before the criterion of study FD-17 is signed; study FD-18 | Does any deliverable or payment depend on the ledger choice, the asset, the third signer or a mainnet step? | OQ-73 |
-| 12 | The live public site | Could not be opened from the study environment (doc 19 §2.2) | Reviewed from repository source only | EG-1 (a): no enquiry to an outside party other than counsel before it; study FD-02 | Does production serve the basis commit, and later the corrected pages? | OQ-64 |
+| 12 | The live public site | Could not be opened from the study environment on the study date (doc 19 §2.2); reached on 2026-12-31 | Reviewed from repository source. The files served were compared with the basis commit on 2026-12-31 and were equal in content (doc 02 §9) | EG-1 (a): no enquiry to an outside party other than counsel before it; study FD-02 | Which commit did the hosting service build from? Once the corrections are deployed, do the served files equal the commit that carries them? | OQ-64 |
 | 13 | The scheme's list of Issuers | `trackingstandard.org` | [R3:S8] (snippet-level, TO VERIFY) | EG-2 (to whom the questions go) | Which organisation is the Issuer for Chile on the day of reading? | OQ-12 |
 | 14 | HuellaChile guidance in force | `huellachile.mma.gob.cl` | [R2:S32] [R4:S46] (snippet-level, TO VERIFY) | study FD-04 (what a B1 payer needs) | Which evidence of self-generation does the programme's verifier accept? | OQ-46 |
 | 15 | Object-lock and database documentation of the providers chosen | The providers. No register entry | Not in the register (from memory, TO VERIFY) | EG-4 (the spike of BL-029); EG-3 and EG-5 (b) (storage configuration) | Can the account owner shorten a retention period, and do the constraints behave as designed? | OQ-76, OQ-75 |
@@ -1787,7 +1787,7 @@ Doc 06a §11 lists points for other documents without identifiers of their own; 
 
 | Local identifier | Maps to | Note |
 |---|---|---|
-| TV02-01 | OQ-64 |  |
+| TV02-01 | OQ-64 | Answered for content on 2026-12-31 (doc 02 §9). The hosting record remains. |
 | TV02-02 | OQ-68 |  |
 | TV02-03 | OQ-66 |  |
 | TV02-04 | OQ-66 |  |
@@ -2278,7 +2278,7 @@ Doc 06a §11 lists points for other documents without identifiers of their own; 
 
 | Local identifier | Maps to | Note |
 |---|---|---|
-| TV15-01 | OQ-64 |  |
+| TV15-01 | OQ-64 | Answered for content at the basis commit on 2026-12-31 (doc 02 §9). The hosting record and the repeat after the corrections remain. |
 | TV15-02 | Closed | Closed by doc 15 §12.2 on the editor's two checks of 2026-12-30 (doc 15 §9.3). |
 | TV15-03 | OQ-11, OQ-13 |  |
 | TV15-04 | OQ-72 |  |

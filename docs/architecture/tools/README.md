@@ -1,6 +1,6 @@
 # Checks for the architecture documents
 
-Small scripts used while the study was written. They read the Markdown files of `docs/architecture/`; they change nothing except `gen-doc19.py`, which rewrites doc 19. One script, `compare-batches.py`, reads batch files of the evidence feed instead. They are documentation tooling, not part of the QWATT pipeline, and nothing in the repository's test suite runs them.
+Small scripts used while the study was written. They read the Markdown files of `docs/architecture/`; they change nothing except `gen-doc19.py`, which rewrites doc 19. Two scripts read something else: `compare-batches.py` reads batch files of the evidence feed, and `live-site-check.py` reads a commit of the repository and the files a host serves. They are documentation tooling, not part of the QWATT pipeline, and nothing in the repository's test suite runs them.
 
 Run from `docs/architecture/`. Node.js 18 or later and Python 3.9 or later; no dependencies.
 
@@ -13,5 +13,6 @@ Run from `docs/architecture/`. Node.js 18 or later and Python 3.9 or later; no d
 | `python3 tools/harvest-toverify.py . /tmp/harvest.md` | Collects every TO VERIFY section and local identifier, to check doc 17 for completeness. |
 | `python3 tools/gen-doc19.py .` | Regenerates doc 19 from `working-papers/sources.json`, the fact-check tables and the citations found in the documents. |
 | `python3 tools/compare-batches.py <published run> <replayed feed>` | Compares every published batch of a run with its replayed twin, field by field (the check of doc 02 §6). The docstring gives the commands to repeat it. Reads only. |
+| `python3 tools/live-site-check.py <repository dir> <commit> <base URL> <output.json>` | Lists the files tracked at the commit, removes those the hosting ignore list (`.vercelignore`) of that commit matches, fetches each remaining file from the base URL and compares its SHA-256 with that of the file at the commit; then fetches a sample of ignored paths, for which a 404 is expected (the check of doc 02 §9). It sends plain GET requests, one at a time, changes nothing on the host and writes nothing to the repository. With `--list` in place of the output file it prints the file list and sends no request. Needs `git` and `curl`. It does not show which commit the host was built from. |
 
 Mermaid diagrams were rendered with mermaid-cli during the study to confirm that each parses. That check needs a browser binary and is not included here.

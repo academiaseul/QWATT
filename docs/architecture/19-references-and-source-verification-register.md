@@ -119,7 +119,7 @@ The study environment could run web searches but could not open most publisher s
 | `iea.org` | 4 |
 | other hosts (176) | 225 |
 
-The live website `https://www.qwatt.org` could not be opened either. The site was reviewed from its source in the repository at the basis commit (doc 02 §9).
+On the study date the live website `https://www.qwatt.org` could not be opened either. The site was reviewed from its source in the repository at the basis commit. On 2026-12-31 the files served by the live site were compared with that commit (doc 02 §9).
 
 ### 2.3 Consequences
 
@@ -1110,5 +1110,5 @@ One table per stream, in the order of the stream's own identifiers. "Cited in" g
 | Citation form | `QWATT:path:line` and `soroban:path:line`, at those commits |
 | What was run | The test suites of both repositories, in the study environment, without network transactions. Doc 02 §5 gives the commands, the counts and the inputs of each suite. The suites were written by the project itself, largely by the same kind of AI-assisted process that wrote the code (doc 02 §7). |
 | Ledger evidence | Read-only queries to the public Stellar testnet (Horizon). No transaction was submitted by the study. Doc 02 §8. |
-| Website | Reviewed from repository source at the basis commit; the production site was not opened. Doc 02 §9. |
+| Website | Reviewed from repository source at the basis commit; the production site was not opened on the study date. On 2026-12-31 the files it served were compared with that commit and had its content; the hosting record was not read and no page was rendered in a browser. Doc 02 §9. |
 | What was not done | No site visit, no interview, no physical meter, no contact with any registry, issuer, regulator, laboratory or auditor. |

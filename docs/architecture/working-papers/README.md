@@ -7,6 +7,7 @@ These files are the research notes behind docs 03, 03a and 19. They are **not** 
 | `r1-…` to `r8-….md` | Notes of the eight research streams, each ending with its own source register |
 | `r1-…` to `r8-….verify.md` | The fact-check of each stream: a second pass re-tested the claims with the highest decision weight |
 | `sources.json` | The consolidated source register (one entry per source, keyed `R<n>:<ID>`), from which doc 19 §5 is generated |
+| `live-site-check.json` | The result of the comparison of the live site with the basis commit on 2026-12-31, file by file, in the output format of `tools/live-site-check.py` (doc 02 §9). Its `run` entry records the request spacing of that run, which differs from the script as published. Not a research note: the rules below do not concern it |
 
 Rules for reading them:
 

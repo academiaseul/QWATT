@@ -19,7 +19,7 @@ These limits apply to every document in the folder. The documents repeat them wh
 3. **Doc 14 is not an external audit.** The brief asks for a review in the role of an independent auditor. Doc 14 is that: an internal adversarial review. Neither it nor the readings of Version 2 in doc 15 Annex A may be cited as third-party assurance or as an independent audit (doc 14 §0).
 4. **Most external sources were not opened.** The study registered 666 sources: 117 fetched, 531 seen only as summaries written by a web-search tool, 18 from memory. The 117 are mostly QWATT's own repository files and Stellar documentation. None comes from the site of the certificate scheme, the registry, the Chilean energy authorities, or the energy and carbon standards bodies on which the study's conclusions about certificates and claims depend (doc 19 §2.1). Statements about what those bodies require are leads to check at the publisher. They are marked `TO VERIFY` where a decision depends on them, and doc 17 collects the checks.
 5. **This is not legal, tax or regulatory advice.** Questions that need Chilean counsel are listed as questions (doc 17).
-6. **The live website was not opened.** The study environment could not reach `www.qwatt.org`. The site was reviewed from its source in the repository at the basis commit (doc 02 §9). Whether production serves that commit is an open check (doc 02 §14, TV02-01).
+6. **The live website was checked for content only, one day after the study date.** On the study date the study environment could not reach the site, which was reviewed from its source in the repository at the basis commit. On 2026-12-31 the founders allowed access, and the files served at `https://qwatt.org` were compared with that commit: of the 209 files that a deployment of the commit would serve, 208 were served with the commit's content, none with a different content, and one, `package.json`, was not served (doc 02 §9). Which commit the hosting service built from is an open check, no page was rendered in a browser, and the result holds for that day only (doc 02 §14, TV02-01).
 7. **Nobody outside QWATT was contacted.** No partner, recognition, accreditation or authorization is claimed anywhere. Where a document names a scheme, a registry, an Issuer or an authority, it describes that body's published role as the research saw it, and nothing more.
 8. **Effort and cost figures are estimates.** Where a document gives person-weeks or costs, it says how the figure was obtained. None has been tested against delivery.
 
@@ -142,8 +142,8 @@ Rules for reading the two together:
 
 | Folder | Content |
 |---|---|
-| [`working-papers/`](working-papers/README.md) | The research notes of the eight research streams, their fact-check files, and the consolidated source register `sources.json` from which doc 19 is generated. Unedited. Not part of the nineteen deliverables |
-| [`tools/`](tools/README.md) | Small scripts that check citations, cross-references, identifiers and wording in these documents and regenerate doc 19. Documentation tooling only; the repository's test suite does not run them |
+| [`working-papers/`](working-papers/README.md) | The research notes of the eight research streams, their fact-check files, and the consolidated source register `sources.json` from which doc 19 is generated. Unedited. Also the result file of the live-site comparison (section 7). Not part of the nineteen deliverables |
+| [`tools/`](tools/README.md) | Small scripts that check citations, cross-references, identifiers and wording in these documents and regenerate doc 19, and the two scripts of the comparisons in section 7. Documentation tooling only; the repository's test suite does not run them |
 
 Both folders exist so that a reader can trace and re-check the study. Either can be removed without affecting the numbered documents, except that doc 19 can then no longer be regenerated.
 
@@ -154,21 +154,22 @@ The checks below were run over the files of this folder on 2026-12-30, at the en
 <!-- checks:start -->
 | Check | Result |
 |---|---|
-| Documents | 22 numbered files, 535,578 words |
+| Documents | 22 numbered files, 537,703 words |
 | Citations (`tools/cite-check.mjs`) | 22 files checked; 0 citation keys that are not in the source register |
-| Cross-references (`tools/xref-check.mjs`) | 2,852 references of the form `doc NN §x` checked; 0 unresolved |
+| Cross-references (`tools/xref-check.mjs`) | 2,884 references of the form `doc NN §x` checked; 0 unresolved |
 | Identifiers (`tools/id-check.mjs`) | AF 90; ADR 36; BL 88; CAP 91; OQ 89; FD 21; DEP 21; T 37; DQ 32; SA 5; CH 20; EG 9 defined; 0 uses of an undefined identifier |
 | Mermaid diagrams (rendered with mermaid-cli) | 54 diagrams; 0 failures |
 | Wording linter (`tools/lint-claims.mjs`) | 11 candidate lines, each read: lists of statements that must not be made, quotations of repository or source text, and descriptions of external schemes |
 <!-- checks:end -->
 
-Three checks were also run on the existing system, read-only, on separate copies at the basis commit. Doc 02 §1, §5 and §6 record them.
+Four checks were also run on the existing system, read-only: three on 2026-12-30 on separate copies at the basis commit, and one on 2026-12-31 against the live site. Doc 02 §1, §5, §6 and §9 record them.
 
 | Check on the existing system | Result |
 |---|---|
 | Repository test chain (`npm test`), full git history, Node v22.24.0 | Exit 0 |
 | The same chain under Node v24.14.1, the version CI pins | Exit 0 |
 | All 168 published batches of the seven-day run compared with an offline replay (`tools/compare-batches.py`) | Only `clock_skew_s` differs, and the three hash values derived from it |
+| The files served at `https://qwatt.org` on 2026-12-31 compared with the basis commit (`tools/live-site-check.py`) | Of the 209 files that a deployment of the commit would serve, 208 equal by SHA-256, none different, and `package.json` not served (404). The hosting record was not read and no page was rendered in a browser |
 
 ## 8. What the study did not do
 
@@ -177,7 +178,7 @@ Three checks were also run on the existing system, read-only, on separate copies
 3. It did not contact any person or organisation.
 4. It did not obtain legal advice.
 5. It did not write production code, change the website, send a transaction, or deploy anything.
-6. It did not open the live website.
+6. It did not read the hosting record of the live website or render a page in a browser. It compared the files served on 2026-12-31 with the basis commit (doc 02 §9); for the first gate the comparison is repeated after the public corrections are deployed (doc 15 §10).
 7. It did not have its conclusions reviewed by anyone outside QWATT.
 
 Each of these is a step that the founders, and people they engage, have to take. Docs 16 and 17 say in what order.

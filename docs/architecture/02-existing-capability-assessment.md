@@ -23,7 +23,7 @@
 | Read-only network reads | 2026-12-30, testnet ledger 6,513,693: Horizon records and histories of the anchoring, relay, governance and legacy accounts; GitHub API reads of branch protection, Actions runs and logs, and repository visibility. |
 | Review of this document | 2026-12-30, on a full-history scratch clone at `78e8e3c` (Node v22.24.0): the complete `npm test` chain and the anchor, relay and v3 suites; an offline seven-day replay of the simulator; a field-by-field comparison of four published batches of the seven-day run with their replayed twins (five files read from the public evidence feed); a re-read of the saved logs of the outside check. |
 | Second review of this document | 2026-12-30, on the full-history clones at `78e8e3c` and `bfedf5f`: every cited line of the highest-stakes claims re-read; the history counts of §5 and §7 recounted; every number in this document recomputed. Read-only Horizon read at testnet ledger 6,517,270 (05:53 UTC): the two anchoring accounts, all anchors of the current run, the six QWATT-coded assets and the two August issuer accounts. |
-| Checks added after the review in doc 14 | 2026-12-30, on a full-history scratch clone at `78e8e3c`, to act on finding AF-41 of doc 14. (a) The complete `npm test` chain under Node v24.14.1, the version CI pins, with the dependencies of `relay` and `anchor` installed from their lock files: exit 0, no failed case (§5). (b) An offline seven-day replay of the simulator (seed 20261103, start 2026-11-10T03:00Z) and a field-by-field comparison of all 168 published batches of the seven-day run with their replayed twins; the published batches were read from the project's public evidence repository `academiaseul/qwatt-evidence` at commit `ae499a2` (§6). Not done: the live website was still not opened (TV02-01), and no counsel was consulted (TV02-11). |
+| Checks added after the review in doc 14 | To act on finding AF-41 of doc 14. On 2026-12-30, on a full-history scratch clone at `78e8e3c`: (a) The complete `npm test` chain under Node v24.14.1, the version CI pins, with the dependencies of `relay` and `anchor` installed from their lock files: exit 0, no failed case (§5). (b) An offline seven-day replay of the simulator (seed 20261103, start 2026-11-10T03:00Z) and a field-by-field comparison of all 168 published batches of the seven-day run with their replayed twins; the published batches were read from the project's public evidence repository `academiaseul/qwatt-evidence` at commit `ae499a2` (§6). On 2026-12-31, one day after the study date, once the founders had allowed the study environment to reach the site: (c) A read-only comparison of the files served at `https://qwatt.org` with the files of `78e8e3c`, by plain GET requests sent one at a time (§9). Not done: the hosting record was not read and no page was rendered in a browser (TV02-01), and no counsel was consulted (TV02-11). |
 
 Nothing outside `docs/architecture/` was changed. No transaction was signed or sent. No production system exists: every network object named here is on Stellar testnet.
 
@@ -31,7 +31,7 @@ Nothing outside `docs/architecture/` was changed. No transaction was signed or s
 
 | # | Instruction | Where | Result |
 |---|---|---|---|
-| 1 | Review the official website | §9 | Done from the repository source only; the live site could not be opened (see Limits) |
+| 1 | Review the official website | §9 | Done from the repository source. On 2026-12-31 the files served by the live site were compared with that source: equal in content, one file not served (§9). No page was rendered in a browser (see Limits) |
 | 2 | Inspect repository, documentation, contracts, tests and architecture | §2, §4, §5, §8 | Both repositories were available in the working environment, the private contract repository included. Repository access was not a limit of this study |
 | 3 | Identify what has been implemented | §4 | 48 capability rows, one status class each |
 | 4 | Identify what has been tested versus merely documented | §4, §5, §6 | Status class, input type and test evidence per row; drills done versus described |
@@ -44,7 +44,7 @@ The classification rule of the brief is applied in §4 and §10. A passing test 
 
 **Limits.**
 
-- The live website `https://www.qwatt.org` could not be opened from the study environment. The site was reviewed from its source in the repository (root static pages, commit `78e8e3c`). Whether production serves exactly that commit is TO VERIFY (founders, from the hosting deployment record).
+- The live website could not be opened from the study environment on the study date. The site was reviewed from its source in the repository (root static pages, commit `78e8e3c`). On 2026-12-31 the files served at `https://qwatt.org` were compared with that commit and were equal in content, and one expected file was not served (§9). Which commit the hosting service built from is TO VERIFY (founders, from the hosting deployment record). No page was rendered in a browser.
 - No host was inspected. Who operates which machine and holds which key comes from the project's documents: "the chain shows which key signed, not which person or which program" (`QWATT:docs/I2-DELIVERABLE-2-EVIDENCE.md:9`).
 - The contract repository `qwatt-soroban` is private on GitHub. It was read in the working environment; a member of the public cannot repeat the checks of §5 and §8 that need its source.
 - Tests were re-run, not audited line by line. A passing suite shows that code meets the project's own expectations on the stated input.
@@ -413,7 +413,24 @@ ADR-024 retires these assets and the August material from public surfaces.
 
 ## 9. Website and public-claims review
 
-Caveat: the live site `https://www.qwatt.org` could not be opened. This review reads the site source at commit `78e8e3c`; whether production serves exactly that commit is TO VERIFY. The host serves the tracked static files except those listed in `.vercelignore`, among them `docs/`, `mining-rig/`, the pipeline directories, `deployment.json` and the August social card (`QWATT:.vercelignore:3`, `:15`, `:33-35`). Files kept off the site are still public in the GitHub repository.
+**Basis.** This review reads the site source at commit `78e8e3c`. On the study date the live site could not be opened from the study environment. On 2026-12-31, one day later, the founders allowed the environment to reach it, and the study's editor compared the live site with the commit: read-only, with plain GET requests sent one at a time (`tools/live-site-check.py` in this folder; full result in `working-papers/live-site-check.json`). `https://www.qwatt.org` answers every path with a permanent redirect (308) to the same path on `https://qwatt.org`. The comparison was made against `https://qwatt.org` between 10:32 and 10:36 UTC.
+
+| Checked | Result on 2026-12-31 |
+|---|---|
+| Files a deployment of `78e8e3c` would serve | The commit tracks 439 files. Its hosting ignore list (`QWATT:.vercelignore`) matches 227 of them. Leaving out the three configuration files `.vercelignore`, `.gitignore` and `vercel.json`, 209 remain |
+| Content | 208 of the 209 were served with status 200 and a body whose SHA-256 equals that of the file at `78e8e3c`. They include all 22 HTML pages, `.well-known/stellar.toml`, the 65 files under `assets/`, the 105 under `evidence/`, the 4 under `datasets/` and the 3 under `protocol/`. No file was served with a different content |
+| The one exception | `package.json` answers 404. Why the host does not serve it was not established |
+| Refused requests | In the first pass, with requests 0.25 s apart, 38 of the files answered 403. Each answered 200 with identical content when asked again 1.5 s apart. What refused the first requests was not established |
+| Paths the ignore list excludes | A sample of 13, for example `deployment.json`, `README.md`, `qwatt-wallet.js`, `set-home-domain.js`, `og-image.png`, `.env.example`, `ops/site-sync.js`, `anchor/package.json`, `assets/gates.generated.js` and `protocol/gen.js`: all answer 404 |
+| Routing and headers | `/proof` and `/proof/<anything>` return the bytes of `proof.html`, the rewrite of `vercel.json`. An unknown path returns status 404 with the bytes of `404.html`. The response for `index.html` carries the Content-Security-Policy and the other security headers that `vercel.json` sets. `stellar.toml` is served as `text/plain` with `Access-Control-Allow-Origin: *` |
+
+The result file records the first five rows. The script as published spaces its requests 1 s apart and asks again by itself for a file that answered 403; the run recorded here used the spacings of the fourth row. The last row is the editor's reading outside the script, which tests neither rewrites nor headers.
+
+What this shows: on that day the public site served, byte for byte, the files of the commit this review read. What this section says about the pages and their wording therefore held for the live site on that day. The deployed `stellar.toml` and the thirteen wording items below are public as described: those on deployed pages are served as quoted, and those in files kept off the site are public in the repository. The main branch of the public repository was at `78e8e3c` when fetched on 2026-12-30.
+
+What it does not show: which commit the hosting service built from (only the hosting record shows that; the founders can read it); how the pages behave in a browser (no page was rendered, no script was executed and no live network call of a page was observed); anything about a later day. The check is the study's own, not an outside party's.
+
+The host serves the tracked static files (on 2026-12-31 all but `package.json`, see the table above) except those listed in `.vercelignore`, among them `docs/`, `mining-rig/`, the pipeline directories, `deployment.json` and the August social card (`QWATT:.vercelignore:3`, `:15`, `:33-35`). Files kept off the site are still public in the GitHub repository.
 
 **Pages.** Line numbers refer to the page named in the row.
 
@@ -643,7 +660,7 @@ Identifiers `TV02-nn` are local to this document. Doc 17 consolidates them as `O
 
 | ID | Question | Who can answer |
 |---|---|---|
-| TV02-01 | Does production serve exactly commit `78e8e3c`, and does the deployed `stellar.toml` equal the repository copy? | Founders; hosting deployment record |
+| TV02-01 | Does production serve exactly commit `78e8e3c`, and does the deployed `stellar.toml` equal the repository copy? Answered for content on 2026-12-31 by a check of this study (§9): 208 of the 209 files that a deployment of `78e8e3c` would serve, `stellar.toml` among them, were served with the content of the commit, and `package.json` answered 404. What remains: which commit the hosting service built from. | Founders, from the hosting deployment record. Anyone can repeat the content comparison with `tools/live-site-check.py` |
 | TV02-02 | Who is the third signer, does one person hold both `GCA6…MBSD` and `GBXF…P3JP`, and what does the written confirmation of independence say? | Founders; the third signer (one message signed with both keys would settle the second point) |
 | TV02-03 | Final result of the 14-day run, causes of the 28 Dec delays, results of the last four faults | Founders; final write-up after 7 Jan 2027 |
 | TV02-04 | Did the watchdog and the outside check alert on 26 to 28 Dec? Is the outside check configured for this run? | Founders; GitHub Actions logs; the alert service's records |
