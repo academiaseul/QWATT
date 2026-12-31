@@ -18,8 +18,7 @@
 .q-hero .q-cta .q-btn:hover i{transform:translateX(3px)}
 
 /* ── the live card ── */
-.q-livecard{position:relative;background:var(--navy);color:var(--ink);padding:22px 22px 18px;clip-path:var(--cut);border:1px solid var(--line);min-width:0}
-html[data-theme="light"] .q-livecard{background:#110d1a;color:#f6f3fb;--ink:#f6f3fb;--ink-2:#c9c0dc;--ink-3:#a59bbb;--green:#5fd39c;--accent:#a98bff;--copper:#f5c542;--gold:#e8c766;--red:#ef7a6f;--neutral:#bdb3d1;--line:#3b3056;--panel-3:#2c2342}
+.q-livecard{position:relative;padding:18px 0 0;border-top:1px solid var(--ink-3);min-width:0}
 .q-lc-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .q-lc-k{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--ink-3);text-transform:uppercase}
 .q-lc-label{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin-top:16px}

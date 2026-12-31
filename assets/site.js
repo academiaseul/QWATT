@@ -20,10 +20,28 @@
    * pending: true = the page may be missing or not yet deployed on this branch;
    * INTEGRATE removes every flag. Dots: testnet, prototipo, planificado, none. */
   var NAV = [
-    { group: { es: 'Sprint', en: 'Sprint' }, items: [
+    { group: { es: 'Tecnología', en: 'Technology' }, items: [
       { id: 'index', href: '/', file: 'index.html', status: 'mixto', parts: ['testnet', 'prototipo', 'planificado'], dot: 'none',
         es: 'Inicio', en: 'Home',
-        sub: [['#espectro', 'Espectro', 'Energy spectrum'], ['#protocolo', 'Protocolo', 'Protocol'], ['#prueba', 'Prueba', 'Proof']] },
+        sub: [['#transformacion', 'Transformación', 'Transformation'], ['#confianza', 'Capa de confianza', 'Trust layer'], ['#evidencia', 'Evidencia', 'Evidence'], ['#verificar', 'Verificación', 'Verification']] },
+      { id: 'como-funciona', href: '/como-funciona.html', file: 'como-funciona.html', status: 'mixto', parts: ['testnet', 'prototipo', 'planificado'], dot: 'none',
+        es: 'Cómo funciona', en: 'How it works' },
+      { id: 'grid', href: '/grid.html', file: 'grid.html', status: 'prototipo', parts: ['prototipo'], dot: 'prototipo', es: 'Grid · instalación simulada', en: 'Grid · simulated installation' },
+      { id: 'piloto', href: '/piloto.html', file: 'piloto.html', status: 'planificado', parts: ['planificado'], dot: 'planificado', es: 'Piloto solar', en: 'Solar pilot' },
+      { id: 'backup', href: '/backup.html', file: 'backup.html', status: 'planificado', parts: ['planificado'], dot: 'planificado', es: 'Custodia de claves', en: 'Key custody' },
+      { id: 'whitepaper', href: '/whitepaper.html', file: 'whitepaper.html', status: 'mixto', parts: ['testnet', 'prototipo', 'planificado'], dot: 'none', es: 'Documento técnico v3', en: 'Technical paper v3' }] },
+    { group: { es: 'Verificación', en: 'Verification' }, items: [
+      { id: 'verificacion', href: '/verificacion.html', file: 'verificacion.html', status: 'mixto', parts: ['testnet', 'prototipo', 'planificado'], dot: 'testnet',
+        es: 'Compruébalo tú · vuelve a derivar un lote', en: 'Check it yourself · re-derive a batch' },
+      { id: 'pruebas', href: '/pruebas.html', file: 'pruebas.html', status: 'mixto', parts: ['planificado', 'testnet'], dot: 'planificado',
+        es: 'La red dice que no · pruebas A–D', en: 'The network says no · tests A–D' },
+      { id: 'proof', href: '/proof.html', file: 'proof.html', status: 'testnet', parts: ['testnet'], dot: 'testnet', es: 'Explorador de anclajes', en: 'Anchor explorer' },
+      { id: 'constancia', href: '/constancia.html', file: 'constancia.html', status: 'testnet', parts: ['testnet'], dot: 'testnet', es: 'Registrar una constancia', en: 'Record a statement' },
+      { id: 'comprobar', href: '/comprobar.html', file: 'comprobar.html', status: 'testnet', parts: ['testnet'], dot: 'testnet', es: 'Comprobar una constancia', en: 'Check a statement' },
+      { id: 'reconcile', href: '/reconcile.html', file: 'reconcile.html', status: 'testnet', parts: ['testnet'], dot: 'testnet',
+        es: 'Conciliación', en: 'Reconciliation' },
+      { id: 'respaldo', href: '/respaldo.html', file: 'respaldo.html', status: 'mixto', parts: ['testnet', 'prototipo', 'planificado'], dot: 'testnet', es: 'Cuentas públicas y evidencia', en: 'Public accounts and evidence' }] },
+    { group: { es: 'Ingeniería', en: 'Engineering' }, items: [
       { id: 'sprint', href: '/sprint.html', file: 'sprint.html', status: 'mixto', parts: ['testnet', 'prototipo', 'planificado'], dot: 'none',
         es: 'El primer sprint', en: 'The first sprint',
         sub: [['#sprint', 'Sprint', 'Sprint'], ['#semana1', 'Semana 1', 'Week 1'], ['#semana2', 'Semana 2', 'Week 2'], ['#vivo', 'En vivo', 'Live'],
@@ -32,42 +50,21 @@
         es: 'Hoja de ruta', en: 'Roadmap' },
       { id: 'instaward-2', href: '/instaward-2.html', file: 'instaward-2.html', status: 'mixto', parts: ['testnet', 'prototipo', 'planificado'], dot: 'none',
         es: 'Instaward #2', en: 'Instaward #2' },
-      { id: 'release', href: 'https://github.com/academiaseul/QWATT/releases/tag/semana-1', ext: true, es: 'Semana 1 (release)', en: 'Week 1 (release)' },
-      { id: 'changelog', href: 'https://github.com/academiaseul/QWATT/blob/main/CHANGELOG.es.md', hrefEn: 'https://github.com/academiaseul/QWATT/blob/main/CHANGELOG.md', ext: true, es: 'Registro de cambios', en: 'Changelog' }] },
-    { group: { es: 'Compruébalo tú', en: 'Check it yourself' }, items: [
-      { id: 'verificacion', href: '/verificacion.html', file: 'verificacion.html', status: 'mixto', parts: ['testnet', 'prototipo', 'planificado'], dot: 'testnet',
-        es: 'Compruébalo tú · vuelve a derivar un lote', en: 'Check it yourself · re-derive a batch' },
-      { id: 'como-funciona', href: '/como-funciona.html', file: 'como-funciona.html', status: 'mixto', parts: ['testnet', 'prototipo', 'planificado'], dot: 'none',
-        es: 'Cómo funciona', en: 'How it works' },
-      { id: 'pruebas', href: '/pruebas.html', file: 'pruebas.html', status: 'mixto', parts: ['planificado', 'testnet'], dot: 'planificado',
-        es: 'La red dice que no · pruebas A–D', en: 'The network says no · tests A–D' },
-      { id: 'proof', href: '/proof.html', file: 'proof.html', status: 'testnet', parts: ['testnet'], dot: 'testnet', es: 'Explorador de anclajes', en: 'Anchor explorer' },
-      { id: 'constancia', href: '/constancia.html', file: 'constancia.html', status: 'testnet', parts: ['testnet'], dot: 'testnet', es: 'Registrar una constancia', en: 'Record a statement' },
-      { id: 'comprobar', href: '/comprobar.html', file: 'comprobar.html', status: 'testnet', parts: ['testnet'], dot: 'testnet', es: 'Comprobar una constancia', en: 'Check a statement' },
-      { id: 'respaldo', href: '/respaldo.html', file: 'respaldo.html', status: 'mixto', parts: ['testnet', 'prototipo', 'planificado'], dot: 'testnet', es: 'Cuentas públicas y evidencia', en: 'Public accounts and evidence' },
-      /* V3-9.3: a real link (public run feed and real account). */
-      { id: 'reconcile', href: '/reconcile.html', file: 'reconcile.html', status: 'testnet', parts: ['testnet'], dot: 'testnet',
-        es: 'Conciliación', en: 'Reconciliation' }] },
-    { group: { es: 'Stellar testnet en vivo', en: 'Live on Stellar testnet' }, items: [
       { id: 'red', href: '/red.html', file: 'red.html', status: 'testnet', parts: ['testnet'], dot: 'testnet', es: 'Pulse · actividad', en: 'Pulse · activity' },
       { id: 'console', href: '/console.html', file: 'console.html', status: 'testnet', parts: ['testnet'], dot: 'testnet', es: 'Consola (solo lectura)', en: 'Console (read-only)' },
       { id: 'wallet', href: '/wallet.html', file: 'wallet.html', status: 'testnet', parts: ['testnet'], dot: 'testnet', es: 'Cuentas y firmas', en: 'Accounts and signatures' },
-      { id: 'pay', href: '/pay.html', file: 'pay.html', status: 'testnet', parts: ['testnet'], dot: 'testnet', es: 'Cómo se confirma una transacción', en: 'How a transaction is confirmed' }] },
-    { group: { es: 'Prototipos', en: 'Prototypes' }, items: [
-      { id: 'grid', href: '/grid.html', file: 'grid.html', status: 'prototipo', parts: ['prototipo'], dot: 'prototipo', es: 'Grid · instalación simulada', en: 'Grid · simulated installation' }] },
-    { group: { es: 'Planificado', en: 'Planned' }, items: [
-      { id: 'piloto', href: '/piloto.html', file: 'piloto.html', status: 'planificado', parts: ['planificado'], dot: 'planificado', es: 'Piloto solar', en: 'Solar pilot' },
-      { id: 'backup', href: '/backup.html', file: 'backup.html', status: 'planificado', parts: ['planificado'], dot: 'planificado', es: 'Custodia de claves', en: 'Key custody' }] },
-    { group: { es: 'Documentos', en: 'Documents' }, items: [
-      { id: 'whitepaper', href: '/whitepaper.html', file: 'whitepaper.html', status: 'mixto', parts: ['testnet', 'prototipo', 'planificado'], dot: 'none', es: 'Documento técnico v3', en: 'Technical paper v3' },
-      { id: 'terminos', href: '/terminos.html', file: 'terminos.html', status: 'info', parts: [], dot: 'none', es: 'Términos, límites y privacidad', en: 'Terms, limits and privacy' }] },
-    { group: { es: 'Enlaces', en: 'Links' }, items: [
-      { id: 'github', href: 'https://github.com/academiaseul/QWATT', ext: true, es: 'GitHub', en: 'GitHub' },
+      { id: 'pay', href: '/pay.html', file: 'pay.html', status: 'testnet', parts: ['testnet'], dot: 'testnet', es: 'Cómo se confirma una transacción', en: 'How a transaction is confirmed' },
+      { id: 'release', href: 'https://github.com/academiaseul/QWATT/releases/tag/semana-1', ext: true, es: 'Semana 1 (release)', en: 'Week 1 (release)' },
+      { id: 'changelog', href: 'https://github.com/academiaseul/QWATT/blob/main/CHANGELOG.es.md', hrefEn: 'https://github.com/academiaseul/QWATT/blob/main/CHANGELOG.md', ext: true, es: 'Registro de cambios', en: 'Changelog' },
+      { id: 'github', href: 'https://github.com/academiaseul/QWATT', ext: true, es: 'GitHub', en: 'GitHub' }] },
+    { group: { es: 'Acerca de', en: 'About' }, items: [
+      { id: 'terminos', href: '/terminos.html', file: 'terminos.html', status: 'info', parts: [], dot: 'none', es: 'Términos, límites y privacidad', en: 'Terms, limits and privacy' },
       { id: 'video', href: 'https://youtube.com/shorts/4PBe8vSmcwM', ext: true, es: 'Video (2:56)', en: 'Video (2:56)' },
       { id: 'xpost', href: 'https://x.com/ch1ngukim/status/2113590210952921290', ext: true, es: 'Post en X', en: 'Post on X' },
       { id: 'youtube', href: 'https://www.youtube.com/@qwatt.energy', ext: true, es: 'YouTube @qwatt.energy', en: 'YouTube @qwatt.energy' },
       { id: 'x', href: 'https://x.com/ch1ngukim', ext: true, es: 'X @ch1ngukim', en: 'X @ch1ngukim' }] }
   ];
+
   // 404.html: body data-page="404" data-status="info" data-parts="" (no NAV entry).
 
   var DISCLAIMER_ES = 'QWATT es un proyecto en desarrollo que opera solo en Stellar testnet. QWATT no es electricidad, ni una inversión, ni un valor o instrumento financiero, ni un certificado de energía renovable (REC), ni un crédito de carbono. No tiene precio y no se vende.';
@@ -293,7 +290,7 @@
       var i = b.querySelector('.q-theme-i'); if (i) i.textContent = th === 'light' ? '☾' : '☀';
     }
     var m = d.querySelector('meta[name="theme-color"]');
-    if (m) m.setAttribute('content', th === 'light' ? '#ffffff' : '#0b0814');
+    if (m) m.setAttribute('content', th === 'light' ? '#f4f1ea' : '#09090d');
   }
   function toggleTheme() {
     var html = doc().documentElement;
