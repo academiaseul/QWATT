@@ -65,7 +65,10 @@ const ALLOWED_HOSTS = new Set([
   'json-schema.org', 'www.w3.org', 'data.openei.org', 'www.nrel.gov', 'creativecommons.org', 'developers.stellar.org',
   'soroban-testnet.stellar.org',   // D-R3 (docs/CONSTANCIA-PAGE.md): the testnet RPC that constancia.html reads and sends to
   'www.googletagmanager.com',      // D-GA1 (docs/ANALYTICS.md): Google's gtag.js, named only in GA_FILE
+  'www.sainzintec.cl',             // the sponsor, only as the plain link in the footer (SPONSOR_HREF)
 ]);
+const SPONSOR_HOST = 'www.sainzintec.cl';
+const SPONSOR_HREF = /<a\b[^<>]*\shref="https:\/\/www\.sainzintec\.cl\/"/g;   // a link to its home page and nothing else: no script, image, frame or request
 const NAMED_BAD_HOSTS = ['esm.sh', 'unpkg.com', 'cdn.jsdelivr.net', 'cdnjs.cloudflare.com', 'skypack', 'api.coingecko.com', 'api.awattar.de',
   'formspree.io', 'friendbot.stellar.org', 'horizon.stellar.org', 'laboratory.stellar.org', 'albedo.link', 'xbull.app', 'lobstr.co',
   'freighter.app', 'rabet.io', 'hanawallet.io', 'herewallet.app', 'hot-labs.org', 'stellar.creit.tech'];
@@ -612,6 +615,7 @@ function ruleHosts(file, text) {
       if (host === 'api.github.com' && file !== PIN_FILE) fail(file, i + 1, 'R-HOSTS', 'api-github', l, `api.github.com only in ${PIN_FILE} (it finds the evidence's head commit)`);
       if (host === 'raw.githubusercontent.com' && !/^\/academiaseul\/(qwatt-evidence|qwatt-verifier-log)\//.test(p) && !(file === PIN_FILE && p === '/')) fail(file, i + 1, 'R-HOSTS', 'raw-path', l, `raw.githubusercontent.com only for the two evidence repositories (the bare origin only in ${PIN_FILE})`);
       if (host === 'www.googletagmanager.com' && file !== GA_FILE) fail(file, i + 1, 'R-HOSTS', 'ga-host', l, `www.googletagmanager.com only in ${GA_FILE} (D-GA1)`);
+      if (host === SPONSOR_HOST && !(isHTML && [...l.matchAll(SPONSOR_HREF)].some((a) => m.index > a.index && m.index < a.index + a[0].length))) fail(file, i + 1, 'R-HOSTS', 'sponsor-link', l, `${SPONSOR_HOST} only as <a href="https://${SPONSOR_HOST}/"> in a page`);
       if (host === 'json-schema.org' && file !== 'assets/qwatt-protocol.js') fail(file, i + 1, 'R-HOSTS', 'json-schema', l, 'json-schema.org only inside the generated protocol build');
     }
     if (/stellar\.expert\/explorer\/testnet\/asset\//i.test(l)) fail(file, i + 1, 'R-HOSTS', 'asset-page', l, 'never link the asset page (it shows the August amount)');
@@ -836,6 +840,12 @@ function selfTest() {
   expectPass('memoShown', () => ruleFieldsPageJS('assets/pages/x.js', 'cell.textContent = tx.memoShown;'), 'R-FIELDS');
   // V3-9.3: the GitHub hosts, the look-alike of the public Horizon, and batch ids on the reconciliation page only
   expectFail('a look-alike of the public Horizon (another host that starts with its name)', () => ruleHosts('x.js', "fetch('https://horizon-testnet.stellar.org.evil.example/accounts/G')"), 'R-HOSTS');
+  expectFail('an image from the sponsor', () => ruleHosts('x.html', '<img src="https://www.sainzintec.cl/logo.png">'), 'R-HOSTS');
+  expectFail('a script from the sponsor', () => ruleHosts('x.html', '<script src="https://www.sainzintec.cl/"></script>'), 'R-HOSTS');
+  expectFail('another page of the sponsor', () => ruleHosts('x.html', '<a href="https://www.sainzintec.cl/oferta?ref=1">x</a>'), 'R-HOSTS');
+  expectFail('an image from the sponsor beside its link', () => ruleHosts('x.html', '<a href="https://www.sainzintec.cl/">x</a><img src="https://www.sainzintec.cl/">'), 'R-HOSTS');
+  expectFail('a request to the sponsor from a script', () => ruleHosts('x.js', "var u = 'https://www.sainzintec.cl/';"), 'R-HOSTS');
+  expectPass('the sponsor link of the footer', () => ruleHosts('x.html', '<a class="q-link" href="https://www.sainzintec.cl/" target="_blank" rel="noopener">Sainz Intec</a>'), 'R-HOSTS');
   expectFail('a link to a look-alike of the public Horizon', () => ruleHosts('x.html', '<a href="https://horizon-testnet.stellar.org.evil.example/">x</a>'), 'R-HOSTS');
   expectFail('api.github.com outside the pin module', () => ruleHosts('assets/pages/x.js', "var u = 'https://api.github.com/repos/a/b/commits/main';"), 'R-HOSTS');
   expectFail('the bare raw.githubusercontent.com origin outside the pin module', () => ruleHosts('assets/pages/x.js', "var o = 'https://raw.githubusercontent.com';"), 'R-HOSTS');

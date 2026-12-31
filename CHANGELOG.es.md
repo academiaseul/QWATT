@@ -19,6 +19,7 @@ Los doce rechazos corrieron en Stellar testnet el 28 de diciembre: 12 de 12 rech
 
 ### Cambiado
 - Si el archivo de eventos faltara de su sitio, la página de prueba lo dice y ya no culpa a los lotes.
+- El pie de cada página nombra a nuestro patrocinador, Sainz Intec, con un enlace a su sitio.
 
 ### Próximo
 El video y la publicación de la semana 3. La corrida de 14 días termina el 7 de enero de 2027 a las 03:00 UTC; recién entonces la conciliación v3 puede dar un veredicto sobre la corrida completa. Ese veredicto no mide los cortes: el del 27 de diciembre (3 h 42 min, sobre nuestro límite de 2 horas) está en [docs/I2-DELIVERABLE-2-EVIDENCE.md](docs/I2-DELIVERABLE-2-EVIDENCE.md).
