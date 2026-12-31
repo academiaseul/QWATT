@@ -1,0 +1,679 @@
+{
+  "about": "The fourteen rules active at the start and the rules deferred (doc 15 section 5.4, CH-15). id, subject and decides_from are doc 15 verbatim. Classes, severities and Version 1 defaults come from the rule cards of doc 06a; which classes can be evaluated on the pilot (one meter register read by one gateway, measurement point at the inverter's AC output) and every amendment are proposals of the specification. A parameter status is 'sourced', 'engineering default' or 'placeholder' (doc 15 CH-15): a placeholder may not decide, so a rule whose finding rests on one records and does not decide. A Version 1 default that doc 15 does not itself call an engineering default enters as a placeholder, with one exception: a default on which a deciding outcome rests that doc 15 section 5.4 dates from the first day (k_ac_ppm and hard_factor of DQ-017; max_coarse_s) enters as an engineering default, as a proposal, because a placeholder may not decide. The founders, with the adviser, confirm, change or raise each value by a release of the parameter file. 'device profile' marks a fact of the device, not a tunable value. Severities: INFO and WARN open no hold and reject nothing; a deciding QUARANTINE opens a hold; a deciding REJECT makes the subject REJECTED. Outcomes: PASS, FIRED, SKIPPED, NOT_APPLICABLE, INSUFFICIENT_DATA.",
+  "rules": [
+    {
+      "id": "DQ-001",
+      "subject": "Missing intervals",
+      "stage": 2,
+      "subject_kind": "interval, day",
+      "inputs": "The slot grid of the measurement point from commissioning; current interval versions with slot_count; the spool sequence of the gateway",
+      "parameters": [
+        {
+          "name": "settle_s",
+          "default": "259200",
+          "unit": "s",
+          "status": "placeholder",
+          "awaits_bench_test": false
+        },
+        {
+          "name": "max_missing_ppm",
+          "default": "30000",
+          "unit": "ppm",
+          "status": "placeholder",
+          "awaits_bench_test": false,
+          "note": "Not used on the pilot: PC-3 of the criteria file counts the share of slots without a valid boundary reading"
+        }
+      ],
+      "classes": [
+        {
+          "class": "SLOT_MISSING",
+          "severity": "WARN",
+          "evaluable_on_pilot": true
+        },
+        {
+          "class": "COARSE",
+          "severity": "INFO",
+          "evaluable_on_pilot": true
+        },
+        {
+          "class": "SEQUENCE_GAP",
+          "severity": "WARN",
+          "evaluable_on_pilot": true
+        },
+        {
+          "class": "AVAILABILITY",
+          "severity": "WARN",
+          "evaluable_on_pilot": false
+        }
+      ],
+      "outcome": "Changes no quantity and quarantines nothing. A missing slot is never filled by interpolation. A sequence range still missing when the spool retention has passed is recorded by the checkpoint run as a spool gap",
+      "decides_from": "First day",
+      "reason_code": "dq.001.<class in lower case>",
+      "proposal": true
+    },
+    {
+      "id": "DQ-002",
+      "subject": "Duplicate readings",
+      "stage": 2,
+      "subject_kind": "reading",
+      "inputs": "Device, channel, read time and count of each reading; the segment sequence",
+      "parameters": [
+        {
+          "name": "dup_rate_ppm",
+          "default": "50000",
+          "unit": "ppm",
+          "status": "placeholder",
+          "awaits_bench_test": false
+        }
+      ],
+      "classes": [
+        {
+          "class": "EXACT",
+          "severity": "INFO",
+          "evaluable_on_pilot": true
+        },
+        {
+          "class": "VALUE_CONFLICT",
+          "severity": "QUARANTINE",
+          "evaluable_on_pilot": true
+        },
+        {
+          "class": "RATE",
+          "severity": "WARN",
+          "evaluable_on_pilot": true
+        },
+        {
+          "class": "KEY_CONFLICT",
+          "severity": "QUARANTINE",
+          "evaluable_on_pilot": false
+        },
+        {
+          "class": "TWIN_SERIES",
+          "severity": "QUARANTINE",
+          "evaluable_on_pilot": false
+        }
+      ],
+      "outcome": "EXACT: the reading is DUPLICATE. VALUE_CONFLICT (same device, channel and read time, another count): neither value bounds a slot; the slots on both sides merge into one coarse interval between the nearest undisputed readings",
+      "decides_from": "First day",
+      "reason_code": "dq.002.<class in lower case>",
+      "proposal": true
+    },
+    {
+      "id": "DQ-003",
+      "subject": "Out-of-order readings",
+      "stage": 2,
+      "subject_kind": "reading",
+      "inputs": "Per channel: position in the segment chain, read time, count",
+      "parameters": [],
+      "classes": [
+        {
+          "class": "TIME_REGRESSION",
+          "severity": "WARN or QUARANTINE",
+          "evaluable_on_pilot": true
+        },
+        {
+          "class": "SEQ_REGRESSION",
+          "severity": "QUARANTINE",
+          "evaluable_on_pilot": true
+        },
+        {
+          "class": "REGISTER_ORDER",
+          "severity": "QUARANTINE",
+          "evaluable_on_pilot": true
+        }
+      ],
+      "outcome": "QUARANTINE of the slots between the two read times and of every slot either reading bounds. TIME_REGRESSION of less than one slot with no REGISTER_ORDER is WARN",
+      "decides_from": "First day",
+      "reason_code": "dq.003.<class in lower case>",
+      "proposal": true
+    },
+    {
+      "id": "DQ-005",
+      "subject": "Clock drift",
+      "stage": 2,
+      "subject_kind": "segment",
+      "inputs": "The segment header: the gateway's time source, the time of its last synchronisation and its estimated offset. A meter without its own clock gives the rule the gateway's report about itself and nothing else (doc 15 CH-07 item 7)",
+      "parameters": [
+        {
+          "name": "drift_max_s",
+          "default": "60",
+          "unit": "s",
+          "status": "engineering default",
+          "awaits_bench_test": false,
+          "note": "The outer limit: 60 s on a 300 s slot (doc 15 CH-07 item 7)"
+        },
+        {
+          "name": "drift_warn_s",
+          "default": "NOT STATED",
+          "unit": "s",
+          "status": "placeholder",
+          "awaits_bench_test": false,
+          "note": "The warning band. Doc 06a's 60 s is now the outer limit; the founders set a value with the adviser"
+        },
+        {
+          "name": "sync_age_max_s",
+          "default": "86400",
+          "unit": "s",
+          "status": "placeholder",
+          "awaits_bench_test": false
+        }
+      ],
+      "classes": [
+        {
+          "class": "OFFSET_MAX",
+          "severity": "QUARANTINE",
+          "evaluable_on_pilot": true
+        },
+        {
+          "class": "OFFSET_WARN",
+          "severity": "WARN",
+          "evaluable_on_pilot": true
+        },
+        {
+          "class": "UNSYNCHRONISED",
+          "severity": "WARN",
+          "evaluable_on_pilot": true
+        },
+        {
+          "class": "RATE",
+          "severity": "WARN",
+          "evaluable_on_pilot": false
+        },
+        {
+          "class": "STEP",
+          "severity": "QUARANTINE",
+          "evaluable_on_pilot": false
+        }
+      ],
+      "outcome": "OFFSET_MAX is applied to the gateway's own estimated offset: QUARANTINE of the slots bounded by readings of the segment. The two indicators of CH-07 item 7 are recorded and decide nothing",
+      "decides_from": "The outer limit from the first day; the warning band after 30 days",
+      "reason_code": "dq.005.<class in lower case>",
+      "proposal": true
+    },
+    {
+      "id": "DQ-009",
+      "subject": "Negative generation",
+      "stage": 4,
+      "subject_kind": "interval",
+      "inputs": "energy_mwh of the interval version",
+      "parameters": [],
+      "classes": [
+        {
+          "class": "NEGATIVE_INTERVAL",
+          "severity": "QUARANTINE",
+          "evaluable_on_pilot": true
+        }
+      ],
+      "outcome": "New text of the specification: the card of doc 06a judges power samples and interval values, which Version 2 does not admit. A negative register difference is classified by DQ-011 or DQ-012 and is never clamped and never stored; this rule fires if an interval version carries a negative energy all the same",
+      "decides_from": "First day",
+      "reason_code": "dq.009.<class in lower case>",
+      "proposal": true
+    },
+    {
+      "id": "DQ-010",
+      "subject": "Solar generation at night",
+      "stage": 4,
+      "subject_kind": "interval",
+      "inputs": "Interval energy and bounds; site coordinates; step of the device profile; the solar-position function, which is unchecked (TV15-10)",
+      "parameters": [
+        {
+          "name": "el_night",
+          "default": "-2000",
+          "unit": "millidegree",
+          "status": "placeholder",
+          "awaits_bench_test": false
+        },
+        {
+          "name": "el_guard",
+          "default": "100",
+          "unit": "millidegree",
+          "status": "placeholder",
+          "awaits_bench_test": false
+        },
+        {
+          "name": "el_acc",
+          "default": "50",
+          "unit": "millidegree",
+          "status": "placeholder",
+          "awaits_bench_test": false,
+          "note": "Target for a pinned function; none is pinned"
+        },
+        {
+          "name": "night_tol_ppm",
+          "default": "5000",
+          "unit": "ppm",
+          "status": "placeholder",
+          "awaits_bench_test": false
+        },
+        {
+          "name": "night_steps",
+          "default": "1",
+          "unit": "register step",
+          "status": "placeholder",
+          "awaits_bench_test": false
+        },
+        {
+          "name": "night_cap_steps",
+          "default": "2",
+          "unit": "register step",
+          "status": "placeholder",
+          "awaits_bench_test": false
+        }
+      ],
+      "classes": [
+        {
+          "class": "NIGHT",
+          "severity": "QUARANTINE; REJECT once the function is pinned with its accuracy bound",
+          "evaluable_on_pilot": true
+        },
+        {
+          "class": "GUARD_BAND",
+          "severity": "QUARANTINE",
+          "evaluable_on_pilot": true
+        },
+        {
+          "class": "NIGHT_SPAN",
+          "severity": "QUARANTINE",
+          "evaluable_on_pilot": true
+        },
+        {
+          "class": "NIGHT_SUM",
+          "severity": "QUARANTINE",
+          "evaluable_on_pilot": true
+        },
+        {
+          "class": "WRONG_POINT",
+          "severity": "QUARANTINE",
+          "evaluable_on_pilot": false
+        }
+      ],
+      "outcome": "Records and does not decide until both conditions of its last column hold",
+      "decides_from": "After 30 days, and only once the solar function has been checked (TV15-10)",
+      "reason_code": "dq.010.<class in lower case>",
+      "proposal": true
+    },
+    {
+      "id": "DQ-011",
+      "subject": "Meter resets",
+      "stage": 3,
+      "subject_kind": "reading",
+      "inputs": "Consecutive counts of the meter channel; ac_rating_mw; step and modulus of the device profile; device events",
+      "parameters": [],
+      "classes": [
+        {
+          "class": "TRANSIENT",
+          "severity": "QUARANTINE",
+          "evaluable_on_pilot": true
+        },
+        {
+          "class": "RESET_TO_ZERO",
+          "severity": "QUARANTINE",
+          "evaluable_on_pilot": true
+        },
+        {
+          "class": "UNRELATED_VALUE",
+          "severity": "QUARANTINE",
+          "evaluable_on_pilot": true
+        },
+        {
+          "class": "SCHEDULED_RESET",
+          "severity": "QUARANTINE",
+          "evaluable_on_pilot": false
+        }
+      ],
+      "outcome": "The energy of the affected interval is undefined (null) until the hold is resolved. While the hold is OPEN no lot of the measurement point whose period ends after the regression may be proposed",
+      "decides_from": "First day",
+      "reason_code": "dq.011.<class in lower case>",
+      "proposal": true
+    },
+    {
+      "id": "DQ-012",
+      "subject": "Counter rollover",
+      "stage": 3,
+      "subject_kind": "reading",
+      "inputs": "Consecutive counts of the meter channel; modulus and width of the device profile; ac_rating_mw",
+      "parameters": [
+        {
+          "name": "register_modulus",
+          "default": "device profile",
+          "unit": "count",
+          "status": "measured on the bench",
+          "awaits_bench_test": true
+        },
+        {
+          "name": "max_coarse_s",
+          "default": "3600",
+          "unit": "s",
+          "status": "engineering default",
+          "awaits_bench_test": false,
+          "note": "As in DQ-028"
+        }
+      ],
+      "classes": [
+        {
+          "class": "ROLLOVER",
+          "severity": "INFO",
+          "evaluable_on_pilot": true
+        },
+        {
+          "class": "ABOVE_MODULUS",
+          "severity": "QUARANTINE",
+          "evaluable_on_pilot": true
+        },
+        {
+          "class": "NOT_PLAUSIBLE",
+          "severity": "handled as DQ-011",
+          "evaluable_on_pilot": true
+        }
+      ],
+      "outcome": "ROLLOVER: the interval proceeds with the wrapped difference. The tested fact is the modulus; the register width is recorded beside it and is not used to infer it",
+      "decides_from": "First day",
+      "reason_code": "dq.012.<class in lower case>",
+      "proposal": true
+    },
+    {
+      "id": "DQ-015",
+      "subject": "Meter and inverter disagreement",
+      "stage": 5,
+      "subject_kind": "interval, day",
+      "inputs": "Slot energy A of the meter channel and B of the inverter channel, from distinct devices; the step of each profile. Mode same_point only",
+      "parameters": [
+        {
+          "name": "f_ppm",
+          "default": "50000",
+          "unit": "ppm",
+          "status": "placeholder",
+          "awaits_bench_test": false,
+          "note": "Its ceiling is fixed in the criteria file before commissioning (doc 15 CH-07 item 8)"
+        },
+        {
+          "name": "deadband_mw",
+          "default": "2000",
+          "unit": "mW",
+          "status": "placeholder",
+          "awaits_bench_test": false,
+          "note": "d is the larger of deadband_mw over the period and the sum of the two profiles' steps (doc 15 section 5.8; doc 06, RC-1)"
+        },
+        {
+          "name": "day_band_ppm",
+          "default": "20000",
+          "unit": "ppm",
+          "status": "placeholder",
+          "awaits_bench_test": false
+        },
+        {
+          "name": "r0_ppm",
+          "default": "fitted",
+          "unit": "ppm",
+          "status": "placeholder",
+          "awaits_bench_test": false,
+          "note": "Fitted on the first 30 days; a fit outside the acceptance window of the criteria file is a finding, not a new baseline"
+        }
+      ],
+      "classes": [
+        {
+          "class": "DIVERGE",
+          "severity": "QUARANTINE",
+          "evaluable_on_pilot": true
+        },
+        {
+          "class": "DAY_BAND",
+          "severity": "QUARANTINE, as the hold RECONCILIATION_FAILED on the UTC day",
+          "evaluable_on_pilot": true
+        },
+        {
+          "class": "NO_SECOND_SOURCE",
+          "severity": "WARN",
+          "evaluable_on_pilot": true
+        },
+        {
+          "class": "AC_NO_DC",
+          "severity": "QUARANTINE",
+          "evaluable_on_pilot": false
+        },
+        {
+          "class": "AC_OVER",
+          "severity": "QUARANTINE",
+          "evaluable_on_pilot": false
+        },
+        {
+          "class": "EFF_FLOOR",
+          "severity": "QUARANTINE",
+          "evaluable_on_pilot": false
+        }
+      ],
+      "outcome": "Pass condition abs(A - B) <= max(f * max(A, B), d). A deciding PASS moves the interval to RECONCILED. Never REJECT: the rule does not show which source is wrong. The day is the UTC day",
+      "decides_from": "After 30 days",
+      "reason_code": "dq.015.<class in lower case>",
+      "proposal": true
+    },
+    {
+      "id": "DQ-017",
+      "subject": "Capacity violations",
+      "stage": 4,
+      "subject_kind": "interval",
+      "inputs": "Interval energy and span; ac_rating_mw of the measurement point",
+      "parameters": [
+        {
+          "name": "k_ac_ppm",
+          "default": "1020000",
+          "unit": "ppm",
+          "status": "engineering default",
+          "awaits_bench_test": false,
+          "note": "Proposal: not a placeholder, because the rule decides from the first day"
+        },
+        {
+          "name": "hard_factor",
+          "default": "2",
+          "unit": "ratio",
+          "status": "engineering default",
+          "awaits_bench_test": false,
+          "note": "Proposal: not a placeholder, because the rule decides from the first day"
+        }
+      ],
+      "classes": [
+        {
+          "class": "SOFT",
+          "severity": "QUARANTINE",
+          "evaluable_on_pilot": true
+        },
+        {
+          "class": "HARD",
+          "severity": "REJECT",
+          "evaluable_on_pilot": true
+        }
+      ],
+      "outcome": "SOFT: energy above the rating times k_ac over the span. HARD: above twice that bound",
+      "decides_from": "First day",
+      "reason_code": "dq.017.<class in lower case>",
+      "proposal": true
+    },
+    {
+      "id": "DQ-020",
+      "subject": "Unauthorized device substitution",
+      "stage": 1,
+      "subject_kind": "segment",
+      "inputs": "Serial number and profile identifier in the sources of every segment; the device row; replacement events in the log; consecutive counts",
+      "parameters": [],
+      "classes": [
+        {
+          "class": "IDENTITY_MISMATCH",
+          "severity": "QUARANTINE",
+          "evaluable_on_pilot": true
+        },
+        {
+          "class": "PROFILE_MISMATCH",
+          "severity": "QUARANTINE",
+          "evaluable_on_pilot": true
+        },
+        {
+          "class": "REGISTER_JUMP",
+          "severity": "QUARANTINE",
+          "evaluable_on_pilot": true
+        }
+      ],
+      "outcome": "QUARANTINE from the first affected segment; the readings stay ACCEPTED. Passes if a replacement event entered the log before the first reading of the new device. Plain Modbus has no authentication: an emulator on the bus can answer with any serial number (doc 06 section 3.8)",
+      "decides_from": "First day",
+      "reason_code": "dq.020.<class in lower case>",
+      "proposal": true
+    },
+    {
+      "id": "DQ-026",
+      "subject": "Schema and canonical form",
+      "stage": 1,
+      "subject_kind": "segment, reading",
+      "inputs": "The stored raw object; the segment and reading schemas; the canonical form",
+      "parameters": [],
+      "classes": [
+        {
+          "class": "FORM",
+          "severity": "REJECT",
+          "evaluable_on_pilot": true
+        },
+        {
+          "class": "SCHEMA",
+          "severity": "REJECT",
+          "evaluable_on_pilot": true
+        },
+        {
+          "class": "REPERTOIRE",
+          "severity": "REJECT",
+          "evaluable_on_pilot": true
+        },
+        {
+          "class": "TIME_FORM",
+          "severity": "REJECT",
+          "evaluable_on_pilot": true
+        },
+        {
+          "class": "COUNT_FORM",
+          "severity": "REJECT",
+          "evaluable_on_pilot": true
+        }
+      ],
+      "outcome": "Order at the door: authenticate (DQ-027), store, parse (this rule). A failure in the segment header refuses the segment; a failure in one reading makes that reading REJECTED_SCHEMA. TIME_FORM includes the refusal of a time without UTC offset. Class names are new: the constraint list of doc 06 belongs to a reading format that is not kept",
+      "decides_from": "First day",
+      "reason_code": "dq.026.<class in lower case>",
+      "proposal": true
+    },
+    {
+      "id": "DQ-027",
+      "subject": "Signature and authentication",
+      "stage": 1,
+      "subject_kind": "segment",
+      "inputs": "The envelope of the segment; key records and key events by log position; the sequence number and previous-segment hash of the header",
+      "parameters": [],
+      "classes": [
+        {
+          "class": "SIGNATURE",
+          "severity": "REJECT",
+          "evaluable_on_pilot": true
+        },
+        {
+          "class": "UNKNOWN_KEY",
+          "severity": "REJECT",
+          "evaluable_on_pilot": true
+        },
+        {
+          "class": "BINDING",
+          "severity": "REJECT",
+          "evaluable_on_pilot": true
+        },
+        {
+          "class": "CHAIN",
+          "severity": "REJECT",
+          "evaluable_on_pilot": true
+        },
+        {
+          "class": "KEY_RETIRED",
+          "severity": "QUARANTINE, as the hold KEY_REVOKED",
+          "evaluable_on_pilot": true
+        }
+      ],
+      "outcome": "SIGNATURE, UNKNOWN_KEY and CHAIN (a sequence already stored, or a previous that differs from the hash of the stored neighbour): the request is refused and logged by hash and size only; nothing is stored. BINDING: readings REJECTED_AUTH. KEY_RETIRED: a segment received after the key event that retires its key is held for two-person review. No freshness window and no challenge: a spooled segment is accepted whatever its age if the chain verifies",
+      "decides_from": "First day",
+      "reason_code": "dq.027.<class in lower case>",
+      "proposal": true
+    },
+    {
+      "id": "DQ-028",
+      "subject": "Misalignment and partial coverage",
+      "stage": 2,
+      "subject_kind": "interval",
+      "inputs": "Read times of the boundary readings; slot length; poll period; slot_count",
+      "parameters": [
+        {
+          "name": "max_coarse_s",
+          "default": "3600",
+          "unit": "s",
+          "status": "engineering default",
+          "awaits_bench_test": false,
+          "note": "Proposal: not a placeholder, because the rule decides from the first day"
+        }
+      ],
+      "classes": [
+        {
+          "class": "COARSE_TOO_LONG",
+          "severity": "WARN",
+          "evaluable_on_pilot": true
+        },
+        {
+          "class": "CROSSES_HOUR",
+          "severity": "INFO",
+          "evaluable_on_pilot": false
+        },
+        {
+          "class": "BOUNDARY_SKEW",
+          "severity": "WARN",
+          "evaluable_on_pilot": false
+        },
+        {
+          "class": "OVERLAP",
+          "severity": "QUARANTINE",
+          "evaluable_on_pilot": false
+        },
+        {
+          "class": "PARTIAL_COVERAGE",
+          "severity": "QUARANTINE",
+          "evaluable_on_pilot": false
+        }
+      ],
+      "outcome": "A coarse interval longer than max_coarse_s, or one that crosses the end of a lot period, enters no lot. BOUNDARY_SKEW is overtaken by the boundary rule: a boundary without a read inside one poll period is a gap",
+      "decides_from": "First day",
+      "reason_code": "dq.028.<class in lower case>",
+      "proposal": true
+    }
+  ],
+  "deferred": [
+    {
+      "rules": "DQ-004, DQ-006, DQ-007, DQ-008, DQ-016",
+      "reason": "Not evaluable or not needed on one register read in UTC by one gateway",
+      "gate": "EG-6"
+    },
+    {
+      "rules": "DQ-013, DQ-014, DQ-018, DQ-019, DQ-030",
+      "reason": "Thresholds have no basis before pilot data. Replay is limited meanwhile by the spool sequence under DQ-002 and DQ-027",
+      "gate": "EG-6"
+    },
+    {
+      "rules": "DQ-021, DQ-029, DQ-032",
+      "reason": "Device events are recorded, and a person reads them at lot approval. The calibration and commissioning conditions of T3 are checked once per lot by the tier rule of CH-07, not per interval",
+      "gate": "EG-6"
+    },
+    {
+      "rules": "DQ-022, DQ-023, DQ-031",
+      "reason": "Estimated or substituted readings are not admitted, the only energy method admitted is the difference of the profiled register, and corrections are superseding lots",
+      "gate": "EG-6"
+    },
+    {
+      "rules": "DQ-024, DQ-025",
+      "reason": "No battery and no hybrid inverter on the pilot site",
+      "gate": "EG-6, then a decision on a second site type"
+    },
+    {
+      "rules": "SA-001 to SA-005",
+      "reason": "Need an irradiance source or a history that does not exist",
+      "gate": "EG-6"
+    }
+  ]
+}

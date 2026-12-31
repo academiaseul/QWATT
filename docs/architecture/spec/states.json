@@ -1,0 +1,331 @@
+{
+  "about": "The five state sets of doc 15 section 5.4: three state machines (reading, interval, lot; 15 states) and two status sets (hold, checkpoint; 6 states), 21 states in all. State names are doc 15 verbatim. Doc 15 gives no transition table for hold and checkpoint, and keeps the Version 1 names for the other three without restating the transitions; every transition here is a proposal of the specification, built on doc 06 section 5.3 where a source is named. 'none' as from-state means the row is created.",
+  "sets": [
+    {
+      "object": "reading",
+      "kind": "state machine",
+      "states": [
+        {
+          "name": "RECEIVED",
+          "meaning": "Parsed from a stored segment; not yet judged"
+        },
+        {
+          "name": "ACCEPTED",
+          "meaning": "Passed the door checks; may bound a slot",
+          "final": true
+        },
+        {
+          "name": "REJECTED_SCHEMA",
+          "meaning": "Failed a constraint of DQ-026",
+          "final": true
+        },
+        {
+          "name": "REJECTED_AUTH",
+          "meaning": "Its segment verifies under a key enrolled for another device or environment",
+          "final": true
+        },
+        {
+          "name": "DUPLICATE",
+          "meaning": "Same device, channel, read time and count as an earlier reading",
+          "final": true
+        }
+      ],
+      "transitions": [
+        {
+          "from": "none",
+          "to": "RECEIVED",
+          "act": "Ingestion stores a segment whose device signature and chain position verify, and parses it",
+          "guard": "A request whose signature fails leaves no raw object and no reading (doc 15 section 5.8)",
+          "source": "doc 06 section 5.3, R-1",
+          "proposal": true
+        },
+        {
+          "from": "RECEIVED",
+          "to": "ACCEPTED",
+          "act": "Door checks of DQ-002, DQ-026 and DQ-027 pass, or of DQ-027 only class KEY_RETIRED fires (section 10)",
+          "guard": "Same transaction as the insert",
+          "source": "R-2",
+          "proposal": true
+        },
+        {
+          "from": "RECEIVED",
+          "to": "REJECTED_SCHEMA",
+          "act": "DQ-026 fires on the reading",
+          "guard": "Other readings of the segment are judged on their own",
+          "source": "R-3",
+          "proposal": true
+        },
+        {
+          "from": "RECEIVED",
+          "to": "REJECTED_AUTH",
+          "act": "DQ-027 class BINDING fires: the signing key is enrolled, but not for the device or the environment the segment header names",
+          "source": "R-4",
+          "proposal": true
+        },
+        {
+          "from": "RECEIVED",
+          "to": "DUPLICATE",
+          "act": "DQ-002 class EXACT fires",
+          "guard": "",
+          "source": "R-5",
+          "proposal": true
+        }
+      ]
+    },
+    {
+      "object": "interval",
+      "kind": "state machine",
+      "states": [
+        {
+          "name": "NORMALIZED",
+          "meaning": "Register difference computed from two ACCEPTED boundary readings"
+        },
+        {
+          "name": "VALIDATED",
+          "meaning": "The rule run is complete and no deciding finding stops it"
+        },
+        {
+          "name": "QUARANTINED",
+          "meaning": "A deciding QUARANTINE finding; an OPEN hold names the span"
+        },
+        {
+          "name": "REJECTED",
+          "meaning": "A deciding REJECT finding, or a hold resolved as REJECTED",
+          "final": true
+        },
+        {
+          "name": "RECONCILED",
+          "meaning": "Only that rule DQ-015 compared the interval with the second source and found it inside tolerance (doc 15 section 5.4)"
+        }
+      ],
+      "transitions": [
+        {
+          "from": "none",
+          "to": "NORMALIZED",
+          "act": "Module energy forms an interval version",
+          "guard": "Both boundary readings ACCEPTED and inside one poll period of their boundaries",
+          "source": "doc 06 section 5.3, I-1",
+          "proposal": true
+        },
+        {
+          "from": "NORMALIZED",
+          "to": "VALIDATED",
+          "act": "Rule run complete with no deciding QUARANTINE or REJECT finding",
+          "guard": "",
+          "source": "I-2",
+          "proposal": true
+        },
+        {
+          "from": "NORMALIZED",
+          "to": "QUARANTINED",
+          "act": "A deciding QUARANTINE finding; the run writes hold opened with reason RULE_QUARANTINE",
+          "guard": "",
+          "source": "I-3",
+          "proposal": true
+        },
+        {
+          "from": "NORMALIZED",
+          "to": "REJECTED",
+          "act": "A deciding REJECT finding",
+          "guard": "",
+          "source": "I-4",
+          "proposal": true
+        },
+        {
+          "from": "QUARANTINED",
+          "to": "VALIDATED",
+          "act": "resolve hold with status RELEASED",
+          "guard": "No other OPEN hold on the span; two different persons signed",
+          "source": "I-5",
+          "proposal": true
+        },
+        {
+          "from": "QUARANTINED",
+          "to": "REJECTED",
+          "act": "resolve hold with status REJECTED",
+          "guard": "Two different persons signed",
+          "source": "I-6",
+          "proposal": true
+        },
+        {
+          "from": "VALIDATED",
+          "to": "RECONCILED",
+          "act": "A deciding DQ-015 decision with outcome PASS",
+          "guard": "Not inside the record-only window: a comparison made there is stored and moves no state",
+          "source": "I-7, narrowed by doc 15 section 5.4",
+          "proposal": true
+        },
+        {
+          "from": "VALIDATED",
+          "to": "REJECTED",
+          "act": "resolve hold with status REJECTED on a hold opened after validation",
+          "guard": "If the slot is in an APPROVED lot, the same transaction opens CORRECTION_PENDING on that lot",
+          "proposal": true
+        },
+        {
+          "from": "RECONCILED",
+          "to": "REJECTED",
+          "act": "resolve hold with status REJECTED on a hold opened after validation",
+          "guard": "If the slot is in an APPROVED lot, the same transaction opens CORRECTION_PENDING on that lot",
+          "proposal": true
+        }
+      ]
+    },
+    {
+      "object": "lot",
+      "kind": "state machine",
+      "states": [
+        {
+          "name": "DRAFT",
+          "meaning": "Computed by propose lot, not yet signed. Not an evidence object; may be discarded"
+        },
+        {
+          "name": "PENDING_APPROVAL",
+          "meaning": "Signed by the proposer. Reserves nothing"
+        },
+        {
+          "name": "APPROVED",
+          "meaning": "Signed by a second person; its slots are excluded from every other approved lot"
+        },
+        {
+          "name": "SUPERSEDED",
+          "meaning": "Replaced by an approved correcting lot; it stays readable",
+          "final": true
+        },
+        {
+          "name": "REJECTED",
+          "meaning": "Refused by the second person, with a reason",
+          "final": true
+        }
+      ],
+      "transitions": [
+        {
+          "from": "none",
+          "to": "DRAFT",
+          "act": "propose lot computes the lot for a period",
+          "guard": "Every listed interval is the current version, VALIDATED or RECONCILED, wholly inside the period, not longer than max_coarse_s, with no OPEN hold on its span except CORRECTION_PENDING; no OPEN hold of DQ-011 on the measurement point whose regression lies before the period end",
+          "source": "doc 06 section 5.3, L-1, amended by doc 15 section 5.4",
+          "proposal": true
+        },
+        {
+          "from": "DRAFT",
+          "to": "PENDING_APPROVAL",
+          "act": "The proposer signs the lot hash (purpose propose)",
+          "guard": "",
+          "source": "L-2",
+          "proposal": true
+        },
+        {
+          "from": "PENDING_APPROVAL",
+          "to": "APPROVED",
+          "act": "approve lot: a different person signs the same lot hash (purpose approve); the entry lot approved is appended",
+          "guard": "Recomputation from the raw store equals the proposal; the tier rule gives the stated tier; the guards of the draft still hold; neither stop of section 16 applies; the exclusion constraint holds at commit",
+          "source": "L-3",
+          "proposal": true
+        },
+        {
+          "from": "PENDING_APPROVAL",
+          "to": "REJECTED",
+          "act": "approve lot records a rejection: a different person signs the lot hash (purpose reject) and gives a reason",
+          "guard": "No log entry: doc 15 section 5.7 names no entry type for it",
+          "source": "L-4",
+          "proposal": true
+        },
+        {
+          "from": "APPROVED",
+          "to": "SUPERSEDED",
+          "act": "Approval of the correcting lot; the entry lot superseded is appended in the same transaction",
+          "guard": "The correcting lot has the same measurement point and period",
+          "source": "L-7; doc 15 section 5.4",
+          "proposal": true
+        }
+      ]
+    },
+    {
+      "object": "hold",
+      "kind": "status set",
+      "states": [
+        {
+          "name": "OPEN",
+          "meaning": "The span may not enter a lot"
+        },
+        {
+          "name": "RELEASED",
+          "meaning": "The span may be used",
+          "final": true
+        },
+        {
+          "name": "REJECTED",
+          "meaning": "The span stays out: its intervals become REJECTED",
+          "final": true
+        }
+      ],
+      "transitions": [
+        {
+          "from": "none",
+          "to": "OPEN",
+          "act": "A deciding rule finding, a segment received after the key event that retires its key, an imported challenge, or a newer interval version or a rejection under an approved lot. The entry hold opened is appended; no signature",
+          "guard": "Opening only blocks, so no person signs it",
+          "proposal": true
+        },
+        {
+          "from": "OPEN",
+          "to": "RELEASED",
+          "act": "resolve hold: one founder proposes, the other co-signs; the entry hold resolved is appended when the second envelope is added. CORRECTION_PENDING is released by the approval of the correcting lot instead",
+          "guard": "Two different persons. A hold opened by a person's act is not resolved by that person alone (doc 06 section 5.2)",
+          "proposal": true
+        },
+        {
+          "from": "OPEN",
+          "to": "REJECTED",
+          "act": "resolve hold, as above, with status REJECTED",
+          "guard": "Two different persons",
+          "proposal": true
+        }
+      ]
+    },
+    {
+      "object": "checkpoint",
+      "kind": "status set",
+      "states": [
+        {
+          "name": "PUBLISHED",
+          "meaning": "Both hosts agreed on the hash and it has left QWATT: feed, mirror and the line to the holder"
+        },
+        {
+          "name": "ANCHORED",
+          "meaning": "Every anchor the branch requires is complete inside its delay",
+          "final": true
+        },
+        {
+          "name": "UNANCHORED",
+          "meaning": "A deadline passed first; a missed-anchor record names the day",
+          "final": true
+        }
+      ],
+      "transitions": [
+        {
+          "from": "none",
+          "to": "PUBLISHED",
+          "act": "run checkpoint, after host 2 has recomputed the root from its own copy and returned the same hash",
+          "guard": "A day with no run has no row; a later checkpoint covers its entries",
+          "proposal": true
+        },
+        {
+          "from": "PUBLISHED",
+          "to": "ANCHORED",
+          "act": "A later run stores a complete second-anchor proof before the deadline and, where the ledger anchor is kept, the ledger transaction is found valid",
+          "guard": "",
+          "proposal": true
+        },
+        {
+          "from": "PUBLISHED",
+          "to": "UNANCHORED",
+          "act": "The first run that starts after the deadline finds an anchor missing or incomplete, or the line to the holder unsent; it writes the missed-anchor record",
+          "guard": "The status is a convenience of the operator's database: the verifier derives its findings from the proof files and the records",
+          "proposal": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "about": "The thirteen commands of the operator command-line tool (doc 15 section 5.4). Command names and which commands need no personal signature are doc 15 verbatim; the command-line spelling, the number of signatures and the entities written are proposals of the specification. 'one' means the personal key of the founder who runs the command; 'two' means a second founder adds an envelope to the same record before it enters the log.",
+  "commands": [
+    {
+      "name": "enrol",
+      "cli": "qwatt enrol",
+      "does": "Enrols a party, a site, a measurement point or a device, with its documents",
+      "personal_signature": "one",
+      "entities_written": [
+        "party",
+        "site",
+        "measurement_point",
+        "device",
+        "signature_envelope",
+        "log_entry"
+      ],
+      "log_entry_type": "enrolment",
+      "proposal": true
+    },
+    {
+      "name": "record device event",
+      "cli": "qwatt device-event",
+      "does": "Records one of the seven device events with its occasion, observer and document",
+      "personal_signature": "one",
+      "entities_written": [
+        "device_event",
+        "signature_envelope",
+        "log_entry"
+      ],
+      "log_entry_type": "device event",
+      "proposal": true
+    },
+    {
+      "name": "import attachment",
+      "cli": "qwatt import",
+      "does": "Stores a document or a file in the raw store and prints its raw identifier. With the option for a challenge it also opens a hold DISPUTE_OPEN on the span named",
+      "personal_signature": "none",
+      "entities_written": [
+        "raw_object",
+        "hold",
+        "log_entry"
+      ],
+      "log_entry_type": "none; hold opened for a challenge",
+      "proposal": true
+    },
+    {
+      "name": "list holds",
+      "cli": "qwatt holds",
+      "does": "Lists holds with reason, span, rule decision and status",
+      "personal_signature": "none",
+      "entities_written": [],
+      "log_entry_type": "none",
+      "proposal": true
+    },
+    {
+      "name": "resolve hold",
+      "cli": "qwatt resolve-hold",
+      "does": "Proposes or co-signs the resolution of a hold as RELEASED or REJECTED, with the evidence",
+      "personal_signature": "two",
+      "entities_written": [
+        "hold",
+        "interval_version",
+        "signature_envelope",
+        "log_entry"
+      ],
+      "log_entry_type": "hold resolved; hold opened for CORRECTION_PENDING",
+      "proposal": true
+    },
+    {
+      "name": "propose lot",
+      "cli": "qwatt propose-lot",
+      "does": "Computes the lot of a period from the raw store, shows digest and decoded fields, and signs the lot hash",
+      "personal_signature": "one",
+      "entities_written": [
+        "lot",
+        "lot_slot",
+        "signature_envelope"
+      ],
+      "log_entry_type": "none; the proposal enters the log with the approval",
+      "proposal": true
+    },
+    {
+      "name": "approve lot",
+      "cli": "qwatt approve-lot",
+      "does": "Recomputes the lot, then signs its approval or records its rejection with a reason. Approval of a correcting lot supersedes the replaced lot in the same transaction",
+      "personal_signature": "one, of a person other than the proposer",
+      "entities_written": [
+        "lot",
+        "lot_slot",
+        "correction",
+        "hold",
+        "signature_envelope",
+        "log_entry"
+      ],
+      "log_entry_type": "lot approved; lot superseded; hold resolved for CORRECTION_PENDING; none for a rejection",
+      "proposal": true
+    },
+    {
+      "name": "correct lot",
+      "cli": "qwatt correct-lot",
+      "does": "Proposes a superseding lot for the period of an approved lot, with the reason (energy or tier) and the evidence",
+      "personal_signature": "one",
+      "entities_written": [
+        "lot",
+        "lot_slot",
+        "signature_envelope"
+      ],
+      "log_entry_type": "none; enters the log with the approval",
+      "proposal": true
+    },
+    {
+      "name": "record declaration",
+      "cli": "qwatt declaration",
+      "does": "Records an outside party's signed document by type, party and period, or a founder's check of a holder's receipt",
+      "personal_signature": "one",
+      "entities_written": [
+        "declaration",
+        "raw_object",
+        "signature_envelope",
+        "log_entry"
+      ],
+      "log_entry_type": "declaration recorded",
+      "proposal": true
+    },
+    {
+      "name": "build package",
+      "cli": "qwatt build-package",
+      "does": "Builds the confidential or the public variant for a period and a recipient, runs the verifier on it and signs the manifest",
+      "personal_signature": "one",
+      "entities_written": [
+        "package",
+        "signature_envelope",
+        "log_entry"
+      ],
+      "log_entry_type": "package built",
+      "proposal": true
+    },
+    {
+      "name": "run checkpoint",
+      "cli": "qwatt checkpoint",
+      "does": "Daily: writes the due exception records, closes the day, obtains the agreement of host 2, publishes, requests the anchors, upgrades earlier proofs and sends the line to the holder",
+      "personal_signature": "none",
+      "entities_written": [
+        "checkpoint",
+        "raw_object",
+        "log_entry"
+      ],
+      "log_entry_type": "checkpoint; exception record",
+      "proposal": true
+    },
+    {
+      "name": "record key event",
+      "cli": "qwatt key-event",
+      "does": "Enrols or rotates a key (a rotation retires the old key); records a key exposure or loss, or an account succession",
+      "personal_signature": "two",
+      "entities_written": [
+        "key_record",
+        "signature_envelope",
+        "log_entry"
+      ],
+      "log_entry_type": "key event",
+      "proposal": true
+    },
+    {
+      "name": "record restore",
+      "cli": "qwatt restore-record",
+      "does": "Records a restore: the backup used, the segments ingested again and the log head before and after",
+      "personal_signature": "two",
+      "entities_written": [
+        "signature_envelope",
+        "log_entry"
+      ],
+      "log_entry_type": "restore record",
+      "proposal": true
+    }
+  ]
+}

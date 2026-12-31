@@ -1,0 +1,237 @@
+{
+  "about": "The fourteen log entry types of doc 15 section 5.7; the names are doc 15 verbatim. Machine names, signers and payload fields are proposals of the specification. An entry body holds seq, type, the salted commitment to the hash of one record (doc 15 CH-03) and the hashes of the envelopes over the record hash; payload_fields are the members of the record. Types: a field named like a column of entities.json has the type of that column; a reference is written as the ident of a party, site, measurement point or device, as the public key of a key, as the raw identifier of a document or file, and as the object hash of a segment, lot, checkpoint, manifest or record; a field ending in _seq and a count are integers. A field without a value is present as null and never left out. A label (operator-attested, operator-recorded, cross-attested) is derived and is never a record field. No record carries a host clock value: the day of an entry is the day of the checkpoint that covers it. A time a person states is named claimed.",
+  "types": [
+    {
+      "name": "enrolment",
+      "machine_name": "enrolment",
+      "records": "A party, a site, a measurement point or a device comes into existence, with its documents",
+      "signed_by": "One personal key (purpose record)",
+      "written_by": "enrol",
+      "payload_fields": [
+        "entity (party, site, measurement_point, device)",
+        "row (its columns by name, without enrol_entry)",
+        "documents"
+      ],
+      "proposal": true
+    },
+    {
+      "name": "device event",
+      "machine_name": "device_event",
+      "records": "One of the seven device events",
+      "signed_by": "One personal key (purpose record). The observer signs their own document, not this record",
+      "written_by": "record device event",
+      "payload_fields": [
+        "device",
+        "type",
+        "kind",
+        "occasion",
+        "observed_at",
+        "observer",
+        "document",
+        "display_mwh",
+        "display_reverse_mwh",
+        "ref_uncertainty_ppm",
+        "class_limit_ppm",
+        "valid_until",
+        "result"
+      ],
+      "proposal": true
+    },
+    {
+      "name": "key event",
+      "machine_name": "key_event",
+      "records": "A key is enrolled or rotated; a rotation retires the old key. Kind exposure and kind succession are typed exceptions",
+      "signed_by": "Two personal keys (purposes key_event and approve). For a lost or exposed personal key: the key of the other founder and the replacement key, which this entry enrols (a reading of doc 15 section 5.4). The first two entries of a log enrol the two personal keys, each signed by both; they count only as trust roots the user supplies",
+      "written_by": "record key event",
+      "payload_fields": [
+        "kind (enrol, rotate, exposure, succession)",
+        "key",
+        "class",
+        "holder",
+        "device",
+        "cause (exposed, lost)",
+        "claimed_time",
+        "replacement_key",
+        "old_account",
+        "old_first_ledger",
+        "old_last_ledger",
+        "new_account",
+        "reason"
+      ],
+      "proposal": true
+    },
+    {
+      "name": "rule-set or parameter release",
+      "machine_name": "release",
+      "records": "The rule set, the parameter file and the criteria file the application runs with",
+      "signed_by": "None. The files come from a signed tag (doc 15 section 5.4)",
+      "written_by": "The application, at a start with files whose hashes differ from the last release entry",
+      "payload_fields": [
+        "tag",
+        "commit",
+        "rule_set",
+        "parameters",
+        "criteria"
+      ],
+      "proposal": true
+    },
+    {
+      "name": "segment receipt",
+      "machine_name": "segment_receipt",
+      "records": "A spool segment was stored",
+      "signed_by": "None. The gateway's envelope (purpose origin) is in the stored body; envelopes is empty",
+      "written_by": "Module ingest",
+      "payload_fields": [
+        "segment (segment hash)",
+        "body (raw identifier of the stored request)",
+        "device",
+        "sequence",
+        "previous_segment",
+        "key",
+        "reading_count",
+        "result (stored, held)"
+      ],
+      "proposal": true
+    },
+    {
+      "name": "hold opened",
+      "machine_name": "hold_opened",
+      "records": "A span may not enter a lot",
+      "signed_by": "None: opening only blocks",
+      "written_by": "A rule run, module ingest, import attachment for a challenge, the creation of a newer interval version under an approved lot, or resolve hold where a rejection touches an approved lot",
+      "payload_fields": [
+        "measurement_point",
+        "span_start",
+        "span_end",
+        "lot",
+        "reason",
+        "opened_by",
+        "inputs_hash (of the rule decision)",
+        "document"
+      ],
+      "proposal": true
+    },
+    {
+      "name": "hold resolved",
+      "machine_name": "hold_resolved",
+      "records": "A hold is RELEASED or REJECTED, with the evidence",
+      "signed_by": "Two personal keys of two persons (purposes propose and approve). None where the approval of a correcting lot releases CORRECTION_PENDING",
+      "written_by": "resolve hold; approve lot",
+      "payload_fields": [
+        "hold_opened_seq",
+        "status",
+        "cause",
+        "evidence",
+        "lot_approved_seq"
+      ],
+      "proposal": true
+    },
+    {
+      "name": "lot approved",
+      "machine_name": "lot_approved",
+      "records": "A lot became APPROVED. The lot object is in the package; the record names its hash",
+      "signed_by": "Two personal keys of two persons: the proposer (purpose propose) and the approver (purpose approve), over the lot hash",
+      "written_by": "approve lot",
+      "payload_fields": [
+        "lot",
+        "measurement_point",
+        "lot_sequence"
+      ],
+      "proposal": true
+    },
+    {
+      "name": "lot superseded",
+      "machine_name": "lot_superseded",
+      "records": "An approved lot was replaced by a correcting lot",
+      "signed_by": "None of its own: it is written in the transaction of the lot approved entry it names",
+      "written_by": "approve lot",
+      "payload_fields": [
+        "replaced_lot",
+        "superseding_lot",
+        "reason (energy, tier)",
+        "lot_approved_seq"
+      ],
+      "proposal": true
+    },
+    {
+      "name": "declaration recorded",
+      "machine_name": "declaration_recorded",
+      "records": "An outside party's signed document was received, or a founder checked a holder's receipt",
+      "signed_by": "One personal key (purpose record). The party signs its own document in the form counsel confirms at EG-3",
+      "written_by": "record declaration",
+      "payload_fields": [
+        "document",
+        "type",
+        "party",
+        "period_start",
+        "period_end",
+        "receipt_number",
+        "received_from_address",
+        "files (criteria_approval: the raw identifiers of the files approved)"
+      ],
+      "proposal": true
+    },
+    {
+      "name": "package built",
+      "machine_name": "package_built",
+      "records": "A package was built for a recipient",
+      "signed_by": "One personal key, of the builder (purpose manifest), over the manifest hash",
+      "written_by": "build package",
+      "payload_fields": [
+        "manifest",
+        "variant",
+        "period_start",
+        "period_end",
+        "recipient"
+      ],
+      "proposal": true
+    },
+    {
+      "name": "checkpoint",
+      "machine_name": "checkpoint",
+      "records": "The checkpoint of the day before was made and both hosts agreed on its hash",
+      "signed_by": "None: the agreement of the two hosts authorises a checkpoint (doc 15 CH-11 item 7)",
+      "written_by": "run checkpoint",
+      "payload_fields": [
+        "day",
+        "number",
+        "checkpoint"
+      ],
+      "proposal": true
+    },
+    {
+      "name": "restore record",
+      "machine_name": "restore_record",
+      "records": "The database was restored. A typed exception",
+      "signed_by": "Two personal keys (purposes record and approve)",
+      "written_by": "record restore",
+      "payload_fields": [
+        "backup",
+        "segments_reingested",
+        "head_before",
+        "head_after",
+        "last_checkpoint_day"
+      ],
+      "proposal": true
+    },
+    {
+      "name": "exception record",
+      "machine_name": "exception_record",
+      "records": "A missed anchor or a spool gap. Both are typed exceptions",
+      "signed_by": "None: the checkpoint run writes it",
+      "written_by": "run checkpoint",
+      "payload_fields": [
+        "kind (missed_anchor, spool_gap)",
+        "day",
+        "missing (checkpoint, second-anchor-proof, holder-delivery)",
+        "device",
+        "first_sequence",
+        "last_sequence",
+        "first_slot",
+        "last_slot",
+        "slot_count"
+      ],
+      "proposal": true
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "about": "The five verdicts of the offline verifier (doc 15 section 5.4) and the four second-anchor cases of doc 15 section 6.2. The names and the second-anchor cases are doc 15 verbatim. The order of precedence, the exit codes and the conditions not quoted from doc 15 are proposals of the specification: the verdict of a run is the first in rank order whose condition any check met. Exit code 2 means the run could not start and gave no verdict.",
+  "verdicts": [
+    {
+      "name": "FAILED",
+      "rank": 1,
+      "exit_code": 1,
+      "when": "Any check found a contradiction: a hash, signature, chain, root or recomputation that does not match; two approved lots sharing a slot; a lot approved by one person; a second-anchor proof naming another digest; a late or missing proof with no exception record; a breach of the ledger validity rule where the ledger anchor is kept; a restored log head that does not match the last checkpoint; a checkpoint hash or a receipt that differs from the holder's copy the user supplies (PF-6)",
+      "proposal": true
+    },
+    {
+      "name": "PENDING",
+      "rank": 2,
+      "exit_code": 3,
+      "when": "No check failed, and a second-anchor proof is still incomplete in a package built before the deadline of its checkpoint. A later build replaces the package",
+      "proposal": true
+    },
+    {
+      "name": "INCOMPLETE",
+      "rank": 3,
+      "exit_code": 4,
+      "when": "No check failed and none is pending, and a check could not run for want of an input the user supplies: a trust root, an attested time, a receipt of the holder that the package relies on for a checkpoint day or for a label, the successor account. Also: two ledger sources supplied by the user disagree; a missed anchor that no later checkpoint covers; a record the package does not yet carry or, in the public variant, cannot show",
+      "proposal": true
+    },
+    {
+      "name": "CONSISTENT_WITH_EXCEPTIONS",
+      "rank": 4,
+      "exit_code": 5,
+      "when": "Every check ran and passed, and the package contains at least one typed exception",
+      "proposal": true
+    },
+    {
+      "name": "CONSISTENT",
+      "rank": 5,
+      "exit_code": 0,
+      "when": "Every check ran and passed, and the package contains no typed exception",
+      "proposal": true
+    }
+  ],
+  "second_anchor": [
+    {
+      "case": "A proof naming another digest, or a late or missing proof with no exception record",
+      "verdict": "FAILED",
+      "source": "doc 15 section 6.2"
+    },
+    {
+      "case": "A late proof with its record",
+      "verdict": "at best CONSISTENT_WITH_EXCEPTIONS",
+      "source": "doc 15 section 6.2"
+    },
+    {
+      "case": "A proof still incomplete inside the delay",
+      "verdict": "PENDING",
+      "source": "doc 15 section 6.2",
+      "note": "Proposal: inside the delay is judged at the build time in the manifest, not at the clock of the machine that runs the verifier"
+    },
+    {
+      "case": "No result entered by the user",
+      "verdict": "at best INCOMPLETE",
+      "source": "doc 15 section 6.2",
+      "note": "Proposal: one text line per checkpoint with the UTC day, the attested time and the name of the tool"
+    }
+  ]
+}
