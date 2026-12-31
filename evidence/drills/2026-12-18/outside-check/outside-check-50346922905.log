@@ -1,0 +1,183 @@
+﻿2026-12-18T17:13:55.9729829Z Current runner version: '2.338.2'
+2026-12-18T17:13:55.9755917Z ##[group]Runner Image Provisioner
+2026-12-18T17:13:55.9757097Z Hosted Compute Agent
+2026-12-18T17:13:55.9757840Z Version: 20261207.648
+2026-12-18T17:13:55.9758570Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-18T17:13:55.9759378Z Build Date: 2026-12-07T12:11:09Z
+2026-12-18T17:13:55.9760110Z Worker ID: {50775d61-6184-4893-9348-80de41c9990f}
+2026-12-18T17:13:55.9760939Z Region: westcentralus
+2026-12-18T17:13:55.9761605Z Cloud: Azure
+2026-12-18T17:13:55.9762321Z ##[endgroup]
+2026-12-18T17:13:55.9763857Z ##[group]Operating System
+2026-12-18T17:13:55.9764531Z Ubuntu
+2026-12-18T17:13:55.9765199Z 26.04.1
+2026-12-18T17:13:55.9766122Z LTS
+2026-12-18T17:13:55.9766688Z ##[endgroup]
+2026-12-18T17:13:55.9767424Z ##[group]Runner Image
+2026-12-18T17:13:55.9768101Z Image: ubuntu-26.04
+2026-12-18T17:13:55.9768783Z Version: 20261214.36.1
+2026-12-18T17:13:55.9770153Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-18T17:13:55.9771777Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-18T17:13:55.9772797Z ##[endgroup]
+2026-12-18T17:13:55.9774083Z ##[group]GITHUB_TOKEN Permissions
+2026-12-18T17:13:55.9776725Z Contents: read
+2026-12-18T17:13:55.9777408Z Metadata: read
+2026-12-18T17:13:55.9778021Z ##[endgroup]
+2026-12-18T17:13:55.9780322Z Secret source: Actions
+2026-12-18T17:13:55.9781426Z Cache mode: write
+2026-12-18T17:13:55.9782367Z Prepare workflow directory
+2026-12-18T17:13:56.0132508Z Prepare all required actions
+2026-12-18T17:13:56.0203174Z Getting action download info
+2026-12-18T17:13:56.4284435Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-18T17:13:56.5133005Z Download action repository 'actions/setup-node@v7' (SHA:8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce)
+2026-12-18T17:13:57.2237707Z Complete job name: check
+2026-12-18T17:13:57.3221977Z ##[group]Run actions/checkout@v7
+2026-12-18T17:13:57.3223441Z with:
+2026-12-18T17:13:57.3224442Z   repository: academiaseul/QWATT
+2026-12-18T17:13:57.3233690Z   token: ***
+2026-12-18T17:13:57.3234622Z   ssh-strict: true
+2026-12-18T17:13:57.3235568Z   ssh-user: git
+2026-12-18T17:13:57.3236647Z   persist-credentials: true
+2026-12-18T17:13:57.3237713Z   clean: true
+2026-12-18T17:13:57.3238672Z   sparse-checkout-cone-mode: true
+2026-12-18T17:13:57.3239827Z   fetch-depth: 1
+2026-12-18T17:13:57.3240779Z   fetch-tags: false
+2026-12-18T17:13:57.3241757Z   show-progress: true
+2026-12-18T17:13:57.3242736Z   lfs: false
+2026-12-18T17:13:57.3243631Z   submodules: false
+2026-12-18T17:13:57.3244615Z   set-safe-directory: true
+2026-12-18T17:13:57.3245808Z   allow-unsafe-pr-checkout: false
+2026-12-18T17:13:57.3247196Z ##[endgroup]
+2026-12-18T17:13:57.4384964Z Syncing repository: academiaseul/QWATT
+2026-12-18T17:13:57.4389750Z ##[group]Getting Git version info
+2026-12-18T17:13:57.4392197Z Working directory is '/home/runner/work/QWATT/QWATT'
+2026-12-18T17:13:57.4395901Z [command]/usr/bin/git version
+2026-12-18T17:13:57.4426955Z git version 2.56.1
+2026-12-18T17:13:57.4450347Z ##[endgroup]
+2026-12-18T17:13:57.4467187Z Temporarily overriding HOME='/home/runner/work/_temp/4462ef14-e277-45be-8236-e0c4667df2f4' before making global git config changes
+2026-12-18T17:13:57.4472316Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-18T17:13:57.4476447Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/QWATT/QWATT
+2026-12-18T17:13:57.4536556Z Deleting the contents of '/home/runner/work/QWATT/QWATT'
+2026-12-18T17:13:57.4541004Z ##[group]Determining repository object format
+2026-12-18T17:13:57.4544683Z ##[endgroup]
+2026-12-18T17:13:57.4547821Z ##[group]Initializing the repository
+2026-12-18T17:13:57.4549874Z [command]/usr/bin/git init /home/runner/work/QWATT/QWATT
+2026-12-18T17:13:57.4662706Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-18T17:13:57.4666198Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-18T17:13:57.4668571Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-18T17:13:57.4670180Z hint: call:
+2026-12-18T17:13:57.4671245Z hint:
+2026-12-18T17:13:57.4672862Z hint: 	git config --global init.defaultBranch <name>
+2026-12-18T17:13:57.4674794Z hint:
+2026-12-18T17:13:57.4676761Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-18T17:13:57.4679724Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-18T17:13:57.4681887Z hint:
+2026-12-18T17:13:57.4682808Z hint: 	git branch -m <name>
+2026-12-18T17:13:57.4683824Z hint:
+2026-12-18T17:13:57.4685175Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-18T17:13:57.4694944Z Initialized empty Git repository in /home/runner/work/QWATT/QWATT/.git/
+2026-12-18T17:13:57.4708541Z [command]/usr/bin/git remote add origin https://github.com/academiaseul/QWATT
+2026-12-18T17:13:57.4779628Z ##[endgroup]
+2026-12-18T17:13:57.4782003Z ##[group]Disabling automatic garbage collection
+2026-12-18T17:13:57.4783552Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-18T17:13:57.4838251Z ##[endgroup]
+2026-12-18T17:13:57.4840694Z ##[group]Setting up auth
+2026-12-18T17:13:57.4842320Z Removing SSH command configuration
+2026-12-18T17:13:57.4844669Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-18T17:13:57.4886433Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-18T17:13:57.5306511Z Removing HTTP extra header
+2026-12-18T17:13:57.5311592Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-18T17:13:57.5348642Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-18T17:13:57.5632832Z Removing includeIf entries pointing to credentials config files
+2026-12-18T17:13:57.5637991Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-18T17:13:57.5681061Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-18T17:13:57.5974311Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-ff4c4bf6-761a-4281-beef-6c9c8f80cf89.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-18T17:13:57.6016270Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/QWATT/QWATT/.git.path /home/runner/work/_temp/git-credentials-ff4c4bf6-761a-4281-beef-6c9c8f80cf89.config
+2026-12-18T17:13:57.6050766Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/QWATT/QWATT/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-ff4c4bf6-761a-4281-beef-6c9c8f80cf89.config
+2026-12-18T17:13:57.6087851Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-ff4c4bf6-761a-4281-beef-6c9c8f80cf89.config
+2026-12-18T17:13:57.6122147Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-ff4c4bf6-761a-4281-beef-6c9c8f80cf89.config
+2026-12-18T17:13:57.6153682Z ##[endgroup]
+2026-12-18T17:13:57.6155232Z ##[group]Fetching the repository
+2026-12-18T17:13:57.6160513Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +fa6dcfe9fb56276c1f52bd50c90a83b353d029ee:refs/remotes/origin/main
+2026-12-18T17:13:58.5770553Z From https://github.com/academiaseul/QWATT
+2026-12-18T17:13:58.5773252Z  * [new ref]         fa6dcfe9fb56276c1f52bd50c90a83b353d029ee -> origin/main
+2026-12-18T17:13:58.5778564Z [command]/usr/bin/git branch --list --remote origin/main
+2026-12-18T17:13:58.5815584Z   origin/main
+2026-12-18T17:13:58.5824230Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+2026-12-18T17:13:58.5854757Z fa6dcfe9fb56276c1f52bd50c90a83b353d029ee
+2026-12-18T17:13:58.5861384Z ##[endgroup]
+2026-12-18T17:13:58.5864305Z ##[group]Determining the checkout info
+2026-12-18T17:13:58.5868091Z ##[endgroup]
+2026-12-18T17:13:58.5870294Z [command]/usr/bin/git sparse-checkout disable
+2026-12-18T17:13:58.5919142Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-18T17:13:58.5960562Z ##[group]Checking out the ref
+2026-12-18T17:13:58.5963600Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-18T17:13:58.6533864Z Switched to a new branch 'main'
+2026-12-18T17:13:58.6537974Z branch 'main' set up to track 'origin/main'.
+2026-12-18T17:13:58.6547459Z ##[endgroup]
+2026-12-18T17:13:58.6600556Z [command]/usr/bin/git log -1 --format=%H
+2026-12-18T17:13:58.6631397Z fa6dcfe9fb56276c1f52bd50c90a83b353d029ee
+2026-12-18T17:13:58.7069567Z ##[group]Run actions/setup-node@v7
+2026-12-18T17:13:58.7071417Z with:
+2026-12-18T17:13:58.7072584Z   node-version: 24.14.1
+2026-12-18T17:13:58.7073930Z   check-latest: false
+2026-12-18T17:13:58.7075242Z   allow-alpha: false
+2026-12-18T17:13:58.7088571Z   token: ***
+2026-12-18T17:13:58.7089860Z   package-manager-cache: true
+2026-12-18T17:13:58.7091508Z ##[endgroup]
+2026-12-18T17:13:58.9541767Z Attempting to download 24.14.1...
+2026-12-18T17:13:59.8477969Z Acquiring 24.14.1 - x64 from https://github.com/actions/node-versions/releases/download/24.14.1-23521883727/node-24.14.1-linux-x64.tar.gz
+2026-12-18T17:14:01.0622390Z Extracting ...
+2026-12-18T17:14:01.0669530Z [command]/usr/bin/tar xz --strip 1 --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/a5576b3b-ed9d-4c38-b793-d39aafe4d332 -f /home/runner/work/_temp/9df7ff7d-58d7-4360-9562-f9c8bace0900
+2026-12-18T17:14:01.8929936Z Adding to the cache ...
+2026-12-18T17:14:03.4462801Z ##[group]Environment details
+2026-12-18T17:14:03.8097425Z node: v24.14.1
+2026-12-18T17:14:03.8097896Z npm: 11.11.0
+2026-12-18T17:14:03.8098246Z yarn: 1.22.22
+2026-12-18T17:14:03.8099027Z ##[endgroup]
+2026-12-18T17:14:03.8309791Z ##[group]Run node ops/outside-check.js
+2026-12-18T17:14:03.8310212Z [36;1mnode ops/outside-check.js[0m
+2026-12-18T17:14:03.8367816Z shell: /usr/bin/bash -e {0}
+2026-12-18T17:14:03.8368134Z env:
+2026-12-18T17:14:03.8368534Z   QWATT_ANCHOR_ACCOUNT: GCPQHMFDIWQGJEGNFH4CSISUGLVUGNMQ2BV3VVPUDDBTJUOWJAJ3QM3R
+2026-12-18T17:14:03.8369282Z   QWATT_FEED_URL: https://raw.githubusercontent.com/academiaseul/qwatt-evidence/main/drill-2026-12-18
+2026-12-18T17:14:03.8370103Z   QWATT_VERIFIER_LOG_URL: https://raw.githubusercontent.com/academiaseul/qwatt-verifier-log/main/drill-2026-12-18
+2026-12-18T17:14:03.8370900Z   QWATT_ALERT_WEBHOOK: ***
+2026-12-18T17:14:03.8373291Z   GITHUB_TOKEN: ***
+2026-12-18T17:14:03.8373542Z ##[endgroup]
+2026-12-18T17:14:05.2360214Z 2026-12-18T17:14:03.000Z {"run_live":true,"errors":[],"last_anchor_at":"2026-12-18T17:02:00Z","run_start":"2026-12-18T14:00:00.000Z","evidence_pushed_at":"2026-12-18T17:10:12Z","log_pushed_at":"2026-12-18T17:12:09Z","verifier_last_tick":"2026-12-18T17:09:50.308Z"}
+2026-12-18T17:14:05.2361981Z ok
+2026-12-18T17:14:05.2526608Z Post job cleanup.
+2026-12-18T17:14:05.3944858Z Post job cleanup.
+2026-12-18T17:14:05.4897448Z [command]/usr/bin/git version
+2026-12-18T17:14:05.4948742Z git version 2.56.1
+2026-12-18T17:14:05.4991027Z Temporarily overriding HOME='/home/runner/work/_temp/335953a7-7671-45ce-ad18-a96e118e89e3' before making global git config changes
+2026-12-18T17:14:05.4992534Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-18T17:14:05.4995218Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/QWATT/QWATT
+2026-12-18T17:14:05.5040211Z Removing SSH command configuration
+2026-12-18T17:14:05.5047854Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-18T17:14:05.5095511Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-18T17:14:05.5502473Z Removing HTTP extra header
+2026-12-18T17:14:05.5503884Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-18T17:14:05.5550458Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-18T17:14:05.5980526Z Removing includeIf entries pointing to credentials config files
+2026-12-18T17:14:05.5989188Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-18T17:14:05.6022030Z includeif.gitdir:/home/runner/work/QWATT/QWATT/.git.path
+2026-12-18T17:14:05.6022836Z includeif.gitdir:/home/runner/work/QWATT/QWATT/.git/worktrees/*.path
+2026-12-18T17:14:05.6023598Z includeif.gitdir:/github/workspace/.git.path
+2026-12-18T17:14:05.6024184Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-18T17:14:05.6034254Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/QWATT/QWATT/.git.path
+2026-12-18T17:14:05.6064731Z /home/runner/work/_temp/git-credentials-ff4c4bf6-761a-4281-beef-6c9c8f80cf89.config
+2026-12-18T17:14:05.6078418Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/QWATT/QWATT/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-ff4c4bf6\-761a\-4281\-beef\-6c9c8f80cf89\.config
+2026-12-18T17:14:05.6123893Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/QWATT/QWATT/.git/worktrees/*.path
+2026-12-18T17:14:05.6159349Z /home/runner/work/_temp/git-credentials-ff4c4bf6-761a-4281-beef-6c9c8f80cf89.config
+2026-12-18T17:14:05.6171116Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/QWATT/QWATT/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-ff4c4bf6\-761a\-4281\-beef\-6c9c8f80cf89\.config
+2026-12-18T17:14:05.6213389Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-18T17:14:05.6243760Z /github/runner_temp/git-credentials-ff4c4bf6-761a-4281-beef-6c9c8f80cf89.config
+2026-12-18T17:14:05.6252999Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-ff4c4bf6\-761a\-4281\-beef\-6c9c8f80cf89\.config
+2026-12-18T17:14:05.6294917Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-18T17:14:05.6327353Z /github/runner_temp/git-credentials-ff4c4bf6-761a-4281-beef-6c9c8f80cf89.config
+2026-12-18T17:14:05.6336192Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-ff4c4bf6\-761a\-4281\-beef\-6c9c8f80cf89\.config
+2026-12-18T17:14:05.6379720Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-18T17:14:05.6694520Z Removing credentials config '/home/runner/work/_temp/git-credentials-ff4c4bf6-761a-4281-beef-6c9c8f80cf89.config'
+2026-12-18T17:14:05.6872378Z Cleaning up orphan processes

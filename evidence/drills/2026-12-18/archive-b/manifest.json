@@ -1,0 +1,52 @@
+{
+  "account": "GCPQHMFDIWQGJEGNFH4CSISUGLVUGNMQ2BV3VVPUDDBTJUOWJAJ3QM3R",
+  "horizon": "https://horizon-testnet.stellar.org",
+  "network_passphrase": "Test SDF Network ; September 2015",
+  "transactions": 9,
+  "successful": 9,
+  "first_ledger": 6314638,
+  "last_ledger": 6320941,
+  "first_at": "2026-12-18T12:27:25Z",
+  "last_at": "2026-12-18T21:12:40Z",
+  "anchors_qw": 7,
+  "transactions_jsonl_sha256": "49154810a31a4e416553aaa13bfafc8f2a7bc4176a8b9e7fe1770fa1ae5ad13e",
+  "lines": [
+    {
+      "hash": "aa37381a75d220577af781a986054bd402bc7c3d7ceb595a27f03a81f01455bf",
+      "line_sha256": "3a3220e7109a0ebc0f3961e5aeb0e341455f116e6553184bc871d99f8243b170"
+    },
+    {
+      "hash": "7fca356f0dd52feeb987f8db994961f91b151d6e6722da8b8f5319d22790bb76",
+      "line_sha256": "cce49c54dfcd117e83954fa6749d3c2ea936d107a8e0dffd9ea1073f4ae3d478"
+    },
+    {
+      "hash": "3cd8d366c7a8dcbd25a8cf778e5d8d8ec2e150176e5365de3110848df0c5b3a7",
+      "line_sha256": "e54f12dcd2bbe21d944d4bb6fb521e1705f244db1196bd0b7eabd60f8fd70803"
+    },
+    {
+      "hash": "9345748add17498d1d6b60a01d6aa6f92ec5e58feb4a9b9f18b5b34ad6dc8539",
+      "line_sha256": "04d5261e5811bdc22227144c1411cbd347af298d0566f6fe8e5ec830f03d8b91"
+    },
+    {
+      "hash": "d99bd14db08c207b30e26280f3b5349c2b16da2014c287107b43a7cc00371568",
+      "line_sha256": "2e3dd46855483baafd3fc044b20a1e921d8ac7501b2d98c57f60bb46c06743f4"
+    },
+    {
+      "hash": "460650630ee17e2bce8f3330a076efac2b357cb69baed473d364796d49af9059",
+      "line_sha256": "4bb5fc773291b6c8a4cac1db154547a34bba914262fa3e7696d0419c4b680eff"
+    },
+    {
+      "hash": "2e77c4e04410a0000dab9b51b97a74787355ae93f41f36a7bcd935b7098fd8a7",
+      "line_sha256": "cb01d19cd15380168658f068b45337107340f27cd40365239f68b4a55dcd34de"
+    },
+    {
+      "hash": "30ade26295836eb9c011022d03289f73e328296efe9ee5c8d6b17382958d42ca",
+      "line_sha256": "2b60c931b6eb3f4fa7ffa7b74808dce541dbe254dd3c25ee022ef18e618c780e"
+    },
+    {
+      "hash": "62afc5b9231d09599eb99e3f141b44f287947d6970fe136e4d27fc49f1b4fbe6",
+      "line_sha256": "f0a251800103a1ccbff3a033926e9d7bf09fe429215cc38afc83798a14682f34"
+    }
+  ],
+  "hashes_recomputed_from_envelopes": true
+}

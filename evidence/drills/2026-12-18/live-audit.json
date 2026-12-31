@@ -1,0 +1,39 @@
+{
+  "ok": true,
+  "problems": [],
+  "run": {
+    "start": "2026-12-18T14:00:00.000Z",
+    "end": "2026-12-19T14:00:00.000Z",
+    "seed": 20261103
+  },
+  "coverage": {
+    "judged_slots": 88,
+    "expected_slots": 88,
+    "over": false,
+    "complete": false,
+    "gaps": [],
+    "duplicates": [],
+    "accepted": 87,
+    "rejected": 1,
+    "judged_until": "2026-12-18T21:20:00.000Z",
+    "continuity": {
+      "limit_s": 7200,
+      "continuous": true,
+      "longest": {
+        "from": "2026-12-18T14:00:00.000Z",
+        "to": "2026-12-18T21:20:00.000Z",
+        "seconds": 26400
+      },
+      "seven_days": false
+    }
+  },
+  "faults": [],
+  "samples": {
+    "files": 9
+  },
+  "raw": {
+    "files": 7,
+    "payloads": 2510
+  },
+  "expected": null
+}
