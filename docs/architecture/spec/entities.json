@@ -1,0 +1,1462 @@
+{
+  "about": "Definition file of the Version 2 specification, first draft: the source of the table of section 30 of doc 20. This string describes the file and states no rule; every other field is rendered in that table.",
+  "entities": [
+    {
+      "name": "party",
+      "purpose": "A person or organisation with a relationship class and its declaration of relationships",
+      "columns": [
+        {
+          "name": "party_ident",
+          "type": "ident",
+          "null": false,
+          "note": "One row per enrolment entry of the party",
+          "proposal": true
+        },
+        {
+          "name": "relationship_class",
+          "type": "enum(operator, related, outside)",
+          "null": false,
+          "note": "operator: a founder (Version 1 name, doc 11 SOD-03). related: a declared relative, household member, employee or contractor of QWATT or of a founder. outside: none declared. The values related and outside are proposals",
+          "proposal": false
+        },
+        {
+          "name": "functions",
+          "type": "text",
+          "null": false,
+          "note": "Space-separated set of: founder, site_owner, installer, laboratory, witness, adviser, reviewer, holder, vector_author, counsel",
+          "proposal": true
+        },
+        {
+          "name": "sender_address",
+          "type": "text",
+          "null": true,
+          "proposal": true,
+          "note": "Where the party sends from to the holder; null for a founder. Operator-attested (section 18)"
+        },
+        {
+          "name": "enrol_entry",
+          "type": "ref log_entry",
+          "null": false,
+          "note": "",
+          "proposal": true
+        }
+      ],
+      "constraints": [
+        "(C) unique (party_ident, enrol_entry); the values in force are those of the latest enrolment entry (section 18)",
+        "(C) class operator holds the function founder and no other",
+        "(A) functions combine only as doc 15 section 7 allows"
+      ]
+    },
+    {
+      "name": "site",
+      "purpose": "One installation, its owner party and the hash of the site agreement",
+      "columns": [
+        {
+          "name": "site_ident",
+          "type": "ident",
+          "null": false,
+          "note": "Unique",
+          "proposal": true
+        },
+        {
+          "name": "env",
+          "type": "enum(ENV-A, ENV-B, ENV-C)",
+          "null": false,
+          "note": "A field trial: section 4.4",
+          "proposal": true
+        },
+        {
+          "name": "owner",
+          "type": "ref party",
+          "null": false,
+          "note": "",
+          "proposal": false
+        },
+        {
+          "name": "agreement",
+          "type": "rawid",
+          "null": true,
+          "note": "The document of the owner's consent declaration. Required in ENV-C",
+          "proposal": false
+        },
+        {
+          "name": "lat_mdeg",
+          "type": "int",
+          "null": false,
+          "note": "Latitude in millidegrees, north positive. Input of DQ-010",
+          "proposal": true
+        },
+        {
+          "name": "lon_mdeg",
+          "type": "int",
+          "null": false,
+          "note": "Longitude in millidegrees, east positive. Input of DQ-010",
+          "proposal": true
+        },
+        {
+          "name": "enrol_entry",
+          "type": "ref log_entry",
+          "null": false,
+          "note": "",
+          "proposal": true
+        }
+      ],
+      "constraints": [
+        "(C) site_ident unique",
+        "(AV) an owner not of class outside caps the site at T2 (section 15)"
+      ]
+    },
+    {
+      "name": "measurement_point",
+      "purpose": "One electrical location with a direction; the pilot has one, the inverter's AC output",
+      "columns": [
+        {
+          "name": "mp_ident",
+          "type": "ident",
+          "null": false,
+          "note": "Unique",
+          "proposal": true
+        },
+        {
+          "name": "site",
+          "type": "ref site",
+          "null": false,
+          "note": "",
+          "proposal": true
+        },
+        {
+          "name": "direction",
+          "type": "enum(generation)",
+          "null": false,
+          "note": "Named by doc 15; no rule reads it",
+          "proposal": false
+        },
+        {
+          "name": "slot_s",
+          "type": "int",
+          "null": false,
+          "note": "Section 11",
+          "proposal": true
+        },
+        {
+          "name": "ac_rating_mw",
+          "type": "int",
+          "null": false,
+          "note": "Inverter AC rating in milliwatts. Ceiling of DQ-017",
+          "proposal": true
+        },
+        {
+          "name": "rating_document",
+          "type": "rawid",
+          "null": true,
+          "note": "The document the rating was read from",
+          "proposal": true
+        },
+        {
+          "name": "enrol_entry",
+          "type": "ref log_entry",
+          "null": false,
+          "note": "",
+          "proposal": true
+        }
+      ],
+      "constraints": [
+        "(C) mp_ident unique",
+        "(C) slot_s > 0 and 86400 is a multiple of slot_s"
+      ]
+    },
+    {
+      "name": "device",
+      "purpose": "Meter, inverter or gateway: type, serial, firmware, register map hash, image hash",
+      "columns": [
+        {
+          "name": "device_ident",
+          "type": "ident",
+          "null": false,
+          "note": "Unique",
+          "proposal": true
+        },
+        {
+          "name": "site",
+          "type": "ref site",
+          "null": false,
+          "note": "",
+          "proposal": true
+        },
+        {
+          "name": "mp",
+          "type": "ref measurement_point",
+          "null": true,
+          "note": "Null for a gateway",
+          "proposal": true
+        },
+        {
+          "name": "type",
+          "type": "enum(meter, inverter, gateway)",
+          "null": false,
+          "proposal": false
+        },
+        {
+          "name": "serial",
+          "type": "text",
+          "null": false,
+          "note": "As read back over the protocol (DQ-020)",
+          "proposal": false
+        },
+        {
+          "name": "firmware",
+          "type": "text",
+          "null": false,
+          "note": "At enrolment; later values are device events",
+          "proposal": false
+        },
+        {
+          "name": "register_map_hash",
+          "type": "hash",
+          "null": true,
+          "note": "Meter and inverter",
+          "proposal": false
+        },
+        {
+          "name": "image_hash",
+          "type": "hash",
+          "null": true,
+          "note": "Gateway, at enrolment; later values are device events",
+          "proposal": false
+        },
+        {
+          "name": "profile",
+          "type": "rawid",
+          "null": true,
+          "note": "Meter or inverter, at enrolment (section 8); later values are device events",
+          "proposal": true
+        },
+        {
+          "name": "enrol_entry",
+          "type": "ref log_entry",
+          "null": false,
+          "note": "",
+          "proposal": true
+        }
+      ],
+      "constraints": [
+        "(C) device_ident unique",
+        "(C) unique (type, serial)",
+        "(T) a row is never updated: a later value is a device event, a replacement a new row (section 14)"
+      ]
+    },
+    {
+      "name": "device_event",
+      "purpose": "Installation, seal, calibration, firmware change, replacement, visit, display reading",
+      "columns": [
+        {
+          "name": "record_hash",
+          "type": "hash",
+          "null": false,
+          "note": "Unique. Hash of the signed record",
+          "proposal": true
+        },
+        {
+          "name": "device",
+          "type": "ref device",
+          "null": false,
+          "note": "",
+          "proposal": true
+        },
+        {
+          "name": "type",
+          "type": "enum(installation, seal, calibration, firmware_change, replacement, visit, display_reading)",
+          "null": false,
+          "note": "The seven types of doc 15 section 5.4",
+          "proposal": false
+        },
+        {
+          "name": "kind",
+          "type": "text",
+          "null": true,
+          "note": "Section 14",
+          "proposal": true
+        },
+        {
+          "name": "occasion",
+          "type": "enum(commissioning, visit, inspection, close_out, none)",
+          "null": false,
+          "note": "Section 14",
+          "proposal": true
+        },
+        {
+          "name": "observed_at",
+          "type": "time",
+          "null": false,
+          "note": "As stated by the observer; a claimed time",
+          "proposal": true
+        },
+        {
+          "name": "observer",
+          "type": "ref party",
+          "null": false,
+          "note": "",
+          "proposal": true
+        },
+        {
+          "name": "document",
+          "type": "rawid",
+          "null": true,
+          "note": "The observer's own signed document",
+          "proposal": true
+        },
+        {
+          "name": "label",
+          "type": "enum(operator-recorded, cross-attested)",
+          "null": false,
+          "note": "Derived (section 18); never inside the hashed record",
+          "proposal": true
+        },
+        {
+          "name": "display_mwh",
+          "type": "int",
+          "null": true,
+          "note": "display_reading: the forward register value read on the display, in mWh",
+          "proposal": true
+        },
+        {
+          "name": "display_reverse_mwh",
+          "type": "int",
+          "null": true,
+          "proposal": true,
+          "note": "display_reading: the reverse register (section 14)"
+        },
+        {
+          "name": "ref_uncertainty_ppm",
+          "type": "int",
+          "null": true,
+          "note": "calibration load_test: uncertainty stated on the certificate of the reference",
+          "proposal": true
+        },
+        {
+          "name": "class_limit_ppm",
+          "type": "int",
+          "null": true,
+          "note": "calibration load_test: the meter's class limit",
+          "proposal": true
+        },
+        {
+          "name": "valid_until",
+          "type": "day",
+          "null": true,
+          "note": "calibration certificate: end of validity if the certificate states one",
+          "proposal": true
+        },
+        {
+          "name": "result",
+          "type": "enum(ok, not_ok)",
+          "null": true,
+          "note": "seal check: seals intact and serial numbers as in the commissioning record; at the inspection also conductors traced (doc 15 CH-07 item 2). load_test: inside class_limit_ppm with a qualifying reference, class_limit_ppm + ref_uncertainty_ppm otherwise (item 9)",
+          "proposal": true
+        },
+        {
+          "name": "firmware",
+          "type": "text",
+          "null": true,
+          "proposal": true,
+          "note": "firmware_change: the new firmware"
+        },
+        {
+          "name": "image_hash",
+          "type": "hash",
+          "null": true,
+          "proposal": true,
+          "note": "firmware_change of a gateway: a released image"
+        },
+        {
+          "name": "profile",
+          "type": "rawid",
+          "null": true,
+          "proposal": true,
+          "note": "firmware_change: the new device profile"
+        },
+        {
+          "name": "replaced_by",
+          "type": "ref device",
+          "null": true,
+          "proposal": true,
+          "note": "replacement: the row enrolled for the new device"
+        },
+        {
+          "name": "log_entry",
+          "type": "ref log_entry",
+          "null": false,
+          "note": "",
+          "proposal": true
+        }
+      ],
+      "constraints": [
+        "(C) record_hash unique",
+        "(C) display_reading requires display_mwh",
+        "(C) load_test requires ref_uncertainty_ppm and class_limit_ppm",
+        "(AV) the qualifying reference and the refused observers of section 14"
+      ]
+    },
+    {
+      "name": "raw_object",
+      "purpose": "Hash, size and location of bytes received; the bytes are in the raw store",
+      "columns": [
+        {
+          "name": "raw_id",
+          "type": "rawid",
+          "null": false,
+          "note": "Primary key. SHA-256 of the stored bytes, with no domain tag",
+          "proposal": false
+        },
+        {
+          "name": "size_bytes",
+          "type": "int",
+          "null": false,
+          "note": "",
+          "proposal": false
+        },
+        {
+          "name": "location",
+          "type": "text",
+          "null": false,
+          "note": "Key in the raw evidence store",
+          "proposal": false
+        },
+        {
+          "name": "kind",
+          "type": "enum(segment, document, proof, file, object)",
+          "null": false,
+          "note": "file: a released or device profile file. object: the canonical bytes of a hashed object (section 30)",
+          "proposal": true
+        },
+        {
+          "name": "object_hash",
+          "type": "hash",
+          "null": true,
+          "proposal": true,
+          "note": "Kinds segment and object: the object hash of the bytes"
+        },
+        {
+          "name": "device",
+          "type": "ref device",
+          "null": true,
+          "proposal": true,
+          "note": "Kind segment: the gateway"
+        },
+        {
+          "name": "sequence",
+          "type": "int",
+          "null": true,
+          "proposal": true,
+          "note": "Kind segment: with device, the lookup of ingestion step 3"
+        },
+        {
+          "name": "received_at",
+          "type": "time",
+          "null": false,
+          "note": "Clock of the receiving host. Never inside a hashed object",
+          "proposal": true
+        }
+      ],
+      "constraints": [
+        "(T) append-only (doc 15 section 5.4)",
+        "(AV) the stored bytes hash to raw_id, at insert and at every restore",
+        "(C) index on (device, sequence) for kind segment, not unique (section 10)"
+      ]
+    },
+    {
+      "name": "reading",
+      "purpose": "One register value with device, read time, segment and state",
+      "columns": [
+        {
+          "name": "id",
+          "type": "id",
+          "null": false,
+          "note": "",
+          "proposal": true
+        },
+        {
+          "name": "device",
+          "type": "ref device",
+          "null": false,
+          "note": "",
+          "proposal": false
+        },
+        {
+          "name": "channel",
+          "type": "enum(meter, inverter)",
+          "null": false,
+          "note": "inverter serves DQ-015 only (doc 15 section 5.8)",
+          "proposal": true
+        },
+        {
+          "name": "read_at",
+          "type": "time",
+          "null": false,
+          "note": "Gateway clock at the read",
+          "proposal": false
+        },
+        {
+          "name": "count",
+          "type": "int",
+          "null": false,
+          "note": "Unsigned, at most 9,223,372,036,854,775,807, before scaling by the profile step",
+          "proposal": false
+        },
+        {
+          "name": "segment",
+          "type": "ref raw_object",
+          "null": false,
+          "note": "The stored request body",
+          "proposal": false
+        },
+        {
+          "name": "position",
+          "type": "int",
+          "null": false,
+          "note": "Index of the reading inside the segment, from 0",
+          "proposal": true
+        },
+        {
+          "name": "state",
+          "type": "enum(RECEIVED, ACCEPTED, REJECTED_SCHEMA, REJECTED_AUTH, DUPLICATE)",
+          "null": false,
+          "note": "",
+          "proposal": false
+        }
+      ],
+      "constraints": [
+        "(C) unique (segment, position)",
+        "(C) count >= 0",
+        "(T) append-only (doc 15 section 5.4), but for one change of state, out of RECEIVED, inside the inserting transaction"
+      ]
+    },
+    {
+      "name": "interval_version",
+      "purpose": "Energy of one slot of one measurement point in integer mWh, with its boundary readings and state",
+      "columns": [
+        {
+          "name": "interval_hash",
+          "type": "hash",
+          "null": false,
+          "note": "Unique. Hash of the interval object, which a lot lists",
+          "proposal": true
+        },
+        {
+          "name": "mp",
+          "type": "ref measurement_point",
+          "null": false,
+          "note": "",
+          "proposal": false
+        },
+        {
+          "name": "slot_start",
+          "type": "time",
+          "null": false,
+          "note": "A multiple of slot_s from the Unix epoch, UTC",
+          "proposal": false
+        },
+        {
+          "name": "slot_count",
+          "type": "int",
+          "null": false,
+          "note": "More than 1 for a coarse interval",
+          "proposal": true
+        },
+        {
+          "name": "version",
+          "type": "int",
+          "null": false,
+          "note": "From 1 per measurement point and slot_start",
+          "proposal": true
+        },
+        {
+          "name": "energy_mwh",
+          "type": "mwh",
+          "null": true,
+          "note": "Null while a regression is unresolved (section 11)",
+          "proposal": false
+        },
+        {
+          "name": "start_reading",
+          "type": "ref reading",
+          "null": false,
+          "note": "",
+          "proposal": false
+        },
+        {
+          "name": "end_reading",
+          "type": "ref reading",
+          "null": false,
+          "note": "",
+          "proposal": false
+        },
+        {
+          "name": "state",
+          "type": "enum(NORMALIZED, VALIDATED, QUARANTINED, REJECTED, RECONCILED)",
+          "null": false,
+          "note": "",
+          "proposal": false
+        },
+        {
+          "name": "current",
+          "type": "bool",
+          "null": false,
+          "note": "True for the newest version covering its slots",
+          "proposal": true
+        }
+      ],
+      "constraints": [
+        "(C) unique (mp, slot_start, version)",
+        "(C) energy_mwh is null or >= 0 (DQ-009, DQ-011, DQ-012)",
+        "(C) at most one current row per measurement point and slot_start, by a partial unique index",
+        "(AV) current coarse intervals do not overlap; the boundary rule of section 11"
+      ]
+    },
+    {
+      "name": "rule_decision",
+      "purpose": "One record per rule and subject, whatever the outcome",
+      "columns": [
+        {
+          "name": "id",
+          "type": "id",
+          "null": false,
+          "note": "",
+          "proposal": true
+        },
+        {
+          "name": "rule",
+          "type": "text",
+          "null": false,
+          "note": "DQ identifier of doc 06a",
+          "proposal": false
+        },
+        {
+          "name": "subject_kind",
+          "type": "enum(segment, reading, interval, day)",
+          "null": false,
+          "note": "",
+          "proposal": true
+        },
+        {
+          "name": "subject",
+          "type": "text",
+          "null": false,
+          "note": "Segment hash; segment hash, a slash and the position; interval hash; or measurement point, a slash and the UTC day",
+          "proposal": false
+        },
+        {
+          "name": "outcome",
+          "type": "enum(PASS, FIRED, SKIPPED, NOT_APPLICABLE, INSUFFICIENT_DATA)",
+          "null": false,
+          "note": "Version 1 names (doc 06a section 2)",
+          "proposal": false
+        },
+        {
+          "name": "class",
+          "type": "text",
+          "null": true,
+          "note": "The class that fired",
+          "proposal": true
+        },
+        {
+          "name": "severity",
+          "type": "enum(INFO, WARN, QUARANTINE, REJECT)",
+          "null": true,
+          "note": "Version 1 names (doc 06a section 2)",
+          "proposal": true
+        },
+        {
+          "name": "reason_code",
+          "type": "text",
+          "null": false,
+          "note": "Section 12.1",
+          "proposal": true
+        },
+        {
+          "name": "decides",
+          "type": "bool",
+          "null": false,
+          "note": "Section 12.1",
+          "proposal": true
+        },
+        {
+          "name": "rule_set",
+          "type": "rawid",
+          "null": false,
+          "note": "",
+          "proposal": true
+        },
+        {
+          "name": "parameters",
+          "type": "rawid",
+          "null": false,
+          "note": "",
+          "proposal": true
+        },
+        {
+          "name": "inputs_hash",
+          "type": "hash",
+          "null": false,
+          "note": "Hash of the canonical object of the inputs the rule read",
+          "proposal": true
+        }
+      ],
+      "constraints": [
+        "(C) unique (rule, subject_kind, subject, rule_set, parameters)"
+      ]
+    },
+    {
+      "name": "hold",
+      "purpose": "A reason an interval or period may not enter a lot, with its resolution",
+      "columns": [
+        {
+          "name": "id",
+          "type": "id",
+          "null": false,
+          "note": "",
+          "proposal": true
+        },
+        {
+          "name": "mp",
+          "type": "ref measurement_point",
+          "null": false,
+          "note": "",
+          "proposal": true
+        },
+        {
+          "name": "span_start",
+          "type": "time",
+          "null": false,
+          "note": "",
+          "proposal": false
+        },
+        {
+          "name": "span_end",
+          "type": "time",
+          "null": false,
+          "note": "Half-open span of whole slots",
+          "proposal": false
+        },
+        {
+          "name": "lot",
+          "type": "ref lot",
+          "null": true,
+          "note": "Set for CORRECTION_PENDING: the approved lot whose period is the span",
+          "proposal": true
+        },
+        {
+          "name": "reason",
+          "type": "enum(RECONCILIATION_FAILED, LATE_FINDING, KEY_REVOKED, DISPUTE_OPEN, CORRECTION_PENDING, RULE_QUARANTINE)",
+          "null": false,
+          "note": "RULE_QUARANTINE is a proposal (section 13)",
+          "proposal": false
+        },
+        {
+          "name": "opened_by",
+          "type": "text",
+          "null": false,
+          "note": "The rule identifier (as DQ-017), the segment hash, the raw identifier of the challenge, or the lot hash",
+          "proposal": true
+        },
+        {
+          "name": "open_entry",
+          "type": "ref log_entry",
+          "null": false,
+          "note": "",
+          "proposal": true
+        },
+        {
+          "name": "status",
+          "type": "enum(OPEN, RELEASED, REJECTED)",
+          "null": false,
+          "note": "",
+          "proposal": false
+        },
+        {
+          "name": "resolve_entry",
+          "type": "ref log_entry",
+          "null": true,
+          "note": "",
+          "proposal": false
+        }
+      ],
+      "constraints": [
+        "(C) status is OPEN exactly while resolve_entry is null",
+        "(AV) the signers of a resolution (section 13)"
+      ]
+    },
+    {
+      "name": "lot",
+      "purpose": "Measurement point, period, energy, tier, rule and parameter hashes, state, lot sequence",
+      "columns": [
+        {
+          "name": "lot_hash",
+          "type": "hash",
+          "null": false,
+          "note": "Unique. Hash of the lot object that proposer and approver both sign",
+          "proposal": true
+        },
+        {
+          "name": "mp",
+          "type": "ref measurement_point",
+          "null": false,
+          "note": "",
+          "proposal": false
+        },
+        {
+          "name": "lot_sequence",
+          "type": "int",
+          "null": false,
+          "note": "Assigned at proposal from a counter per measurement point; a rejected proposal leaves a number unused",
+          "proposal": false
+        },
+        {
+          "name": "period_start",
+          "type": "time",
+          "null": false,
+          "note": "",
+          "proposal": false
+        },
+        {
+          "name": "period_end",
+          "type": "time",
+          "null": false,
+          "note": "Half-open period of whole UTC slots, starting and ending at 00:00:00Z",
+          "proposal": false
+        },
+        {
+          "name": "energy_mwh",
+          "type": "mwh",
+          "null": false,
+          "note": "",
+          "proposal": false
+        },
+        {
+          "name": "energy_validated_mwh",
+          "type": "mwh",
+          "null": false,
+          "note": "Energy in VALIDATED intervals",
+          "proposal": true
+        },
+        {
+          "name": "energy_reconciled_mwh",
+          "type": "mwh",
+          "null": false,
+          "note": "Energy in RECONCILED intervals",
+          "proposal": true
+        },
+        {
+          "name": "tier",
+          "type": "enum(T0, T1, T2, T3)",
+          "null": false,
+          "note": "Derived by the tier rule; never typed in",
+          "proposal": false
+        },
+        {
+          "name": "rule_set",
+          "type": "rawid",
+          "null": false,
+          "note": "",
+          "proposal": false
+        },
+        {
+          "name": "parameters",
+          "type": "rawid",
+          "null": false,
+          "note": "",
+          "proposal": false
+        },
+        {
+          "name": "state",
+          "type": "enum(DRAFT, PENDING_APPROVAL, APPROVED, SUPERSEDED, REJECTED)",
+          "null": false,
+          "note": "",
+          "proposal": false
+        },
+        {
+          "name": "supersedes",
+          "type": "ref lot",
+          "null": true,
+          "note": "",
+          "proposal": true
+        },
+        {
+          "name": "approve_entry",
+          "type": "ref log_entry",
+          "null": true,
+          "note": "",
+          "proposal": true
+        }
+      ],
+      "constraints": [
+        "(C) unique (mp, lot_sequence) (doc 15 CH-14)",
+        "(C) energy_mwh = energy_validated_mwh + energy_reconciled_mwh",
+        "(T) a DRAFT row may be deleted; from PENDING_APPROVAL on only state and approve_entry change",
+        "(AV) the keys of proposer and approver are recorded under two different holders"
+      ]
+    },
+    {
+      "name": "lot_slot",
+      "purpose": "The slots of a lot; carries the exclusion constraint",
+      "columns": [
+        {
+          "name": "lot",
+          "type": "ref lot",
+          "null": false,
+          "note": "",
+          "proposal": false
+        },
+        {
+          "name": "mp",
+          "type": "ref measurement_point",
+          "null": false,
+          "note": "",
+          "proposal": true
+        },
+        {
+          "name": "slot_start",
+          "type": "time",
+          "null": false,
+          "note": "",
+          "proposal": false
+        },
+        {
+          "name": "slot_end",
+          "type": "time",
+          "proposal": true,
+          "note": "End of the last slot the row covers"
+        },
+        {
+          "name": "interval",
+          "type": "ref interval_version",
+          "null": false,
+          "note": "",
+          "proposal": true
+        },
+        {
+          "name": "live",
+          "type": "bool",
+          "null": false,
+          "note": "True exactly while the lot is APPROVED",
+          "proposal": true
+        }
+      ],
+      "constraints": [
+        "(CV) exclusion: no two live rows of one measurement point have overlapping ranges from slot_start to slot_end (doc 15 CH-14; only APPROVED lots count). It needs equality and range overlap in one index, unverified on the managed service (BL-029)",
+        "(C) deferred to commit: a correcting lot is approved and the replaced lot superseded in one transaction"
+      ]
+    },
+    {
+      "name": "correction",
+      "purpose": "Links a superseding lot to the lot it replaces, with the reason",
+      "columns": [
+        {
+          "name": "superseding_lot",
+          "type": "ref lot",
+          "null": false,
+          "note": "Unique",
+          "proposal": false
+        },
+        {
+          "name": "replaced_lot",
+          "type": "ref lot",
+          "null": false,
+          "note": "Unique",
+          "proposal": false
+        },
+        {
+          "name": "reason",
+          "type": "enum(energy, tier)",
+          "null": false,
+          "note": "tier: same interval versions and unchanged energy, a higher tier (doc 15 CH-07 item 2)",
+          "proposal": false
+        },
+        {
+          "name": "cause",
+          "type": "text",
+          "null": false,
+          "note": "Short text of the restricted repertoire",
+          "proposal": true
+        },
+        {
+          "name": "evidence",
+          "type": "rawid",
+          "null": true,
+          "note": "",
+          "proposal": true
+        },
+        {
+          "name": "log_entry",
+          "type": "ref log_entry",
+          "null": false,
+          "note": "The lot superseded entry",
+          "proposal": true
+        }
+      ],
+      "constraints": [
+        "(C) a lot is replaced at most once and replaces at most one lot",
+        "(AV) both lots have the same measurement point and period"
+      ]
+    },
+    {
+      "name": "declaration",
+      "purpose": "A party's signed document, by type; the row holds its hash, type, party, period and label (CH-09)",
+      "columns": [
+        {
+          "name": "id",
+          "type": "id",
+          "null": false,
+          "note": "",
+          "proposal": true
+        },
+        {
+          "name": "document",
+          "type": "rawid",
+          "null": false,
+          "note": "",
+          "proposal": false
+        },
+        {
+          "name": "type",
+          "type": "enum(claim_status, consent, commissioning_record, criteria_approval, relationship_declaration, review_opinion, holder_receipt)",
+          "null": false,
+          "note": "The seven types of doc 15 section 5.4",
+          "proposal": false
+        },
+        {
+          "name": "party",
+          "type": "ref party",
+          "null": false,
+          "note": "",
+          "proposal": false
+        },
+        {
+          "name": "period_start",
+          "type": "time",
+          "null": true,
+          "note": "",
+          "proposal": false
+        },
+        {
+          "name": "period_end",
+          "type": "time",
+          "null": true,
+          "note": "",
+          "proposal": false
+        },
+        {
+          "name": "files",
+          "type": "rawid[]",
+          "null": true,
+          "proposal": true,
+          "note": "criteria_approval: the files approved"
+        },
+        {
+          "name": "label",
+          "type": "enum(operator-recorded, cross-attested)",
+          "null": false,
+          "note": "Derived (section 18); never inside the hashed record",
+          "proposal": false
+        },
+        {
+          "name": "log_entry",
+          "type": "ref log_entry",
+          "null": false,
+          "note": "The first declaration recorded entry",
+          "proposal": true
+        }
+      ],
+      "constraints": [
+        "(C) unique (document, type)",
+        "(AV) a holder's receipt is one row, with one envelope and one log entry per founder"
+      ]
+    },
+    {
+      "name": "signature_envelope",
+      "purpose": "Signer key, role exercised, signed digest, signature",
+      "columns": [
+        {
+          "name": "envelope_hash",
+          "type": "hash",
+          "null": false,
+          "note": "Unique",
+          "proposal": true
+        },
+        {
+          "name": "key",
+          "type": "ref key_record",
+          "null": false,
+          "note": "",
+          "proposal": false
+        },
+        {
+          "name": "role",
+          "type": "enum(platform_operator, site_owner, meter_operator, data_provider, technical_verifier, independent_auditor)",
+          "null": false,
+          "note": "Section 6.4",
+          "proposal": false
+        },
+        {
+          "name": "purpose",
+          "type": "enum(origin, record, propose, approve, reject, key_event, manifest)",
+          "null": false,
+          "note": "",
+          "proposal": true
+        },
+        {
+          "name": "payload_hash",
+          "type": "hash",
+          "null": false,
+          "note": "The signed digest",
+          "proposal": false
+        },
+        {
+          "name": "sig",
+          "type": "64 bytes",
+          "null": false,
+          "note": "Ed25519 signature",
+          "proposal": false
+        },
+        {
+          "name": "signed_at",
+          "type": "time",
+          "null": false,
+          "note": "A claimed time that decides nothing",
+          "proposal": true
+        }
+      ],
+      "constraints": [
+        "(C) envelope_hash unique",
+        "(AV) inserted only after the signature verifies and the key is valid at the log position of the act (sections 6.3 and 19); for an origin envelope the key need only be enrolled"
+      ]
+    },
+    {
+      "name": "key_record",
+      "purpose": "Public key, holder party, class, validity range, anchoring account record",
+      "columns": [
+        {
+          "name": "public_key",
+          "type": "32 bytes",
+          "null": false,
+          "note": "Primary key",
+          "proposal": false
+        },
+        {
+          "name": "holder",
+          "type": "ref party",
+          "null": false,
+          "note": "",
+          "proposal": false
+        },
+        {
+          "name": "device",
+          "type": "ref device",
+          "null": true,
+          "note": "Gateway key only",
+          "proposal": true
+        },
+        {
+          "name": "class",
+          "type": "enum(gateway, personal, anchoring)",
+          "null": false,
+          "note": "Classes KC-01, KC-03 and KC-06 of doc 11 (doc 15 CH-12)",
+          "proposal": false
+        },
+        {
+          "name": "env",
+          "type": "enum(ENV-A, ENV-B, ENV-C)",
+          "null": false,
+          "note": "",
+          "proposal": true
+        },
+        {
+          "name": "valid_from_entry",
+          "type": "ref log_entry",
+          "null": false,
+          "note": "The key event that enrolled it",
+          "proposal": false
+        },
+        {
+          "name": "valid_to_entry",
+          "type": "ref log_entry",
+          "null": true,
+          "note": "The key event that retired it",
+          "proposal": false
+        },
+        {
+          "name": "account",
+          "type": "text",
+          "null": true,
+          "note": "Anchoring key only, where the ledger anchor is kept: the account it signs for",
+          "proposal": false
+        },
+        {
+          "name": "account_first_ledger",
+          "type": "int",
+          "null": true,
+          "note": "",
+          "proposal": false
+        },
+        {
+          "name": "account_last_ledger",
+          "type": "int",
+          "null": true,
+          "note": "Closed by an account succession",
+          "proposal": false
+        }
+      ],
+      "constraints": [
+        "(C) a key is enrolled once and never again after it is retired",
+        "(AV) at most two personal keys and one gateway key per device are valid at a log position"
+      ]
+    },
+    {
+      "name": "log_entry",
+      "purpose": "One hash-chained entry of the single evidence log",
+      "columns": [
+        {
+          "name": "seq",
+          "type": "int",
+          "null": false,
+          "note": "Primary key. From 1, without a gap",
+          "proposal": false
+        },
+        {
+          "name": "type",
+          "type": "enum(enrolment, device_event, key_event, release, segment_receipt, hold_opened, hold_resolved, lot_approved, lot_superseded, declaration_recorded, package_built, checkpoint, restore_record, exception_record)",
+          "null": false,
+          "note": "The machine names are proposals",
+          "proposal": false
+        },
+        {
+          "name": "record_hash",
+          "type": "hash",
+          "null": false,
+          "note": "Not inside the entry body",
+          "proposal": true
+        },
+        {
+          "name": "record_commitment",
+          "type": "hash",
+          "null": false,
+          "note": "The entry body holds this, not record_hash (doc 15 CH-03)",
+          "proposal": true
+        },
+        {
+          "name": "envelopes",
+          "type": "hash[]",
+          "null": false,
+          "note": "Empty for an entry no person signs",
+          "proposal": true
+        },
+        {
+          "name": "body_hash",
+          "type": "hash",
+          "null": false,
+          "note": "",
+          "proposal": true
+        },
+        {
+          "name": "entry_hash",
+          "type": "hash",
+          "null": false,
+          "note": "Chains to the entry before it",
+          "proposal": false
+        },
+        {
+          "name": "appended_at",
+          "type": "time",
+          "null": false,
+          "note": "Clock of host 1. Not inside the hashed body; assigns the entry to a UTC day",
+          "proposal": true
+        }
+      ],
+      "constraints": [
+        "(T) append-only (doc 15 section 5.4)",
+        "(AV) the chain of section 19",
+        "(A) the salt is kept outside this table and outside the raw store (doc 15 CH-03)"
+      ]
+    },
+    {
+      "name": "checkpoint",
+      "purpose": "Day, root, previous hash, second anchor record, ledger anchor record where used, status",
+      "columns": [
+        {
+          "name": "number",
+          "type": "int",
+          "null": false,
+          "note": "Primary key. From 1",
+          "proposal": true
+        },
+        {
+          "name": "day",
+          "type": "day",
+          "null": false,
+          "note": "Unique",
+          "proposal": false
+        },
+        {
+          "name": "first_seq",
+          "type": "int",
+          "null": false,
+          "note": "",
+          "proposal": true
+        },
+        {
+          "name": "count",
+          "type": "int",
+          "null": false,
+          "note": "Number of entries covered; 0 is allowed",
+          "proposal": true
+        },
+        {
+          "name": "root",
+          "type": "hash",
+          "null": false,
+          "note": "Section 20",
+          "proposal": false
+        },
+        {
+          "name": "head",
+          "type": "hash",
+          "null": false,
+          "note": "entry_hash of the last covered entry",
+          "proposal": true
+        },
+        {
+          "name": "prev",
+          "type": "hash",
+          "null": false,
+          "note": "Section 20",
+          "proposal": false
+        },
+        {
+          "name": "checkpoint_hash",
+          "type": "hash",
+          "null": false,
+          "note": "Unique. The subject of every anchor",
+          "proposal": true
+        },
+        {
+          "name": "status",
+          "type": "enum(PUBLISHED, ANCHORED, UNANCHORED)",
+          "null": false,
+          "note": "Covers the anchors only; the verifier derives its findings from the proofs and the records",
+          "proposal": false
+        },
+        {
+          "name": "proof",
+          "type": "rawid",
+          "null": true,
+          "note": "Second anchor record: the proof file",
+          "proposal": false
+        },
+        {
+          "name": "proof_complete_at",
+          "type": "time",
+          "null": true,
+          "note": "Second anchor record: clock of host 1 when the complete proof was stored",
+          "proposal": true
+        },
+        {
+          "name": "ledger_tx",
+          "type": "text",
+          "null": true,
+          "note": "Ledger anchor record, only where the ledger anchor is kept: transaction hash",
+          "proposal": false
+        },
+        {
+          "name": "ledger_seq",
+          "type": "int",
+          "null": true,
+          "note": "Ledger anchor record: ledger sequence",
+          "proposal": false
+        },
+        {
+          "name": "ledger_passphrase",
+          "type": "text",
+          "null": true,
+          "note": "Network passphrase (doc 15 CH-11 item 4)",
+          "proposal": false
+        },
+        {
+          "name": "ledger_hash",
+          "type": "hash",
+          "null": true,
+          "note": "Ledger hash",
+          "proposal": false
+        },
+        {
+          "name": "ledger_close_time",
+          "type": "time",
+          "null": true,
+          "note": "Close time",
+          "proposal": false
+        }
+      ],
+      "constraints": [
+        "(C) at most one per UTC day (doc 15 CH-11)",
+        "(AV) the ranges and hashes of section 20"
+      ]
+    },
+    {
+      "name": "package",
+      "purpose": "Manifest hash, variant, period, recipient, build time",
+      "columns": [
+        {
+          "name": "manifest_hash",
+          "type": "hash",
+          "null": false,
+          "note": "Primary key",
+          "proposal": false
+        },
+        {
+          "name": "variant",
+          "type": "enum(confidential, public)",
+          "null": false,
+          "note": "",
+          "proposal": false
+        },
+        {
+          "name": "period_start",
+          "type": "time",
+          "null": false,
+          "note": "",
+          "proposal": false
+        },
+        {
+          "name": "period_end",
+          "type": "time",
+          "null": false,
+          "note": "",
+          "proposal": false
+        },
+        {
+          "name": "recipient",
+          "type": "ref party",
+          "null": true,
+          "note": "",
+          "proposal": false
+        },
+        {
+          "name": "built_at",
+          "type": "time",
+          "null": false,
+          "note": "Clock of the builder's machine. The reference time for the verdict PENDING",
+          "proposal": false
+        },
+        {
+          "name": "log_entry",
+          "type": "ref log_entry",
+          "null": false,
+          "note": "",
+          "proposal": true
+        }
+      ],
+      "constraints": [
+        "(AV) one envelope of purpose manifest, of the builder"
+      ]
+    }
+  ]
+}

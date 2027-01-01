@@ -1,0 +1,77 @@
+{
+  "about": "Definition file of the Version 2 specification, first draft: the source of the table of section 7 of doc 20. This string describes the file and states no rule; every other field is rendered in that table.",
+  "constants": [
+    {
+      "name": "slot_s",
+      "value": "300",
+      "unit": "s",
+      "source": "doc 15 CH-07 item 7, as an example",
+      "status": "placeholder",
+      "note": "A field of the measurement point. The founders decide the value for ENV-C after the bench read, with the adviser"
+    },
+    {
+      "name": "poll_period_max_s",
+      "value": "10",
+      "unit": "s",
+      "source": "doc 15 CH-07 item 6",
+      "status": "engineering default",
+      "note": "A required field of the device profile; never more than one tenth of the slot. The bench read (BL-032) may change it"
+    },
+    {
+      "name": "record_only_days",
+      "value": "30",
+      "unit": "UTC days",
+      "source": "doc 15 CH-15 and section 5.4",
+      "status": "engineering default",
+      "note": "Nothing is fitted. Counted, as a proposal, from the UTC day of the log entry of the commissioning device event"
+    },
+    {
+      "name": "anchoring_hour",
+      "value": "6",
+      "unit": "hour UTC",
+      "source": "doc 15 CH-11",
+      "status": "engineering default",
+      "note": "The run for day D starts at this hour on day D+1"
+    },
+    {
+      "name": "second_anchor_max_delay_h",
+      "value": "48",
+      "unit": "h",
+      "source": "doc 15 section 6.2",
+      "status": "engineering default",
+      "note": "From the end of the UTC day of the checkpoint. The verifier reads it here; the signed criterion must state the same number"
+    },
+    {
+      "name": "receipt_interval",
+      "value": "1",
+      "unit": "week",
+      "source": "doc 15 CH-11 item 5",
+      "status": "placeholder",
+      "note": "Doc 15 Annex A.7, point 5, keeps the interval open (TV16-15): the founders and the holder decide at EG-5 (b)"
+    },
+    {
+      "name": "spool_retention_days",
+      "value": "30",
+      "unit": "days",
+      "source": "doc 15 CH-17 and section 5.8",
+      "status": "engineering default",
+      "note": "At least 30 days of reads. The verifier reads it here (step 7)"
+    },
+    {
+      "name": "storage_lock_days",
+      "value": "30",
+      "unit": "days",
+      "source": "doc 15 CH-06 and section 5.8",
+      "status": "engineering default",
+      "note": "At most 90. Awaits counsel at EG-3"
+    },
+    {
+      "name": "load_test_ratio",
+      "value": "3",
+      "unit": "ratio",
+      "source": "doc 15 CH-07 item 9",
+      "status": "engineering default",
+      "note": "No text was read for it. A reference qualifies if its stated uncertainty is at most one third of the class limit of the meter"
+    }
+  ]
+}

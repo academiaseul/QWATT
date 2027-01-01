@@ -1,0 +1,164 @@
+{
+  "about": "Definition file of the Version 2 specification, first draft: the source of the table of section 32 of doc 20. This string describes the file and states no rule; every other field is rendered in that table.",
+  "commands": [
+    {
+      "name": "enrol",
+      "cli": "qwatt enrol",
+      "does": "Enrols a party, a site, a measurement point or a device, with its documents. Run again for a party, it records a changed address or changed functions",
+      "personal_signature": "one",
+      "entities_written": [
+        "party",
+        "site",
+        "measurement_point",
+        "device",
+        "signature_envelope",
+        "log_entry"
+      ],
+      "log_entry_type": "enrolment"
+    },
+    {
+      "name": "record device event",
+      "cli": "qwatt device-event",
+      "does": "Records one of the seven device events with its occasion, observer and document",
+      "personal_signature": "one",
+      "entities_written": [
+        "device_event",
+        "signature_envelope",
+        "log_entry"
+      ],
+      "log_entry_type": "device event"
+    },
+    {
+      "name": "import attachment",
+      "cli": "qwatt import",
+      "does": "Stores a document or a file in the raw store and prints its raw identifier. With the option for a challenge it also opens a hold DISPUTE_OPEN on the span named",
+      "personal_signature": "none",
+      "entities_written": [
+        "raw_object",
+        "hold",
+        "log_entry"
+      ],
+      "log_entry_type": "none; hold opened for a challenge"
+    },
+    {
+      "name": "list holds",
+      "cli": "qwatt holds",
+      "does": "Lists holds with reason, span, rule decision and status",
+      "personal_signature": "none",
+      "entities_written": [],
+      "log_entry_type": "none"
+    },
+    {
+      "name": "resolve hold",
+      "cli": "qwatt resolve-hold",
+      "does": "Proposes or co-signs the resolution of a hold as RELEASED or REJECTED, with the evidence",
+      "personal_signature": "two",
+      "entities_written": [
+        "hold",
+        "interval_version",
+        "signature_envelope",
+        "log_entry"
+      ],
+      "log_entry_type": "hold resolved; hold opened for CORRECTION_PENDING"
+    },
+    {
+      "name": "propose lot",
+      "cli": "qwatt propose-lot",
+      "does": "Computes the lot of a period from the raw store, shows digest and decoded fields, and signs the lot hash",
+      "personal_signature": "one",
+      "entities_written": [
+        "lot",
+        "lot_slot",
+        "signature_envelope"
+      ],
+      "log_entry_type": "none; the proposal enters the log with the approval"
+    },
+    {
+      "name": "approve lot",
+      "cli": "qwatt approve-lot",
+      "does": "Recomputes the lot, then signs its approval or records its rejection with a reason. Approval of a correcting lot supersedes the replaced lot in the same transaction",
+      "personal_signature": "one, of a person other than the proposer",
+      "entities_written": [
+        "lot",
+        "lot_slot",
+        "correction",
+        "hold",
+        "signature_envelope",
+        "log_entry"
+      ],
+      "log_entry_type": "lot approved; lot superseded; hold resolved for CORRECTION_PENDING; none for a rejection"
+    },
+    {
+      "name": "correct lot",
+      "cli": "qwatt correct-lot",
+      "does": "Proposes a superseding lot for the period of an approved lot, with the reason (energy or tier) and the evidence",
+      "personal_signature": "one",
+      "entities_written": [
+        "lot",
+        "lot_slot",
+        "signature_envelope"
+      ],
+      "log_entry_type": "none; enters the log with the approval"
+    },
+    {
+      "name": "record declaration",
+      "cli": "qwatt declaration",
+      "does": "Records an outside party's signed document by type, party and period, or a founder's check of a holder's receipt",
+      "personal_signature": "one",
+      "entities_written": [
+        "declaration",
+        "raw_object",
+        "signature_envelope",
+        "log_entry"
+      ],
+      "log_entry_type": "declaration recorded"
+    },
+    {
+      "name": "build package",
+      "cli": "qwatt build-package",
+      "does": "Builds the confidential or the public variant up to the latest agreed checkpoint, for a period and a recipient, runs the verifier on it and signs the manifest",
+      "personal_signature": "one",
+      "entities_written": [
+        "package",
+        "signature_envelope",
+        "log_entry"
+      ],
+      "log_entry_type": "package built"
+    },
+    {
+      "name": "run checkpoint",
+      "cli": "qwatt checkpoint",
+      "does": "The daily run of section 20. With an option, only upgrades incomplete proofs (section 21)",
+      "personal_signature": "none",
+      "entities_written": [
+        "checkpoint",
+        "raw_object",
+        "log_entry"
+      ],
+      "log_entry_type": "checkpoint; exception record"
+    },
+    {
+      "name": "record key event",
+      "cli": "qwatt key-event",
+      "does": "Enrols or rotates a key (a rotation retires the old key); records a key exposure or loss, or an account succession",
+      "personal_signature": "two",
+      "entities_written": [
+        "key_record",
+        "signature_envelope",
+        "log_entry"
+      ],
+      "log_entry_type": "key event"
+    },
+    {
+      "name": "record restore",
+      "cli": "qwatt restore-record",
+      "does": "Records a restore (section 33)",
+      "personal_signature": "two",
+      "entities_written": [
+        "signature_envelope",
+        "log_entry"
+      ],
+      "log_entry_type": "restore record"
+    }
+  ]
+}
