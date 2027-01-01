@@ -570,11 +570,11 @@ One table per stream, in the order of the stream's own identifiers. "Cited in" g
 | `R3:R1` | QWATT repository README | QWATT (on disk) | `QWATT:README.md` | Working copy | 2026-12-30 | FETCHED | — |
 | `R3:R2` | qwatt-soroban README and TOKEN-POLICY | QWATT (on disk) | `soroban:README.md` ; `soroban:docs/TOKEN-POLICY.md` | Working copy | 2026-12-30 | FETCHED | — |
 | `R3:S1` | Release of version 1.1 of the International Attribute Tracking Standard | I-TRACK Foundation | <https://www.trackingstandard.org/release-of-version-1-1-of-the-international-attribute-tracking-standard/> | 2 Apr 2025 | 2026-12-30 | SNIPPET | 03a |
-| `R3:S2` | The International Attribute Tracking Standard v1.1 | I-TRACK Foundation | <https://www.trackingstandard.org/wp-content/uploads/The-International-Attribute-Tracking-Standard-version1.1.pdf> | Rev. 1 Apr 2025 | 2026-12-30 | SNIPPET | 03, 03a, 12 |
+| `R3:S2` | The International Attribute Tracking Standard v1.1 | I-TRACK Foundation | <https://www.trackingstandard.org/wp-content/uploads/The-International-Attribute-Tracking-Standard-version1.1.pdf> | Rev. 1 Apr 2025 | 2026-12-30 | SNIPPET | 03, 03a, 12, 21 |
 | `R3:S3` | Platform Operators | I-TRACK Foundation | <https://www.trackingstandard.org/platform-operators/> | Fees effective 1 Jan 2026 | 2026-12-30 | SNIPPET | 03a, 04, 12 |
 | `R3:S4` | Accreditation Process | I-TRACK Foundation | <https://www.trackingstandard.org/accreditation-process/> | TO VERIFY | 2026-12-30 | SNIPPET | 03a, 04 |
 | `R3:S5` | Accredited Entities | I-TRACK Foundation | <https://www.trackingstandard.org/accredited-entities/> | TO VERIFY | 2026-12-30 | SNIPPET | 03a |
-| `R3:S6` | Product Code for Electricity | I-TRACK Foundation | <https://www.trackingstandard.org/product-code/electricity/> | TO VERIFY | 2026-12-30 | SNIPPET | 03a, 04, 05, 11, 12 |
+| `R3:S6` | Product Code for Electricity | I-TRACK Foundation | <https://www.trackingstandard.org/product-code/electricity/> | TO VERIFY | 2026-12-30 | SNIPPET | 03a, 04, 05, 11, 12, 21 |
 | `R3:S7` | FAQ | I-TRACK Foundation | <https://www.trackingstandard.org/faq/> | TO VERIFY | 2026-12-30 | SNIPPET | 03a |
 | `R3:S8` | Issuers | I-TRACK Foundation | <https://www.trackingstandard.org/issuers/> | TO VERIFY | 2026-12-30 | SNIPPET | 03a, 04, 05, 11, 13, 17 |
 | `R3:S9` | I-TRACK Foundation Newsletter 2026 Q3 | I-TRACK Foundation | <https://www.trackingstandard.org/wp-content/uploads/The-I-TRACK-Foundation-Newsletter-2026-Q3.pdf> | Q3 2026 | 2026-12-30 | SNIPPET | — |
@@ -587,12 +587,12 @@ One table per stream, in the order of the stream's own identifiers. "Cited in" g
 | `R3:S15b` | The I-REC Standard endorses EnergyTag's Granular Certificates Scheme Standard | I-TRACK Foundation | <https://www.trackingstandard.org/the-i-rec-standard-supports-energytags-new-granual-certificates-scheme-standard/> | TO VERIFY | 2026-12-30 | SNIPPET | 03a |
 | `R3:S16` | Chile approved for I-TRACK(G) issuance | I-TRACK Foundation | <https://www.trackingstandard.org/chile-approved-for-i-trackg-issuance/> | 30 Nov 2026 | 2026-12-30 | SNIPPET | — |
 | `R3:S16b` | I-TRACK's new framework could unlock cross-border clean power trade (secondary source) | Ecohz | <https://www.ecohz.com/blog/itrak-cross-border-electricity-trade> | TO VERIFY | 2026-12-30 | SNIPPET | 03a |
-| `R3:S17` | I-REC Code for Electricity v1.13 | Evident Ev Limited (Xpansiv) | <https://www.xpansiv.com/wp-content/uploads/2026/07/Evident-I-RECCodeForElectricity-v1.13.pdf> | 12 Jun 2025 | 2026-12-30 | SNIPPET | 03, 03a, 04, 06, 08, 11, 12, 13, 17 |
+| `R3:S17` | I-REC Code for Electricity v1.13 | Evident Ev Limited (Xpansiv) | <https://www.xpansiv.com/wp-content/uploads/2026/07/Evident-I-RECCodeForElectricity-v1.13.pdf> | 12 Jun 2025 | 2026-12-30 | SNIPPET | 03, 03a, 04, 06, 08, 11, 12, 13, 17, 21 |
 | `R3:S18` | I-REC Code for Electricity v1.11 (superseded) | Evident | <https://www.trackingstandard.org/wp-content/uploads/Evident-I-RECCodeForElectricity-v1.11-2.pdf> | 10 Oct 2022 | 2026-12-30 | SNIPPET | 03a, 06, 08 |
 | `R3:S19` | SF-04 Issue Request v1.2.1 | Evident / Xpansiv | <https://www.xpansiv.com/wp-content/uploads/2026/10/SF-04-Issue-Request.pdf> | 21 Nov 2025 | 2026-12-30 | SNIPPET | 03a, 04, 06, 07, 08, 12, 17 |
 | `R3:S20` | SF-02 Production Facility Registration v1.4.1 | Evident / Xpansiv | <https://www.xpansiv.com/wp-content/uploads/2026/10/SF-02-Production-Facility-Registration.pdf> | 21 Nov 2025 | 2026-12-30 | SNIPPET | 03a, 04, 08, 12 |
 | `R3:S21` | Registry User Guide UG-03 Registrant (EV.4.0.2) | Evident | <https://evident.app/pdfs/UG-03-Registrant-EV.4.0.2.pdf> | TO VERIFY | 2026-12-30 | SNIPPET | 03a, 06, 08, 12 |
-| `R3:S22` | Registry User Guide UG-04 Participant v4.0.0 | Evident / Xpansiv | <https://www.xpansiv.com/wp-content/uploads/2026/07/UG-04-Participant-EV.4.0.0.pdf> | TO VERIFY | 2026-12-30 | SNIPPET | 03a, 11, 12 |
+| `R3:S22` | Registry User Guide UG-04 Participant v4.0.0 | Evident / Xpansiv | <https://www.xpansiv.com/wp-content/uploads/2026/07/UG-04-Participant-EV.4.0.0.pdf> | TO VERIFY | 2026-12-30 | SNIPPET | 03a, 11, 12, 21 |
 | `R3:S23` | Fee Structure I-REC(E) 2027, v1.3 | Evident / Xpansiv | <https://www.xpansiv.com/wp-content/uploads/2026/10/Fee-structure-2027_v1.3.pdf> | TO VERIFY (2026) | 2026-12-30 | SNIPPET | 03a |
 | `R3:S24` | Fee Structure I-REC(E) 2026, v2.4 | Evident | <https://www.trackingstandard.org/wp-content/uploads/Fee-structure-2026_v2.4.pdf> | TO VERIFY | 2026-12-30 | SNIPPET | 03a |
 | `R3:S25` | Xpansiv Announces Acquisition of Evident | Xpansiv | <https://www.xpansiv.com/news/xpansiv-announces-acquisition-of-evident-to-strengthen-global-renewable-energy-markets> | Nov 2025 | 2026-12-30 | SNIPPET | 03a, 11 |

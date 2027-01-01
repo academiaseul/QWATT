@@ -64,6 +64,7 @@ The brief lists nineteen deliverables. They are numbered 01 to 19 as in the brie
 | 19 | [References and source verification register](19-references-and-source-verification-register.md) | Every source, how it was retrieved, which claims were re-checked and with what result | Generated register |
 | 20 | [Version 2 specification, first draft](20-version-2-specification.md) | What the Version 2 build must do, object by object: the cryptographic profile, readings and intervals, the fourteen rules, lots, the evidence log, checkpoints and anchors, the package, the verifier's steps and outputs, the data model and the commands. Its nine reference tables are generated from the definition files in `spec/`; the class predicates of the rules are in `spec/rules.json` and are not printed in the document | Specification draft. Proposal, unsigned. Not one of the nineteen deliverables: added on 2026-12-31 because doc 15 CH-20 proposes it and doc 16 lists it as BL-033 |
 | 20a | [Auditor-role reading of the specification draft](20a-auditor-reading-of-the-specification.md) | Sixty-three findings on doc 20, the response to each, a second reading, and five conclusions on what the draft may be used for | Internal adversarial reading, not an external audit. Dated record |
+| 21 | [Process diagram: from a meter reading to a certificate issued by someone else](21-certificate-process-diagram.md) | One diagram with reading notes: the Version 2 evidence path beside the reported steps of a scheme's registry, and the one link between them, which is not built | Restates doc 15, doc 03a and doc 08; decides nothing. Added on 2027-01-01 |
 
 ```mermaid
 flowchart TD
@@ -82,6 +83,7 @@ flowchart TD
     D19["19 Source register<br/>(generated)"]
     D20["20 Specification draft<br/>(added after the study)"]
     D20a["20a Auditor-role reading<br/>of the draft"]
+    D21["21 Certificate process<br/>diagram"]
 
     B --> D02
     B --> R
@@ -102,6 +104,7 @@ flowchart TD
     D15 --> D20
     D16 --> D20
     D20 --> D20a
+    D15 --> D21
     D16 --> D01
     D17 --> D01
     D18 --> D01
@@ -165,11 +168,11 @@ The checks below were run over the files of this folder on 2026-12-31, after doc
 <!-- checks:start -->
 | Check | Result |
 |---|---|
-| Documents | 24 numbered files, 575,831 words |
-| Citations (`tools/cite-check.mjs`) | 24 files checked; 0 citation keys that are not in the source register |
-| Cross-references (`tools/xref-check.mjs`) | 3,070 references of the form `doc NN §x` checked; 0 unresolved |
+| Documents | 25 numbered files, 576,713 words |
+| Citations (`tools/cite-check.mjs`) | 25 files checked; 0 citation keys that are not in the source register |
+| Cross-references (`tools/xref-check.mjs`) | 3,078 references of the form `doc NN §x` checked; 0 unresolved |
 | Identifiers (`tools/id-check.mjs`) | AF 90; ADR 36; BL 88; CAP 91; OQ 89; FD 21; DEP 21; T 37; DQ 32; SA 5; CH 20; EG 9 defined; 0 uses of an undefined identifier |
-| Mermaid diagrams (rendered with mermaid-cli) | 54 diagrams; 0 failures |
+| Mermaid diagrams (rendered with mermaid-cli) | 55 diagrams; 0 failures |
 | Wording linter (`tools/lint-claims.mjs`) | 11 candidate lines, each read: lists of statements that must not be made, quotations of repository or source text, and descriptions of external schemes |
 | Generated tables of doc 20 (`tools/gen-spec-tables.py --check --all`) | 9 tables equal to the definition files in `spec/`; doc 20 has 29,743 words against the limit of 30,000 (doc 15 CH-20), not counting the rule predicates in `spec/rules.json` |
 <!-- checks:end -->
